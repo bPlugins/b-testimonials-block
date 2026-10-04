@@ -1558,7 +1558,8 @@ class BPBTB_Review_Sources {
 			return new WP_Error( 'bpbtb_bad_url', __( 'That does not look like a valid product page URL.', 'b-testimonials-block' ) );
 		}
 
-		$response = wp_remote_get(
+		// Safe variant: redirects to local or private addresses are refused too.
+		$response = wp_safe_remote_get(
 			$url,
 			[
 				'timeout'     => 15,

@@ -146,7 +146,8 @@ function bpbtb_handle_form_submit( $request ) {
 		update_post_meta( $post_id, 'bpbtb_company', $bpbtb_cap( sanitize_text_field( $params['company'] ), 'company' ) );
 	}
 
-	if ( ! empty( $params['email'] ) ) {
+	// is_string: sanitize_email() throws on an array, after the post exists.
+	if ( ! empty( $params['email'] ) && is_string( $params['email'] ) ) {
 		update_post_meta( $post_id, 'bpbtb_email', $bpbtb_cap( sanitize_email( $params['email'] ), 'email' ) );
 	}
 

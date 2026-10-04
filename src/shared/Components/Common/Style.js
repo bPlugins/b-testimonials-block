@@ -1,3 +1,5 @@
+import { useMemo } from "react";
+import { cssSafeAttributes, cssSafeId } from "../../utils/cssSafe";
 import { getBoxValue } from "../../../../../bpl-tools/utils/functions";
 import {
   getBorderCSS,
@@ -131,7 +133,10 @@ const showMoreCSS = (mainEl, showMore) => {
     : "";
 };
 
-const Style = ({ attributes = {}, clientId }) => {
+const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
+  // Every value below ends up inside a <style> element; see cssSafe.js.
+  const attributes = useMemo(() => cssSafeAttributes(savedAttributes), [savedAttributes]);
+  const clientId = cssSafeId(rawClientId);
   const {
     layout = "default",
     filterStyle = {},
@@ -275,7 +280,7 @@ const Style = ({ attributes = {}, clientId }) => {
   const isSet = (value) =>
     undefined !== value && null !== value && "" !== value;
 
-  const cId = clientId || attributes?.cId || "";
+  const cId = clientId || cssSafeId(attributes?.cId);
   const mainEl = cId ? `#btbTestimonialsDir-${cId}` : ".bTestimonials";
 
   // Block Width has to outrank the theme's own layout rule.

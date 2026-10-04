@@ -182,7 +182,7 @@ function bpbtb_handle_admin_submission_actions() {
 		$action  = sanitize_key( wp_unslash( $_GET['action'] ) );
 		$nonce   = sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) );
 
-		if ( ! wp_verify_nonce( $nonce, 'bpbtb_submission_action_' . $post_id ) ) {
+		if ( ! wp_verify_nonce( $nonce, 'bpbtb_submission_action_' . $post_id ) || 'testimonial' !== get_post_type( $post_id ) ) {
 			wp_die( esc_html__( 'Security check failed.', 'b-testimonials-block' ) );
 		}
 
@@ -214,8 +214,18 @@ function bpbtb_handle_admin_submission_actions() {
 		$post_ids    = array_map( 'absint', wp_unslash( $_POST['post_ids'] ) );
 
 		foreach ( $post_ids as $pid ) {
+			// Only testimonials, and only what this user may change.
+			if ( 'testimonial' !== get_post_type( $pid ) ) {
+				continue;
+			}
+
 			if ( 'approve' === $bulk_action ) {
+				if ( ! current_user_can( 'publish_post', $pid ) ) {
+					continue;
+				}
 				wp_update_post( [ 'ID' => $pid, 'post_status' => 'publish' ] );
+			} elseif ( ! current_user_can( 'delete_post', $pid ) ) {
+				continue;
 			} elseif ( 'trash' === $bulk_action ) {
 				wp_trash_post( $pid );
 			} elseif ( 'delete' === $bulk_action ) {
@@ -459,7 +469,11 @@ function bpbtb_render_admin_submissions_page() {
 											</td>
 											<td data-label="<?php esc_attr_e( 'Feedback Content', 'b-testimonials-block' ); ?>">
 												<div class="bpbtb-cell-body">
-													<?php the_content(); ?>
+													<?php
+													// The stored text, not the_content(): a visitor's [shortcode] or
+													// bare URL must not run or embed in an admin's session.
+													echo wp_kses_post( wpautop( get_post_field( 'post_content', get_the_ID() ) ) );
+													?>
 												</div>
 											</td>
 											<td data-label="<?php esc_attr_e( 'Date', 'b-testimonials-block' ); ?>" class="bpbtb-cell-meta">

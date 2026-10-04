@@ -300,7 +300,7 @@ class BPBTB_Import_Sources {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- see count_posts().
 		$posts = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT ID, post_title, post_content, post_excerpt, post_date FROM {$wpdb->posts}
+				"SELECT ID, post_title, post_content, post_excerpt, post_date, post_status FROM {$wpdb->posts}
 				 WHERE post_type = %s AND post_status IN ( 'publish', 'draft', 'pending', 'private' )
 				 ORDER BY post_date ASC",
 				$source['post_type']
@@ -346,6 +346,8 @@ class BPBTB_Import_Sources {
 				'rating'    => is_numeric( $rating ) ? (float) $rating : 0,
 				'image_id'  => (int) get_post_thumbnail_id( $post->ID ),
 				'date'      => (string) $post->post_date,
+				// Kept so an unmoderated review stays unmoderated here.
+				'status'    => 'publish' === $post->post_status ? 'publish' : ( 'private' === $post->post_status ? 'private' : 'pending' ),
 			];
 		}
 
@@ -457,7 +459,10 @@ class BPBTB_Import_Sources {
 				// in the admin list, so the opening words of the review stand in.
 				'post_title'   => '' !== $name ? $name : wp_trim_words( wp_strip_all_tags( $content ), 6, '…' ),
 				'post_content' => $content,
-				'post_status'  => 'publish',
+				// CSV and review-site rows carry no status and are published, as
+				// before. Rows from another plugin keep theirs: a review still
+				// waiting for approval there must not go live here.
+				'post_status'  => in_array( $row['status'] ?? '', [ 'pending', 'private' ], true ) ? $row['status'] : 'publish',
 				'post_date'    => ! empty( $row['date'] ) ? (string) $row['date'] : '',
 			],
 			true
@@ -535,6 +540,19 @@ class BPBTB_Import_Sources {
 				(string) get_the_post_thumbnail_url( $post->ID, 'full' ),
 				$post->post_date,
 			];
+		}
+
+		/*
+		 * Names and reviews come from visitors. A cell that starts with =, +,
+		 * -, @, a tab or a return is run as a formula by Excel and Sheets, so
+		 * it gets a leading quote and opens as plain text.
+		 */
+		foreach ( $rows as $r => $row ) {
+			foreach ( $row as $c => $cell ) {
+				if ( is_string( $cell ) && '' !== $cell && false !== strpos( "=+-@\t\r", $cell[0] ) ) {
+					$rows[ $r ][ $c ] = "'" . $cell;
+				}
+			}
 		}
 
 		return $rows;

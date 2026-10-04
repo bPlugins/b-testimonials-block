@@ -22,6 +22,7 @@ import { __, sprintf } from "@wordpress/i18n";
 import { __ as i18n__, sprintf as i18nSprintf } from "@wordpress/i18n";
 
 import { clickable, editorClickable } from "../../../utils/a11y";
+import { safeHttpUrl } from "../../../utils/functions";
 import BlockIcon from "../BlockIcon";
 import VideoCard from "../VideoCard";
 import AudioPlayer from "../AudioPlayer";
@@ -589,7 +590,7 @@ const Layout = ({
     return (
       <a
         className="btb-badge-title-link"
-        href={badge.url}
+        href={safeHttpUrl(badge.url)}
         target="_blank"
         rel="noopener noreferrer">
         {heading}
@@ -682,7 +683,7 @@ const Layout = ({
                     (canLinkAuthor ? (
                       <a
                         className="btb-quote-avatar-link"
-                        href={review.authorUrl}
+                        href={safeHttpUrl(review.authorUrl)}
                         target="_blank"
                         rel="noopener noreferrer">
                         {avatarEl}
@@ -694,7 +695,7 @@ const Layout = ({
                     {canLinkAuthor ? (
                       <a
                         className="btb-quote-name-link"
-                        href={review.authorUrl}
+                        href={safeHttpUrl(review.authorUrl)}
                         target="_blank"
                         rel="noopener noreferrer">
                         <span className="btb-quote-name">{review.author}</span>
@@ -768,7 +769,7 @@ const Layout = ({
       {!isBackend && badge?.url && attributes.showLiveLink !== false && (
         <a
           className="btb-quote-more-link"
-          href={badge.url}
+          href={safeHttpUrl(badge.url)}
           target="_blank"
           rel="noopener noreferrer">
           {i18nSprintf(
@@ -1854,8 +1855,8 @@ const Layout = ({
             );
             return (
               <div key={index} className="logo-item">
-                {item.link ? (
-                  <a href={item.link} target="_blank" rel="noopener noreferrer">
+                {safeHttpUrl(item.link, ["mailto:"]) ? (
+                  <a href={safeHttpUrl(item.link, ["mailto:"])} target="_blank" rel="noopener noreferrer">
                     {imgEl}
                   </a>
                 ) : (

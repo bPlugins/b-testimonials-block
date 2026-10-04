@@ -45,6 +45,7 @@ import AvatarCircleControls from "./AvatarCircleControls";
 import { AVATAR_CIRCLE_LAYOUTS } from "../../../utils/avatarCircle";
 import ShowMorePanel from "./ShowMorePanel";
 import ShowMoreStylePanel from "./ShowMoreStylePanel";
+import { categoryText, parseCategoryText } from "../../../utils/categories";
 import Label from "../../../../../../bpl-tools/Components/Label/Label";
 import { ColorControl } from "../../../../../../bpl-tools/Components/ColorControl/ColorControl";
 import { InlineDetailMediaUpload } from "../../../../../../bpl-tools/Components/MediaControl/MediaControl";
@@ -895,7 +896,10 @@ const Settings = ({
 
                       {showFilter && (
                         <TextControl
-                          label={__("\"All\" button text", "b-testimonials-block")}
+                          label={__(
+                            '"All" button text',
+                            "b-testimonials-block",
+                          )}
                           value={filterAllLabel}
                           placeholder={__("All", "b-testimonials-block")}
                           onChange={(val) =>
@@ -916,9 +920,15 @@ const Settings = ({
 
                       {showSearch && (
                         <TextControl
-                          label={__("Search placeholder", "b-testimonials-block")}
+                          label={__(
+                            "Search placeholder",
+                            "b-testimonials-block",
+                          )}
                           value={searchPlaceholder}
-                          placeholder={__("Search reviews…", "b-testimonials-block")}
+                          placeholder={__(
+                            "Search reviews…",
+                            "b-testimonials-block",
+                          )}
                           onChange={(val) =>
                             setAttributes({ searchPlaceholder: val })
                           }
@@ -928,7 +938,7 @@ const Settings = ({
                       {showFilter && "cpt" !== dataSource && (
                         <p className="btbHint">
                           {__(
-                            "No buttons will show until your testimonials are in categories. Switch Content Source to Testimonials (CPT), then assign them first.",
+                            "Buttons come from the Category field on each card, under Add or Remove Testimonial Cards.",
                             "b-testimonials-block",
                           )}
                         </p>
@@ -1161,12 +1171,12 @@ const Settings = ({
                             help={
                               isQuoteDisplay
                                 ? __(
-                                    "In Review quotes mode this only appears in the \"See more reviews on…\" link below the quotes.",
+                                    'In Review quotes mode this only appears in the "See more reviews on…" link below the quotes.',
                                     "b-testimonials-block",
                                   )
                                 : labels.titleHelp
-                                  ? __(labels.titleHelp, "b-testimonials-block")
-                                  : ""
+                                ? __(labels.titleHelp, "b-testimonials-block")
+                                : ""
                             }
                           />
                         )}
@@ -1798,6 +1808,27 @@ const Settings = ({
                               value={deg}
                               onChange={(val) => updateItem("deg", val)}
                             />
+
+                            {"undefined" !== typeof attributes.showFilter && (
+                              <TextControl
+                                label={__("Category", "b-testimonials-block")}
+                                value={categoryText(currentItem)}
+                                placeholder={__(
+                                  "Carcassonne 2026",
+                                  "b-testimonials-block",
+                                )}
+                                onChange={(val) =>
+                                  updateItem({
+                                    categoryText: val,
+                                    categories: parseCategoryText(val),
+                                  })
+                                }
+                                help={__(
+                                  "Used by the category filter buttons. Put a comma between names to add this card to more than one.",
+                                  "b-testimonials-block",
+                                )}
+                              />
+                            )}
 
                             {isCaseStudy ? (
                               <>
@@ -2879,7 +2910,10 @@ const Settings = ({
                           card in the Reviews panel also jumps the preview to it. */}
                       <ToggleControl
                         className="mt10"
-                        label={__("Pause while editing", "b-testimonials-block")}
+                        label={__(
+                          "Pause while editing",
+                          "b-testimonials-block",
+                        )}
                         labelPosition="left"
                         checked={pauseInEditor}
                         onChange={(val) =>
@@ -3285,13 +3319,13 @@ const Settings = ({
 
                       <SelectControl
                         className="mt10"
-                        label={__(
-                          "Transition Easing",
-                          "b-testimonials-block",
-                        )}
+                        label={__("Transition Easing", "b-testimonials-block")}
                         value={attributes.cardHoverTransitionEasing || ""}
                         options={[
-                          { label: __("Ease", "b-testimonials-block"), value: "" },
+                          {
+                            label: __("Ease", "b-testimonials-block"),
+                            value: "",
+                          },
                           {
                             label: __("Ease In", "b-testimonials-block"),
                             value: "ease-in",
@@ -3394,7 +3428,10 @@ const Settings = ({
                           </p>
 
                           <RangeControl
-                            label={__("Circle Line Width (px)", "b-testimonials-block")}
+                            label={__(
+                              "Circle Line Width (px)",
+                              "b-testimonials-block",
+                            )}
                             value={parseInt(imgBorderValue.width, 10) || 0}
                             onChange={(val) =>
                               setAttributes({
@@ -3416,7 +3453,10 @@ const Settings = ({
 
                           <ColorControl
                             className="mb10"
-                            label={__("Circle Line Color", "b-testimonials-block")}
+                            label={__(
+                              "Circle Line Color",
+                              "b-testimonials-block",
+                            )}
                             value={imgBorderValue.color || ""}
                             onChange={(val) =>
                               setAttributes({
@@ -3436,7 +3476,10 @@ const Settings = ({
 
                           <BorderControl
                             className=""
-                            label={__("More border options", "b-testimonials-block")}
+                            label={__(
+                              "More border options",
+                              "b-testimonials-block",
+                            )}
                             value={imgBorder}
                             onChange={(val) =>
                               setAttributes({
@@ -3477,7 +3520,10 @@ const Settings = ({
                             <>
                               <RangeControl
                                 className="mt10"
-                                label={__("Ring Width (px)", "b-testimonials-block")}
+                                label={__(
+                                  "Ring Width (px)",
+                                  "b-testimonials-block",
+                                )}
                                 value={attributes.avatarRingWidth}
                                 onChange={(val) =>
                                   setAttributes({ avatarRingWidth: val })
@@ -3852,9 +3898,7 @@ const Settings = ({
                           className="mt10"
                           label={__("Accent wash", "b-testimonials-block")}
                           checked={!!attributes.headerWash}
-                          onChange={(val) =>
-                            setAttributes({ headerWash: val })
-                          }
+                          onChange={(val) => setAttributes({ headerWash: val })}
                           help={__(
                             "A gradient of the Accent color over the strip. Off leaves the Background Color on its own.",
                             "b-testimonials-block",
@@ -3864,7 +3908,10 @@ const Settings = ({
                         {attributes.headerWash && (
                           <RangeControl
                             className="mt10"
-                            label={__("Wash Strength (%)", "b-testimonials-block")}
+                            label={__(
+                              "Wash Strength (%)",
+                              "b-testimonials-block",
+                            )}
                             value={attributes.headerWashStrength}
                             onChange={(val) =>
                               setAttributes({ headerWashStrength: val })

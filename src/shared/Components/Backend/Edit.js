@@ -34,6 +34,8 @@ import FrontShortCode from "./FrontShortCode";
 import Style from "../Common/Style";
 import Layout from "../Common/Layout/Layout";
 import TestimonialsView from "../Common/TestimonialsView";
+import TestimonialFilter from "../Common/TestimonialFilter";
+import useManualPreview from "../../utils/useManualPreview";
 import { upload } from "../../utils/icons";
 import { clickable } from "../../utils/a11y";
 import usePreviewDevice from "../../utils/usePreviewDevice";
@@ -193,6 +195,15 @@ const Edit = (props) => {
     [sourceAttributes, liveReview.data],
   );
   const [activeIndex, setActiveIndex] = useState(0);
+
+  // Manual source: the filter bar, search and Show More working in the editor.
+  const manual = useManualPreview({
+    enabled: !isCpt,
+    items,
+    attributes: previewAttributes,
+    activeIndex,
+    setActiveIndex,
+  });
 
   // Fetch testimonials from the CPT for the editor preview when that source is active.
   const [cptItems, setCptItems] = useState([]);
@@ -409,7 +420,11 @@ const Edit = (props) => {
   const updateItemAt = (index, type, val, childType = false) => {
     const newItems = produce(items, (draft) => {
       if (!draft || !draft[index]) return;
-      if (childType) {
+      // An object sets several fields at once. Two separate calls would each
+      // start from the same `items`, so the second would undo the first.
+      if (type && "object" === typeof type) {
+        Object.assign(draft[index], type);
+      } else if (childType) {
         if (!draft[index][type]) draft[index][type] = {};
         draft[index][type][childType] = val;
       } else {
@@ -557,21 +572,64 @@ const Edit = (props) => {
             <Style attributes={sourceAttributes} clientId={clientId} />
 
             <div className="btbTestimonialsDir">
-              <Layout
-                itemsEls={itemsEls}
-                ToolbarButton={ToolbarButton}
-                MediaUpload={MediaUpload}
-                MediaUploadCheck={MediaUploadCheck}
-                isBackend={true}
-                previewDevice={previewDevice}
-                attributes={previewAttributes}
-                activeIndex={activeIndex}
-                setActiveIndex={setActiveIndex}
-                updateItem={updateItem}
-                __={__}
-                RichText={RichText}
-                SandBox={SandBox}
-              />
+              {/* Works as on the page. Layout gets only the cards showing, and
+                  useManualPreview translates positions both ways, so the
+                  sidebar still edits the right card. */}
+              {manual.showFilterBar && (
+                <TestimonialFilter
+                  {...manual.filterProps}
+                  allLabel={previewAttributes?.filterAllLabel || ""}
+                  searchPlaceholder={previewAttributes?.searchPlaceholder || ""}
+                  inputId={`btb-filter-search-${clientId}`}
+                />
+              )}
+
+              {manual.shown.length ? (
+                <Layout
+                  itemsEls={
+                    manual.shown.length === items.length
+                      ? itemsEls
+                      : manual.shown.map((index) => itemsEls[index])
+                  }
+                  ToolbarButton={ToolbarButton}
+                  MediaUpload={MediaUpload}
+                  MediaUploadCheck={MediaUploadCheck}
+                  isBackend={true}
+                  previewDevice={previewDevice}
+                  attributes={
+                    manual.shown.length === items.length
+                      ? previewAttributes
+                      : {
+                          ...previewAttributes,
+                          items: manual.shown.map((index) => items[index]),
+                        }
+                  }
+                  activeIndex={manual.toLayout}
+                  setActiveIndex={manual.fromLayout}
+                  updateItem={updateItem}
+                  __={__}
+                  RichText={RichText}
+                  SandBox={SandBox}
+                />
+              ) : (
+                <p className="btbCptNotice">
+                  {__(
+                    "No cards match. Pick another category or change the search.",
+                    "b-testimonials-block",
+                  )}
+                </p>
+              )}
+
+              {manual.hasMore && (
+                <div className="btb-show-more-wrap">
+                  <button
+                    type="button"
+                    className="btb-show-more"
+                    onClick={manual.onMore}>
+                    {manual.showMoreLabel || __("Show more", "b-testimonials-block")}
+                  </button>
+                </div>
+              )}
             </div>
           </>
         )}

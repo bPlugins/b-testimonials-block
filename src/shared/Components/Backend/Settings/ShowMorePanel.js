@@ -71,7 +71,7 @@ const ShowMorePanel = ({ showMore = {}, dataSource = "manual", setAttributes }) 
                   "b-testimonials-block",
                 )
               : __(
-                  "Here in the editor all your cards stay visible so you can edit them. Visitors get the button on the live page.",
+                  "Works in the editor too. Pick any card in the sidebar and it shows up, even if the button was hiding it.",
                   "b-testimonials-block",
                 )}
           </p>

@@ -482,7 +482,7 @@ class BPBTB_Review_Import {
 			$rows[] = [
 				'source_id' => self::google_key( $author, $text ),
 				'name'      => sanitize_text_field( $author ),
-				'content'   => wp_kses_post( $text ),
+				'content'   => self::plain_text( $text ),
 				'job'       => '',
 				'company'   => '',
 				'rating'    => isset( $review['rating'] ) ? (float) $review['rating'] : 0,
@@ -564,7 +564,7 @@ class BPBTB_Review_Import {
 			$rows[] = [
 				'source_id' => self::google_key( $name, $body_text ),
 				'name'      => sanitize_text_field( $name ),
-				'content'   => wp_kses_post( $body_text ),
+				'content'   => self::plain_text( $body_text ),
 				'job'       => '',
 				'company'   => '',
 				'rating'    => isset( $review['rating'] ) ? (float) $review['rating'] : 0,
@@ -574,6 +574,21 @@ class BPBTB_Review_Import {
 		}
 
 		return $rows;
+	}
+
+	/**
+	 * Review text from Google or Facebook as safe HTML.
+	 *
+	 * The platforms return exactly what the reviewer typed, and anyone can
+	 * leave a review. Treated as HTML, wp_kses_post() would keep a link with
+	 * a `style` big enough to cover the whole page. It is plain text, so it is
+	 * escaped and only the line breaks become paragraphs.
+	 *
+	 * @param string $text Raw review text.
+	 * @return string
+	 */
+	private static function plain_text( $text ) {
+		return wpautop( esc_html( sanitize_textarea_field( (string) $text ) ) );
 	}
 
 	/**
@@ -688,7 +703,7 @@ class BPBTB_Review_Import {
 			$rows[] = [
 				'source_id' => (string) ( $entry['open_graph_story']['id'] ?? md5( $text . ( $reviewer['name'] ?? '' ) ) ),
 				'name'      => sanitize_text_field( (string) ( $reviewer['name'] ?? __( 'Facebook user', 'b-testimonials-block' ) ) ),
-				'content'   => wp_kses_post( $text ),
+				'content'   => self::plain_text( $text ),
 				'job'       => '',
 				'company'   => '',
 				'rating'    => $rating,

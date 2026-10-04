@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-30T07:55:13+00:00\n"
+"POT-Creation-Date: 2026-09-30T11:21:15+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -98,8 +98,8 @@ msgstr ""
 #: includes/admin-facebook-connect.php:465
 #: includes/admin-facebook-connect.php:498
 #: includes/admin-source-health.php:331
-#: includes/review-import.php:798
-#: includes/review-import.php:835
+#: includes/review-import.php:813
+#: includes/review-import.php:850
 msgid "You are not allowed to do that."
 msgstr ""
 
@@ -116,16 +116,16 @@ msgstr ""
 msgid "You are not allowed to import or export testimonials."
 msgstr ""
 
-#: includes/admin-import-export.php:241
+#: includes/admin-import-export.php:249
 msgid "Endpoint saved, and Google was read again with it."
 msgstr ""
 
-#: includes/admin-import-export.php:248
+#: includes/admin-import-export.php:256
 msgid "Fetched again from the platform."
 msgstr ""
 
 #. translators: %s: number of testimonials imported.
-#: includes/admin-import-export.php:260
+#: includes/admin-import-export.php:268
 #, php-format
 msgid "%s testimonial imported."
 msgid_plural "%s testimonials imported."
@@ -133,153 +133,153 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of rows skipped.
-#: includes/admin-import-export.php:267
+#: includes/admin-import-export.php:275
 #, php-format
 msgid "%s was already here and was left alone."
 msgid_plural "%s were already here and were left alone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-import-export.php:273
+#: includes/admin-import-export.php:281
 msgid "Nothing to import — no usable rows were found."
 msgstr ""
 
-#: includes/admin-import-export.php:284
+#: includes/admin-import-export.php:292
 msgid "That import source is not available."
 msgstr ""
 
-#: includes/admin-import-export.php:285
+#: includes/admin-import-export.php:293
 msgid "Choose a CSV file first."
 msgstr ""
 
-#: includes/admin-import-export.php:286
+#: includes/admin-import-export.php:294
 msgid "That file is larger than 5 MB. Split it and try again."
 msgstr ""
 
-#: includes/admin-import-export.php:287
+#: includes/admin-import-export.php:295
 msgid "That does not look like a CSV file."
 msgstr ""
 
-#: includes/admin-import-export.php:288
+#: includes/admin-import-export.php:296
 msgid "That file could not be read."
 msgstr ""
 
-#: includes/admin-import-export.php:293
+#: includes/admin-import-export.php:301
 msgid "Something went wrong."
 msgstr ""
 
-#: includes/admin-import-export.php:330
+#: includes/admin-import-export.php:338
 msgid "Import / Export Testimonials"
 msgstr ""
 
-#: includes/admin-import-export.php:333
+#: includes/admin-import-export.php:341
 msgid "Import from another plugin"
 msgstr ""
 
-#: includes/admin-import-export.php:337
+#: includes/admin-import-export.php:345
 msgid "No testimonials from another plugin were found on this site. Strong Testimonials, Real Testimonials, Site Reviews and WooCommerce product reviews are detected automatically — including when the other plugin has been deactivated."
 msgstr ""
 
-#: includes/admin-import-export.php:341
+#: includes/admin-import-export.php:349
 msgid "Nothing is changed or removed in the other plugin. You can run an import again later to pick up anything added since — testimonials already imported are left alone rather than duplicated."
 msgstr ""
 
-#: includes/admin-import-export.php:347
+#: includes/admin-import-export.php:355
 #: build/blocks/index.js:33
 msgid "Source"
 msgstr ""
 
-#: includes/admin-import-export.php:348
+#: includes/admin-import-export.php:356
 msgid "Found"
 msgstr ""
 
-#: includes/admin-import-export.php:349
+#: includes/admin-import-export.php:357
 msgid "Already imported"
 msgstr ""
 
-#: includes/admin-import-export.php:365
+#: includes/admin-import-export.php:373
 msgid "Fetch again from the platform instead of using the cached copy."
 msgstr ""
 
-#: includes/admin-import-export.php:366
+#: includes/admin-import-export.php:374
 msgid "Refresh"
 msgstr ""
 
-#: includes/admin-import-export.php:378
+#: includes/admin-import-export.php:386
 msgid "Check for new"
 msgstr ""
 
-#: includes/admin-import-export.php:379
+#: includes/admin-import-export.php:387
 msgid "Import"
 msgstr ""
 
-#: includes/admin-import-export.php:392
+#: includes/admin-import-export.php:400
 msgid "Import from Google and Facebook"
 msgstr ""
 
-#: includes/admin-import-export.php:404
+#: includes/admin-import-export.php:412
 msgid "Not connected."
 msgstr ""
 
-#: includes/admin-import-export.php:406
+#: includes/admin-import-export.php:414
 msgid "Add your credentials on the Review Sources screen"
 msgstr ""
 
-#: includes/admin-import-export.php:408
+#: includes/admin-import-export.php:416
 msgid "— the same ones the rating badges use."
 msgstr ""
 
-#: includes/admin-import-export.php:412
+#: includes/admin-import-export.php:420
 msgid "Connected. Reviews appear in the table above when there are any to import."
 msgstr ""
 
-#: includes/admin-import-export.php:424
+#: includes/admin-import-export.php:432
 msgid "Which Google endpoint to read"
 msgstr ""
 
-#: includes/admin-import-export.php:436
+#: includes/admin-import-export.php:444
 msgid "Save and read again"
 msgstr ""
 
-#: includes/admin-import-export.php:441
+#: includes/admin-import-export.php:449
 msgid "Last read:"
 msgstr ""
 
-#: includes/admin-import-export.php:447
+#: includes/admin-import-export.php:455
 msgid "Google has two Place Details endpoints. The legacy one still works for Cloud projects that already had it switched on, but it was frozen on 1 March 2025 and cannot be enabled on a project created since — so a key made today only gets Places API (New). Automatic tries the old one first and falls back, which is the safe setting for a site being handed to someone else. Either way the imported reviews are identical, and switching between them re-imports nothing."
 msgstr ""
 
-#: includes/admin-import-export.php:456
+#: includes/admin-import-export.php:464
 msgid "Google returns at most five reviews per listing. That is a Google limit rather than a plugin one — Place Details has no pagination, and no API key raises it. Facebook returns recommendations for a Page you administer; those with no written text are skipped, because a bare thumbs-up is not a testimonial."
 msgstr ""
 
-#: includes/admin-import-export.php:466
+#: includes/admin-import-export.php:474
 msgid "Import a CSV"
 msgstr ""
 
-#: includes/admin-import-export.php:468
+#: includes/admin-import-export.php:476
 msgid "The first row must be a header. Columns are matched by name, so Name, Author, Client or Reviewer all work — as do Review, Text, Testimonial or Feedback, and Rating, Stars or Score. Anything unrecognised is ignored."
 msgstr ""
 
 #. translators: %s: comma-separated list of column names.
-#: includes/admin-import-export.php:474
+#: includes/admin-import-export.php:482
 #, php-format
 msgid "Recognised columns: %s"
 msgstr ""
 
-#: includes/admin-import-export.php:483
+#: includes/admin-import-export.php:491
 msgid "Import CSV"
 msgstr ""
 
-#: includes/admin-import-export.php:488
+#: includes/admin-import-export.php:496
 msgid "Export"
 msgstr ""
 
-#: includes/admin-import-export.php:489
+#: includes/admin-import-export.php:497
 msgid "Download every testimonial as a CSV — for a backup, for a spreadsheet, or to move to another site."
 msgstr ""
 
-#: includes/admin-import-export.php:492
+#: includes/admin-import-export.php:500
 msgid "Export CSV"
 msgstr ""
 
@@ -537,6 +537,7 @@ msgstr ""
 #: includes/admin-nps-poll.php:643
 #: includes/admin-nps-poll.php:673
 #: build/blocks/index.js:33
+#: build/blocks/index.js:35
 msgid "Category"
 msgstr ""
 
@@ -552,8 +553,8 @@ msgstr ""
 
 #: includes/admin-nps-poll.php:646
 #: includes/admin-nps-poll.php:690
-#: includes/admin-submissions.php:406
-#: includes/admin-submissions.php:469
+#: includes/admin-submissions.php:416
+#: includes/admin-submissions.php:483
 msgid "Actions"
 msgstr ""
 
@@ -829,7 +830,7 @@ msgid "User Submissions"
 msgstr ""
 
 #: includes/admin-submissions.php:45
-#: includes/admin-submissions.php:328
+#: includes/admin-submissions.php:338
 msgid "Submissions"
 msgstr ""
 
@@ -853,91 +854,91 @@ msgstr ""
 msgid "Security check failed."
 msgstr ""
 
-#: includes/admin-submissions.php:273
-#: includes/admin-submissions.php:441
+#: includes/admin-submissions.php:283
+#: includes/admin-submissions.php:451
 msgid "Pending Review"
 msgstr ""
 
-#: includes/admin-submissions.php:278
-#: includes/admin-submissions.php:340
-#: includes/admin-submissions.php:443
+#: includes/admin-submissions.php:288
+#: includes/admin-submissions.php:350
+#: includes/admin-submissions.php:453
 msgid "Approved"
 msgstr ""
 
-#: includes/admin-submissions.php:283
+#: includes/admin-submissions.php:293
 msgid "All Submissions"
 msgstr ""
 
-#: includes/admin-submissions.php:288
+#: includes/admin-submissions.php:298
 msgid "Trash"
 msgstr ""
 
-#: includes/admin-submissions.php:314
+#: includes/admin-submissions.php:324
 msgid "Testimonial submission approved and published successfully!"
 msgstr ""
 
-#: includes/admin-submissions.php:316
+#: includes/admin-submissions.php:326
 msgid "Submission moved to trash."
 msgstr ""
 
-#: includes/admin-submissions.php:318
+#: includes/admin-submissions.php:328
 msgid "Submission permanently deleted."
 msgstr ""
 
-#: includes/admin-submissions.php:320
+#: includes/admin-submissions.php:330
 msgid "Bulk action completed successfully."
 msgstr ""
 
-#: includes/admin-submissions.php:329
+#: includes/admin-submissions.php:339
 msgid "Customer submissions & feedback"
 msgstr ""
 
-#: includes/admin-submissions.php:330
+#: includes/admin-submissions.php:340
 msgid "Review, approve, and manage customer reviews submitted from your website frontend."
 msgstr ""
 
-#: includes/admin-submissions.php:336
+#: includes/admin-submissions.php:346
 msgid "Pending"
 msgstr ""
 
-#: includes/admin-submissions.php:344
+#: includes/admin-submissions.php:354
 msgid "In Trash"
 msgstr ""
 
-#: includes/admin-submissions.php:348
+#: includes/admin-submissions.php:358
 msgid "Total"
 msgstr ""
 
-#: includes/admin-submissions.php:371
+#: includes/admin-submissions.php:381
 msgid "Bulk Actions"
 msgstr ""
 
-#: includes/admin-submissions.php:373
+#: includes/admin-submissions.php:383
 msgid "Approve & Publish"
 msgstr ""
 
-#: includes/admin-submissions.php:374
+#: includes/admin-submissions.php:384
 msgid "Move to Trash"
 msgstr ""
 
-#: includes/admin-submissions.php:376
-#: includes/admin-submissions.php:479
+#: includes/admin-submissions.php:386
+#: includes/admin-submissions.php:493
 msgid "Delete Permanently"
 msgstr ""
 
-#: includes/admin-submissions.php:379
+#: includes/admin-submissions.php:389
 msgid "Apply"
 msgstr ""
 
 #. translators: 1: number of submissions on this page, 2: name of the active filter.
-#: includes/admin-submissions.php:388
+#: includes/admin-submissions.php:398
 #, php-format
 msgid "%1$s submission in %2$s"
 msgid_plural "%1$s submissions in %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-submissions.php:400
+#: includes/admin-submissions.php:410
 #: build/blocks/before-after/view.js:13
 #: build/blocks/client-logos/view.js:13
 #: build/blocks/index.js:36
@@ -954,12 +955,12 @@ msgstr[1] ""
 msgid "Photo"
 msgstr ""
 
-#: includes/admin-submissions.php:401
+#: includes/admin-submissions.php:411
 msgid "Customer"
 msgstr ""
 
-#: includes/admin-submissions.php:402
-#: includes/admin-submissions.php:446
+#: includes/admin-submissions.php:412
+#: includes/admin-submissions.php:456
 #: includes/cpt.php:299
 #: includes/review-sources.php:341
 #: build/blocks/before-after/view.js:13
@@ -980,39 +981,39 @@ msgstr ""
 msgid "Rating"
 msgstr ""
 
-#: includes/admin-submissions.php:403
-#: includes/admin-submissions.php:452
+#: includes/admin-submissions.php:413
+#: includes/admin-submissions.php:462
 msgid "Designation / Email"
 msgstr ""
 
-#: includes/admin-submissions.php:404
-#: includes/admin-submissions.php:460
+#: includes/admin-submissions.php:414
+#: includes/admin-submissions.php:470
 msgid "Feedback Content"
 msgstr ""
 
-#: includes/admin-submissions.php:405
-#: includes/admin-submissions.php:465
+#: includes/admin-submissions.php:415
+#: includes/admin-submissions.php:479
 #: build/blocks/index.js:33
 msgid "Date"
 msgstr ""
 
-#: includes/admin-submissions.php:472
+#: includes/admin-submissions.php:486
 msgid "Approve"
 msgstr ""
 
-#: includes/admin-submissions.php:475
+#: includes/admin-submissions.php:489
 msgid "Reject"
 msgstr ""
 
-#: includes/admin-submissions.php:482
+#: includes/admin-submissions.php:496
 msgid "Published"
 msgstr ""
 
-#: includes/admin-submissions.php:493
+#: includes/admin-submissions.php:507
 msgid "No customer submissions found."
 msgstr ""
 
-#: includes/admin-submissions.php:494
+#: includes/admin-submissions.php:508
 msgid "Submissions received from frontend form blocks will show up here."
 msgstr ""
 
@@ -1344,28 +1345,32 @@ msgstr ""
 msgid "Block Shortcode"
 msgstr ""
 
-#: includes/form-security.php:281
+#: includes/form-security.php:321
 msgid "Your submission looked automated. Please try again."
 msgstr ""
 
-#: includes/form-security.php:291
-#: includes/form-security.php:307
+#: includes/form-security.php:331
+#: includes/form-security.php:347
 msgid "This form has expired. Please refresh the page and try again."
 msgstr ""
 
-#: includes/form-security.php:300
+#: includes/form-security.php:340
 msgid "That was submitted too quickly. Please try again."
 msgstr ""
 
-#: includes/form-security.php:317
+#: includes/form-security.php:357
 msgid "Please remove the links from your review."
 msgstr ""
 
-#: includes/form-security.php:329
+#: includes/form-security.php:369
 msgid "You have already submitted several reviews. Please try again later."
 msgstr ""
 
-#: includes/form-security.php:340
+#: includes/form-security.php:380
+msgid "We are getting a lot of reviews right now. Please try again in a little while."
+msgstr ""
+
+#: includes/form-security.php:391
 msgid "That review has already been submitted. Thank you."
 msgstr ""
 
@@ -1381,19 +1386,19 @@ msgstr ""
 msgid "Could not save your testimonial. Please try again later."
 msgstr ""
 
-#: includes/form.php:194
+#: includes/form.php:195
 msgid "Thank you! Your testimonial has been submitted and is awaiting review."
 msgstr ""
 
-#: includes/import-sources.php:392
+#: includes/import-sources.php:394
 msgid "Verified buyer"
 msgstr ""
 
-#: includes/import-sources.php:628
+#: includes/import-sources.php:646
 msgid "That file has no rows under its header."
 msgstr ""
 
-#: includes/import-sources.php:638
+#: includes/import-sources.php:656
 msgid "No column in that file looks like a name or a review. Expected a header row with columns such as Name, Review and Rating."
 msgstr ""
 
@@ -1587,55 +1592,55 @@ msgstr ""
 msgid "Google returned no reviews for this Place ID. A listing with no written reviews returns none even when it has a star rating."
 msgstr ""
 
-#: includes/review-import.php:615
+#: includes/review-import.php:630
 msgid "Facebook is not connected."
 msgstr ""
 
-#: includes/review-import.php:643
+#: includes/review-import.php:658
 msgid "Facebook returned something that was not JSON."
 msgstr ""
 
-#: includes/review-import.php:655
+#: includes/review-import.php:670
 msgid "Facebook returned no recommendations. The Page needs recommendations switched on, and the token must be a Page access token for a Page you administer."
 msgstr ""
 
-#: includes/review-import.php:690
+#: includes/review-import.php:705
 #: includes/review-sources.php:1177
 msgid "Facebook user"
 msgstr ""
 
-#: includes/review-import.php:734
+#: includes/review-import.php:749
 msgid "Not read yet. Press Refresh to try."
 msgstr ""
 
-#: includes/review-import.php:742
+#: includes/review-import.php:757
 msgid "The legacy endpoint answered. Your Cloud project has the old Places API enabled, so it keeps working — but a project created after 1 March 2025 cannot enable it, so anyone setting this up fresh will land on Places API (New) instead."
 msgstr ""
 
-#: includes/review-import.php:747
+#: includes/review-import.php:762
 msgid "Places API (New) answered."
 msgstr ""
 
 #. translators: %s: the legacy endpoint's refusal
-#: includes/review-import.php:752
+#: includes/review-import.php:767
 #, php-format
 msgid "The legacy endpoint was tried first and refused: %s"
 msgstr ""
 
 #. translators: %s: the legacy endpoint's refusal
-#: includes/review-import.php:763
+#: includes/review-import.php:778
 #, php-format
 msgid "The legacy endpoint refused and this setting forbids falling back: %s — switch the setting above to Automatic or to Places API (New)."
 msgstr ""
 
 #. translators: %s: the new endpoint's error
-#: includes/review-import.php:773
+#: includes/review-import.php:788
 #, php-format
 msgid "Places API (New) refused: %s"
 msgstr ""
 
 #. translators: %s: the legacy endpoint's refusal
-#: includes/review-import.php:783
+#: includes/review-import.php:798
 #, php-format
 msgid "Neither endpoint would answer. The legacy one said: %s — the error beside Google above is what the new one said, and that is the one to fix."
 msgstr ""
@@ -1850,7 +1855,7 @@ msgid "Not connected. Add this platform's details under Testimonials → Review 
 msgstr ""
 
 #: includes/review-sources.php:719
-#: includes/review-sources.php:2042
+#: includes/review-sources.php:2043
 msgid "Unknown review platform."
 msgstr ""
 
@@ -1969,30 +1974,30 @@ msgid "That does not look like a valid product page URL."
 msgstr ""
 
 #. translators: %s: transport error
-#: includes/review-sources.php:1578
+#: includes/review-sources.php:1579
 #, php-format
 msgid "Could not reach the product page: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/review-sources.php:1584
+#: includes/review-sources.php:1585
 #, php-format
 msgid "The product page returned HTTP %d. It may be blocking automated requests, or the URL may be wrong."
 msgstr ""
 
-#: includes/review-sources.php:1614
+#: includes/review-sources.php:1615
 msgid "The product page came back empty."
 msgstr ""
 
-#: includes/review-sources.php:1658
+#: includes/review-sources.php:1659
 msgid "No rating found on that page. Check the URL points at the product page itself — the one showing the star rating."
 msgstr ""
 
-#: includes/review-sources.php:1795
+#: includes/review-sources.php:1796
 msgid "This platform is not connected properly. An administrator can check Testimonials → Review Sources."
 msgstr ""
 
-#: includes/review-sources.php:1796
+#: includes/review-sources.php:1797
 msgid "See Testimonials → Review Sources for details."
 msgstr ""
 
@@ -3844,6 +3849,7 @@ msgstr ""
 #: build/blocks/client-logos/view.js:19
 #: build/blocks/index.js:32
 #: build/blocks/index.js:42
+#: build/blocks/index.js:43
 #: build/blocks/rating-summary/view.js:19
 #: build/blocks/testimonial-form/view.js:19
 #: build/blocks/testimonial-stats/view.js:19
@@ -5067,7 +5073,7 @@ msgid "Heads up: the button can only show what the block has loaded. To offer 30
 msgstr ""
 
 #: build/blocks/index.js:32
-msgid "Here in the editor all your cards stay visible so you can edit them. Visitors get the button on the live page."
+msgid "Works in the editor too. Pick any card in the sidebar and it shows up, even if the button was hiding it."
 msgstr ""
 
 #: build/blocks/index.js:32
@@ -5296,7 +5302,7 @@ msgid "Search placeholder"
 msgstr ""
 
 #: build/blocks/index.js:35
-msgid "No buttons will show until your testimonials are in categories. Switch Content Source to Testimonials (CPT), then assign them first."
+msgid "Buttons come from the Category field on each card, under Add or Remove Testimonial Cards."
 msgstr ""
 
 #: build/blocks/index.js:35
@@ -5453,6 +5459,14 @@ msgstr ""
 
 #: build/blocks/index.js:35
 msgid "Company / Designation"
+msgstr ""
+
+#: build/blocks/index.js:35
+msgid "Carcassonne 2026"
+msgstr ""
+
+#: build/blocks/index.js:35
+msgid "Used by the category filter buttons. Put a comma between names to add this card to more than one."
 msgstr ""
 
 #: build/blocks/index.js:35
@@ -5946,6 +5960,10 @@ msgstr ""
 
 #: build/blocks/index.js:43
 msgid "No testimonials found. Add some under the Testimonials menu, or switch Content Source to Manual."
+msgstr ""
+
+#: build/blocks/index.js:43
+msgid "No cards match. Pick another category or change the search."
 msgstr ""
 
 #: build/blocks/index.js:43

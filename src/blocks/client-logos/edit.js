@@ -13,6 +13,7 @@ import { emUnit, perUnit, pxUnit } from '../../../../bpl-tools/utils/options';
 import ColorsPanel from '../../shared/Components/Backend/Settings/ColorsPanel';
 import SizeSpacingPanel from '../../shared/Components/Backend/Settings/SizeSpacingPanel';
 import Style from '../../shared/Components/Common/Style';
+import { safeHttpUrl } from '../../shared/utils/functions';
 
 import './edit.scss';
 import '../../shared/styles/logos.scss';
@@ -136,8 +137,8 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 
 						return (
 							<div className="logo-item" key={ index }>
-								{ logo?.link ? (
-									<a href={ logo.link } target="_blank" rel="noopener noreferrer">
+								{ safeHttpUrl( logo?.link, [ 'mailto:' ] ) ? (
+									<a href={ safeHttpUrl( logo.link, [ 'mailto:' ] ) } target="_blank" rel="noopener noreferrer">
 										{ img }
 									</a>
 								) : (

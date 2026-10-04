@@ -162,6 +162,14 @@ class BPBTB_Import_Export_Page {
 				continue;
 			}
 
+			// Undo the quote the export puts in front of formula-like cells, so
+			// an exported file imports back exactly as it was.
+			foreach ( $cells as $c => $cell ) {
+				if ( is_string( $cell ) && strlen( $cell ) > 1 && "'" === $cell[0] && false !== strpos( "=+-@\t\r", $cell[1] ) ) {
+					$cells[ $c ] = substr( $cell, 1 );
+				}
+			}
+
 			$rows[] = $cells;
 		}
 

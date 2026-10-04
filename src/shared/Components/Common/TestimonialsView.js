@@ -6,6 +6,8 @@ import Layout from "./Layout/Layout";
 import ExpandButton from "./ExpandButton";
 import TestimonialFilter from "./TestimonialFilter";
 import { supportsShowMore } from "../../utils/layoutFeatures";
+import { collectCategories } from "../../utils/categories";
+import { itemMatches } from "../../utils/filterItems";
 
 /**
  * Read-only rendering of a testimonials block, shared by the front end
@@ -79,65 +81,16 @@ const TestimonialsView = ({
   const [activeCat, setActiveCat] = useState("");
   const [search, setSearch] = useState("");
 
-  // Every category present among these testimonials, in the order they first
-  // appear, deduplicated by slug. Derived from the items rather than fetched:
-  // the block already holds everything it displays, and a category with nothing
-  // in it would be a tab that filters to an empty grid.
-  const categories = useMemo(() => {
-    const seen = new Map();
-
-    allItems.forEach((item) => {
-      (item?.categories || []).forEach((cat) => {
-        if (cat?.slug && !seen.has(cat.slug)) {
-          seen.set(cat.slug, { slug: cat.slug, name: cat.name || cat.slug });
-        }
-      });
-    });
-
-    return Array.from(seen.values());
-  }, [allItems]);
+  const categories = useMemo(() => collectCategories(allItems), [allItems]);
 
   const items = useMemo(() => {
     if (!showFilter && !showSearch) {
       return allItems;
     }
 
-    const needle = search.trim().toLowerCase();
-
-    return allItems.filter((item) => {
-      if (showFilter && activeCat) {
-        const inCat = (item?.categories || []).some(
-          (cat) => cat?.slug === activeCat
-        );
-
-        if (!inCat) {
-          return false;
-        }
-      }
-
-      if (showSearch && needle) {
-        // Name, role, company and the review itself -- someone searching
-        // "acme" means the company as readily as the review body.
-        const haystack = [
-          item?.name,
-          item?.deg,
-          item?.company,
-          item?.reviewText,
-        ]
-          .filter(Boolean)
-          .join(" ")
-          // Review text is stored as HTML; tags must not be searchable or
-          // "div" would match everything.
-          .replace(/<[^>]*>/g, " ")
-          .toLowerCase();
-
-        if (!haystack.includes(needle)) {
-          return false;
-        }
-      }
-
-      return true;
-    });
+    return allItems.filter((item) =>
+      itemMatches(item, { category: activeCat, search, showFilter, showSearch }),
+    );
   }, [allItems, activeCat, search, showFilter, showSearch]);
 
   // "Show more": the first few of whatever the filter and search left, then a

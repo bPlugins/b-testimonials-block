@@ -8042,8 +8042,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _shared_Components_Backend_Settings_ColorsPanel__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../../shared/Components/Backend/Settings/ColorsPanel */ "./src/shared/Components/Backend/Settings/ColorsPanel.js");
 /* harmony import */ var _shared_Components_Backend_Settings_SizeSpacingPanel__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! ../../shared/Components/Backend/Settings/SizeSpacingPanel */ "./src/shared/Components/Backend/Settings/SizeSpacingPanel.js");
 /* harmony import */ var _shared_Components_Common_Style__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../shared/Components/Common/Style */ "./src/shared/Components/Common/Style.js");
-/* harmony import */ var _edit_scss__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ./edit.scss */ "./src/blocks/client-logos/edit.scss");
-/* harmony import */ var _shared_styles_logos_scss__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../shared/styles/logos.scss */ "./src/shared/styles/logos.scss");
+/* harmony import */ var _shared_utils_functions__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../shared/utils/functions */ "./src/shared/utils/functions.js");
+/* harmony import */ var _edit_scss__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ./edit.scss */ "./src/blocks/client-logos/edit.scss");
+/* harmony import */ var _shared_styles_logos_scss__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../shared/styles/logos.scss */ "./src/shared/styles/logos.scss");
+
 
 
 
@@ -8241,8 +8243,8 @@ const Edit = ({
     return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "logo-item",
       key: index
-    }, logo?.link ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-      href: logo.link,
+    }, (0,_shared_utils_functions__WEBPACK_IMPORTED_MODULE_15__.safeHttpUrl)(logo?.link, ['mailto:']) ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+      href: (0,_shared_utils_functions__WEBPACK_IMPORTED_MODULE_15__.safeHttpUrl)(logo.link, ['mailto:']),
       target: "_blank",
       rel: "noopener noreferrer"
     }, img) : img);
@@ -10521,12 +10523,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _Common_Style__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../Common/Style */ "./src/shared/Components/Common/Style.js");
 /* harmony import */ var _Common_Layout_Layout__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../Common/Layout/Layout */ "./src/shared/Components/Common/Layout/Layout.js");
 /* harmony import */ var _Common_TestimonialsView__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../Common/TestimonialsView */ "./src/shared/Components/Common/TestimonialsView.js");
-/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../../utils/icons */ "./src/shared/utils/icons.js");
-/* harmony import */ var _utils_a11y__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../utils/a11y */ "./src/shared/utils/a11y.js");
-/* harmony import */ var _utils_usePreviewDevice__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../../utils/usePreviewDevice */ "./src/shared/utils/usePreviewDevice.js");
-/* harmony import */ var _utils_useReviewSource__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../../utils/useReviewSource */ "./src/shared/utils/useReviewSource.js");
-/* harmony import */ var _utils_reviewSources__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../../utils/reviewSources */ "./src/shared/utils/reviewSources.js");
-/* harmony import */ var _bpl_tools_hooks_useIframeAssetSync_js__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../../../../../bpl-tools/hooks/useIframeAssetSync.js */ "../bpl-tools/hooks/useIframeAssetSync.js");
+/* harmony import */ var _Common_TestimonialFilter__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../Common/TestimonialFilter */ "./src/shared/Components/Common/TestimonialFilter.js");
+/* harmony import */ var _utils_useManualPreview__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../utils/useManualPreview */ "./src/shared/utils/useManualPreview.js");
+/* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../../utils/icons */ "./src/shared/utils/icons.js");
+/* harmony import */ var _utils_a11y__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../../utils/a11y */ "./src/shared/utils/a11y.js");
+/* harmony import */ var _utils_usePreviewDevice__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ../../utils/usePreviewDevice */ "./src/shared/utils/usePreviewDevice.js");
+/* harmony import */ var _utils_useReviewSource__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ../../utils/useReviewSource */ "./src/shared/utils/useReviewSource.js");
+/* harmony import */ var _utils_reviewSources__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../../utils/reviewSources */ "./src/shared/utils/reviewSources.js");
+/* harmony import */ var _bpl_tools_hooks_useIframeAssetSync_js__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ../../../../../bpl-tools/hooks/useIframeAssetSync.js */ "../bpl-tools/hooks/useIframeAssetSync.js");
 
 
 
@@ -10550,6 +10554,8 @@ __webpack_require__.r(__webpack_exports__);
 // arrangements. That is why those three looked broken in the editor while being
 // correct on the frontend. Imported before editor.scss so editor-only tweaks
 // still win.
+
+
 
 
 
@@ -10627,7 +10633,7 @@ const Edit = props => {
     icon: true,
     ...(rawElements || {})
   };
-  (0,_bpl_tools_hooks_useIframeAssetSync_js__WEBPACK_IMPORTED_MODULE_25__["default"])(["bptmb-b-testimonials-editor-style-css", "bptmb-b-testimonials-editor-script-js"]);
+  (0,_bpl_tools_hooks_useIframeAssetSync_js__WEBPACK_IMPORTED_MODULE_27__["default"])(["bptmb-b-testimonials-editor-style-css", "bptmb-b-testimonials-editor-script-js"]);
   const DEFAULT_TESTIMONIAL = {
     img: {
       url: "https://templates.bplugins.com/wp-content/uploads/2025/02/p-29.png"
@@ -10658,7 +10664,7 @@ const Edit = props => {
   }, [clientId, setAttributes]); // Set & Update clientId to cId
 
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_8__.tabController)(), [isSelected]);
-  const previewDevice = (0,_utils_usePreviewDevice__WEBPACK_IMPORTED_MODULE_22__["default"])();
+  const previewDevice = (0,_utils_usePreviewDevice__WEBPACK_IMPORTED_MODULE_24__["default"])();
 
   /*
    * A review badge's live figures, for the canvas.
@@ -10673,11 +10679,20 @@ const Edit = props => {
    * would freeze one afternoon's rating into the page and sit there going
    * stale. See withLiveReview() for the full reasoning.
    */
-  const sourceAttributes = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_24__.withEffectiveSource)(attributes), [attributes]);
-  const badgePlatform = (0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_24__.getBadgePlatform)(sourceAttributes.layout, sourceAttributes);
-  const liveReview = (0,_utils_useReviewSource__WEBPACK_IMPORTED_MODULE_23__["default"])(badgePlatform, !!badgePlatform && "manual" !== (sourceAttributes.ratingSource || "live"));
-  const previewAttributes = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_utils_useReviewSource__WEBPACK_IMPORTED_MODULE_23__.withLiveReview)(sourceAttributes, liveReview.data), [sourceAttributes, liveReview.data]);
+  const sourceAttributes = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_26__.withEffectiveSource)(attributes), [attributes]);
+  const badgePlatform = (0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_26__.getBadgePlatform)(sourceAttributes.layout, sourceAttributes);
+  const liveReview = (0,_utils_useReviewSource__WEBPACK_IMPORTED_MODULE_25__["default"])(badgePlatform, !!badgePlatform && "manual" !== (sourceAttributes.ratingSource || "live"));
+  const previewAttributes = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_utils_useReviewSource__WEBPACK_IMPORTED_MODULE_25__.withLiveReview)(sourceAttributes, liveReview.data), [sourceAttributes, liveReview.data]);
   const [activeIndex, setActiveIndex] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
+
+  // Manual source: the filter bar, search and Show More working in the editor.
+  const manual = (0,_utils_useManualPreview__WEBPACK_IMPORTED_MODULE_21__["default"])({
+    enabled: !isCpt,
+    items,
+    attributes: previewAttributes,
+    activeIndex,
+    setActiveIndex
+  });
 
   // Fetch testimonials from the CPT for the editor preview when that source is active.
   const [cptItems, setCptItems] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
@@ -10830,7 +10845,11 @@ const Edit = props => {
   const updateItemAt = (index, type, val, childType = false) => {
     const newItems = (0,immer__WEBPACK_IMPORTED_MODULE_7__.produce)(items, draft => {
       if (!draft || !draft[index]) return;
-      if (childType) {
+      // An object sets several fields at once. Two separate calls would each
+      // start from the same `items`, so the second would undo the first.
+      if (type && "object" === typeof type) {
+        Object.assign(draft[index], type);
+      } else if (childType) {
         if (!draft[index][type]) draft[index][type] = {};
         draft[index][type][childType] = val;
       } else {
@@ -10880,7 +10899,7 @@ const Edit = props => {
         }) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToolbarButton, {
           label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Add or replace image", "b-testimonials-block"),
           showTooltip: true,
-          icon: _utils_icons__WEBPACK_IMPORTED_MODULE_20__.upload,
+          icon: _utils_icons__WEBPACK_IMPORTED_MODULE_22__.upload,
           onClick: open
         })
       }))),
@@ -10952,21 +10971,37 @@ const Edit = props => {
     clientId: clientId
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "btbTestimonialsDir"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_Layout_Layout__WEBPACK_IMPORTED_MODULE_18__["default"], {
-    itemsEls: itemsEls,
+  }, manual.showFilterBar && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_TestimonialFilter__WEBPACK_IMPORTED_MODULE_20__["default"], {
+    ...manual.filterProps,
+    allLabel: previewAttributes?.filterAllLabel || "",
+    searchPlaceholder: previewAttributes?.searchPlaceholder || "",
+    inputId: `btb-filter-search-${clientId}`
+  }), manual.shown.length ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_Layout_Layout__WEBPACK_IMPORTED_MODULE_18__["default"], {
+    itemsEls: manual.shown.length === items.length ? itemsEls : manual.shown.map(index => itemsEls[index]),
     ToolbarButton: _wordpress_components__WEBPACK_IMPORTED_MODULE_3__.ToolbarButton,
     MediaUpload: _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUpload,
     MediaUploadCheck: _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUploadCheck,
     isBackend: true,
     previewDevice: previewDevice,
-    attributes: previewAttributes,
-    activeIndex: activeIndex,
-    setActiveIndex: setActiveIndex,
+    attributes: manual.shown.length === items.length ? previewAttributes : {
+      ...previewAttributes,
+      items: manual.shown.map(index => items[index])
+    },
+    activeIndex: manual.toLayout,
+    setActiveIndex: manual.fromLayout,
     updateItem: updateItem,
     __: _wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__,
     RichText: _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.RichText,
     SandBox: _wordpress_components__WEBPACK_IMPORTED_MODULE_3__.SandBox
-  })))));
+  }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "btbCptNotice"
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("No cards match. Pick another category or change the search.", "b-testimonials-block")), manual.hasMore && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+    className: "btb-show-more-wrap"
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
+    type: "button",
+    className: "btb-show-more",
+    onClick: manual.onMore
+  }, manual.showMoreLabel || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Show more", "b-testimonials-block")))))));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (Edit);
 const ReviewText = ({
@@ -10996,7 +11031,7 @@ const ReviewText = ({
   }
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, collapsed ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
     className: "reviewText btbTextCollapsed",
-    ...(0,_utils_a11y__WEBPACK_IMPORTED_MODULE_21__.clickable)(() => setExpanded(true), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Expand the review text to edit it", "b-testimonials-block")),
+    ...(0,_utils_a11y__WEBPACK_IMPORTED_MODULE_23__.clickable)(() => setExpanded(true), (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Expand the review text to edit it", "b-testimonials-block")),
     dangerouslySetInnerHTML: {
       __html: text.slice(0, textLength)
     }
@@ -13418,24 +13453,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils_avatarCircle__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! ../../../utils/avatarCircle */ "./src/shared/utils/avatarCircle.js");
 /* harmony import */ var _ShowMorePanel__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! ./ShowMorePanel */ "./src/shared/Components/Backend/Settings/ShowMorePanel.js");
 /* harmony import */ var _ShowMoreStylePanel__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! ./ShowMoreStylePanel */ "./src/shared/Components/Backend/Settings/ShowMoreStylePanel.js");
-/* harmony import */ var _bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Label/Label */ "../bpl-tools/Components/Label/Label.js");
-/* harmony import */ var _bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/ColorControl/ColorControl */ "../bpl-tools/Components/ColorControl/ColorControl.js");
-/* harmony import */ var _bpl_tools_Components_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/MediaControl/MediaControl */ "../bpl-tools/Components/MediaControl/MediaControl.js");
-/* harmony import */ var _bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Typography/Typography */ "../bpl-tools/Components/Typography/Typography.js");
-/* harmony import */ var _bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Device/Device */ "../bpl-tools/Components/Device/Device.js");
-/* harmony import */ var _bpl_tools_Components_Deprecated_BorderControl_BorderControl__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Deprecated/BorderControl/BorderControl */ "../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js");
-/* harmony import */ var _bpl_tools_Components_Deprecated_ShadowControl_ShadowControl__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl */ "../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js");
-/* harmony import */ var _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/icons */ "../bpl-tools/utils/icons.js");
-/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
-/* harmony import */ var _bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/options */ "../bpl-tools/utils/options.js");
-/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ../../.././utils/functions */ "./src/shared/utils/functions.js");
-/* harmony import */ var _utils_usePreviewDevice__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ../../../utils/usePreviewDevice */ "./src/shared/utils/usePreviewDevice.js");
-/* harmony import */ var _utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ../../../utils/layoutFeatures */ "./src/shared/utils/layoutFeatures.js");
-/* harmony import */ var _utils_layoutControls__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ../../../utils/layoutControls */ "./src/shared/utils/layoutControls.js");
-/* harmony import */ var _utils_visualControls__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ../../../utils/visualControls */ "./src/shared/utils/visualControls.js");
-/* harmony import */ var _utils_responsiveBox__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ../../../utils/responsiveBox */ "./src/shared/utils/responsiveBox.js");
-/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ./../../../utils/options */ "./src/shared/utils/options.js");
-/* harmony import */ var _Common_BlockSwitcher__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ../../Common/BlockSwitcher */ "./src/shared/Components/Common/BlockSwitcher.js");
+/* harmony import */ var _utils_categories__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../../../utils/categories */ "./src/shared/utils/categories.js");
+/* harmony import */ var _bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Label/Label */ "../bpl-tools/Components/Label/Label.js");
+/* harmony import */ var _bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/ColorControl/ColorControl */ "../bpl-tools/Components/ColorControl/ColorControl.js");
+/* harmony import */ var _bpl_tools_Components_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/MediaControl/MediaControl */ "../bpl-tools/Components/MediaControl/MediaControl.js");
+/* harmony import */ var _bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Typography/Typography */ "../bpl-tools/Components/Typography/Typography.js");
+/* harmony import */ var _bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Device/Device */ "../bpl-tools/Components/Device/Device.js");
+/* harmony import */ var _bpl_tools_Components_Deprecated_BorderControl_BorderControl__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Deprecated/BorderControl/BorderControl */ "../bpl-tools/Components/Deprecated/BorderControl/BorderControl.js");
+/* harmony import */ var _bpl_tools_Components_Deprecated_ShadowControl_ShadowControl__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl */ "../bpl-tools/Components/Deprecated/ShadowControl/ShadowControl.js");
+/* harmony import */ var _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/icons */ "../bpl-tools/utils/icons.js");
+/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
+/* harmony import */ var _bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/options */ "../bpl-tools/utils/options.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! ../../.././utils/functions */ "./src/shared/utils/functions.js");
+/* harmony import */ var _utils_usePreviewDevice__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! ../../../utils/usePreviewDevice */ "./src/shared/utils/usePreviewDevice.js");
+/* harmony import */ var _utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! ../../../utils/layoutFeatures */ "./src/shared/utils/layoutFeatures.js");
+/* harmony import */ var _utils_layoutControls__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! ../../../utils/layoutControls */ "./src/shared/utils/layoutControls.js");
+/* harmony import */ var _utils_visualControls__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! ../../../utils/visualControls */ "./src/shared/utils/visualControls.js");
+/* harmony import */ var _utils_responsiveBox__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! ../../../utils/responsiveBox */ "./src/shared/utils/responsiveBox.js");
+/* harmony import */ var _utils_options__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! ./../../../utils/options */ "./src/shared/utils/options.js");
+/* harmony import */ var _Common_BlockSwitcher__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! ../../Common/BlockSwitcher */ "./src/shared/Components/Common/BlockSwitcher.js");
 
 
 
@@ -13445,6 +13481,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 // Settings Components
+
 
 
 
@@ -13601,7 +13638,7 @@ const Settings = ({
   // the canvas -- the local `useState` this replaces let a panel say Tablet
   // while the preview stayed on Desktop, which meant the control was editing a
   // value the canvas was not showing.
-  const device = (0,_utils_usePreviewDevice__WEBPACK_IMPORTED_MODULE_37__.useDeviceKey)();
+  const device = (0,_utils_usePreviewDevice__WEBPACK_IMPORTED_MODULE_38__.useDeviceKey)();
 
   // Testimonial categories, for pinning a CPT-sourced block to one of them.
   // Only requested once the block reads from the CPT.
@@ -13697,8 +13734,8 @@ const Settings = ({
   // Whether this block's card list can be rearranged, and which arrangement is
   // currently in effect (falling back to `layout` for posts saved before the
   // attribute existed).
-  const canArrange = (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_38__.supportsArrangement)(layout);
-  const arrangement = (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_38__.resolveArrangement)(attributes);
+  const canArrange = (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_39__.supportsArrangement)(layout);
+  const arrangement = (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_39__.resolveArrangement)(attributes);
   const isSliderArrangement = ["slider", "slider-3d", "coverflow"].includes(arrangement);
   // The two that run Swiper's coverflow engine and so have 3D numbers to tune.
   const is3DArrangement = ["slider-3d", "coverflow"].includes(arrangement);
@@ -13707,7 +13744,7 @@ const Settings = ({
   // parts, so on the review badges -- where they style a badge heading and a
   // review count -- they are titled for what they actually move. Every other
   // layout falls through to the card's own wording.
-  const typoLabels = _utils_layoutControls__WEBPACK_IMPORTED_MODULE_39__.TYPO_PANEL_LABELS[layout] || {};
+  const typoLabels = _utils_layoutControls__WEBPACK_IMPORTED_MODULE_40__.TYPO_PANEL_LABELS[layout] || {};
   // In Review quotes mode these two panels no longer style a badge heading and
   // a review count -- their Color control (the only part of them that still
   // does anything, via the shared --btb-title/--btb-muted variables) repaints
@@ -13717,7 +13754,7 @@ const Settings = ({
 
   // The excerpt cut and the Expand/Less toggle belong to the review text, so
   // they follow whether the layout prints it -- not how many items it shows.
-  const hasExcerpt = (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_38__.rendersReviewText)(layout) && elements?.reviewText !== false;
+  const hasExcerpt = (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_39__.rendersReviewText)(layout) && elements?.reviewText !== false;
 
   // Which of the shared panels this layout can actually act on. Everything
   // below reads this instead of asking `isSingleItemBlock` how many
@@ -13726,7 +13763,7 @@ const Settings = ({
   // Attributes are passed so a control whose target depends on the item count
   // can be hidden while there is nothing for it to act on -- the hero's Columns
   // before a third testimonial exists. See utils/layoutControls.js.
-  const controls = (0,_utils_layoutControls__WEBPACK_IMPORTED_MODULE_39__.getLayoutControls)(layout, attributes);
+  const controls = (0,_utils_layoutControls__WEBPACK_IMPORTED_MODULE_40__.getLayoutControls)(layout, attributes);
 
   // The Card panel's Background and Border, and the Colors panel's Card Surface
   // and Border Color, were two controls over one pixel.
@@ -13756,7 +13793,7 @@ const Settings = ({
   //
   // Border style, side and radius have no palette role at all and stay purely
   // the Card panel's.
-  const paletteControls = (0,_utils_visualControls__WEBPACK_IMPORTED_MODULE_40__.getVisualControls)(layout, attributes);
+  const paletteControls = (0,_utils_visualControls__WEBPACK_IMPORTED_MODULE_41__.getVisualControls)(layout, attributes);
   const paletteRoles = paletteControls.map(c => c.attr);
   const ownsSurface = paletteRoles.includes("surfaceColor");
   const ownsBorderColor = paletteRoles.includes("borderColor");
@@ -13767,7 +13804,7 @@ const Settings = ({
   // surface is the start of a gradient, not a flat card back. Taking over the
   // control means taking over that name too, or consolidating would cost the
   // accuracy the palette labels were written for.
-  const cardBackgroundLabel = _utils_visualControls__WEBPACK_IMPORTED_MODULE_40__.ROLE_LABELS[layout]?.surfaceColor || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Background Color", "b-testimonials-block");
+  const cardBackgroundLabel = _utils_visualControls__WEBPACK_IMPORTED_MODULE_41__.ROLE_LABELS[layout]?.surfaceColor || (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Background Color", "b-testimonials-block");
 
   // Cleared from the Colors panel means unset, not "transparent": getPaletteCSS
   // skips an empty value, so the Card value is what paints again and is what
@@ -14015,11 +14052,11 @@ const Settings = ({
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InspectorControls, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.TabPanel, {
     className: "bPlTabPanel",
     activeClass: "activeTab",
-    tabs: _utils_options__WEBPACK_IMPORTED_MODULE_42__.generalStyleTabs,
-    onSelect: _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_34__.tabController
+    tabs: _utils_options__WEBPACK_IMPORTED_MODULE_43__.generalStyleTabs,
+    onSelect: _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_35__.tabController
   }, tab => {
     var _elements$expandText, _elements$collapseTex;
-    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, "general" === tab.name && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_BlockSwitcher__WEBPACK_IMPORTED_MODULE_43__["default"], {
+    return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, "general" === tab.name && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_BlockSwitcher__WEBPACK_IMPORTED_MODULE_44__["default"], {
       clientId: clientId,
       currentBlockName: currentBlockName,
       attributes: attributes,
@@ -14119,7 +14156,7 @@ const Settings = ({
       }),
       help: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Show a row of category buttons above the testimonials. Visitors filter without reloading the page.", "b-testimonials-block")
     }), showFilter && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.TextControl, {
-      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("\"All\" button text", "b-testimonials-block"),
+      label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('"All" button text', "b-testimonials-block"),
       value: filterAllLabel,
       placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("All", "b-testimonials-block"),
       onChange: val => setAttributes({
@@ -14141,7 +14178,7 @@ const Settings = ({
       })
     }), showFilter && "cpt" !== dataSource && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
       className: "btbHint"
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("No buttons will show until your testimonials are in categories. Switch Content Source to Testimonials (CPT), then assign them first.", "b-testimonials-block"))), "undefined" !== typeof attributes.showMore && (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_38__.supportsShowMore)(attributes) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ShowMorePanel__WEBPACK_IMPORTED_MODULE_24__["default"], {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Buttons come from the Category field on each card, under Add or Remove Testimonial Cards.", "b-testimonials-block"))), "undefined" !== typeof attributes.showMore && (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_39__.supportsShowMore)(attributes) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ShowMorePanel__WEBPACK_IMPORTED_MODULE_24__["default"], {
       showMore: attributes.showMore,
       dataSource: dataSource,
       setAttributes: setAttributes
@@ -14337,7 +14374,7 @@ const Settings = ({
         onChange: val => setAttributes({
           badgeTitle: val
         }),
-        help: isQuoteDisplay ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("In Review quotes mode this only appears in the \"See more reviews on…\" link below the quotes.", "b-testimonials-block") : labels.titleHelp ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(labels.titleHelp, "b-testimonials-block") : ""
+        help: isQuoteDisplay ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)('In Review quotes mode this only appears in the "See more reviews on…" link below the quotes.', "b-testimonials-block") : labels.titleHelp ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(labels.titleHelp, "b-testimonials-block") : ""
       }), labels.desc && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.TextControl, {
         label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(labels.desc, "b-testimonials-block"),
         value: (_attributes$badgeDesc = attributes.badgeDesc) !== null && _attributes$badgeDesc !== void 0 ? _attributes$badgeDesc : "",
@@ -14364,7 +14401,7 @@ const Settings = ({
           margin: "15px 0",
           borderColor: "#e2e8f0"
         }
-      }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Scale & Rating Marks Options:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.TextControl, {
+      }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Scale & Rating Marks Options:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.TextControl, {
         className: "mt10",
         label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Minimum Mark", "b-testimonials-block"),
         type: "number",
@@ -14401,7 +14438,7 @@ const Settings = ({
           margin: "15px 0",
           borderColor: "#e2e8f0"
         }
-      }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Manual Star Counts (Optional Overrides):", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.TextControl, {
+      }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Manual Star Counts (Optional Overrides):", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.TextControl, {
         className: "mt10",
         label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("5-Star Count", "b-testimonials-block"),
         type: "number",
@@ -14447,7 +14484,7 @@ const Settings = ({
           margin: "15px 0",
           borderColor: "#e2e8f0"
         }
-      }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Table Column Headers:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.TextControl, {
+      }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Table Column Headers:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.TextControl, {
         className: "mt10",
         label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Column 1 Header", "b-testimonials-block"),
         value: (_attributes$col1Heade = attributes.col1Header) !== null && _attributes$col1Heade !== void 0 ? _attributes$col1Heade : "Customer",
@@ -14473,7 +14510,7 @@ const Settings = ({
           margin: "15px 0",
           borderColor: "#e2e8f0"
         }
-      }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Table Items / Rows:", "b-testimonials-block")), items.map((rowItem, rowIdx) => {
+      }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Table Items / Rows:", "b-testimonials-block")), items.map((rowItem, rowIdx) => {
         var _rowItem$name, _rowItem$rating, _rowItem$reviewText;
         return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
           key: rowIdx,
@@ -14635,14 +14672,14 @@ const Settings = ({
         onClick: () => setActiveIndex(idx)
       }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Card ${idx + 1}`, "b-testimonials-block")))), null !== activeIndex && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, !isSingleItemBlock && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
         className: "bplItemTitle"
-      }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Card ${activeIndex + 1}:`, "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Customer Image / Avatar:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_28__.InlineDetailMediaUpload, {
+      }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)(`Card ${activeIndex + 1}:`, "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Customer Image / Avatar:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_29__.InlineDetailMediaUpload, {
         value: img,
         type: ["image"],
         onChange: val => updateItem("img", val),
         placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Enter Image URL", "b-testimonials-block")
-      }), isAudio && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], {
+      }), isAudio && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], {
         className: "mt10"
-      }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Audio File:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_28__.InlineDetailMediaUpload, {
+      }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Audio File:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_MediaControl_MediaControl__WEBPACK_IMPORTED_MODULE_29__.InlineDetailMediaUpload, {
         value: currentItem?.audio || {},
         types: ["audio"],
         onChange: val => updateItem("audio", val),
@@ -14655,6 +14692,15 @@ const Settings = ({
         label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Company / Designation", "b-testimonials-block"),
         value: deg,
         onChange: val => updateItem("deg", val)
+      }), "undefined" !== typeof attributes.showFilter && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.TextControl, {
+        label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Category", "b-testimonials-block"),
+        value: (0,_utils_categories__WEBPACK_IMPORTED_MODULE_26__.categoryText)(currentItem),
+        placeholder: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Carcassonne 2026", "b-testimonials-block"),
+        onChange: val => updateItem({
+          categoryText: val,
+          categories: (0,_utils_categories__WEBPACK_IMPORTED_MODULE_26__.parseCategoryText)(val)
+        }),
+        help: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Used by the category filter buttons. Put a comma between names to add this card to more than one.", "b-testimonials-block")
       }), isCaseStudy ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, ((_currentItem$challeng, _currentItem$challeng2, _currentItem$solution, _ref2, _currentItem$solution2, _currentItem$resultTi, _currentItem$result) => {
         const sections = currentItem.sections || [{
           title: (_currentItem$challeng = currentItem.challengeTitle) !== null && _currentItem$challeng !== void 0 ? _currentItem$challeng : "Challenge",
@@ -14686,7 +14732,7 @@ const Settings = ({
         };
         return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
           className: "mt15 btb-case-study-sections"
-        }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Case Study Sections:", "b-testimonials-block")), sections.map((sec, secIdx) => {
+        }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Case Study Sections:", "b-testimonials-block")), sections.map((sec, secIdx) => {
           var _sec$title, _sec$content;
           return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
             key: secIdx,
@@ -14762,7 +14808,7 @@ const Settings = ({
         className: "duplicateItem",
         label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Duplicate", "b-testimonials-block"),
         onClick: duplicateItem
-      }, _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_33__.gearIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Duplicate", "b-testimonials-block")))), !isSingleItemBlock && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
+      }, _bpl_tools_utils_icons__WEBPACK_IMPORTED_MODULE_34__.gearIcon, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Duplicate", "b-testimonials-block")))), !isSingleItemBlock && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
         className: "addItem"
       }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.Button, {
         label: isCaseStudy ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Add New Case Study Card", "b-testimonials-block") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Add New Card", "b-testimonials-block"),
@@ -14843,26 +14889,26 @@ const Settings = ({
       className: "bPlPanelBody",
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Layout", "b-testimonials-block"),
       initialOpen: false
-    }, canArrange && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], {
+    }, canArrange && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], {
       className: "mt0 mb0"
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Arrangement:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.SelectControl, {
       value: arrangement,
       onChange: val => setAttributes({
         arrangement: val
       }),
-      options: _utils_options__WEBPACK_IMPORTED_MODULE_42__.arrangementOpt
-    })), controls.theme && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], {
+      options: _utils_options__WEBPACK_IMPORTED_MODULE_43__.arrangementOpt
+    })), controls.theme && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], {
       className: "mt0 mb0"
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Theme:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.SelectControl, {
       value: theme,
       onChange: val => setAttributes({
         theme: val,
-        ...(0,_utils_functions__WEBPACK_IMPORTED_MODULE_36__.checkTheme)(val, border)
+        ...(0,_utils_functions__WEBPACK_IMPORTED_MODULE_37__.checkTheme)(val, border)
       }),
-      options: _utils_options__WEBPACK_IMPORTED_MODULE_42__.themeOpt
-    })), showColumns && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], {
+      options: _utils_options__WEBPACK_IMPORTED_MODULE_43__.themeOpt
+    })), showColumns && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], {
       mt: "0"
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Columns:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_30__["default"], {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Columns:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_31__["default"], {
       className: ""
     })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.RangeControl, {
       value: columns[device],
@@ -14887,7 +14933,7 @@ const Settings = ({
       onChange: val => setAttributes({
         columnGap: val
       }),
-      units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.pxUnit)(30), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.perUnit)(3), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.emUnit)(2)],
+      units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.pxUnit)(30), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.perUnit)(3), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.emUnit)(2)],
       isResetValueOnUnitChange: true
     }), showRowGap && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.__experimentalUnitControl, {
       className: "mt20",
@@ -14897,7 +14943,7 @@ const Settings = ({
       onChange: val => setAttributes({
         rowGap: val
       }),
-      units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.pxUnit)(40), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.perUnit)(3), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.emUnit)(2.5)],
+      units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.pxUnit)(40), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.perUnit)(3), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.emUnit)(2.5)],
       isResetValueOnUnitChange: true
     })), isSliderArrangement && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelBody, {
       className: "bPlPanelBody",
@@ -14967,32 +15013,32 @@ const Settings = ({
       allowReset: true,
       resetFallbackValue: undefined,
       help: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Moves the arrows inward from the slider edge.", "b-testimonials-block")
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mt10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Arrow Color:", "b-testimonials-block"),
       value: navColor,
       onChange: val => updateObject("slider", "navColor", val)
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mt10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Arrow Hover Color:", "b-testimonials-block"),
       value: navHoverColor,
       onChange: val => updateObject("slider", "navHoverColor", val)
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mt10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Arrow Background:", "b-testimonials-block"),
       value: navBg,
       onChange: val => updateObject("slider", "navBg", val)
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mt10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Arrow Hover Background:", "b-testimonials-block"),
       value: navHoverBg,
       onChange: val => updateObject("slider", "navHoverBg", val)
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_BorderControl_BorderControl__WEBPACK_IMPORTED_MODULE_31__["default"], {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_BorderControl_BorderControl__WEBPACK_IMPORTED_MODULE_32__["default"], {
       className: "mt20",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Arrow Border:", "b-testimonials-block"),
       value: navBorder,
       onChange: val => updateObject("slider", "navBorder", val)
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_ShadowControl_ShadowControl__WEBPACK_IMPORTED_MODULE_32__["default"], {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_ShadowControl_ShadowControl__WEBPACK_IMPORTED_MODULE_33__["default"], {
       className: "mt20",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Arrow Shadow:", "b-testimonials-block"),
       value: navShadow,
@@ -15014,7 +15060,7 @@ const Settings = ({
       labelPosition: "left",
       value: cardWidth,
       onChange: val => updateObject("slider", "cardWidth", val),
-      units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.pxUnit)(320), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.perUnit)(40), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.emUnit)(20)],
+      units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.pxUnit)(320), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.perUnit)(40), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.emUnit)(20)],
       isResetValueOnUnitChange: true,
       help: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Leave empty to divide the slider by the number of cards.", "b-testimonials-block")
     }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.RangeControl, {
@@ -15089,7 +15135,7 @@ const Settings = ({
       allowReset: true,
       resetFallbackValue: 30,
       help: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Time for one full pass. Higher is slower.", "b-testimonials-block")
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], {
       className: "mt0 mb0"
     }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Direction:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.SelectControl, {
       value: marqueeDirection,
@@ -15209,7 +15255,7 @@ const Settings = ({
       filterStyle: filterStyle,
       showSpacing: !showFilter,
       setAttributes: setAttributes
-    }), !!attributes.showMore?.enabled && (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_38__.supportsShowMore)(attributes) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ShowMoreStylePanel__WEBPACK_IMPORTED_MODULE_25__["default"], {
+    }), !!attributes.showMore?.enabled && (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_39__.supportsShowMore)(attributes) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ShowMoreStylePanel__WEBPACK_IMPORTED_MODULE_25__["default"], {
       showMore: attributes.showMore,
       setAttributes: setAttributes
     }), "user-feedback-poll" === layout && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_PollStylePanel__WEBPACK_IMPORTED_MODULE_16__["default"], {
@@ -15231,7 +15277,7 @@ const Settings = ({
       className: "bPlPanelBody",
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Card", "b-testimonials-block"),
       initialOpen: false
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mb10",
       label: cardBackgroundLabel,
       value: cardBackgroundValue,
@@ -15255,22 +15301,22 @@ const Settings = ({
       step: 5,
       allowReset: true,
       resetFallbackValue: 100
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mt10 mb10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Wash Color", "b-testimonials-block"),
       value: attributes.cardWashColor,
       onChange: val => setAttributes({
         cardWashColor: val
       })
-    })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], {
+    })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], {
       mt: "0"
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Device:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_30__["default"], {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Device:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_31__["default"], {
       className: ""
     })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.__experimentalBoxControl, {
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Padding", "b-testimonials-block"),
-      values: (0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_41__.boxForDevice)(padding, device),
+      values: (0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_42__.boxForDevice)(padding, device),
       onChange: val => setAttributes({
-        padding: (0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_41__.setBoxForDevice)(padding, device, val)
+        padding: (0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_42__.setBoxForDevice)(padding, device, val)
       }),
       resetValues: {
         top: "5px",
@@ -15278,34 +15324,34 @@ const Settings = ({
         bottom: "5px",
         left: "10px"
       },
-      units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.pxUnit)(3), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.emUnit)(2)]
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_BorderControl_BorderControl__WEBPACK_IMPORTED_MODULE_31__["default"], {
+      units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.pxUnit)(3), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.emUnit)(2)]
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_BorderControl_BorderControl__WEBPACK_IMPORTED_MODULE_32__["default"], {
       className: "",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Border", "b-testimonials-block"),
       value: cardBorderValue,
       onChange: setCardBorder
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_ShadowControl_ShadowControl__WEBPACK_IMPORTED_MODULE_32__["default"], {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_ShadowControl_ShadowControl__WEBPACK_IMPORTED_MODULE_33__["default"], {
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Shadow:", "sound-cloud"),
       value: shadow,
       onChange: val => setAttributes({
         shadow: val
       }),
       produce: immer__WEBPACK_IMPORTED_MODULE_6__.produce
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", null), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Hover:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("hr", null), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], null, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Hover:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mt10 mb10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Background Color", "b-testimonials-block"),
       value: attributes.cardHoverBg,
       onChange: val => setAttributes({
         cardHoverBg: val
       })
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mb10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Border Color", "b-testimonials-block"),
       value: attributes.cardHoverBorderColor,
       onChange: val => setAttributes({
         cardHoverBorderColor: val
       })
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_ShadowControl_ShadowControl__WEBPACK_IMPORTED_MODULE_32__["default"], {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_ShadowControl_ShadowControl__WEBPACK_IMPORTED_MODULE_33__["default"], {
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Shadow:", "b-testimonials-block"),
       value: attributes.cardHoverShadow,
       onChange: val => setAttributes({
@@ -15366,9 +15412,9 @@ const Settings = ({
       className: "bPlPanelBody",
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Image", "b-testimonials-block"),
       initialOpen: false
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], {
       mt: "0"
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Device:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_30__["default"], {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Device:", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Device_Device__WEBPACK_IMPORTED_MODULE_31__["default"], {
       className: ""
     })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelRow, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.__experimentalNumberControl, {
       className: "mt10",
@@ -15404,7 +15450,7 @@ const Settings = ({
       max: 10,
       step: 1,
       help: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("The thin line right around the photo. Set it to 0 to hide it.", "b-testimonials-block")
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mb10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Circle Line Color", "b-testimonials-block"),
       value: imgBorderValue.color || "",
@@ -15417,7 +15463,7 @@ const Settings = ({
           width: parseInt(imgBorderValue.width, 10) > 0 ? imgBorderValue.width : "1px"
         }
       })
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_BorderControl_BorderControl__WEBPACK_IMPORTED_MODULE_31__["default"], {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_BorderControl_BorderControl__WEBPACK_IMPORTED_MODULE_32__["default"], {
       className: "",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("More border options", "b-testimonials-block"),
       value: imgBorder,
@@ -15446,7 +15492,7 @@ const Settings = ({
       step: 1,
       allowReset: true,
       resetFallbackValue: 3
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mt10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Ring Color", "b-testimonials-block"),
       value: attributes.avatarRingColor,
@@ -15459,7 +15505,7 @@ const Settings = ({
       className: "bPlPanelBody",
       title: nameLabel,
       initialOpen: false
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_29__["default"], {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_30__["default"], {
       className: "mt10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Typography", "b-testimonials-block"),
       value: nameTypo,
@@ -15467,7 +15513,7 @@ const Settings = ({
         nameTypo: val
       }),
       produce: immer__WEBPACK_IMPORTED_MODULE_6__.produce
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mb10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Color", "b-testimonials-block"),
       value: textColorValue("titleColor", nameColor),
@@ -15476,7 +15522,7 @@ const Settings = ({
       className: "bPlPanelBody",
       title: degLabel,
       initialOpen: false
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_29__["default"], {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_30__["default"], {
       className: "mt10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Typography", "b-testimonials-block"),
       value: degTypo,
@@ -15484,14 +15530,14 @@ const Settings = ({
         degTypo: val
       }),
       produce: immer__WEBPACK_IMPORTED_MODULE_6__.produce
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mb10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Color", "b-testimonials-block"),
       value: textColorValue("mutedColor", degColor),
       onChange: setTextColor("mutedColor", "degColor")
-    }), !isQuoteDisplay && "theme_1" === theme && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_26__["default"], {
+    }), !isQuoteDisplay && "theme_1" === theme && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Label_Label__WEBPACK_IMPORTED_MODULE_27__["default"], {
       className: "mt20"
-    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Divider", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Divider", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mb10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Color", "b-testimonials-block"),
       value: degDivider?.color || "",
@@ -15526,17 +15572,17 @@ const Settings = ({
       min: 0,
       max: 200,
       allowReset: true
-    }))), _utils_layoutControls__WEBPACK_IMPORTED_MODULE_39__.SCORED_BADGE_LAYOUTS.includes(layout) && !isQuoteDisplay && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BadgeScorePanel__WEBPACK_IMPORTED_MODULE_8__["default"], {
+    }))), _utils_layoutControls__WEBPACK_IMPORTED_MODULE_40__.SCORED_BADGE_LAYOUTS.includes(layout) && !isQuoteDisplay && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BadgeScorePanel__WEBPACK_IMPORTED_MODULE_8__["default"], {
       attributes: attributes,
       setAttributes: setAttributes
-    }), _utils_layoutControls__WEBPACK_IMPORTED_MODULE_39__.BRAND_LOGO_LAYOUTS.includes(layout) && !isQuoteDisplay && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BadgeLogoPanel__WEBPACK_IMPORTED_MODULE_9__["default"], {
+    }), _utils_layoutControls__WEBPACK_IMPORTED_MODULE_40__.BRAND_LOGO_LAYOUTS.includes(layout) && !isQuoteDisplay && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BadgeLogoPanel__WEBPACK_IMPORTED_MODULE_9__["default"], {
       attributes: attributes,
       setAttributes: setAttributes
     }), (hasTextStyle || hasRatingColor) && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_5__.PanelBody, {
       className: "bPlPanelBody",
       title: hasTextStyle ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Review Text", "b-testimonials-block") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Rating", "b-testimonials-block"),
       initialOpen: false
-    }, hasTextStyle && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_29__["default"], {
+    }, hasTextStyle && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_30__["default"], {
       className: "mt10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Typography", "b-testimonials-block"),
       value: textTypo,
@@ -15544,12 +15590,12 @@ const Settings = ({
         textTypo: val
       }),
       produce: immer__WEBPACK_IMPORTED_MODULE_6__.produce
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mb10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Color", "b-testimonials-block"),
       value: textColorValue("bodyColor", textColor),
       onChange: setTextColor("bodyColor", "textColor")
-    })), hasRatingColor && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    })), hasRatingColor && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mb10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Rating Icon Color", "b-testimonials-block"),
       value: textColorValue("ratingColor", starIconColor),
@@ -15571,7 +15617,7 @@ const Settings = ({
       className: "bPlPanelBody",
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Expand / Less Button", "b-testimonials-block"),
       initialOpen: false
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_29__["default"], {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Typography_Typography__WEBPACK_IMPORTED_MODULE_30__["default"], {
       className: "mt10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Typography", "b-testimonials-block"),
       value: expandedTypo,
@@ -15579,14 +15625,14 @@ const Settings = ({
         expandedTypo: val
       }),
       produce: immer__WEBPACK_IMPORTED_MODULE_6__.produce
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mb10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Color", "b-testimonials-block"),
       value: expandColor,
       onChange: val => setAttributes({
         expandColor: val
       })
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mb10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Hover Color", "b-testimonials-block"),
       value: expandHoverColor,
@@ -15597,7 +15643,7 @@ const Settings = ({
       className: "bPlPanelBody",
       title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Header Strip", "b-testimonials-block"),
       initialOpen: false
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_27__.ColorControl, {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_ColorControl_ColorControl__WEBPACK_IMPORTED_MODULE_28__.ColorControl, {
       className: "mb10",
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Background Color", "b-testimonials-block"),
       value: grid2Bg,
@@ -15616,8 +15662,8 @@ const Settings = ({
         bottom: "10px",
         left: "10px"
       },
-      units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.pxUnit)(3), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_35__.emUnit)(2)]
-    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_BorderControl_BorderControl__WEBPACK_IMPORTED_MODULE_31__["default"], {
+      units: [(0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.pxUnit)(3), (0,_bpl_tools_utils_options__WEBPACK_IMPORTED_MODULE_36__.emUnit)(2)]
+    }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components_Deprecated_BorderControl_BorderControl__WEBPACK_IMPORTED_MODULE_32__["default"], {
       label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Border", "b-testimonials-block"),
       value: grid2Border,
       onChange: val => setAttributes({
@@ -15787,7 +15833,7 @@ const ShowMorePanel = ({
     onChange: val => update("label", val)
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
     className: "btbHint"
-  }, "cpt" === dataSource ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Heads up: the button can only show what the block has loaded. To offer 30 testimonials, set Number under Content Source to 30.", "b-testimonials-block") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Here in the editor all your cards stay visible so you can edit them. Visitors get the button on the live page.", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+  }, "cpt" === dataSource ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Heads up: the button can only show what the block has loaded. To offer 30 testimonials, set Number under Content Source to 30.", "b-testimonials-block") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Works in the editor too. Pick any card in the sidebar and it shows up, even if the button was hiding it.", "b-testimonials-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
     className: "btbHint"
   }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_1__.__)("Want to change how the button looks? It has its own panel: Style tab, Show More Button.", "b-testimonials-block"))));
 };
@@ -17747,13 +17793,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_13___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__);
 /* harmony import */ var _utils_a11y__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../../../utils/a11y */ "./src/shared/utils/a11y.js");
-/* harmony import */ var _BlockIcon__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../BlockIcon */ "./src/shared/Components/Common/BlockIcon.js");
-/* harmony import */ var _VideoCard__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../VideoCard */ "./src/shared/Components/Common/VideoCard.js");
-/* harmony import */ var _AudioPlayer__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../AudioPlayer */ "./src/shared/Components/Common/AudioPlayer.js");
-/* harmony import */ var _utils_blockIcons__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../../../utils/blockIcons */ "./src/shared/utils/blockIcons.js");
-/* harmony import */ var _utils_trustBadgeArt__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../../../utils/trustBadgeArt */ "./src/shared/utils/trustBadgeArt.js");
-/* harmony import */ var _utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../../../utils/layoutFeatures */ "./src/shared/utils/layoutFeatures.js");
-/* harmony import */ var _utils_reviewSources__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../../utils/reviewSources */ "./src/shared/utils/reviewSources.js");
+/* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../../../utils/functions */ "./src/shared/utils/functions.js");
+/* harmony import */ var _BlockIcon__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../BlockIcon */ "./src/shared/Components/Common/BlockIcon.js");
+/* harmony import */ var _VideoCard__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../VideoCard */ "./src/shared/Components/Common/VideoCard.js");
+/* harmony import */ var _AudioPlayer__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../AudioPlayer */ "./src/shared/Components/Common/AudioPlayer.js");
+/* harmony import */ var _utils_blockIcons__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! ../../../utils/blockIcons */ "./src/shared/utils/blockIcons.js");
+/* harmony import */ var _utils_trustBadgeArt__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! ../../../utils/trustBadgeArt */ "./src/shared/utils/trustBadgeArt.js");
+/* harmony import */ var _utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! ../../../utils/layoutFeatures */ "./src/shared/utils/layoutFeatures.js");
+/* harmony import */ var _utils_reviewSources__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! ../../../utils/reviewSources */ "./src/shared/utils/reviewSources.js");
 
 
 
@@ -17774,6 +17821,7 @@ __webpack_require__.r(__webpack_exports__);
 // instance), which shadows this module-level import inside its body. Code
 // that runs on the front end -- where no such props are passed -- must use
 // these aliases instead, or calling `__(...)` there throws "not a function".
+
 
 
 
@@ -18053,7 +18101,7 @@ const Layout = ({
   // device is selected. Resolving the count here works either way: when the
   // canvas *is* iframed the media queries agree with this value.
   const previewCols = isBackend && "Tablet" === previewDevice ? tablet : isBackend && "Mobile" === previewDevice ? mobile : desktop;
-  const arrangement = (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_20__.resolveArrangement)(attributes);
+  const arrangement = (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_21__.resolveArrangement)(attributes);
   const [selectedAvatarIdx, setSelectedAvatarIdx] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
   const [cardStackIdx, setCardStackIdx] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0);
   const [activeModalItem, setActiveModalItem] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
@@ -18268,7 +18316,7 @@ const Layout = ({
    * src/shared/utils/reviewSources.js for the precedence and why the live values
    * arrive as unregistered attributes.
    */
-  const badge = (0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_21__.isReviewBadge)(layout) ? (0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_21__.resolveBadge)(layout, attributes, computedStats) : null;
+  const badge = (0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_22__.isReviewBadge)(layout) ? (0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_22__.resolveBadge)(layout, attributes, computedStats) : null;
 
   /**
    * The badge heading, linked to the platform profile when there is one.
@@ -18288,7 +18336,7 @@ const Layout = ({
     }
     return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
       className: "btb-badge-title-link",
-      href: badge.url,
+      href: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_15__.safeHttpUrl)(badge.url),
       target: "_blank",
       rel: "noopener noreferrer"
     }, heading);
@@ -18365,14 +18413,14 @@ const Layout = ({
       className: "btb-quote-header"
     }, false !== attributes.showQuoteAvatar && (canLinkAuthor ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
       className: "btb-quote-avatar-link",
-      href: review.authorUrl,
+      href: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_15__.safeHttpUrl)(review.authorUrl),
       target: "_blank",
       rel: "noopener noreferrer"
     }, avatarEl) : avatarEl), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "btb-quote-who"
     }, canLinkAuthor ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
       className: "btb-quote-name-link",
-      href: review.authorUrl,
+      href: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_15__.safeHttpUrl)(review.authorUrl),
       target: "_blank",
       rel: "noopener noreferrer"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
@@ -18399,7 +18447,7 @@ const Layout = ({
     }, isExpanded ? (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)("Read less", "b-testimonials-block") : (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.__)("Read more", "b-testimonials-block")));
   })), !isBackend && badge?.url && attributes.showLiveLink !== false && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
     className: "btb-quote-more-link",
-    href: badge.url,
+    href: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_15__.safeHttpUrl)(badge.url),
     target: "_blank",
     rel: "noopener noreferrer"
   }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_13__.sprintf)(/* translators: %s: platform title, e.g. "Google Reviews" */
@@ -18413,7 +18461,7 @@ const Layout = ({
     if ("quotes" !== attributes.displayMode) {
       return null;
     }
-    const quotes = (0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_21__.resolveQuotes)(attributes);
+    const quotes = (0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_22__.resolveQuotes)(attributes);
     return quotes.length ? quoteCardsEl(quotes) : null;
   })();
 
@@ -18594,8 +18642,8 @@ const Layout = ({
       className: "btb-badge-card btb-verified-badge"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "btb-badge-header"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BlockIcon__WEBPACK_IMPORTED_MODULE_15__["default"], {
-      icon: (0,_utils_blockIcons__WEBPACK_IMPORTED_MODULE_18__.getIcon)(attributes, "badge"),
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BlockIcon__WEBPACK_IMPORTED_MODULE_16__["default"], {
+      icon: (0,_utils_blockIcons__WEBPACK_IMPORTED_MODULE_19__.getIcon)(attributes, "badge"),
       size: 36,
       className: "btb-badge-brand-logo",
       renderFallback: (color, box) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
@@ -18626,8 +18674,8 @@ const Layout = ({
       className: "btb-badge-card btb-review-widget"
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "btb-badge-header"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BlockIcon__WEBPACK_IMPORTED_MODULE_15__["default"], {
-      icon: (0,_utils_blockIcons__WEBPACK_IMPORTED_MODULE_18__.getIcon)(attributes, "badge"),
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BlockIcon__WEBPACK_IMPORTED_MODULE_16__["default"], {
+      icon: (0,_utils_blockIcons__WEBPACK_IMPORTED_MODULE_19__.getIcon)(attributes, "badge"),
       size: 36,
       className: "btb-badge-brand-logo",
       renderFallback: (color, box) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("svg", {
@@ -18654,7 +18702,7 @@ const Layout = ({
     // this does; only the labels below belong to this branch, since they are
     // read from the generic badge fields and used by the fallback alone.
     const TRUST_LABELS = [bt || "Secure & Verified", bd || "Money-Back Guarantee", bs || "5-Star Support", bc || "Trusted by 10K+ Users"];
-    const trustItems = _utils_trustBadgeArt__WEBPACK_IMPORTED_MODULE_19__.TRUST_BADGE_ART.map((art, index) => ({
+    const trustItems = _utils_trustBadgeArt__WEBPACK_IMPORTED_MODULE_20__.TRUST_BADGE_ART.map((art, index) => ({
       ...art,
       label: TRUST_LABELS[index]
     }));
@@ -18695,7 +18743,7 @@ const Layout = ({
       }, badgeItems.map((item, index) => {
         // Four drawings, no limit on badges: a fifth repeats the
         // first, which is what the helper does.
-        const slot = (0,_utils_trustBadgeArt__WEBPACK_IMPORTED_MODULE_19__.getTrustBadgeArt)(index);
+        const slot = (0,_utils_trustBadgeArt__WEBPACK_IMPORTED_MODULE_20__.getTrustBadgeArt)(index);
         return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
           className: `badge-item${iconTop ? " is-icon-top" : ""}`,
           key: index
@@ -18707,8 +18755,8 @@ const Layout = ({
         /* `trust${index}` rather than the art's own slot: the
            drawings repeat past the fourth badge but the icon slots
            do not -- the Icon panel names one per badge. */
-        (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BlockIcon__WEBPACK_IMPORTED_MODULE_15__["default"], {
-          icon: (0,_utils_blockIcons__WEBPACK_IMPORTED_MODULE_18__.getIcon)(attributes, `trust${index}`),
+        (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BlockIcon__WEBPACK_IMPORTED_MODULE_16__["default"], {
+          icon: (0,_utils_blockIcons__WEBPACK_IMPORTED_MODULE_19__.getIcon)(attributes, `trust${index}`),
           size: iconBox,
           lockSize: true,
           defaultColor: slot.color,
@@ -18736,8 +18784,8 @@ const Layout = ({
     }, trustItems.map(it => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "btb-trust-item",
       key: it.slot
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BlockIcon__WEBPACK_IMPORTED_MODULE_15__["default"], {
-      icon: (0,_utils_blockIcons__WEBPACK_IMPORTED_MODULE_18__.getIcon)(attributes, it.slot),
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_BlockIcon__WEBPACK_IMPORTED_MODULE_16__["default"], {
+      icon: (0,_utils_blockIcons__WEBPACK_IMPORTED_MODULE_19__.getIcon)(attributes, it.slot),
       size: iconBox,
       lockSize: true,
       defaultColor: it.color,
@@ -19122,9 +19170,9 @@ const Layout = ({
     }, items.map((item, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       key: index,
       className: "btb-audio-card"
-    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_AudioPlayer__WEBPACK_IMPORTED_MODULE_17__["default"], {
+    }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_AudioPlayer__WEBPACK_IMPORTED_MODULE_18__["default"], {
       src: item?.audio?.url || "",
-      playIcon: (0,_utils_blockIcons__WEBPACK_IMPORTED_MODULE_18__.getIcon)(attributes, "play"),
+      playIcon: (0,_utils_blockIcons__WEBPACK_IMPORTED_MODULE_19__.getIcon)(attributes, "play"),
       isBackend: isBackend
     }), themeSelect(item, index))));
   }
@@ -19197,10 +19245,10 @@ const Layout = ({
     }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
       className: "videos-grid",
       style: videoGridVars
-    }, items.map((item, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_VideoCard__WEBPACK_IMPORTED_MODULE_16__["default"], {
+    }, items.map((item, index) => (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_VideoCard__WEBPACK_IMPORTED_MODULE_17__["default"], {
       key: index,
       item: item,
-      playIcon: (0,_utils_blockIcons__WEBPACK_IMPORTED_MODULE_18__.getIcon)(attributes, "play"),
+      playIcon: (0,_utils_blockIcons__WEBPACK_IMPORTED_MODULE_19__.getIcon)(attributes, "play"),
       accentColor: attributes.accentColor,
       autoplay: attributes.videoAutoplay,
       loop: attributes.videoLoop,
@@ -19284,8 +19332,8 @@ const Layout = ({
       return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
         key: index,
         className: "logo-item"
-      }, item.link ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-        href: item.link,
+      }, (0,_utils_functions__WEBPACK_IMPORTED_MODULE_15__.safeHttpUrl)(item.link, ["mailto:"]) ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
+        href: (0,_utils_functions__WEBPACK_IMPORTED_MODULE_15__.safeHttpUrl)(item.link, ["mailto:"]),
         target: "_blank",
         rel: "noopener noreferrer"
       }, imgEl) : imgEl);
@@ -19489,7 +19537,7 @@ const Layout = ({
   // (default/slider/masonry/list/marquee) -- once an explicit arrangement is
   // chosen, keeping the old class would let two arrangements style the same
   // element, e.g. marquee's overflow rules wrapping a Swiper.
-  const identityClasses = _utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_20__.ARRANGEMENTS.includes(layout) && arrangement !== layout ? [] : [`${layout}-layout`, `btb-${layout}-layout`];
+  const identityClasses = _utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_21__.ARRANGEMENTS.includes(layout) && arrangement !== layout ? [] : [`${layout}-layout`, `btb-${layout}-layout`];
   const sectionClasses = ["layoutSection", ...identityClasses,
   // Deduped: for a block whose layout already names its arrangement, the two
   // produce the same class.
@@ -20137,15 +20185,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
-/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
-/* harmony import */ var _bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/getCSS */ "../bpl-tools/utils/getCSS.js");
-/* harmony import */ var _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/data */ "../bpl-tools/utils/data.js");
-/* harmony import */ var _utils_visualControls__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../utils/visualControls */ "./src/shared/utils/visualControls.js");
-/* harmony import */ var _utils_responsiveBox__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/responsiveBox */ "./src/shared/utils/responsiveBox.js");
-/* harmony import */ var _utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/layoutFeatures */ "./src/shared/utils/layoutFeatures.js");
-/* harmony import */ var _utils_avatarCircle__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../utils/avatarCircle */ "./src/shared/utils/avatarCircle.js");
-/* harmony import */ var _utils_layoutControls__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../utils/layoutControls */ "./src/shared/utils/layoutControls.js");
-/* harmony import */ var _utils_reviewSources__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../utils/reviewSources */ "./src/shared/utils/reviewSources.js");
+/* harmony import */ var _utils_cssSafe__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/cssSafe */ "./src/shared/utils/cssSafe.js");
+/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
+/* harmony import */ var _bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/getCSS */ "../bpl-tools/utils/getCSS.js");
+/* harmony import */ var _bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../bpl-tools/utils/data */ "../bpl-tools/utils/data.js");
+/* harmony import */ var _utils_visualControls__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../utils/visualControls */ "./src/shared/utils/visualControls.js");
+/* harmony import */ var _utils_responsiveBox__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/responsiveBox */ "./src/shared/utils/responsiveBox.js");
+/* harmony import */ var _utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../utils/layoutFeatures */ "./src/shared/utils/layoutFeatures.js");
+/* harmony import */ var _utils_avatarCircle__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../utils/avatarCircle */ "./src/shared/utils/avatarCircle.js");
+/* harmony import */ var _utils_layoutControls__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../utils/layoutControls */ "./src/shared/utils/layoutControls.js");
+/* harmony import */ var _utils_reviewSources__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../utils/reviewSources */ "./src/shared/utils/reviewSources.js");
+
+
 
 
 
@@ -20205,9 +20256,12 @@ const showMoreCSS = (mainEl, showMore) => {
   return vars.length ? `${mainEl} .btb-show-more-wrap { ${vars.join(" ")} }` : "";
 };
 const Style = ({
-  attributes = {},
-  clientId
+  attributes: savedAttributes = {},
+  clientId: rawClientId
 }) => {
+  // Every value below ends up inside a <style> element; see cssSafe.js.
+  const attributes = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_utils_cssSafe__WEBPACK_IMPORTED_MODULE_1__.cssSafeAttributes)(savedAttributes), [savedAttributes]);
+  const clientId = (0,_utils_cssSafe__WEBPACK_IMPORTED_MODULE_1__.cssSafeId)(rawClientId);
   const {
     layout = "default",
     filterStyle = {},
@@ -20352,7 +20406,7 @@ const Style = ({
   //
   // 0, and an empty box side, are real values -- only absent ones are skipped.
   const isSet = value => undefined !== value && null !== value && "" !== value;
-  const cId = clientId || attributes?.cId || "";
+  const cId = clientId || (0,_utils_cssSafe__WEBPACK_IMPORTED_MODULE_1__.cssSafeId)(attributes?.cId);
   const mainEl = cId ? `#btbTestimonialsDir-${cId}` : ".bTestimonials";
 
   // Block Width has to outrank the theme's own layout rule.
@@ -20399,13 +20453,13 @@ const Style = ({
   undefined === navOffset || null === navOffset || "" === navOffset ? "" : `--swiper-navigation-sides-offset: ${navOffset}px;`].filter(Boolean).join("\n\t\t\t");
   const arrowBox = isArrowStyled ? [`width: ${navBox};`, `height: ${navBox};`,
   // Centres the glyph in the squared box; Swiper leaves it top-left.
-  "display: flex;", "align-items: center;", "justify-content: center;", "box-sizing: border-box;", navBg ? `background: ${navBg};` : "", navBorder ? (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBorderCSS)(navBorder) : "",
+  "display: flex;", "align-items: center;", "justify-content: center;", "box-sizing: border-box;", navBg ? `background: ${navBg};` : "", navBorder ? (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getBorderCSS)(navBorder) : "",
   // The stylesheet gives the arrow a raised drop shadow by default; this is
   // how an author flattens it or deepens it. Emitted only when set, so an
   // untouched block keeps the shipped shadow.
   // getShadowCSS returns the value only, not the property -- unlike
   // getBorderCSS above, which returns whole declarations.
-  navShadow ? `box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getShadowCSS)(navShadow)};` : ""].filter(Boolean).join("\n\t\t\t") : "";
+  navShadow ? `box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getShadowCSS)(navShadow)};` : ""].filter(Boolean).join("\n\t\t\t") : "";
 
   // Swiper sizes the glyph at 100% of the box, which overflows a square button.
   const arrowGlyph = isArrowStyled ? `font-size: calc(${navBox} * 0.45);\n\t\t\tline-height: 1;` : "";
@@ -20436,7 +20490,7 @@ const Style = ({
   // 100 is the shipped look, so it emits nothing: no rule at all is one fewer
   // thing to outrank, and it keeps a block saved before this control rendering
   // exactly as it did.
-  const arrangement = (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_6__.resolveArrangement)(attributes);
+  const arrangement = (0,_utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_7__.resolveArrangement)(attributes);
   const is3DArrangement = ["slider-3d", "coverflow"].includes(arrangement);
 
   // Written out rather than through the `isSet` helper below, which is declared
@@ -20462,7 +20516,7 @@ const Style = ({
   // Block Margin are per device now, and the desktop entry is what the base rule
   // wants. A block saved before that shape existed reads as desktop-only, so it
   // renders unchanged. See utils/responsiveBox.js.
-  const cardMarginCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_5__.ownBoxForDevice)(cardMargin, "desktop"));
+  const cardMarginCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getBoxCSS)((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_6__.ownBoxForDevice)(cardMargin, "desktop"));
 
   // Every per-card element across the layouts.
   //
@@ -20541,7 +20595,7 @@ const Style = ({
   };
   const cardBox = CARD_BOX_OVERRIDE[layout];
   const cardBoxEl = `${mainEl} ${cardBox?.selector || ".single"}`;
-  const cardBoxShadowCSS = cardBox && !cardBox.shadow ? "" : `box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getShadowCSS)(shadow)};`;
+  const cardBoxShadowCSS = cardBox && !cardBox.shadow ? "" : `box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getShadowCSS)(shadow)};`;
 
   // The widgets that build their card out of neither `.single` nor a wrapper
   // around one. The Card panel's surface rule has always named them; the corner
@@ -20576,7 +20630,7 @@ const Style = ({
   //
   // A lift of 0 is a real choice: it holds the card still, which is the only way
   // to turn the movement off, so only an absent value is skipped.
-  const cardHoverShadowCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getShadowCSS)(cardHoverShadow);
+  const cardHoverShadowCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getShadowCSS)(cardHoverShadow);
   const cardHoverCSS = [cardHoverBg ? `background-color: ${cardHoverBg};` : "", cardHoverBorderColor ? `border-color: ${cardHoverBorderColor};` : "", cardHoverShadowCSS ? `box-shadow: ${cardHoverShadowCSS};` : "", isSet(cardHoverLift) ? `transform: translateY(-${cardHoverLift}px);` : ""].filter(Boolean).join(" ");
 
   // How the hover state above animates in and out, rather than snapping.
@@ -20681,7 +20735,7 @@ const Style = ({
     const beatsTheme = "left" === side || "right" === side;
     return `margin-${side}: ${box[side]}${beatsTheme ? " !important" : ""};`;
   }).filter(Boolean).join("\n\t\t\t");
-  const blockMarginCSS = blockMarginSides((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_5__.ownBoxForDevice)(blockMargin, "desktop"));
+  const blockMarginCSS = blockMarginSides((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_6__.ownBoxForDevice)(blockMargin, "desktop"));
 
   // Where a shrink-to-fit widget sits in its column.
   //
@@ -20720,12 +20774,12 @@ const Style = ({
   // regardless of how many would actually fit. Excluded here for the same
   // reason the badges themselves are excluded on every other layout: the
   // margin rule below already centres a box that fills its own width.
-  const isQuoteDisplay = "quotes" === displayMode && ("manual" === (ratingSource || "live") || (0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_9__.platformSupportsQuotes)((0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_9__.getBadgePlatform)(layout, attributes)));
+  const isQuoteDisplay = "quotes" === displayMode && ("manual" === (ratingSource || "live") || (0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_10__.platformSupportsQuotes)((0,_utils_reviewSources__WEBPACK_IMPORTED_MODULE_10__.getBadgePlatform)(layout, attributes)));
   const BLOCK_ALIGN_JUSTIFY = {
     center: "center",
     right: "flex-end"
   };
-  const blockAlignCSS = _utils_layoutControls__WEBPACK_IMPORTED_MODULE_8__.SHRINK_TO_FIT_LAYOUTS.includes(layout) && !isQuoteDisplay && BLOCK_ALIGN_JUSTIFY[blockAlign] ? `${widthEl} {\n\t\t\tdisplay: flex;\n\t\t\tjustify-content: ${BLOCK_ALIGN_JUSTIFY[blockAlign]};\n\t\t}` : "";
+  const blockAlignCSS = _utils_layoutControls__WEBPACK_IMPORTED_MODULE_9__.SHRINK_TO_FIT_LAYOUTS.includes(layout) && !isQuoteDisplay && BLOCK_ALIGN_JUSTIFY[blockAlign] ? `${widthEl} {\n\t\t\tdisplay: flex;\n\t\t\tjustify-content: ${BLOCK_ALIGN_JUSTIFY[blockAlign]};\n\t\t}` : "";
 
   // The other half of Alignment: which side of the column a *narrowed* block
   // sits on.
@@ -20773,8 +20827,8 @@ const Style = ({
   // at equal specificity, so a tablet margin written there simply lost: measured
   // at 900px with tablet set to 25px, the block still rendered the desktop 50px.
   // Emitting these after the base rule instead is what makes the override stick.
-  const blockMarginBreakpoints = [[_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_3__.tabBreakpoint, "tablet"], [_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_3__.mobileBreakpoint, "mobile"]].map(([query, device]) => {
-    const sides = blockMarginSides((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_5__.ownBoxForDevice)(blockMargin, device));
+  const blockMarginBreakpoints = [[_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_4__.tabBreakpoint, "tablet"], [_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_4__.mobileBreakpoint, "mobile"]].map(([query, device]) => {
+    const sides = blockMarginSides((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_6__.ownBoxForDevice)(blockMargin, device));
     return sides ? `${query} {\n\t\t\t${widthEl} {\n\t\t\t\t${sides}\n\t\t\t}\n\t\t}` : "";
   }).filter(Boolean).join("\n\t\t");
 
@@ -20899,14 +20953,14 @@ const Style = ({
   // instead, so an untouched card's shadow stays exactly what frontend.scss
   // already draws until the author opens Shadow or Hover and sets one.
   const hasShadow = value => !!value && Object.keys(value).length > 0;
-  const quotePaddingCSS = `padding:${(0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_1__.getBoxValue)((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_5__.ownBoxForDevice)(padding, "desktop"))};`;
-  const quoteShadowCSS = hasShadow(shadow) ? `box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getShadowCSS)(shadow)};` : "";
+  const quotePaddingCSS = `padding:${(0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_2__.getBoxValue)((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_6__.ownBoxForDevice)(padding, "desktop"))};`;
+  const quoteShadowCSS = hasShadow(shadow) ? `box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getShadowCSS)(shadow)};` : "";
 
   // quoteWashCSS/quoteWashHoverCSS (Corner wash on the quote card) are defined
   // further down, once cardWashTint/cardWashPct exist -- both reused from
   // there rather than duplicated here.
 
-  const quoteHoverCSS = [cardHoverBg ? `background-color: ${cardHoverBg};` : "", cardHoverBorderColor ? `border-color: ${cardHoverBorderColor};` : "", hasShadow(cardHoverShadow) ? `box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getShadowCSS)(cardHoverShadow)};` : "", isSet(cardHoverLift) ? `transform: translateY(-${cardHoverLift}px);` : ""].filter(Boolean).join(" ");
+  const quoteHoverCSS = [cardHoverBg ? `background-color: ${cardHoverBg};` : "", cardHoverBorderColor ? `border-color: ${cardHoverBorderColor};` : "", hasShadow(cardHoverShadow) ? `box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getShadowCSS)(cardHoverShadow)};` : "", isSet(cardHoverLift) ? `transform: translateY(-${cardHoverLift}px);` : ""].filter(Boolean).join(" ");
 
   // Every class each card part is rendered with, across all the layouts.
   //
@@ -21003,8 +21057,8 @@ const Style = ({
     // The desktop boxes are already written by the base rules further down, so
     // only the two breakpoints add anything here.
     const isBase = "desktop" === device;
-    const devicePadding = isBase ? "" : (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_1__.getBoxValue)((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_5__.ownBoxForDevice)(padding, device) || {});
-    const deviceCardMargin = isBase ? "" : (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_5__.ownBoxForDevice)(cardMargin, device));
+    const devicePadding = isBase ? "" : (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_2__.getBoxValue)((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_6__.ownBoxForDevice)(padding, device) || {});
+    const deviceCardMargin = isBase ? "" : (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getBoxCSS)((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_6__.ownBoxForDevice)(cardMargin, device));
     return [imageCSS(device),
     // Centred once narrowed, otherwise it would sit against the left edge.
     width ? `${widthEl} {\n\t\t\tmax-width: ${width};\n\t\t\tmargin-left: auto;\n\t\t\tmargin-right: auto;\n\t\t}` : "",
@@ -21072,13 +21126,13 @@ const Style = ({
   // selector list would drop the whole list on a browser that cannot parse it.
   const placeholderEl = inputParts.map(part => `${formEl} .btb-tform-field ${part}::placeholder`).join(",\n\t\t");
   const focusEl = inputParts.map(part => `${formEl} .btb-tform-field ${part}:focus`).join(",\n\t\t");
-  const inputPaddingCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(inputPadding);
+  const inputPaddingCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getBoxCSS)(inputPadding);
   const inputBoxCSS = [inputColor ? `color: ${inputColor};` : "", inputRadius ? `border-radius: ${inputRadius};` : "", inputPaddingCSS ? `padding: ${inputPaddingCSS};` : ""].filter(Boolean).join("\n\t\t\t");
 
   // getTypoCSS always returns a ruleset, empty braces and two empty media
   // queries included, so an untouched typography object would add dead rules to
   // all 35 blocks rather than only to a form somebody has styled.
-  const typoCSS = (selector, typo) => Object.keys(typo || {}).length ? (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(selector, typo)?.styles || "" : "";
+  const typoCSS = (selector, typo) => Object.keys(typo || {}).length ? (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getTypoCSS)(selector, typo)?.styles || "" : "";
   const formCSS = [labelColor ? `${labelEl} {\n\t\t\tcolor: ${labelColor};\n\t\t}` : "", typoCSS(labelEl, labelTypo), inputBoxCSS ? `${inputEl} {\n\t\t\t${inputBoxCSS}\n\t\t}` : "", typoCSS(inputEl, inputTypo), placeholderColor ? `${placeholderEl} {\n\t\t\tcolor: ${placeholderColor};\n\t\t}` : "",
   // `outline-color` alongside the border, so the browser's own focus ring
   // follows the chosen colour instead of contradicting it.
@@ -21102,12 +21156,12 @@ const Style = ({
   `${formEl} .btb-tform-submit {
 			background-color: ${btnBg || "var(--btb-accent, #146ef5)"};
 			color: ${btnColor || "#ffffff"};
-			padding: ${(0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_1__.getBoxValue)(btnPadding)};
+			padding: ${(0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_2__.getBoxValue)(btnPadding)};
 			border-radius: ${btnRadius || "6px"};
 			justify-self: ${"full" === btnWidth ? "stretch" : btnAlign || "start"};
 			width: ${"full" === btnWidth ? "100%" : "auto"};
 			transition: background-color 0.2s ease, color 0.2s ease;
-		}`, (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(`${formEl} .btb-tform-submit`, btnTypo)?.styles || "",
+		}`, (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getTypoCSS)(`${formEl} .btb-tform-submit`, btnTypo)?.styles || "",
   // Only emitted when asked for. With no hover colours chosen the button keeps
   // its base ones rather than being handed an invented darker shade, which is
   // the same rule the slider arrows follow.
@@ -21140,12 +21194,12 @@ const Style = ({
   // Hover and selected are one state as far as the stylesheet is concerned --
   // both paint the accent behind a white number -- so they take one control.
   const pollBtnActiveEl = `${pollBtnEl}:hover,\n\t\t${pollBtnEl}.is-selected`;
-  const pollPaddingCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(pollPadding);
+  const pollPaddingCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getBoxCSS)(pollPadding);
   const pollBoxCSS = [pollPaddingCSS ? `padding: ${pollPaddingCSS};` : "", pollRadius ? `border-radius: ${pollRadius};` : "",
   // The box is a flat bordered panel in the stylesheet with no shadow of its
   // own, so this adds one rather than overriding one, and an untouched poll is
   // unchanged. getShadowCSS returns the value only, not the whole declaration.
-  (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getShadowCSS)(pollShadow) ? `box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getShadowCSS)(pollShadow)};` : ""].filter(Boolean).join("\n\t\t\t");
+  (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getShadowCSS)(pollShadow) ? `box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getShadowCSS)(pollShadow)};` : ""].filter(Boolean).join("\n\t\t\t");
 
   // Square: `width` and `height` from one value, so the button cannot end up a
   // rectangle with a radius meant for a square.
@@ -21163,7 +21217,7 @@ const Style = ({
   // outrank it and quietly delete the one thing marking which number the
   // reader picked. Excluding the selected button leaves that lift standing, so
   // the control styles the buttons it is actually about.
-  (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getShadowCSS)(pollBtnShadow) ? `${pollBtnEl}:not(.is-selected) {\n\t\t\tbox-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getShadowCSS)(pollBtnShadow)};\n\t\t}` : "", typoCSS(pollBtnEl, pollBtnTypo),
+  (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getShadowCSS)(pollBtnShadow) ? `${pollBtnEl}:not(.is-selected) {\n\t\t\tbox-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getShadowCSS)(pollBtnShadow)};\n\t\t}` : "", typoCSS(pollBtnEl, pollBtnTypo),
   // After the idle rule above, so the picked state wins the colour.
   pollBtnActiveColor ? `${pollBtnActiveEl} {\n\t\t\tcolor: ${pollBtnActiveColor};\n\t\t}` : ""].filter(Boolean).join("\n\t\t");
 
@@ -21279,7 +21333,7 @@ const Style = ({
   // Scoped by ID like everything else here: the overlay is rendered inside the
   // block wrapper (it is `position: fixed`, not reparented), so two popup blocks
   // on one page cannot style each other.
-  const modalPaddingCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(modalPadding);
+  const modalPaddingCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getBoxCSS)(modalPadding);
   const modalVars = [modalOverlayColor ? `--btb-modal-overlay: ${modalOverlayColor};` : "",
   // 0 is a real choice -- it turns the frosting off and leaves a flat wash.
   isSet(modalOverlayBlur) ? `--btb-modal-blur: ${modalOverlayBlur}px;` : "", modalBg ? `--btb-modal-bg: ${modalBg};` : "", isSet(modalWidth) ? `--btb-modal-width: ${modalWidth}px;` : "",
@@ -21483,9 +21537,9 @@ const Style = ({
   const faqItemEl = `${mainEl} .btb-faq-item`;
   const faqBoxCSS = [faqRadius ? `border-radius: ${faqRadius};` : "",
   // 0 is a real gap: it butts the rows into one block.
-  isSet(faqRowGap) ? `margin-bottom: ${faqRowGap}px;` : "", faqBg ? `background-color: ${faqBg};` : "", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getShadowCSS)(faqShadow) ? `box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getShadowCSS)(faqShadow)};` : ""].filter(Boolean).join(" ");
-  const faqQuestionPaddingCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(faqQuestionPadding);
-  const faqAnswerPaddingCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(faqAnswerPadding);
+  isSet(faqRowGap) ? `margin-bottom: ${faqRowGap}px;` : "", faqBg ? `background-color: ${faqBg};` : "", (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getShadowCSS)(faqShadow) ? `box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getShadowCSS)(faqShadow)};` : ""].filter(Boolean).join(" ");
+  const faqQuestionPaddingCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getBoxCSS)(faqQuestionPadding);
+  const faqAnswerPaddingCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getBoxCSS)(faqAnswerPadding);
   const faqCSS = "faq-testimonial-accordion" === layout ? [faqBoxCSS ? `${faqItemEl} {
 			${faqBoxCSS}
 		}` : "", faqQuestionPaddingCSS ? `${faqItemEl} .btb-faq-question {
@@ -21513,12 +21567,12 @@ const Style = ({
   // The fallback is styled alongside it, so it keeps up with the repeater.
   const badgeItemEl = `${mainEl} .badge-item`;
   const badgeFallbackEl = `${mainEl} .btb-trust-item`;
-  const badgePaddingCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBoxCSS)(badgePadding);
+  const badgePaddingCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getBoxCSS)(badgePadding);
 
   // Joined with spaces rather than newlines: these are declarations inside one
   // rule, and CSS does not care which whitespace separates them.
   const badgeVars = [isSet(badgeIconSize) ? `--btb-badge-icon: ${badgeIconSize}px;` : "", isSet(badgeIconGap) ? `--btb-badge-gap: ${badgeIconGap}px;` : "", badgePaddingCSS ? `--btb-badge-padding: ${badgePaddingCSS};` : "", badgeRadius ? `--btb-badge-radius: ${badgeRadius};` : ""].filter(Boolean).join(" ");
-  const badgeShadowCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getShadowCSS)(badgeShadow);
+  const badgeShadowCSS = (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getShadowCSS)(badgeShadow);
   const trustBadgeCSS = "trust-badges" === layout ? [badgeVars ? `${mainEl} {
 			${badgeVars}
 		}` : "",
@@ -21540,7 +21594,7 @@ const Style = ({
   // be emitted before everything else below, or every block silently loses its
   // font family and falls back to the generic category. Collected here so the
   // constraint survives reformatting instead of depending on line order.
-  const fontImports = [nameTypo, degTypo, textTypo, expandedTypo, labelTypo, inputTypo, pollTitleTypo, pollDescTypo, pollLabelTypo, pollBtnTypo, badgeScoreTypo, badgeTitleTypo, badgeSubtitleTypo].map(typo => (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)("", typo)?.googleFontLink || "").filter(Boolean).join("\n");
+  const fontImports = [nameTypo, degTypo, textTypo, expandedTypo, labelTypo, inputTypo, pollTitleTypo, pollDescTypo, pollLabelTypo, pollBtnTypo, badgeScoreTypo, badgeTitleTypo, badgeSubtitleTypo].map(typo => (0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getTypoCSS)("", typo)?.googleFontLink || "").filter(Boolean).join("\n");
   // Every rule below names `.single` on its own rather than
   // `.layoutSection .single`.
   //
@@ -21561,10 +21615,10 @@ const Style = ({
 
 	
 		
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(selectorList([...NAME_PARTS, ...NAME_TYPO_ONLY]), nameTypo)?.styles || ""}
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(selectorList(DEG_PARTS), degTypo)?.styles || ""}
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(selectorList(TEXT_PARTS), textTypo)?.styles || ""}
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(`${mainEl} .btb-expand-btn, ${mainEl} .btb-quote-expand-btn`, expandedTypo)?.styles || ""}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getTypoCSS)(selectorList([...NAME_PARTS, ...NAME_TYPO_ONLY]), nameTypo)?.styles || ""}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getTypoCSS)(selectorList(DEG_PARTS), degTypo)?.styles || ""}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getTypoCSS)(selectorList(TEXT_PARTS), textTypo)?.styles || ""}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getTypoCSS)(`${mainEl} .btb-expand-btn, ${mainEl} .btb-quote-expand-btn`, expandedTypo)?.styles || ""}
 
 		${
       /* The badge's score, and the star row beside it.
@@ -21578,7 +21632,7 @@ const Style = ({
          second control would only give an author two ways to set one
          pixel. */
       ""}
-		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getTypoCSS)(`${mainEl} .btb-badge-rating .score`, badgeScoreTypo)?.styles || ""}
+		${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getTypoCSS)(`${mainEl} .btb-badge-rating .score`, badgeScoreTypo)?.styles || ""}
 		${isSet(badgeStarsSize) ? `${mainEl} .btb-badge-rating .stars {\n\t\t\tfont-size: ${badgeStarsSize}px;\n\t\t}` : ""}
 
 		${
@@ -21603,7 +21657,7 @@ const Style = ({
 		}
 
 		${mainEl} {
-			${(0,_utils_visualControls__WEBPACK_IMPORTED_MODULE_4__.getPaletteCSS)(attributes, layout)}
+			${(0,_utils_visualControls__WEBPACK_IMPORTED_MODULE_5__.getPaletteCSS)(attributes, layout)}
 		}
 
 		${filterBarCSS(mainEl, filterStyle)}
@@ -21631,8 +21685,8 @@ const Style = ({
 		${mainEl} .masonry-layout .single .top,
 		${mainEl} .btb-masonry-layout .single .top {
 			background-color:${grid2Bg};
-			padding:${(0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_1__.getBoxValue)(grid2Padding)};
-			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBorderCSS)(grid2Border)};
+			padding:${(0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_2__.getBoxValue)(grid2Padding)};
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getBorderCSS)(grid2Border)};
 		}
 
 		${mainEl} .theme_4 .single .bottom{
@@ -21670,7 +21724,7 @@ const Style = ({
          nothing for them. */
       ""}
 			background-color:${withRole("--btb-surface", background)};
-			padding:${(0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_1__.getBoxValue)((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_5__.ownBoxForDevice)(padding, "desktop"))};
+			padding:${(0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_2__.getBoxValue)((0,_utils_responsiveBox__WEBPACK_IMPORTED_MODULE_6__.ownBoxForDevice)(padding, "desktop"))};
 			${paletteBorderCSS(border)};
 			${cardBoxShadowCSS}
 			${cardHoverTransitionCSS}
@@ -21714,7 +21768,7 @@ const Style = ({
          capped here rather than allowed to push out of the card. */
       ""}
 			max-width: 100%;
-			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_2__.getBorderCSS)(imgBorder)};
+			${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_3__.getBorderCSS)(imgBorder)};
 		}
 
 		${selectorList(colorParts(NAME_PARTS))} {
@@ -21818,7 +21872,7 @@ const Style = ({
 		${avatarRingCSS}
 		${avatarLetterCSS}
 		${avatarBackdropCSS}
-		${(0,_utils_avatarCircle__WEBPACK_IMPORTED_MODULE_7__.avatarCircleCSS)(mainEl, layout, attributes.avatarCircle)}
+		${(0,_utils_avatarCircle__WEBPACK_IMPORTED_MODULE_8__.avatarCircleCSS)(mainEl, layout, attributes.avatarCircle)}
 
 		${ /* The card's corner wash, at rest and on hover. */""}
 		${cardWashCSS}
@@ -21835,9 +21889,9 @@ const Style = ({
 
 		${sizeCSS("desktop")}
 
-		${tabletSize ? `${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_3__.tabBreakpoint} {\n\t\t${tabletSize}\n\t\t}` : ""}
+		${tabletSize ? `${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_4__.tabBreakpoint} {\n\t\t${tabletSize}\n\t\t}` : ""}
 
-		${mobileSize ? `${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_3__.mobileBreakpoint} {\n\t\t${mobileSize}\n\t\t}` : ""}
+		${mobileSize ? `${_bpl_tools_utils_data__WEBPACK_IMPORTED_MODULE_4__.mobileBreakpoint} {\n\t\t${mobileSize}\n\t\t}` : ""}
 
 		${
       /* After the width rules above, whose auto margins this overrules; before
@@ -22183,6 +22237,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ExpandButton__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./ExpandButton */ "./src/shared/Components/Common/ExpandButton.js");
 /* harmony import */ var _TestimonialFilter__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./TestimonialFilter */ "./src/shared/Components/Common/TestimonialFilter.js");
 /* harmony import */ var _utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/layoutFeatures */ "./src/shared/utils/layoutFeatures.js");
+/* harmony import */ var _utils_categories__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../utils/categories */ "./src/shared/utils/categories.js");
+/* harmony import */ var _utils_filterItems__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../utils/filterItems */ "./src/shared/utils/filterItems.js");
+
+
 
 
 
@@ -22253,50 +22311,17 @@ const TestimonialsView = ({
   } = elements || {};
   const [activeCat, setActiveCat] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("");
   const [search, setSearch] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("");
-
-  // Every category present among these testimonials, in the order they first
-  // appear, deduplicated by slug. Derived from the items rather than fetched:
-  // the block already holds everything it displays, and a category with nothing
-  // in it would be a tab that filters to an empty grid.
-  const categories = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
-    const seen = new Map();
-    allItems.forEach(item => {
-      (item?.categories || []).forEach(cat => {
-        if (cat?.slug && !seen.has(cat.slug)) {
-          seen.set(cat.slug, {
-            slug: cat.slug,
-            name: cat.name || cat.slug
-          });
-        }
-      });
-    });
-    return Array.from(seen.values());
-  }, [allItems]);
+  const categories = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_utils_categories__WEBPACK_IMPORTED_MODULE_7__.collectCategories)(allItems), [allItems]);
   const items = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => {
     if (!showFilter && !showSearch) {
       return allItems;
     }
-    const needle = search.trim().toLowerCase();
-    return allItems.filter(item => {
-      if (showFilter && activeCat) {
-        const inCat = (item?.categories || []).some(cat => cat?.slug === activeCat);
-        if (!inCat) {
-          return false;
-        }
-      }
-      if (showSearch && needle) {
-        // Name, role, company and the review itself -- someone searching
-        // "acme" means the company as readily as the review body.
-        const haystack = [item?.name, item?.deg, item?.company, item?.reviewText].filter(Boolean).join(" ")
-        // Review text is stored as HTML; tags must not be searchable or
-        // "div" would match everything.
-        .replace(/<[^>]*>/g, " ").toLowerCase();
-        if (!haystack.includes(needle)) {
-          return false;
-        }
-      }
-      return true;
-    });
+    return allItems.filter(item => (0,_utils_filterItems__WEBPACK_IMPORTED_MODULE_8__.itemMatches)(item, {
+      category: activeCat,
+      search,
+      showFilter,
+      showSearch
+    }));
   }, [allItems, activeCat, search, showFilter, showSearch]);
 
   // "Show more": the first few of whatever the filter and search left, then a
@@ -23317,6 +23342,75 @@ const getIcon = (attributes = {}, slot) => (attributes?.customIcons || {})[slot]
 
 /***/ },
 
+/***/ "./src/shared/utils/categories.js"
+/*!****************************************!*\
+  !*** ./src/shared/utils/categories.js ***!
+  \****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   categoryText: () => (/* binding */ categoryText),
+/* harmony export */   collectCategories: () => (/* binding */ collectCategories),
+/* harmony export */   parseCategoryText: () => (/* binding */ parseCategoryText)
+/* harmony export */ });
+/**
+ * Categories on testimonial items, in the { slug, name } shape both sources
+ * share. CPT items get theirs from bpbtb_get_testimonial_items(); manual cards
+ * get theirs from the Category field on each card.
+ */
+
+/**
+ * Every category among these items, in the order they first appear,
+ * deduplicated by slug. A category with nothing in it would be a button that
+ * filters to an empty grid, so the list comes from the items, not a fetch.
+ *
+ * @param {Array} items Testimonial items.
+ * @return {Array} [{ slug, name }]
+ */
+const collectCategories = (items = []) => {
+  const seen = new Map();
+  (Array.isArray(items) ? items : []).forEach(item => {
+    (item?.categories || []).forEach(cat => {
+      if (cat?.slug && !seen.has(cat.slug)) {
+        seen.set(cat.slug, {
+          slug: cat.slug,
+          name: cat.name || cat.slug
+        });
+      }
+    });
+  });
+  return Array.from(seen.values());
+};
+const toSlug = name => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+
+/**
+ * Turn what someone typed in a manual card's Category field into categories.
+ * Commas separate them, so "Carcassonne 2026" stays one category.
+ *
+ * @param {string} text Raw field text.
+ * @return {Array} [{ slug, name }]
+ */
+const parseCategoryText = (text = "") => {
+  const seen = new Set();
+  return String(text).split(",").map(name => name.trim()).filter(Boolean).map(name => ({
+    slug: toSlug(name),
+    name
+  })).filter(cat => cat.slug && !seen.has(cat.slug) && seen.add(cat.slug));
+};
+
+/**
+ * The text a manual card's Category field shows. The raw text is kept on the
+ * card so a trailing comma survives while someone is still typing.
+ *
+ * @param {Object} item Testimonial item.
+ * @return {string}
+ */
+const categoryText = (item = {}) => "string" === typeof item?.categoryText ? item.categoryText : (item?.categories || []).map(cat => cat?.name).filter(Boolean).join(", ");
+
+/***/ },
+
 /***/ "./src/shared/utils/childBlocks.js"
 /*!*****************************************!*\
   !*** ./src/shared/utils/childBlocks.js ***!
@@ -23632,6 +23726,68 @@ const getChildBlockCategoryLabel = id => CHILD_BLOCK_CATEGORIES.find(cat => cat.
 
 /***/ },
 
+/***/ "./src/shared/utils/cssSafe.js"
+/*!*************************************!*\
+  !*** ./src/shared/utils/cssSafe.js ***!
+  \*************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   cssSafeAttributes: () => (/* binding */ cssSafeAttributes),
+/* harmony export */   cssSafeId: () => (/* binding */ cssSafeId)
+/* harmony export */ });
+/**
+ * Block attributes made safe to write into a <style> element.
+ *
+ * Style.js builds its CSS by putting attribute values straight into rules, and
+ * block attributes are not checked inside their values. A colour saved as
+ * `red;} body{display:none} .x{` would close its rule and restyle the whole
+ * page. Without `{`, `}` and `;` a value cannot leave its own declaration, and
+ * without comment markers it cannot hide the rules after it. No real colour,
+ * size, font or gradient needs any of them.
+ *
+ * Only the copy handed to Style is cleaned. Everything else still reads the
+ * saved attributes as they are.
+ */
+
+const UNSAFE = /[{};<>]|\/\*|\*\//g;
+const clean = value => {
+  if ("string" === typeof value) {
+    return value.replace(UNSAFE, "");
+  }
+  if (Array.isArray(value)) {
+    return value.map(clean);
+  }
+  if (value && "object" === typeof value) {
+    const out = {};
+    Object.keys(value).forEach(key => {
+      out[key] = clean(value[key]);
+    });
+    return out;
+  }
+  return value;
+};
+
+/**
+ * @param {Object} attributes Block attributes.
+ * @return {Object} A cleaned copy.
+ */
+const cssSafeAttributes = attributes => clean(attributes || {});
+
+/**
+ * An id for use in a selector: letters, digits, _ and - only. Anything else
+ * (a space, a comma) could add a second selector that reaches outside the
+ * block.
+ *
+ * @param {string} id
+ * @return {string}
+ */
+const cssSafeId = id => "string" === typeof id ? id.replace(/[^A-Za-z0-9_-]/g, "") : "";
+
+/***/ },
+
 /***/ "./src/shared/utils/demoUrl.js"
 /*!*************************************!*\
   !*** ./src/shared/utils/demoUrl.js ***!
@@ -23680,6 +23836,59 @@ const getDemoIndexUrl = () => window.bpbtbDemos?.index || '';
 
 /***/ },
 
+/***/ "./src/shared/utils/filterItems.js"
+/*!*****************************************!*\
+  !*** ./src/shared/utils/filterItems.js ***!
+  \*****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   itemMatches: () => (/* binding */ itemMatches)
+/* harmony export */ });
+/**
+ * Whether one testimonial passes the filter bar: the picked category and the
+ * search words. Shared by the front end (TestimonialsView) and the manual
+ * source editor preview (useManualPreview), so both hide the same cards.
+ *
+ * @param {Object}  item              Testimonial item.
+ * @param {Object}  filter
+ * @param {string}  filter.category   Picked category slug, "" for All.
+ * @param {string}  filter.search     What was typed in the search box.
+ * @param {boolean} filter.showFilter Whether the category buttons are on.
+ * @param {boolean} filter.showSearch Whether the search box is on.
+ * @return {boolean}
+ */
+const itemMatches = (item, {
+  category = "",
+  search = "",
+  showFilter = false,
+  showSearch = false
+} = {}) => {
+  if (showFilter && category) {
+    const inCat = (item?.categories || []).some(cat => cat?.slug === category);
+    if (!inCat) {
+      return false;
+    }
+  }
+  const needle = String(search).trim().toLowerCase();
+  if (showSearch && needle) {
+    // Name, role, company and the review itself. Someone searching "acme"
+    // means the company as readily as the review body.
+    const haystack = [item?.name, item?.deg, item?.company, item?.reviewText].filter(Boolean).join(" ")
+    // Review text is stored as HTML; tags must not be searchable or "div"
+    // would match everything.
+    .replace(/<[^>]*>/g, " ").toLowerCase();
+    if (!haystack.includes(needle)) {
+      return false;
+    }
+  }
+  return true;
+};
+
+/***/ },
+
 /***/ "./src/shared/utils/functions.js"
 /*!***************************************!*\
   !*** ./src/shared/utils/functions.js ***!
@@ -23690,9 +23899,11 @@ const getDemoIndexUrl = () => window.bpbtbDemos?.index || '';
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   checkTheme: () => (/* binding */ checkTheme),
+/* harmony export */   escapeAttr: () => (/* binding */ escapeAttr),
 /* harmony export */   getStar: () => (/* binding */ getStar),
 /* harmony export */   getVideoEmbed: () => (/* binding */ getVideoEmbed),
-/* harmony export */   htmlTagsStrip: () => (/* binding */ htmlTagsStrip)
+/* harmony export */   htmlTagsStrip: () => (/* binding */ htmlTagsStrip),
+/* harmony export */   safeHttpUrl: () => (/* binding */ safeHttpUrl)
 /* harmony export */ });
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
@@ -23854,8 +24065,41 @@ const getVideoEmbed = (url, options = {}) => {
     });
     return `<iframe src="https://player.vimeo.com/video/${vimeoMatch[1]}?${params.toString()}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   }
+
+  // This string becomes live HTML, and kses does not touch text inside an
+  // attribute value, so a URL like `x" onerror="...` would add an event
+  // handler. Only a real http(s) address is used, and it is escaped anyway.
+  const src = safeHttpUrl(url);
+  if (!src) return '';
   const videoAttrs = [controls && 'controls', autoplay && 'autoplay', loop && 'loop', muted && 'muted'].filter(Boolean).join(' ');
-  return `<video src="${url}" ${videoAttrs}></video>`;
+  return `<video src="${escapeAttr(src)}" ${videoAttrs}></video>`;
+};
+
+/**
+ * Escape a value for use inside a double quoted HTML attribute.
+ *
+ * @param {string} value
+ * @return {string}
+ */
+const escapeAttr = value => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/**
+ * The URL if it is http or https, resolved against the page, else "".
+ * Blocks javascript:, data: and anything else that is not a web address.
+ *
+ * @param {string} url
+ * @param {Array}  extra Other allowed protocols, e.g. [ 'mailto:' ].
+ * @return {string}
+ */
+const safeHttpUrl = (url, extra = []) => {
+  if (!url || 'string' !== typeof url) return '';
+  try {
+    const base = 'undefined' !== typeof window ? window.location.href : 'https://example.com/';
+    const parsed = new URL(url.trim(), base);
+    return ['http:', 'https:', ...extra].includes(parsed.protocol) ? parsed.href : '';
+  } catch (e) {
+    return '';
+  }
 };
 
 /***/ },
@@ -26311,6 +26555,152 @@ const TRUST_BADGE_ART = [{
  * @return {{slot: string, color: string, d: string}} Slot key, colour and path.
  */
 const getTrustBadgeArt = index => TRUST_BADGE_ART[index] || TRUST_BADGE_ART[0];
+
+/***/ },
+
+/***/ "./src/shared/utils/useManualPreview.js"
+/*!**********************************************!*\
+  !*** ./src/shared/utils/useManualPreview.js ***!
+  \**********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _layoutFeatures__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./layoutFeatures */ "./src/shared/utils/layoutFeatures.js");
+/* harmony import */ var _categories__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./categories */ "./src/shared/utils/categories.js");
+/* harmony import */ var _filterItems__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./filterItems */ "./src/shared/utils/filterItems.js");
+
+
+
+
+
+/**
+ * The filter bar, search box and Show More button for a manual source block in
+ * the editor, working the way they do on the page.
+ *
+ * The cards in the editor are the ones being edited, and the sidebar edits a
+ * card by its position in `items`. So the Layout gets only the cards that are
+ * showing, and positions are translated both ways: `toLayout` turns the card
+ * being edited into its place on screen, `fromLayout` turns a click on screen
+ * back into the real card.
+ *
+ * Two rules keep editing from getting lost:
+ * - Picking a filter or typing a search that hides the card being edited moves
+ *   the editing to the first card still showing.
+ * - Picking a hidden card in the sidebar clears the filter and search, and the
+ *   card being edited is always shown even if Show More would hide it.
+ *
+ * @param {Object}   props
+ * @param {boolean}  props.enabled        False for the CPT source, which has its own view.
+ * @param {Array}    props.items          All cards.
+ * @param {Object}   props.attributes     Block attributes.
+ * @param {number}   props.activeIndex    Card being edited, by its place in items.
+ * @param {Function} props.setActiveIndex Setter for activeIndex.
+ */
+const useManualPreview = ({
+  enabled,
+  items,
+  attributes,
+  activeIndex,
+  setActiveIndex
+}) => {
+  const showFilter = enabled && !!attributes?.showFilter;
+  const showSearch = enabled && !!attributes?.showSearch;
+  const showMore = attributes?.showMore && "object" === typeof attributes.showMore && !Array.isArray(attributes.showMore) ? attributes.showMore : {};
+  const moreOn = enabled && !!showMore.enabled && (0,_layoutFeatures__WEBPACK_IMPORTED_MODULE_1__.supportsShowMore)(attributes);
+  const firstCount = Math.max(1, parseInt(showMore.initial, 10) || 6);
+  const stepCount = Math.max(1, parseInt(showMore.step, 10) || firstCount);
+  const [category, setCategory] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("");
+  const [search, setSearch] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)("");
+  const [visible, setVisible] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(firstCount);
+
+  // A new filter, search or setting starts again from the first batch, as on
+  // the page.
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    setVisible(firstCount);
+  }, [firstCount, category, search]);
+
+  // Turning a control off forgets what it was set to, so turning it back on
+  // does not bring back a hidden filter.
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!showFilter) setCategory("");
+  }, [showFilter]);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (!showSearch) setSearch("");
+  }, [showSearch]);
+  const categories = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => (0,_categories__WEBPACK_IMPORTED_MODULE_2__.collectCategories)(items), [items]);
+
+  // Positions in `items` of the cards the filter and search let through.
+  const matched = (0,react__WEBPACK_IMPORTED_MODULE_0__.useMemo)(() => items.reduce((list, item, index) => {
+    if ((0,_filterItems__WEBPACK_IMPORTED_MODULE_3__.itemMatches)(item, {
+      category,
+      search,
+      showFilter,
+      showSearch
+    })) {
+      list.push(index);
+    }
+    return list;
+  }, []), [items, category, search, showFilter, showSearch]);
+  const activePos = matched.indexOf(activeIndex);
+  const limit = moreOn ? Math.max(visible, activePos + 1) : matched.length;
+  const shown = matched.slice(0, limit);
+  const hasMore = moreOn && matched.length > shown.length;
+
+  // A filter or search that hides the card being edited: edit the first card
+  // still showing instead.
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (matched.length && !matched.includes(activeIndex)) {
+      setActiveIndex(matched[0]);
+    }
+    // Only when the filter itself changes. A new activeIndex is handled below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [category, search]);
+
+  // A card picked in the sidebar (or just added) that the filter hides: clear
+  // the filter so the card being edited is on screen.
+  const lastActive = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(activeIndex);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    if (lastActive.current === activeIndex) {
+      return;
+    }
+    lastActive.current = activeIndex;
+    if (!matched.includes(activeIndex) && (category || search)) {
+      setCategory("");
+      setSearch("");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeIndex]);
+  return {
+    filterProps: {
+      categories,
+      active: category,
+      search,
+      onCategory: setCategory,
+      onSearch: setSearch,
+      showFilter,
+      showSearch,
+      resultCount: matched.length
+    },
+    showFilterBar: showFilter || showSearch,
+    shown,
+    hasMore,
+    showMoreLabel: showMore.label || "",
+    onMore: () => setVisible(Math.max(visible, activePos + 1) + stepCount),
+    toLayout: Math.max(0, shown.indexOf(activeIndex)),
+    fromLayout: pos => {
+      if (undefined !== shown[pos]) {
+        setActiveIndex(shown[pos]);
+      }
+    }
+  };
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (useManualPreview);
 
 /***/ },
 

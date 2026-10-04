@@ -73,6 +73,11 @@ class BPBTB_Form_Security {
 	const MAX_IMAGE_BYTES = 2097152; // 2 MB.
 
 	/**
+	 * Longest side a photo may have, in pixels.
+	 */
+	const MAX_IMAGE_SIDE = 5000;
+
+	/**
 	 * Field length caps, in characters.
 	 *
 	 * @return array<string,int>
@@ -174,7 +179,42 @@ class BPBTB_Form_Security {
 	 * @return string
 	 */
 	private static function bucket( $suffix ) {
-		return 'bpbtb_fs_' . $suffix . '_' . substr( md5( self::client_ip() . wp_salt() ), 0, 16 );
+		return 'bpbtb_fs_' . $suffix . '_' . substr( md5( self::client_network() . wp_salt() ), 0, 16 );
+	}
+
+	/**
+	 * The address a limit is counted against.
+	 *
+	 * An IPv6 client usually holds a whole /64, which is more addresses than
+	 * anyone could use, so counting per address would give a bot a fresh
+	 * allowance for every one of them. The /64 is what one client really is.
+	 *
+	 * @return string
+	 */
+	private static function client_network() {
+		$ip = self::client_ip();
+
+		if ( false !== strpos( $ip, ':' ) ) {
+			$packed = @inet_pton( $ip ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- invalid input just falls back.
+
+			if ( false !== $packed && 16 === strlen( $packed ) ) {
+				return bin2hex( substr( $packed, 0, 8 ) ) . '::/64';
+			}
+		}
+
+		return $ip;
+	}
+
+	/**
+	 * Submissions allowed from everyone together, per hour.
+	 *
+	 * The per client limit stops one visitor. This stops a bot spread over
+	 * many addresses from filling the moderation queue.
+	 *
+	 * @return int
+	 */
+	private static function site_limit() {
+		return max( 1, (int) apply_filters( 'bpbtb_form_site_hourly_limit', 30 ) );
 	}
 
 	/**
@@ -330,7 +370,18 @@ class BPBTB_Form_Security {
 			);
 		}
 
-		// 5. The same text twice from the same place.
+		// 5. Everyone together. A bot on many addresses passes the check above.
+		$site_key   = 'bpbtb_fs_site_rate';
+		$site_count = (int) get_transient( $site_key );
+
+		if ( $site_count >= self::site_limit() ) {
+			return new WP_Error(
+				'bpbtb_rate_limited',
+				__( 'We are getting a lot of reviews right now. Please try again in a little while.', 'b-testimonials-block' )
+			);
+		}
+
+		// 6. The same text twice from the same place.
 		$dupe_key = self::bucket( 'dupe' );
 		$digest   = md5( strtolower( trim( wp_strip_all_tags( $review ) ) ) );
 
@@ -343,6 +394,7 @@ class BPBTB_Form_Security {
 
 		set_transient( $rate_key, $count + 1, HOUR_IN_SECONDS );
 		set_transient( $dupe_key, $digest, HOUR_IN_SECONDS );
+		set_transient( $site_key, $site_count + 1, HOUR_IN_SECONDS );
 
 		return true;
 	}
@@ -386,7 +438,17 @@ class BPBTB_Form_Security {
 			]
 		);
 
-		return ! empty( $check['ext'] ) && ! empty( $check['type'] );
+		if ( empty( $check['ext'] ) || empty( $check['type'] ) ) {
+			return false;
+		}
+
+		// A small file can still decode to a huge image, and making thumbnails
+		// of it can run PHP out of memory. Far more than any avatar needs.
+		$size = @getimagesize( $files['image']['tmp_name'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- an unreadable file is simply refused.
+
+		return is_array( $size )
+			&& $size[0] > 0 && $size[1] > 0
+			&& $size[0] <= self::MAX_IMAGE_SIDE && $size[1] <= self::MAX_IMAGE_SIDE;
 	}
 }
 }

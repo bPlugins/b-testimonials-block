@@ -371,6 +371,65 @@ function bpbtb_testimonial_admin_enqueue( $hook ) {
 add_action( 'admin_enqueue_scripts', 'bpbtb_testimonial_admin_enqueue' );
 
 /**
+ * Testimonial IDs the `[testimonial]` shortcode has cleared for the current
+ * viewer, for the length of its render. Only these may be shown in a status
+ * other than published (see the `include` handling below).
+ *
+ * @param int|null $add    ID to add.
+ * @param int|null $remove ID to remove.
+ * @return int[]
+ */
+if ( ! function_exists( 'bpbtb_trusted_testimonial_ids' ) ) {
+function bpbtb_trusted_testimonial_ids( $add = null, $remove = null ) {
+	static $ids = [];
+
+	if ( $add ) {
+		$ids[] = absint( $add );
+	}
+
+	if ( $remove ) {
+		$index = array_search( absint( $remove ), $ids, true );
+
+		if ( false !== $index ) {
+			array_splice( $ids, $index, 1 );
+		}
+	}
+
+	return $ids;
+}
+}
+
+/**
+ * Card fields that hold a URL, cleaned before a block is handed to the front
+ * end. Block attributes skip kses inside values, so `javascript:` or a quote
+ * breaking out of a video tag would otherwise survive.
+ *
+ * @param array $attributes Block attributes.
+ * @return array
+ */
+if ( ! function_exists( 'bpbtb_clean_item_urls' ) ) {
+function bpbtb_clean_item_urls( $attributes ) {
+	if ( empty( $attributes['items'] ) || ! is_array( $attributes['items'] ) ) {
+		return $attributes;
+	}
+
+	foreach ( $attributes['items'] as $i => $item ) {
+		if ( ! is_array( $item ) ) {
+			continue;
+		}
+
+		foreach ( [ 'link', 'videoUrl' ] as $key ) {
+			if ( isset( $item[ $key ] ) && is_string( $item[ $key ] ) && '' !== $item[ $key ] ) {
+				$attributes['items'][ $i ][ $key ] = esc_url_raw( $item[ $key ], [ 'http', 'https', 'mailto' ] );
+			}
+		}
+	}
+
+	return $attributes;
+}
+}
+
+/**
  * Query testimonials and map them to the block item shape used by the front end.
  *
  * @param array $q Query options: number, orderBy, order.
@@ -378,7 +437,8 @@ add_action( 'admin_enqueue_scripts', 'bpbtb_testimonial_admin_enqueue' );
  */
 if ( ! function_exists( 'bpbtb_get_testimonial_items' ) ) {
 function bpbtb_get_testimonial_items( $q = [] ) {
-	$number   = isset( $q['number'] ) ? absint( $q['number'] ) : 6;
+	// Capped at the editor's own maximum: the value comes from block markup.
+	$number   = isset( $q['number'] ) ? min( absint( $q['number'] ), 100 ) : 6;
 	$order_by = isset( $q['orderBy'] ) ? sanitize_key( $q['orderBy'] ) : 'date';
 	$order    = isset( $q['order'] ) && 'asc' === strtolower( $q['order'] ) ? 'ASC' : 'DESC';
 
@@ -393,6 +453,9 @@ function bpbtb_get_testimonial_items( $q = [] ) {
 		'posts_per_page'   => $number ? $number : 6,
 		'orderby'          => $order_by,
 		'order'            => $order,
+		// A password protected testimonial is not public, so a block never
+		// shows it. The shortcode, which asks for the password, lifts this.
+		'has_password'     => false,
 		'suppress_filters' => false,
 	];
 
@@ -406,9 +469,21 @@ function bpbtb_get_testimonial_items( $q = [] ) {
 	 * pending testimonial from someone who was just cleared to preview it.
 	 */
 	if ( ! empty( $q['include'] ) && is_array( $q['include'] ) ) {
-		$args['post__in']   = array_map( 'absint', $q['include'] );
-		$args['orderby']    = 'post__in';
-		$args['post_status'] = 'any';
+		$ids = array_slice( array_values( array_filter( array_map( 'absint', $q['include'] ) ) ), 0, 100 );
+
+		$args['post__in'] = $ids ? $ids : [ 0 ];
+		$args['orderby']  = 'post__in';
+
+		/*
+		 * `include` also arrives through any block's attributes, which a
+		 * contributor controls (and can send to the block renderer endpoint
+		 * without saving anything). Only IDs the shortcode has cleared for the
+		 * current viewer widen the status; anything else stays published only.
+		 */
+		if ( $ids && ! array_diff( $ids, bpbtb_trusted_testimonial_ids() ) ) {
+			$args['post_status'] = 'any';
+			unset( $args['has_password'] );
+		}
 	}
 
 	/*
@@ -525,7 +600,12 @@ function bpbtb_testimonial_shortcode( $atts ) {
 		'innerContent' => [],
 	];
 
-	return render_block( $block );
+	// The checks above cleared this ID for this viewer, for this render only.
+	bpbtb_trusted_testimonial_ids( $post_id );
+	$html = render_block( $block );
+	bpbtb_trusted_testimonial_ids( null, $post_id );
+
+	return $html;
 }
 }
 add_shortcode( 'testimonial', 'bpbtb_testimonial_shortcode' );
@@ -553,6 +633,8 @@ function bpbtb_prepare_block_items( $attributes ) {
 	if ( 'cpt' === $source ) {
 		$query               = isset( $attributes['query'] ) && is_array( $attributes['query'] ) ? $attributes['query'] : [];
 		$attributes['items'] = bpbtb_get_testimonial_items( $query );
+	} else {
+		$attributes = bpbtb_clean_item_urls( $attributes );
 	}
 
 	if ( function_exists( 'bpbtb_apply_live_review_data' ) ) {

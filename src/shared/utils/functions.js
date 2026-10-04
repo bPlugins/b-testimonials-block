@@ -134,6 +134,12 @@ export const getVideoEmbed = ( url, options = {} ) => {
 		return `<iframe src="https://player.vimeo.com/video/${ vimeoMatch[ 1 ] }?${ params.toString() }" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
 	}
 
+	// This string becomes live HTML, and kses does not touch text inside an
+	// attribute value, so a URL like `x" onerror="...` would add an event
+	// handler. Only a real http(s) address is used, and it is escaped anyway.
+	const src = safeHttpUrl( url );
+	if ( ! src ) return '';
+
 	const videoAttrs = [
 		controls && 'controls',
 		autoplay && 'autoplay',
@@ -141,5 +147,43 @@ export const getVideoEmbed = ( url, options = {} ) => {
 		muted && 'muted',
 	].filter( Boolean ).join( ' ' );
 
-	return `<video src="${ url }" ${ videoAttrs }></video>`;
+	return `<video src="${ escapeAttr( src ) }" ${ videoAttrs }></video>`;
+};
+
+/**
+ * Escape a value for use inside a double quoted HTML attribute.
+ *
+ * @param {string} value
+ * @return {string}
+ */
+export const escapeAttr = ( value ) =>
+	String( value )
+		.replace( /&/g, '&amp;' )
+		.replace( /"/g, '&quot;' )
+		.replace( /'/g, '&#39;' )
+		.replace( /</g, '&lt;' )
+		.replace( />/g, '&gt;' );
+
+/**
+ * The URL if it is http or https, resolved against the page, else "".
+ * Blocks javascript:, data: and anything else that is not a web address.
+ *
+ * @param {string} url
+ * @param {Array}  extra Other allowed protocols, e.g. [ 'mailto:' ].
+ * @return {string}
+ */
+export const safeHttpUrl = ( url, extra = [] ) => {
+	if ( ! url || 'string' !== typeof url ) return '';
+
+	try {
+		const base =
+			'undefined' !== typeof window ? window.location.href : 'https://example.com/';
+		const parsed = new URL( url.trim(), base );
+
+		return [ 'http:', 'https:', ...extra ].includes( parsed.protocol )
+			? parsed.href
+			: '';
+	} catch ( e ) {
+		return '';
+	}
 };

@@ -40,6 +40,7 @@ import { upload } from "../../utils/icons";
 import { clickable } from "../../utils/a11y";
 import usePreviewDevice from "../../utils/usePreviewDevice";
 import useReviewSource, { withLiveReview } from "../../utils/useReviewSource";
+import { sanitizeInlineHtml } from "../../utils/sanitizeInlineHtml";
 import {
   getBadgePlatform,
   withEffectiveSource,
@@ -674,7 +675,7 @@ const ReviewText = ({
             () => setExpanded(true),
             __("Expand the review text to edit it", "b-testimonials-block"),
           )}
-          dangerouslySetInnerHTML={{ __html: text.slice(0, textLength) }}
+          dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(text.slice(0, textLength)) }}
         />
       ) : (
         <RichText

@@ -1,4 +1,5 @@
 import { BRAND_COLOR } from "../../utils/icons";
+import { sanitizeSvgIcon } from "../../utils/sanitizeSvgIcon";
 
 /**
  * Resolve the colour for an icon slot, used by the built-in SVG fallbacks too.
@@ -99,7 +100,7 @@ const BlockIcon = ({
         ...strokeVar,
       }}
       aria-hidden="true"
-      dangerouslySetInnerHTML={{ __html: svg }}
+      dangerouslySetInnerHTML={{ __html: sanitizeSvgIcon(svg) }}
     />
   );
 };

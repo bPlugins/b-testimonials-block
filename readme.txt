@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: testimonials, reviews, rating, social proof, video testimonials
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -299,6 +299,10 @@ Exclude further blocks from contributing reviews:
 `add_filter( 'bpbtb_schema_excluded_blocks', function ( $blocks ) { $blocks[] = 'bptmb/testimonials-hero'; return $blocks; } );`
 
 == Changelog ==
+
+= 1.0.7 - 25 October 2026 =
+**Security**
+* Sanitized testimonial text, icons and poster image URLs.
 
 = 1.0.6 - 30 September 2026 =
 **New**

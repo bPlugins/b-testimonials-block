@@ -8,6 +8,7 @@ import TestimonialFilter from "./TestimonialFilter";
 import { supportsShowMore } from "../../utils/layoutFeatures";
 import { collectCategories } from "../../utils/categories";
 import { itemMatches } from "../../utils/filterItems";
+import { sanitizeInlineHtml } from "../../utils/sanitizeInlineHtml";
 
 /**
  * Read-only rendering of a testimonials block, shared by the front end
@@ -42,7 +43,7 @@ const ViewReviewText = ({
     elements?.reviewText &&
     reviewText && (
       <>
-        <p className="reviewText" dangerouslySetInnerHTML={{ __html: text }} />
+        <p className="reviewText" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(text) }} />
 
         {expandBtn && contentLength > textLength && (
           <ExpandButton
@@ -119,10 +120,10 @@ const TestimonialsView = ({
     return {
       img: <></>,
       name: elements?.name && name && (
-        <h3 className="name" dangerouslySetInnerHTML={{ __html: name }} />
+        <h3 className="name" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(name) }} />
       ),
       deg: elements?.deg && deg && (
-        <h5 className="deg" dangerouslySetInnerHTML={{ __html: deg }} />
+        <h5 className="deg" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(deg) }} />
       ),
       reviewText: (
         <ViewReviewText

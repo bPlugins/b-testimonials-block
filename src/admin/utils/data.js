@@ -689,6 +689,13 @@ export const welcomeInfo = (adminUrl) => ({
   },
   changelogs: [
     {
+      version: "1.0.7 - 25 October 2026",
+      type: "fix",
+      list: [
+        "<strong>Security</strong> Sanitized testimonial text, icons and poster image URLs.",
+      ],
+    },
+    {
       version: "1.0.6 - 30 September 2026",
       type: "new",
       list: [

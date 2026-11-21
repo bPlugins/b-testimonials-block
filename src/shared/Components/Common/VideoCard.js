@@ -1,6 +1,7 @@
 import { useState } from "react";
 import BlockIcon from "./BlockIcon";
 import { getVideoEmbed } from "../../utils/functions";
+import { safeCssUrl } from "../../utils/safeCssUrl";
 
 /**
  * One video testimonial: poster, play button, and the embed once it is clicked.
@@ -80,8 +81,8 @@ const VideoCard = ({
       <div
         className={`video-frame ${isPlaying ? "is-playing" : ""}`}
         style={
-          !isPlaying && item?.poster?.url
-            ? { backgroundImage: `url(${item.poster.url})` }
+          !isPlaying && safeCssUrl(item?.poster?.url)
+            ? { backgroundImage: safeCssUrl(item.poster.url) }
             : undefined
         }
         data-embed={embedHtml}

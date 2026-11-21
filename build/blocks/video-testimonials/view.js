@@ -1687,6 +1687,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _utils_icons__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../utils/icons */ "./src/shared/utils/icons.js");
+/* harmony import */ var _utils_sanitizeSvgIcon__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/sanitizeSvgIcon */ "./src/shared/utils/sanitizeSvgIcon.js");
+
 
 
 
@@ -1785,7 +1787,7 @@ const BlockIcon = ({
     },
     "aria-hidden": "true",
     dangerouslySetInnerHTML: {
-      __html: svg
+      __html: (0,_utils_sanitizeSvgIcon__WEBPACK_IMPORTED_MODULE_2__.sanitizeSvgIcon)(svg)
     }
   });
 };
@@ -6377,6 +6379,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils_layoutFeatures__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../utils/layoutFeatures */ "./src/shared/utils/layoutFeatures.js");
 /* harmony import */ var _utils_categories__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../utils/categories */ "./src/shared/utils/categories.js");
 /* harmony import */ var _utils_filterItems__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../utils/filterItems */ "./src/shared/utils/filterItems.js");
+/* harmony import */ var _utils_sanitizeInlineHtml__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../utils/sanitizeInlineHtml */ "./src/shared/utils/sanitizeInlineHtml.js");
+
 
 
 
@@ -6416,7 +6420,7 @@ const ViewReviewText = ({
   return elements?.reviewText && reviewText && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
     className: "reviewText",
     dangerouslySetInnerHTML: {
-      __html: text
+      __html: (0,_utils_sanitizeInlineHtml__WEBPACK_IMPORTED_MODULE_9__.sanitizeInlineHtml)(text)
     }
   }), expandBtn && contentLength > textLength && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_ExpandButton__WEBPACK_IMPORTED_MODULE_4__["default"], {
     attributes: attributes,
@@ -6488,13 +6492,13 @@ const TestimonialsView = ({
       name: elements?.name && name && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h3", {
         className: "name",
         dangerouslySetInnerHTML: {
-          __html: name
+          __html: (0,_utils_sanitizeInlineHtml__WEBPACK_IMPORTED_MODULE_9__.sanitizeInlineHtml)(name)
         }
       }),
       deg: elements?.deg && deg && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("h5", {
         className: "deg",
         dangerouslySetInnerHTML: {
-          __html: deg
+          __html: (0,_utils_sanitizeInlineHtml__WEBPACK_IMPORTED_MODULE_9__.sanitizeInlineHtml)(deg)
         }
       }),
       reviewText: (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(ViewReviewText, {
@@ -7079,6 +7083,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _BlockIcon__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BlockIcon */ "./src/shared/Components/Common/BlockIcon.js");
 /* harmony import */ var _utils_functions__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../utils/functions */ "./src/shared/utils/functions.js");
+/* harmony import */ var _utils_safeCssUrl__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../utils/safeCssUrl */ "./src/shared/utils/safeCssUrl.js");
+
 
 
 
@@ -7161,8 +7167,8 @@ const VideoCard = ({
     className: "video-item"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: `video-frame ${isPlaying ? "is-playing" : ""}`,
-    style: !isPlaying && item?.poster?.url ? {
-      backgroundImage: `url(${item.poster.url})`
+    style: !isPlaying && (0,_utils_safeCssUrl__WEBPACK_IMPORTED_MODULE_3__.safeCssUrl)(item?.poster?.url) ? {
+      backgroundImage: (0,_utils_safeCssUrl__WEBPACK_IMPORTED_MODULE_3__.safeCssUrl)(item.poster.url)
     } : undefined,
     "data-embed": embedHtml,
     onClick: play,
@@ -10116,6 +10122,163 @@ const resolveQuotes = (attributes = {}) => {
   const count = Math.max(1, Number(attributes.quoteCount) || 3);
   return withText.filter(review => !minRating || Number(review.rating) >= minRating).slice(0, count);
 };
+
+/***/ },
+
+/***/ "./src/shared/utils/safeCssUrl.js"
+/*!****************************************!*\
+  !*** ./src/shared/utils/safeCssUrl.js ***!
+  \****************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   safeCssUrl: () => (/* binding */ safeCssUrl)
+/* harmony export */ });
+/**
+ * Returns a CSS `url("...")` value for `value` only when it is an http(s)
+ * URL (or a site-relative one); anything else -- javascript:, data:text/html,
+ * etc. -- yields undefined. Quotes, backslashes, angle brackets and control
+ * characters are stripped so the value can't leave the url("") string.
+ */
+const safeCssUrl = value => {
+  if (!value || typeof value !== "string") return undefined;
+  try {
+    const parsed = new URL(value, typeof window !== "undefined" ? window.location.href : undefined);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
+      return undefined;
+    }
+  } catch (err) {
+    return undefined;
+  }
+  // eslint-disable-next-line no-control-regex
+  const cleaned = value.replace(/["'\\<>\u0000-\u001f]/g, "");
+  return cleaned ? `url("${cleaned}")` : undefined;
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (safeCssUrl);
+
+/***/ },
+
+/***/ "./src/shared/utils/sanitizeInlineHtml.js"
+/*!************************************************!*\
+  !*** ./src/shared/utils/sanitizeInlineHtml.js ***!
+  \************************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   sanitizeInlineHtml: () => (/* binding */ sanitizeInlineHtml)
+/* harmony export */ });
+/**
+ * Testimonial name / designation / review fields are edited through RichText,
+ * so they legitimately hold a little inline formatting (<strong>, <em>, ...).
+ * The stored value is a free-form string though -- reachable by any
+ * Contributor through the block's Code Editor or REST, and entity-encoded
+ * payloads survive wp_kses -- so it is reduced to a small inline allowlist
+ * before being rendered with dangerouslySetInnerHTML. The string is parsed,
+ * rebuilt keeping only allowlisted tags, and every attribute is dropped.
+ */
+const ALLOWED_TAGS = new Set(["B", "STRONG", "I", "EM", "U", "S", "STRIKE", "DEL", "MARK", "SMALL", "SUB", "SUP", "BR", "SPAN"]);
+const sanitizeNode = (sourceNode, doc) => {
+  const out = [];
+  sourceNode.childNodes.forEach(child => {
+    if (child.nodeType === Node.TEXT_NODE) {
+      out.push(doc.createTextNode(child.textContent));
+      return;
+    }
+    if (child.nodeType !== Node.ELEMENT_NODE) {
+      return;
+    }
+    const sanitizedChildren = sanitizeNode(child, doc);
+    if (ALLOWED_TAGS.has(child.tagName)) {
+      const clean = doc.createElement(child.tagName);
+      sanitizedChildren.forEach(n => clean.appendChild(n));
+      out.push(clean);
+    } else if (child.tagName !== "SCRIPT" && child.tagName !== "STYLE") {
+      sanitizedChildren.forEach(n => out.push(n));
+    }
+  });
+  return out;
+};
+const sanitizeInlineHtml = html => {
+  if (!html) return "";
+  if (typeof window === "undefined" || typeof DOMParser === "undefined") {
+    return "";
+  }
+  const parsed = new DOMParser().parseFromString(String(html), "text/html");
+  const wrapper = document.createElement("div");
+  sanitizeNode(parsed.body, document).forEach(n => wrapper.appendChild(n));
+  return wrapper.innerHTML;
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (sanitizeInlineHtml);
+
+/***/ },
+
+/***/ "./src/shared/utils/sanitizeSvgIcon.js"
+/*!*********************************************!*\
+  !*** ./src/shared/utils/sanitizeSvgIcon.js ***!
+  \*********************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__),
+/* harmony export */   sanitizeSvgIcon: () => (/* binding */ sanitizeSvgIcon)
+/* harmony export */ });
+/**
+ * The icon picker stores a raw SVG markup string, rendered through
+ * dangerouslySetInnerHTML. The stored attribute is free-form (reachable via
+ * the block's Code Editor / REST regardless of what the picker offers), so it
+ * is reduced to a safe SVG-only allowlist first. Parsed as XML so
+ * case-sensitive attributes like `viewBox` survive; event handlers, `style`,
+ * `href`/`xlink:href`, <script>, <foreignObject>, <use> etc. are dropped.
+ */
+const ALLOWED_TAGS = new Set(["svg", "path", "g", "circle", "rect", "line", "polyline", "polygon", "ellipse"]);
+const ALLOWED_ATTRS = new Set(["viewbox", "width", "height", "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-dasharray", "transform", "fill-rule", "clip-rule", "opacity", "fill-opacity", "stroke-opacity", "stroke-miterlimit", "d", "points", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2"]);
+const copyAllowedAttrs = (source, target) => {
+  Array.from(source.attributes).forEach(attr => {
+    if (ALLOWED_ATTRS.has(attr.name.toLowerCase())) {
+      target.setAttribute(attr.name, attr.value);
+    }
+  });
+};
+const sanitizeChildren = (sourceNode, doc) => {
+  const out = [];
+  Array.from(sourceNode.childNodes).forEach(child => {
+    if (child.nodeType !== 1) return;
+    const tag = child.tagName.toLowerCase();
+    if (!ALLOWED_TAGS.has(tag)) return;
+    const clean = doc.createElementNS("http://www.w3.org/2000/svg", tag);
+    copyAllowedAttrs(child, clean);
+    sanitizeChildren(child, doc).forEach(n => clean.appendChild(n));
+    out.push(clean);
+  });
+  return out;
+};
+const sanitizeSvgIcon = svg => {
+  if (!svg || typeof window === "undefined" || typeof DOMParser === "undefined") {
+    return "";
+  }
+  let parsed;
+  try {
+    parsed = new DOMParser().parseFromString(String(svg), "image/svg+xml");
+  } catch (err) {
+    return "";
+  }
+  if (parsed.querySelector("parsererror")) return "";
+  const root = parsed.documentElement;
+  if (!root || root.tagName.toLowerCase() !== "svg") return "";
+  const wrapper = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  copyAllowedAttrs(root, wrapper);
+  sanitizeChildren(root, document).forEach(n => wrapper.appendChild(n));
+  return new XMLSerializer().serializeToString(wrapper);
+};
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (sanitizeSvgIcon);
 
 /***/ },
 

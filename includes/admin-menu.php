@@ -117,14 +117,14 @@ class BPBTB_Admin_Menu {
 	public function highlight_demo_help_menu() {
 		?>
 		<style>
-			#adminmenu a[href*="page=bpbtb-dashboard"],
-			#adminmenu a[href*="page=bpbtb-dashboard"] *,
-			#adminmenu a[href*="page=bpbtb-dashboard"]:hover,
-			#adminmenu a[href*="page=bpbtb-dashboard"]:hover *,
-			#adminmenu a[href*="page=bpbtb-dashboard"]:focus,
-			#adminmenu a[href*="page=bpbtb-dashboard"]:focus *,
-			#adminmenu li.current a[href*="page=bpbtb-dashboard"],
-			#adminmenu li.current a[href*="page=bpbtb-dashboard"] * {
+			#adminmenu a[href$="page=bpbtb-dashboard"],
+			#adminmenu a[href$="page=bpbtb-dashboard"] *,
+			#adminmenu a[href$="page=bpbtb-dashboard"]:hover,
+			#adminmenu a[href$="page=bpbtb-dashboard"]:hover *,
+			#adminmenu a[href$="page=bpbtb-dashboard"]:focus,
+			#adminmenu a[href$="page=bpbtb-dashboard"]:focus *,
+			#adminmenu li.current a[href$="page=bpbtb-dashboard"],
+			#adminmenu li.current a[href$="page=bpbtb-dashboard"] * {
 				color: #f18500 !important;
 			}
 		</style>

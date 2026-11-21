@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Testimonials Block
  * Description: Boost your website's credibility with Testimonials Block, effortlessly showcasing customer ratings and reviews.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -72,10 +72,10 @@ class BPBTB_Testimonials_Block{
 
         // Constant
         if ( ! defined( 'BPBTB_PLUGIN_VERSION' ) ) {
-            define( 'BPBTB_PLUGIN_VERSION', $is_local ? time() : '1.0.6' );
+            define( 'BPBTB_PLUGIN_VERSION', $is_local ? time() : '1.0.7' );
         }
         if ( ! defined( 'BPBTB_DISPLAY_VERSION' ) ) {
-            define( 'BPBTB_DISPLAY_VERSION', '1.0.6' );
+            define( 'BPBTB_DISPLAY_VERSION', '1.0.7' );
         }
         if ( ! defined( 'BPBTB_ASSETS_DIR' ) ) {
             define( 'BPBTB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );

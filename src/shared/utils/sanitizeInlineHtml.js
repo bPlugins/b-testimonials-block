@@ -1,0 +1,48 @@
+/**
+ * Testimonial name / designation / review fields are edited through RichText,
+ * so they legitimately hold a little inline formatting (<strong>, <em>, ...).
+ * The stored value is a free-form string though -- reachable by any
+ * Contributor through the block's Code Editor or REST, and entity-encoded
+ * payloads survive wp_kses -- so it is reduced to a small inline allowlist
+ * before being rendered with dangerouslySetInnerHTML. The string is parsed,
+ * rebuilt keeping only allowlisted tags, and every attribute is dropped.
+ */
+const ALLOWED_TAGS = new Set([
+  "B", "STRONG", "I", "EM", "U", "S", "STRIKE", "DEL",
+  "MARK", "SMALL", "SUB", "SUP", "BR", "SPAN",
+]);
+
+const sanitizeNode = (sourceNode, doc) => {
+  const out = [];
+  sourceNode.childNodes.forEach((child) => {
+    if (child.nodeType === Node.TEXT_NODE) {
+      out.push(doc.createTextNode(child.textContent));
+      return;
+    }
+    if (child.nodeType !== Node.ELEMENT_NODE) {
+      return;
+    }
+    const sanitizedChildren = sanitizeNode(child, doc);
+    if (ALLOWED_TAGS.has(child.tagName)) {
+      const clean = doc.createElement(child.tagName);
+      sanitizedChildren.forEach((n) => clean.appendChild(n));
+      out.push(clean);
+    } else if (child.tagName !== "SCRIPT" && child.tagName !== "STYLE") {
+      sanitizedChildren.forEach((n) => out.push(n));
+    }
+  });
+  return out;
+};
+
+export const sanitizeInlineHtml = (html) => {
+  if (!html) return "";
+  if (typeof window === "undefined" || typeof DOMParser === "undefined") {
+    return "";
+  }
+  const parsed = new DOMParser().parseFromString(String(html), "text/html");
+  const wrapper = document.createElement("div");
+  sanitizeNode(parsed.body, document).forEach((n) => wrapper.appendChild(n));
+  return wrapper.innerHTML;
+};
+
+export default sanitizeInlineHtml;

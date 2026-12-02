@@ -1,0 +1,67 @@
+/**
+ * The icon picker stores a raw SVG markup string, rendered through
+ * dangerouslySetInnerHTML. The stored attribute is free-form (reachable via
+ * the block's Code Editor / REST regardless of what the picker offers), so it
+ * is reduced to a safe SVG-only allowlist first. Parsed as XML so
+ * case-sensitive attributes like `viewBox` survive; event handlers, `style`,
+ * `href`/`xlink:href`, <script>, <foreignObject>, <use> etc. are dropped.
+ */
+const ALLOWED_TAGS = new Set([
+  "svg", "path", "g", "circle", "rect", "line", "polyline", "polygon", "ellipse",
+]);
+
+const ALLOWED_ATTRS = new Set([
+  "viewbox", "width", "height", "fill", "stroke", "stroke-width",
+  "stroke-linecap", "stroke-linejoin", "stroke-dasharray", "transform",
+  "fill-rule", "clip-rule", "opacity", "fill-opacity", "stroke-opacity",
+  "stroke-miterlimit",
+  "d", "points", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2",
+]);
+
+const copyAllowedAttrs = (source, target) => {
+  Array.from(source.attributes).forEach((attr) => {
+    if (ALLOWED_ATTRS.has(attr.name.toLowerCase())) {
+      target.setAttribute(attr.name, attr.value);
+    }
+  });
+};
+
+const sanitizeChildren = (sourceNode, doc) => {
+  const out = [];
+  Array.from(sourceNode.childNodes).forEach((child) => {
+    if (child.nodeType !== 1) return;
+    const tag = child.tagName.toLowerCase();
+    if (!ALLOWED_TAGS.has(tag)) return;
+    const clean = doc.createElementNS("http://www.w3.org/2000/svg", tag);
+    copyAllowedAttrs(child, clean);
+    sanitizeChildren(child, doc).forEach((n) => clean.appendChild(n));
+    out.push(clean);
+  });
+  return out;
+};
+
+export const sanitizeSvgIcon = (svg) => {
+  if (!svg || typeof window === "undefined" || typeof DOMParser === "undefined") {
+    return "";
+  }
+
+  let parsed;
+  try {
+    parsed = new DOMParser().parseFromString(String(svg), "image/svg+xml");
+  } catch (err) {
+    return "";
+  }
+
+  if (parsed.querySelector("parsererror")) return "";
+
+  const root = parsed.documentElement;
+  if (!root || root.tagName.toLowerCase() !== "svg") return "";
+
+  const wrapper = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  copyAllowedAttrs(root, wrapper);
+  sanitizeChildren(root, document).forEach((n) => wrapper.appendChild(n));
+
+  return new XMLSerializer().serializeToString(wrapper);
+};
+
+export default sanitizeSvgIcon;

@@ -14,12 +14,10 @@ import BeforeAfterSlider from "../BeforeAfterSlider";
 import TestimonialForm from "../TestimonialForm";
 
 import { __, sprintf } from "@wordpress/i18n";
-// Aliased: the Layout component below also receives `__` and `sprintf` as
-// props (for the editor-only strings that need the canvas's own i18n
-// instance), which shadows this module-level import inside its body. Code
-// that runs on the front end -- where no such props are passed -- must use
-// these aliases instead, or calling `__(...)` there throws "not a function".
-import { __ as i18n__, sprintf as i18nSprintf } from "@wordpress/i18n";
+// The Layout component below also receives `__` as a prop (for the editor-only
+// strings that need the canvas's own i18n instance). That prop is not passed on
+// the front end, so Layout falls back to this module-level import.
+import { __ as wpI18n } from "@wordpress/i18n";
 
 import { clickable, editorClickable } from "../../../utils/a11y";
 import { safeHttpUrl } from "../../../utils/functions";
@@ -290,7 +288,7 @@ const EmbedWidget = ({ html, isBackend }) => {
     return (
       <div className="btb-embed-widget btb-embed-widget-preview">
         <p>
-          {i18n__(
+          {__(
             "Official embed widget — shown on the published page.",
             "b-testimonials-block",
           )}
@@ -322,10 +320,11 @@ const Layout = ({
   updateItem,
   isBackend = false,
   previewDevice = "Desktop",
-  __,
+  __: propI18n,
   RichText,
   SandBox,
 }) => {
+  const __ = propI18n || wpI18n;
   const {
     items = [],
     columnGap = "30px",
@@ -724,8 +723,8 @@ const Layout = ({
                         : "")
                     }>
                     {"negative" === review.recommendationType
-                      ? i18n__("👎 Not Recommended", "b-testimonials-block")
-                      : i18n__("👍 Recommended", "b-testimonials-block")}
+                      ? __("👎 Not Recommended", "b-testimonials-block")
+                      : __("👍 Recommended", "b-testimonials-block")}
                   </span>
                 ) : (
                   !!review.rating && (
@@ -753,8 +752,8 @@ const Layout = ({
                     }))
                   }>
                   {isExpanded
-                    ? i18n__("Read less", "b-testimonials-block")
-                    : i18n__("Read more", "b-testimonials-block")}
+                    ? __("Read less", "b-testimonials-block")
+                    : __("Read more", "b-testimonials-block")}
                 </button>
               )}
             </div>
@@ -772,9 +771,9 @@ const Layout = ({
           href={safeHttpUrl(badge.url)}
           target="_blank"
           rel="noopener noreferrer">
-          {i18nSprintf(
+          {sprintf(
             /* translators: %s: platform title, e.g. "Google Reviews" */
-            i18n__("See more reviews on %s ↗", "b-testimonials-block"),
+            __("See more reviews on %s ↗", "b-testimonials-block"),
             badge.title,
           )}
         </a>

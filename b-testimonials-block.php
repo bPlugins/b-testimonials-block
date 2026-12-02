@@ -184,8 +184,8 @@ class BPBTB_Testimonials_Block{
 
 		array_unshift( $categories, [
 			'slug'  => 'bplugins',
-			'title' => __( 'bPlugins', 'b-testimonials-block' ),
-			'icon'  => null,
+			'title' => __( 'Testimonials', 'b-testimonials-block' ),
+			'icon'  => 'categories-icon dashicons dashicons-format-quote',
 		] );
 
 		return $categories;

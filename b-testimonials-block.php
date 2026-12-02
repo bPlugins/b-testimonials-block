@@ -1,11 +1,13 @@
 <?php
 /**
  * Plugin Name: Testimonials Block
+ * Plugin URI: https://bplugins.com/
  * Description: Boost your website's credibility with Testimonials Block, effortlessly showcasing customer ratings and reviews.
  * Version: 1.0.7
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
+ * Author URI: https://bplugins.com/
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
  * Text Domain: b-testimonials-block
@@ -87,6 +89,7 @@ class BPBTB_Testimonials_Block{
 
     private function load_classes() {
         require_once __DIR__ . '/includes/samples.php';
+        require_once __DIR__ . '/includes/plugin-links.php';
         require_once __DIR__ . '/includes/cpt.php';
         require_once __DIR__ . '/includes/display-cpt.php';
         require_once __DIR__ . '/includes/schema.php';

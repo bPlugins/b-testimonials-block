@@ -449,9 +449,10 @@ function bpbtb_render_review_sources_page() {
 										<?php endif; ?>
 										<?php
 										printf(
-											/* translators: %s: how long ago, e.g. "20 mins ago" */
 											$is_live
+												/* translators: %s: how long ago, e.g. "20 mins ago" */
 												? esc_html__( 'fetched %s', 'b-testimonials-block' )
+												/* translators: %s: how long ago, e.g. "20 mins ago" */
 												: esc_html__( 'last checked %s', 'b-testimonials-block' ),
 											esc_html( bpbtb_review_source_age( $state['fetched'] ) )
 										);

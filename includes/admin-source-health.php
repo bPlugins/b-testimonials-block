@@ -320,7 +320,7 @@ class BPBTB_Source_Health {
 	private static function current_url() {
 		$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 
-		return $uri ? admin_url( ltrim( str_replace( parse_url( admin_url(), PHP_URL_PATH ), '', $uri ), '/' ) ) : admin_url();
+		return $uri ? admin_url( ltrim( str_replace( (string) wp_parse_url( admin_url(), PHP_URL_PATH ), '', $uri ), '/' ) ) : admin_url();
 	}
 
 	/**
@@ -347,7 +347,7 @@ class BPBTB_Source_Health {
 			update_user_meta( get_current_user_id(), self::DISMISSED, array_slice( array_unique( $dismissed ), -10 ) );
 		}
 
-		$redirect = isset( $_GET['redirect'] ) ? rawurldecode( wp_unslash( $_GET['redirect'] ) ) : '';
+		$redirect = isset( $_GET['redirect'] ) ? sanitize_url( wp_unslash( $_GET['redirect'] ) ) : '';
 
 		wp_safe_redirect( $redirect ? $redirect : admin_url() );
 		exit;

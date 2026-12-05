@@ -12,19 +12,46 @@ const plugins = defaultConfig.plugins.filter((p) => {
   return true;
 });
 
-const rules = defaultConfig.module.rules.map((rule) => {
-  if (!(rule.test instanceof RegExp) || !rule.test.test("style.scss")) {
-    return rule;
+// bpl-tools' admin stylesheet @imports Roboto and Lato from Google Fonts. The
+// plugin bundles both fonts (assets/admin-fonts.css), so the remote import is
+// dropped and the dashboard makes no request to Google.
+const dropGoogleFontImports = {
+  postcssPlugin: "drop-google-font-imports",
+  AtRule: {
+    import: (atRule) => {
+      if (atRule.params.includes("fonts.googleapis.com")) {
+        atRule.remove();
+      }
+    },
+  },
+};
+
+const withLoaderTweaks = (loader) => {
+  if (typeof loader !== "object") {
+    return loader;
   }
-  return {
-    ...rule,
-    use: rule.use.map((loader) =>
-      typeof loader === "object" && loader.loader?.includes("sass-loader")
-        ? { ...loader, options: { ...loader.options, api: "modern" } }
-        : loader,
-    ),
-  };
-});
+  if (loader.loader?.includes("sass-loader")) {
+    return { ...loader, options: { ...loader.options, api: "modern" } };
+  }
+  if (loader.loader?.includes("postcss-loader")) {
+    const postcssOptions = loader.options?.postcssOptions || {};
+    return {
+      ...loader,
+      options: {
+        ...loader.options,
+        postcssOptions: {
+          ...postcssOptions,
+          plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports],
+        },
+      },
+    };
+  }
+  return loader;
+};
+
+const rules = defaultConfig.module.rules.map((rule) =>
+  Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withLoaderTweaks) } : rule,
+);
 
 const minimizer = (defaultConfig.optimization?.minimizer || []).map(
   (plugin) => {

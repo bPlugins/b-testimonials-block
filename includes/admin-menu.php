@@ -182,26 +182,9 @@ class BPBTB_Admin_Menu {
 		?>
 		<div class="bPlDashboardHeader">
 			<div class="pluginInfo">
-				<?php
-				/*
-				 * The same icon the React dashboard shows, so these pages and
-				 * Demo & Help carry one mark rather than two.
-				 *
-				 * It used to point at `b-testimonial` -- a different, dropped
-				 * plugin -- so these three pages were showing another product's
-				 * icon while the dashboard showed this one's. The slug is
-				 * `b-testimonials-block`, and the file is the SVG the dashboard
-				 * uses rather than the 128px PNG, so it stays sharp at the
-				 * header's size.
-				 *
-				 * Deliberately unpinned (no `?rev=`): a pinned revision keeps
-				 * serving the artwork as it was at that upload, so replacing the
-				 * icon on wp.org would never reach here. Kept in step with
-				 * `media.logo` in src/admin/utils/data.js, which PHP cannot read.
-				 */
-				?>
+				<?php // The same bundled icon the React dashboard shows. ?>
 				<img
-					src="https://ps.w.org/b-testimonials-block/assets/icon.svg"
+					src="<?php echo esc_url( BPBTB_DIR . 'assets/icon.svg' ); ?>"
 					alt="<?php esc_attr_e( 'Testimonials', 'b-testimonials-block' ); ?>"
 				/>
 				<h1><?php esc_html_e( 'Testimonials', 'b-testimonials-block' ); ?></h1>
@@ -343,6 +326,9 @@ class BPBTB_Admin_Menu {
 	}
 
 	public function admin_enqueue_scripts( $hook ) {
+		// Roboto and Lato, bundled. Only loaded as a dependency of the styles below.
+		wp_register_style( 'bpbtb-admin-fonts', plugin_dir_url( __DIR__ ) . 'assets/admin-fonts.css', [], BPBTB_PLUGIN_VERSION );
+
 		if ( false !== strpos( $hook, 'bpbtb-dashboard' ) ) {
 			$asset_file = plugin_dir_path( __DIR__ ) . 'build/admin-dashboard.asset.php';
 			$asset      = file_exists( $asset_file ) ? require $asset_file : [
@@ -351,7 +337,7 @@ class BPBTB_Admin_Menu {
 			];
 
 			// Main admin-dashboard styles
-			wp_enqueue_style( 'bpbtb-admin-dashboard', plugin_dir_url( __DIR__ ) . 'build/admin-dashboard.css', [], $asset['version'] );
+			wp_enqueue_style( 'bpbtb-admin-dashboard', plugin_dir_url( __DIR__ ) . 'build/admin-dashboard.css', [ 'bpbtb-admin-fonts' ], $asset['version'] );
 
 			// bpl-tools extracted component styles (style-admin-dashboard.css)
 			$style_css = plugin_dir_path( __DIR__ ) . 'build/style-admin-dashboard.css';
@@ -377,17 +363,6 @@ class BPBTB_Admin_Menu {
 		}
 
 		if ( $this->is_styled_page( $hook ) || $this->is_styled_taxonomy_screen() ) {
-			// Roboto, the family bpl-tools' dashboard stylesheet sets on everything.
-			// Not Lato: that is only used for the dashboard header's wordmark, and
-			// these screens have no header. Enqueued rather than @imported so it
-			// does not block the stylesheet behind it.
-			wp_enqueue_style(
-				'bpbtb-admin-fonts',
-				'https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&display=swap',
-				[],
-				null
-			);
-
 			// The dashboard's compiled stylesheet, for the header these pages
 			// print in PHP -- see render_header(). Every rule in it is scoped to
 			// a .bPl* or .bpbtb* class, so nothing of it reaches the rest of
@@ -397,15 +372,6 @@ class BPBTB_Admin_Menu {
 				plugin_dir_url( __DIR__ ) . 'build/admin-dashboard.css',
 				[ 'bpbtb-admin-fonts' ],
 				BPBTB_PLUGIN_VERSION
-			);
-
-			// Lato, which the header's wordmark is set in. The dashboard page
-			// gets it from bpl-tools' own stylesheet; these do not load that.
-			wp_enqueue_style(
-				'bpbtb-admin-wordmark-font',
-				'https://fonts.googleapis.com/css2?family=Lato:wght@400;700;800;900&display=swap',
-				[],
-				null
 			);
 
 			wp_enqueue_style(
@@ -470,6 +436,7 @@ class BPBTB_Admin_Menu {
 			id="bpbtbDashboard"
 			data-info="<?php echo esc_attr( wp_json_encode( [
 				'version'               => BPBTB_DISPLAY_VERSION,
+				'logo'                  => BPBTB_DIR . 'assets/icon.svg',
 				'adminUrl'              => admin_url(),
 				// Base for the dashboard's own links back into wp-admin.
 				// Taken from home_url() rather than assembled in JS so it

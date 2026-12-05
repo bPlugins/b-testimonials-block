@@ -1,7 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-
-const DEFAULT_IMG =
-  "https://templates.bplugins.com/wp-content/uploads/2025/02/p-29.png";
+import { DEFAULT_AVATAR } from "../../utils/defaultAvatar";
 
 const BeforeAfterSlider = ({ attributes = {} }) => {
   const {
@@ -27,8 +25,8 @@ const BeforeAfterSlider = ({ attributes = {} }) => {
   const isVertical = "vertical" === orientation;
   const isHover = "hover" === interaction;
 
-  const beforeUrl = beforeImg?.url || items?.[0]?.img?.url || DEFAULT_IMG;
-  const afterUrl = afterImg?.url || items?.[1]?.img?.url || DEFAULT_IMG;
+  const beforeUrl = beforeImg?.url || items?.[0]?.img?.url || DEFAULT_AVATAR;
+  const afterUrl = afterImg?.url || items?.[1]?.img?.url || DEFAULT_AVATAR;
 
   const [pos, setPos] = useState(startPosition);
   const [isDragging, setIsDragging] = useState(false);

@@ -223,6 +223,7 @@ const demoBlockIcon = (demoSlug) => {
 export const dashboardInfo = (info) => {
   const {
     version,
+    logo = "",
     isPremium,
     hasPro,
     adminUrl,
@@ -261,11 +262,8 @@ export const dashboardInfo = (info) => {
     // even though the page is deliberately absent from the nav.
     displayOurPlugins: true,
     media: {
-      // No `?rev=` pin: the pinned revision kept serving the icon as it was at
-      // that upload, so replacing the artwork on wp.org never reached the
-      // dashboard. Unpinned, the listing's current icon is always what shows.
-      logo: `https://ps.w.org/${slug}/assets/icon.svg`,
-      banner: `https://ps.w.org/${slug}/assets/banner-1544x500.png`,
+      // Shipped in assets/, so the dashboard makes no request to wordpress.org.
+      logo,
       // The Welcome hero's artwork. Vector and bundled -- see the module
       // for why it is a string rather than an imported .svg.
       thumbnail: welcomeBanner,

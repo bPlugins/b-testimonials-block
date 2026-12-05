@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="B Testimonials Block icon — a rotating testimonial quote card cycling through reviewer avatars with a filling five-star rating">
+  <title>B Testimonials Block — rotating quote carousel</title>
+  <defs>
+    <linearGradient id="btbaTile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b8bff"/>
+      <stop offset="1" stop-color="#5a3df0"/>
+    </linearGradient>
+    <linearGradient id="btbaCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eef2fd"/>
+    </linearGradient>
+    <linearGradient id="btbaStar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd24a"/>
+      <stop offset="1" stop-color="#ffa215"/>
+    </linearGradient>
+    <linearGradient id="btbaAv0" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b8bff"/>
+      <stop offset="1" stop-color="#155ecf"/>
+    </linearGradient>
+    <linearGradient id="btbaAv1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7a5cff"/>
+      <stop offset="1" stop-color="#5a3df0"/>
+    </linearGradient>
+    <linearGradient id="btbaAv2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22c1a4"/>
+      <stop offset="1" stop-color="#12977f"/>
+    </linearGradient>
+    <radialGradient id="btbaGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb020" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffb020" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="btbaStarGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff2b0" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#ffc23a" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#ffb020" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="btbaClip"><rect x="0" y="0" width="256" height="256" rx="56"/></clipPath>
+    <clipPath id="btbaStarClip"><rect x="0" y="0" width="120" height="26" rx="4"/></clipPath>
+    <style>
+      :root { --btba: 3.6s; }
+      /* card crossfade: 3 reviewers */
+      .btba-c0 { animation: btbaC0 var(--btba) ease-in-out infinite; }
+      .btba-c1 { animation: btbaC1 var(--btba) ease-in-out infinite; }
+      .btba-c2 { animation: btbaC2 var(--btba) ease-in-out infinite; }
+      @keyframes btbaC0 {
+        0%,26%   { opacity:1; transform:translateX(0)   scale(1);   }
+        33%,93%  { opacity:0; transform:translateX(-14px) scale(.96); }
+        100%     { opacity:1; transform:translateX(0)   scale(1);   }
+      }
+      @keyframes btbaC1 {
+        0%,26%   { opacity:0; transform:translateX(14px) scale(.96); }
+        33%,59%  { opacity:1; transform:translateX(0)   scale(1);   }
+        66%,100% { opacity:0; transform:translateX(-14px) scale(.96); }
+      }
+      @keyframes btbaC2 {
+        0%,59%   { opacity:0; transform:translateX(14px) scale(.96); }
+        66%,93%  { opacity:1; transform:translateX(0)   scale(1);   }
+        100%     { opacity:0; transform:translateX(14px) scale(.96); }
+      }
+      .btba-cardgrp { transform-box:fill-box; transform-origin:center; }
+      /* five lit gold stars with a calm sparkle that travels across the row */
+      .btba-tw { transform-box:fill-box; transform-origin:center; }
+      .btba-s0 { animation: btbaTw0 var(--btba) ease-in-out infinite; }
+      .btba-s1 { animation: btbaTw1 var(--btba) ease-in-out infinite; }
+      .btba-s2 { animation: btbaTw2 var(--btba) ease-in-out infinite; }
+      .btba-s3 { animation: btbaTw3 var(--btba) ease-in-out infinite; }
+      .btba-s4 { animation: btbaTw4 var(--btba) ease-in-out infinite; }
+      @keyframes btbaTw0 { 0%,3%   { opacity:0; transform:scale(1); } 10% { opacity:1; transform:scale(1.28); } 17%,100% { opacity:0; transform:scale(1); } }
+      @keyframes btbaTw1 { 0%,23%  { opacity:0; transform:scale(1); } 30% { opacity:1; transform:scale(1.28); } 37%,100% { opacity:0; transform:scale(1); } }
+      @keyframes btbaTw2 { 0%,43%  { opacity:0; transform:scale(1); } 50% { opacity:1; transform:scale(1.28); } 57%,100% { opacity:0; transform:scale(1); } }
+      @keyframes btbaTw3 { 0%,63%  { opacity:0; transform:scale(1); } 70% { opacity:1; transform:scale(1.28); } 77%,100% { opacity:0; transform:scale(1); } }
+      @keyframes btbaTw4 { 0%,83%  { opacity:0; transform:scale(1); } 90% { opacity:1; transform:scale(1.28); } 97%,100% { opacity:0; transform:scale(1); } }
+      /* pagination dots */
+      .btba-d0 { animation: btbaD0 var(--btba) steps(1,end) infinite; }
+      .btba-d1 { animation: btbaD1 var(--btba) steps(1,end) infinite; }
+      .btba-d2 { animation: btbaD2 var(--btba) steps(1,end) infinite; }
+      @keyframes btbaD0 { 0%,29% { fill:#ffffff; } 30%,99% { fill:rgba(255,255,255,.35); } 100% { fill:#ffffff; } }
+      @keyframes btbaD1 { 0%,32% { fill:rgba(255,255,255,.35); } 33%,62% { fill:#ffffff; } 63%,100% { fill:rgba(255,255,255,.35); } }
+      @keyframes btbaD2 { 0%,65% { fill:rgba(255,255,255,.35); } 66%,96% { fill:#ffffff; } 97%,100% { fill:rgba(255,255,255,.35); } }
+      @media (prefers-reduced-motion: reduce) {
+        .btba-c0,.btba-c1,.btba-c2,.btba-d0,.btba-d1,.btba-d2,
+        .btba-s0,.btba-s1,.btba-s2,.btba-s3,.btba-s4 { animation:none; }
+        .btba-c1,.btba-c2 { opacity:0; }
+        .btba-s0,.btba-s1,.btba-s2,.btba-s3,.btba-s4 { opacity:0; }
+      }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#btbaTile)"/>
+  <g clip-path="url(#btbaClip)">
+    <circle cx="44" cy="38" r="80" fill="#ffffff" opacity="0.08"/>
+    <circle cx="210" cy="220" r="120" fill="url(#btbaGlow)"/>
+
+    <!-- big quote mark watermark -->
+    <path d="M42 60 q-14 6 -14 24 q0 16 12 16 q10 0 10 -10 q0 -9 -8 -10 q0 -10 10 -14 Z" fill="#ffffff" opacity="0.10"/>
+    <path d="M70 60 q-14 6 -14 24 q0 16 12 16 q10 0 10 -10 q0 -9 -8 -10 q0 -10 10 -14 Z" fill="#ffffff" opacity="0.10"/>
+
+    <!-- testimonial card -->
+    <g transform="translate(48,60)">
+      <rect x="-6" y="8" width="172" height="140" rx="22" fill="#3a2a9e" opacity="0.28"/>
+      <rect x="0" y="0" width="160" height="140" rx="20" fill="url(#btbaCard)"/>
+
+      <!-- CARD 0 -->
+      <g class="btba-cardgrp btba-c0">
+        <circle cx="34" cy="34" r="20" fill="url(#btbaAv0)"/>
+        <circle cx="34" cy="27" r="7.5" fill="#ffffff" opacity="0.9"/>
+        <path d="M20 47 q14 -14 28 0 Z" fill="#ffffff" opacity="0.9"/>
+        <rect x="64" y="22" width="66" height="9" rx="4.5" fill="#2b3a66"/>
+        <rect x="64" y="37" width="46" height="7" rx="3.5" fill="#2b3a66" opacity="0.45"/>
+        <rect x="18" y="76" width="124" height="8" rx="4" fill="#2b3a66" opacity="0.30"/>
+        <rect x="18" y="92" width="104" height="8" rx="4" fill="#2b3a66" opacity="0.30"/>
+      </g>
+      <!-- CARD 1 -->
+      <g class="btba-cardgrp btba-c1">
+        <circle cx="34" cy="34" r="20" fill="url(#btbaAv1)"/>
+        <circle cx="34" cy="27" r="7.5" fill="#ffffff" opacity="0.9"/>
+        <path d="M20 47 q14 -14 28 0 Z" fill="#ffffff" opacity="0.9"/>
+        <rect x="64" y="22" width="54" height="9" rx="4.5" fill="#2b3a66"/>
+        <rect x="64" y="37" width="60" height="7" rx="3.5" fill="#2b3a66" opacity="0.45"/>
+        <rect x="18" y="76" width="112" height="8" rx="4" fill="#2b3a66" opacity="0.30"/>
+        <rect x="18" y="92" width="124" height="8" rx="4" fill="#2b3a66" opacity="0.30"/>
+      </g>
+      <!-- CARD 2 -->
+      <g class="btba-cardgrp btba-c2">
+        <circle cx="34" cy="34" r="20" fill="url(#btbaAv2)"/>
+        <circle cx="34" cy="27" r="7.5" fill="#ffffff" opacity="0.9"/>
+        <path d="M20 47 q14 -14 28 0 Z" fill="#ffffff" opacity="0.9"/>
+        <rect x="64" y="22" width="72" height="9" rx="4.5" fill="#2b3a66"/>
+        <rect x="64" y="37" width="40" height="7" rx="3.5" fill="#2b3a66" opacity="0.45"/>
+        <rect x="18" y="76" width="120" height="8" rx="4" fill="#2b3a66" opacity="0.30"/>
+        <rect x="18" y="92" width="96" height="8" rx="4" fill="#2b3a66" opacity="0.30"/>
+      </g>
+
+      <!-- star rating: five lit gold stars with a calm traveling twinkle -->
+      <g transform="translate(20,110)">
+        <!-- glow halos (twinkle, behind stars) -->
+        <g>
+          <circle class="btba-tw btba-s0" cx="12"  cy="11" r="15" fill="url(#btbaStarGlow)"/>
+          <circle class="btba-tw btba-s1" cx="36"  cy="11" r="15" fill="url(#btbaStarGlow)"/>
+          <circle class="btba-tw btba-s2" cx="60"  cy="11" r="15" fill="url(#btbaStarGlow)"/>
+          <circle class="btba-tw btba-s3" cx="84"  cy="11" r="15" fill="url(#btbaStarGlow)"/>
+          <circle class="btba-tw btba-s4" cx="108" cy="11" r="15" fill="url(#btbaStarGlow)"/>
+        </g>
+        <!-- base gold stars (always fully lit) -->
+        <g fill="url(#btbaStar)">
+          <path d="M12 0 l3.6 7.3 8 1.2 -5.8 5.7 1.4 8 -7.2 -3.8 -7.2 3.8 1.4 -8 -5.8 -5.7 8 -1.2 Z"/>
+          <path d="M36 0 l3.6 7.3 8 1.2 -5.8 5.7 1.4 8 -7.2 -3.8 -7.2 3.8 1.4 -8 -5.8 -5.7 8 -1.2 Z"/>
+          <path d="M60 0 l3.6 7.3 8 1.2 -5.8 5.7 1.4 8 -7.2 -3.8 -7.2 3.8 1.4 -8 -5.8 -5.7 8 -1.2 Z"/>
+          <path d="M84 0 l3.6 7.3 8 1.2 -5.8 5.7 1.4 8 -7.2 -3.8 -7.2 3.8 1.4 -8 -5.8 -5.7 8 -1.2 Z"/>
+          <path d="M108 0 l3.6 7.3 8 1.2 -5.8 5.7 1.4 8 -7.2 -3.8 -7.2 3.8 1.4 -8 -5.8 -5.7 8 -1.2 Z"/>
+        </g>
+        <!-- bright sparkle overlay (twinkle, on top of stars) -->
+        <g fill="#fff4c6">
+          <path class="btba-tw btba-s0" d="M12 0 l3.6 7.3 8 1.2 -5.8 5.7 1.4 8 -7.2 -3.8 -7.2 3.8 1.4 -8 -5.8 -5.7 8 -1.2 Z"/>
+          <path class="btba-tw btba-s1" d="M36 0 l3.6 7.3 8 1.2 -5.8 5.7 1.4 8 -7.2 -3.8 -7.2 3.8 1.4 -8 -5.8 -5.7 8 -1.2 Z"/>
+          <path class="btba-tw btba-s2" d="M60 0 l3.6 7.3 8 1.2 -5.8 5.7 1.4 8 -7.2 -3.8 -7.2 3.8 1.4 -8 -5.8 -5.7 8 -1.2 Z"/>
+          <path class="btba-tw btba-s3" d="M84 0 l3.6 7.3 8 1.2 -5.8 5.7 1.4 8 -7.2 -3.8 -7.2 3.8 1.4 -8 -5.8 -5.7 8 -1.2 Z"/>
+          <path class="btba-tw btba-s4" d="M108 0 l3.6 7.3 8 1.2 -5.8 5.7 1.4 8 -7.2 -3.8 -7.2 3.8 1.4 -8 -5.8 -5.7 8 -1.2 Z"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- pagination dots -->
+    <circle class="btba-d0" cx="108" cy="228" r="7" fill="#ffffff"/>
+    <circle class="btba-d1" cx="128" cy="228" r="7" fill="rgba(255,255,255,.35)"/>
+    <circle class="btba-d2" cx="148" cy="228" r="7" fill="rgba(255,255,255,.35)"/>
+  </g>
+</svg>

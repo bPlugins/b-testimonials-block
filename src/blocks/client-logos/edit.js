@@ -14,6 +14,7 @@ import ColorsPanel from '../../shared/Components/Backend/Settings/ColorsPanel';
 import SizeSpacingPanel from '../../shared/Components/Backend/Settings/SizeSpacingPanel';
 import Style from '../../shared/Components/Common/Style';
 import { safeHttpUrl } from '../../shared/utils/functions';
+import { DEFAULT_AVATAR } from '../../shared/utils/defaultAvatar';
 
 import './edit.scss';
 import '../../shared/styles/logos.scss';
@@ -130,7 +131,7 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 						 */
 						const img = (
 							<img
-								src={ logo?.img?.url || 'https://templates.bplugins.com/wp-content/uploads/2025/02/p-29.png' }
+								src={ logo?.img?.url || DEFAULT_AVATAR }
 								alt={ logo?.img?.alt || '' }
 							/>
 						);

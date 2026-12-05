@@ -1274,7 +1274,7 @@ class BPBTB_Review_Sources {
 			if ( preg_match( '#/products/([a-z0-9_-]+)#i', $slug, $m ) ) {
 				$slug = $m[1];
 			} else {
-				$slug = trim( basename( parse_url( $slug, PHP_URL_PATH ) ?? '' ) );
+				$slug = trim( basename( (string) wp_parse_url( $slug, PHP_URL_PATH ) ) );
 			}
 		}
 

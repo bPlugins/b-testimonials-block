@@ -544,8 +544,8 @@ class BPBTB_Admin_Menu {
 		wp_send_json_success(
 			[
 				'disabled' => $disabled,
-				/* translators: %d is how many blocks are switched off. */
 				'message'  => $disabled
+					/* translators: %d is how many blocks are switched off. */
 					? sprintf( _n( '%d block switched off.', '%d blocks switched off.', count( $disabled ), 'b-testimonials-block' ), count( $disabled ) )
 					: __( 'Every block is switched on.', 'b-testimonials-block' ),
 			]

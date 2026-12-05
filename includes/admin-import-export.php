@@ -298,7 +298,7 @@ class BPBTB_Import_Export_Page {
 
 			$message = isset( $messages[ $error ] )
 				? $messages[ $error ]
-				: ( isset( $_GET['bpbtb_message'] ) ? sanitize_text_field( wp_unslash( rawurldecode( (string) $_GET['bpbtb_message'] ) ) ) : __( 'Something went wrong.', 'b-testimonials-block' ) );
+				: ( isset( $_GET['bpbtb_message'] ) ? sanitize_text_field( wp_unslash( $_GET['bpbtb_message'] ) ) : __( 'Something went wrong.', 'b-testimonials-block' ) );
 
 			printf(
 				'<div class="notice notice-error is-dismissible"><p>%s</p></div>',

@@ -196,128 +196,25 @@ class BPBTB_Facebook_Connect {
 			return;
 		}
 
-		/*
-		 * A handle of its own, with no file behind it, printed in the footer.
-		 *
-		 * Not hung off `jquery`: nothing here uses jQuery, and jQuery is printed
-		 * in the admin <head> -- so an inline script attached to it would run
-		 * document.getElementById() before the button it is looking for has been
-		 * parsed, and the button would silently never work.
-		 */
-		wp_register_script( 'bpbtb-facebook-connect', '', [], BPBTB_PLUGIN_VERSION, true );
-		wp_enqueue_script( 'bpbtb-facebook-connect' );
+		// Footer, so the button exists by the time the script looks for it.
+		wp_enqueue_script( 'bpbtb-facebook-connect', BPBTB_DIR . 'assets/facebook-connect.js', [], BPBTB_PLUGIN_VERSION, true );
 
-		$data = wp_json_encode(
+		wp_localize_script(
+			'bpbtb-facebook-connect',
+			'bpbtbFacebookConnect',
 			[
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'bpbtb_facebook_connect' ),
 				'i18n'    => [
-					'opening'  => __( 'Opening Facebook…', 'b-testimonials-block' ),
-					'waiting'  => __( 'Waiting for Facebook…', 'b-testimonials-block' ),
+					'opening'   => __( 'Opening Facebook…', 'b-testimonials-block' ),
+					'waiting'   => __( 'Waiting for Facebook…', 'b-testimonials-block' ),
 					'finishing' => __( 'Finishing up…', 'b-testimonials-block' ),
-					'blocked'  => __( 'The popup was blocked. Allow popups for this site and try again.', 'b-testimonials-block' ),
-					'failed'   => __( 'Could not connect.', 'b-testimonials-block' ),
-					'done'     => __( 'Connected. Reloading…', 'b-testimonials-block' ),
+					'blocked'   => __( 'The popup was blocked. Allow popups for this site and try again.', 'b-testimonials-block' ),
+					'failed'    => __( 'Could not connect.', 'b-testimonials-block' ),
+					'done'      => __( 'Connected. Reloading…', 'b-testimonials-block' ),
 				],
 			]
 		);
-
-		/*
-		 * The state is not generated here. It is asked for, so that the value
-		 * the popup carries is one the server minted and will recognise -- see
-		 * the note at the top of this file.
-		 */
-		$js = <<<JS
-( function () {
-	var cfg = {$data};
-	var btn = document.getElementById( 'bpbtb-fb-connect' );
-	var out = document.getElementById( 'bpbtb-fb-status' );
-
-	if ( ! btn ) {
-		return;
-	}
-
-	function say( text ) {
-		if ( out ) {
-			out.textContent = text;
-		}
-	}
-
-	function post( action, body ) {
-		body = body || {};
-		body.action = action;
-		body.nonce = cfg.nonce;
-
-		return window.fetch( cfg.ajaxUrl, {
-			method: 'POST',
-			credentials: 'same-origin',
-			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-			body: new URLSearchParams( body ).toString()
-		} ).then( function ( r ) {
-			return r.json();
-		} );
-	}
-
-	btn.addEventListener( 'click', function () {
-		btn.disabled = true;
-		say( cfg.i18n.opening );
-
-		post( 'bpbtb_facebook_state' ).then( function ( res ) {
-			if ( ! res || ! res.success ) {
-				throw new Error( ( res && res.data && res.data.message ) || cfg.i18n.failed );
-			}
-
-			var width = 670;
-			var height = 560;
-			var left = Math.max( 0, ( window.screen.width - width ) / 2 );
-			var top = Math.max( 0, ( window.screen.height - height ) / 2 );
-
-			var win = window.open(
-				res.data.url,
-				'bpbtb_facebook_login',
-				'width=' + width + ',height=' + height + ',top=' + top + ',left=' + left + ',resizable=yes,scrollbars=yes'
-			);
-
-			if ( ! win ) {
-				throw new Error( cfg.i18n.blocked );
-			}
-
-			say( cfg.i18n.waiting );
-
-			// Polling for the popup to close is the only signal available:
-			// the bridge is on another origin, so it cannot postMessage back
-			// and its document cannot be read from here.
-			var poll = window.setInterval( function () {
-				if ( ! win.closed ) {
-					return;
-				}
-
-				window.clearInterval( poll );
-				say( cfg.i18n.finishing );
-
-				post( 'bpbtb_facebook_token', { state: res.data.state } ).then( function ( done ) {
-					if ( done && done.success ) {
-						say( cfg.i18n.done );
-						window.location.reload();
-						return;
-					}
-
-					btn.disabled = false;
-					say( ( done && done.data && done.data.message ) || cfg.i18n.failed );
-				} ).catch( function () {
-					btn.disabled = false;
-					say( cfg.i18n.failed );
-				} );
-			}, 500 );
-		} ).catch( function ( e ) {
-			btn.disabled = false;
-			say( e.message || cfg.i18n.failed );
-		} );
-	} );
-}() );
-JS;
-
-		wp_add_inline_script( 'bpbtb-facebook-connect', $js );
 	}
 
 	/**

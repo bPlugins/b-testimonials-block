@@ -78,6 +78,7 @@ import {
 } from "../../../utils/layoutControls";
 import { getVisualControls, ROLE_LABELS } from "../../../utils/visualControls";
 import { boxForDevice, setBoxForDevice } from "../../../utils/responsiveBox";
+import { DEFAULT_AVATAR } from "../../../utils/defaultAvatar";
 import {
   arrangementOpt,
   generalStyleTabs,
@@ -588,7 +589,7 @@ const Settings = ({
         ...items,
         {
           img: {
-            url: "https://templates.bplugins.com/wp-content/uploads/2025/02/p-29.png",
+            url: DEFAULT_AVATAR,
           },
           name: "John Doe",
           deg: "Developer",

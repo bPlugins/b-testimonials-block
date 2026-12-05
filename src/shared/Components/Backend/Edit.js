@@ -41,10 +41,8 @@ import { clickable } from "../../utils/a11y";
 import usePreviewDevice from "../../utils/usePreviewDevice";
 import useReviewSource, { withLiveReview } from "../../utils/useReviewSource";
 import { sanitizeInlineHtml } from "../../utils/sanitizeInlineHtml";
-import {
-  getBadgePlatform,
-  withEffectiveSource,
-} from "../../utils/reviewSources";
+import { getBadgePlatform } from "../../utils/reviewSources";
+import { DEFAULT_AVATAR } from "../../utils/defaultAvatar";
 
 // Preview results by request path, shared by every block in the editor. Only
 // lives until the page reloads, so a testimonial edited in another tab shows
@@ -119,7 +117,7 @@ const Edit = (props) => {
 
   const DEFAULT_TESTIMONIAL = {
     img: {
-      url: "https://templates.bplugins.com/wp-content/uploads/2025/02/p-29.png",
+      url: DEFAULT_AVATAR,
     },
     name: "John Doe",
     deg: "Developer",
@@ -179,21 +177,14 @@ const Edit = (props) => {
    * would freeze one afternoon's rating into the page and sit there going
    * stale. See withLiveReview() for the full reasoning.
    */
-  const sourceAttributes = useMemo(
-    () => withEffectiveSource(attributes),
-    [attributes],
-  );
-  const badgePlatform = getBadgePlatform(
-    sourceAttributes.layout,
-    sourceAttributes,
-  );
+  const badgePlatform = getBadgePlatform(attributes.layout, attributes);
   const liveReview = useReviewSource(
     badgePlatform,
-    !!badgePlatform && "manual" !== (sourceAttributes.ratingSource || "live"),
+    !!badgePlatform && "manual" !== (attributes.ratingSource || "live"),
   );
   const previewAttributes = useMemo(
-    () => withLiveReview(sourceAttributes, liveReview.data),
-    [sourceAttributes, liveReview.data],
+    () => withLiveReview(attributes, liveReview.data),
+    [attributes, liveReview.data],
   );
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -505,7 +496,7 @@ const Edit = (props) => {
   return (
     <>
       <Settings
-        attributes={sourceAttributes}
+        attributes={attributes}
         setAttributes={setAttributes}
         updateItem={updateItem}
         activeIndex={activeIndex}
@@ -570,7 +561,7 @@ const Edit = (props) => {
           )
         ) : (
           <>
-            <Style attributes={sourceAttributes} clientId={clientId} />
+            <Style attributes={attributes} clientId={clientId} />
 
             <div className="btbTestimonialsDir">
               {/* Works as on the page. Layout gets only the cards showing, and

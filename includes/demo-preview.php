@@ -143,11 +143,8 @@ function bpbtb_demo_preview_attributes( $slug ) {
 /**
  * A flat initials avatar, inline as a data URI.
  *
- * The blocks' own placeholder avatar is hosted on templates.bplugins.com. That
- * is fine as a block default, but it made the previews depend on a third-party
- * host: measured at 1.5s to fetch, which held the demo modal's loading spinner
- * up until it arrived, and would leave a broken image on a site with no outbound
- * access. Drawing the avatar here keeps a preview entirely local.
+ * Each preview gets its own initials and colour, so the demo cards do not all
+ * show the same blank placeholder. Drawn here, so nothing is fetched.
  *
  * @param string $initials Two letters.
  * @param string $bg       Circle fill.

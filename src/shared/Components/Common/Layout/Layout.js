@@ -38,6 +38,7 @@ import {
   resolveBadge,
   resolveQuotes,
 } from "../../../utils/reviewSources";
+import { DEFAULT_AVATAR } from "../../../utils/defaultAvatar";
 
 /**
  * The Feedback & NPS Poll scale, shared by the editor and the front end.
@@ -225,7 +226,7 @@ const SocialProofToast = ({
           <img
             src={
               currentItem.img?.url ||
-              "https://templates.bplugins.com/wp-content/uploads/2025/02/p-29.png"
+              DEFAULT_AVATAR
             }
             alt={currentItem.name || ""}
           />
@@ -1581,7 +1582,7 @@ const Layout = ({
               <img
                 src={
                   it.img?.url ||
-                  "https://templates.bplugins.com/wp-content/uploads/2025/02/p-29.png"
+                  DEFAULT_AVATAR
                 }
                 alt={it.name || ""}
               />
@@ -1787,7 +1788,7 @@ const Layout = ({
                   <img
                     src={
                       item.img?.url ||
-                      "https://templates.bplugins.com/wp-content/uploads/2025/02/p-29.png"
+                      DEFAULT_AVATAR
                     }
                     alt={item.name}
                     className="btb-cs-avatar"
@@ -1847,7 +1848,7 @@ const Layout = ({
               <img
                 src={
                   item.img?.url ||
-                  "https://templates.bplugins.com/wp-content/uploads/2025/02/p-29.png"
+                  DEFAULT_AVATAR
                 }
                 alt={item.name || item.img?.alt || ""}
               />
@@ -1972,7 +1973,7 @@ const Layout = ({
                   className="btb-modal-avatar"
                   src={
                     activeModalItem.img?.url ||
-                    "https://templates.bplugins.com/wp-content/uploads/2025/02/p-29.png"
+                    DEFAULT_AVATAR
                   }
                   alt={activeModalItem.name || ""}
                 />
@@ -2021,7 +2022,7 @@ const Layout = ({
               <img
                 src={
                   item.img?.url ||
-                  "https://templates.bplugins.com/wp-content/uploads/2025/02/p-29.png"
+                  DEFAULT_AVATAR
                 }
                 alt={item.name}
               />

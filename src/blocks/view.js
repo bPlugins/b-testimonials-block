@@ -7,9 +7,8 @@
  * ~190 KB of shared renderer and ~93 KB of shared stylesheet were compiled
  * thirty times over.
  *
- * That cost more than disk. WordPress loads a block's `viewScript` when that
- * block is on the page, so a page with three of them fetched three different
- * files with identical contents. Pointed at this one instead, it fetches one.
+ * The blocks point at the `bpbtb-blocks-view` handle registered in PHP rather
+ * than at this file, so a page with several of them loads it once.
  *
  * There is nothing per-block to lose: `shared/view` does not render a block, it
  * scans the page for every `.bTestimonials` element and mounts each one from the

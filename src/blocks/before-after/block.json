@@ -24,9 +24,9 @@
 		},
 		"viewportWidth": 700
 	},
-	"editorStyle": "file:../index.css",
+	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"file:../index.css",
+		"bpbtb-blocks",
 		"file:./view.css"
 	],
 	"viewScript": [

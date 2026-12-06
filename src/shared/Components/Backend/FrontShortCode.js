@@ -35,7 +35,7 @@ const FrontShortCode = ({ shortCode }) => {
       </div>
       <span className="btbShortcodeLabel">
         {__(
-          "Copy this Block Shortcode and use it anywhere — it's different from the Classic Shortcode for a single testimonial in All Testimonials.",
+          "Copy this Block Shortcode and use it anywhere: it's different from the Classic Shortcode for a single testimonial in All Testimonials.",
           "b-testimonials-block",
         )}
       </span>

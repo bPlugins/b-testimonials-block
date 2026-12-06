@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('react', 'react-dom', 'wp-api-fetch', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-html-entities', 'wp-i18n', 'wp-url'), 'version' => '65473575f18d440ad943');
+<?php return array('dependencies' => array('react', 'react-dom', 'wp-api-fetch', 'wp-block-editor', 'wp-blocks', 'wp-components', 'wp-compose', 'wp-data', 'wp-html-entities', 'wp-i18n', 'wp-url'), 'version' => '9c8052876d6851d9a403');

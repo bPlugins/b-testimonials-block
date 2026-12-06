@@ -670,7 +670,7 @@ function bpbtb_render_nps_poll_admin_page() {
 				<div class="bpbtb-card">
 					<div class="bpbtb-section-head">
 						<h3><?php esc_html_e( 'Category Settings', 'b-testimonials-block' ); ?></h3>
-						<p><?php esc_html_e( 'A response is sorted into a category by the mark the visitor picked — the category is not stored on the response, so changing these re-sorts every existing entry as well as new ones.', 'b-testimonials-block' ); ?></p>
+						<p><?php esc_html_e( 'A response is sorted into a category by the mark the visitor picked. The category is not stored on the response, so changing these re-sorts every existing entry as well as new ones.', 'b-testimonials-block' ); ?></p>
 					</div>
 
 					<form method="post" class="bpbtb-cat-form">
@@ -733,7 +733,7 @@ function bpbtb_render_nps_poll_admin_page() {
 								<?php esc_html_e( 'Reset to NPS defaults', 'b-testimonials-block' ); ?>
 							</button>
 							<span class="bpbtb-cat-note">
-								<?php esc_html_e( 'Defaults (9 and 7) are the standard NPS bands — change them only if this poll is not a Net Promoter Score, or the number stops being comparable to anyone else’s.', 'b-testimonials-block' ); ?>
+								<?php esc_html_e( 'Defaults (9 and 7) are the standard NPS bands. Change them only if this poll is not a Net Promoter Score, or the number stops being comparable to anyone else\'s.', 'b-testimonials-block' ); ?>
 							</span>
 						</p>
 					</form>
@@ -802,7 +802,7 @@ function bpbtb_render_nps_poll_admin_page() {
 											<?php endif; ?>
 										</td>
 										<td data-label="<?php esc_attr_e( 'Submitted Date', 'b-testimonials-block' ); ?>" class="bpbtb-cell-meta">
-											<?php echo esc_html( isset( $vote['date'] ) ? $vote['date'] : '—' ); ?>
+											<?php echo esc_html( isset( $vote['date'] ) ? $vote['date'] : '-' ); ?>
 										</td>
 										<td data-label="<?php esc_attr_e( 'Actions', 'b-testimonials-block' ); ?>" class="bpbtb-cell-actions">
 											<a

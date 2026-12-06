@@ -137,7 +137,7 @@ const FeedbackPoll = ({ attributes = {}, isBackend, bt, bd }) => {
         className="btb-poll-response-msg"
         style={{ display: previewing ? "block" : "none" }}>
         {previewing
-          ? "Preview only — votes are recorded on the published page."
+          ? "Preview only: votes are recorded on the published page."
           : ""}
       </div>
     </div>
@@ -247,7 +247,7 @@ const SocialProofToast = ({
               "Someone just left a 5-star review!"}
           </p>
           <span className="btb-toast-meta">
-            {currentItem.name || "John Doe"} — {bd || "Just now"}
+            {currentItem.name || "John Doe"}, {bd || "Just now"}
           </span>
         </div>
       </div>
@@ -299,7 +299,7 @@ const EmbedWidget = ({ html, isBackend }) => {
       <div className="btb-embed-widget btb-embed-widget-preview">
         <p>
           {__(
-            "Official embed widget — shown on the published page.",
+            "Official embed widget: shown on the published page.",
             "b-testimonials-block",
           )}
         </p>
@@ -688,7 +688,7 @@ const Layout = ({
           const isExpanded = !!expandedQuoteIds[review.id];
           const isLong = text.length > limit;
           const shownText =
-            isLong && !isExpanded ? `${text.slice(0, limit).trim()}…` : text;
+            isLong && !isExpanded ? `${text.slice(0, limit).trim()}...` : text;
 
           return (
             <div className="btb-quote-card" key={review.id}>
@@ -747,8 +747,8 @@ const Layout = ({
                         : "")
                     }>
                     {"negative" === review.recommendationType
-                      ? __("👎 Not Recommended", "b-testimonials-block")
-                      : __("👍 Recommended", "b-testimonials-block")}
+                      ? __("Not Recommended", "b-testimonials-block")
+                      : __("Recommended", "b-testimonials-block")}
                   </span>
                 ) : (
                   !!review.rating && (
@@ -760,7 +760,7 @@ const Layout = ({
                 )}
                 <p className="btb-quote-text">
                   {false !== attributes.showQuoteMarks
-                    ? `“${shownText}”`
+                    ? `"${shownText}"`
                     : shownText}
                 </p>
               </div>
@@ -797,7 +797,7 @@ const Layout = ({
           rel="noopener noreferrer">
           {sprintf(
             /* translators: %s: platform title, e.g. "Google Reviews" */
-            __("See more reviews on %s ↗", "b-testimonials-block"),
+            __("See more reviews on %s", "b-testimonials-block"),
             badge.title,
           )}
         </a>
@@ -1570,7 +1570,7 @@ const Layout = ({
             </summary>
             <div className="btb-faq-answer">
               {itemsEls?.[i]?.reviewText}
-              <span className="btb-faq-author">— {item.deg || "Customer"}</span>
+              <span className="btb-faq-author">- {item.deg || "Customer"}</span>
             </div>
           </details>
         ))}

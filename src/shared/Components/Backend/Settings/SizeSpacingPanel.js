@@ -209,7 +209,7 @@ const SizeSpacingPanel = ({
 
         <p className="description">
           {__(
-            "Saved per device. For space inside a card use Card → Padding, and for the gap between cards use Layout → Column and Row Gap.",
+            "Saved per device. For space inside a card use Card > Padding, and for the gap between cards use Layout > Column and Row Gap.",
             "b-testimonials-block",
           )}
         </p>

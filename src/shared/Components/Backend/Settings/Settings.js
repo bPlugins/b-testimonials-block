@@ -927,7 +927,7 @@ const Settings = ({
                           )}
                           value={searchPlaceholder}
                           placeholder={__(
-                            "Search reviews…",
+                            "Search reviews...",
                             "b-testimonials-block",
                           )}
                           onChange={(val) =>
@@ -1172,7 +1172,7 @@ const Settings = ({
                             help={
                               isQuoteDisplay
                                 ? __(
-                                    'In Review quotes mode this only appears in the "See more reviews on…" link below the quotes.',
+                                    'In Review quotes mode this only appears in the "See more reviews on..." link below the quotes.',
                                     "b-testimonials-block",
                                   )
                                 : labels.titleHelp

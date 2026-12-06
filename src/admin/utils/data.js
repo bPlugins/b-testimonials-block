@@ -617,12 +617,12 @@ export const welcomeInfo = (adminUrl) => ({
           {
             num: 2,
             title: "Copy the Classic Shortcode",
-            body: "In the <strong>All Testimonials</strong> list, click the shortcode in the <strong>Classic Shortcode</strong> column to copy it (e.g. <code>[testimonial id=123]</code>) — it renders that single review.",
+            body: "In the <strong>All Testimonials</strong> list, click the shortcode in the <strong>Classic Shortcode</strong> column to copy it (e.g. <code>[testimonial id=123]</code>). It renders that single review.",
           },
           {
             num: 3,
             title: "Or Copy a Block Shortcode",
-            body: "Go to <strong>Testimonials &rsaquo; Shortcode</strong>, pick a layout (grid, slider, video, and more), publish it, then copy the <strong>Block Shortcode</strong> shown above the block (e.g. <code>[testimonials_block id=456]</code>) — it renders that whole saved layout.",
+            body: "Go to <strong>Testimonials &rsaquo; Shortcode</strong>, pick a layout (grid, slider, video, and more), publish it, then copy the <strong>Block Shortcode</strong> shown above the block (e.g. <code>[testimonials_block id=456]</code>): it renders that whole saved layout.",
             link: {
               url: `${adminUrl}edit.php?post_type=testimonials-block`,
               label: "Testimonials Shortcode",
@@ -678,7 +678,7 @@ export const welcomeInfo = (adminUrl) => ({
           {
             num: 2,
             title: "Open Your Template",
-            body: "Open the theme template file where you want to display testimonials — for example <code>single.php</code>, <code>page.php</code>, or a custom template part.",
+            body: "Open the theme template file where you want to display testimonials: for example <code>single.php</code>, <code>page.php</code>, or a custom template part.",
           },
           {
             num: 3,
@@ -732,20 +732,20 @@ export const welcomeInfo = (adminUrl) => ({
       type: "new",
       list: [
         "<strong>New</strong> Schema.org structured data. Every testimonial block now feeds Review and AggregateRating JSON-LD, which is what Google reads to show star ratings in search results. It is on by default and needs no setup.",
-        "<strong>New</strong> One consolidated document per page rather than one per block, so a page carrying a grid and a slider no longer publishes two competing aggregate ratings — which search engines treat as a markup error rather than as two ratings.",
+        "<strong>New</strong> One consolidated document per page rather than one per block, so a page carrying a grid and a slider no longer publishes two competing aggregate ratings, which search engines treat as a markup error rather than as two ratings.",
         "<strong>New</strong> A Rating Summary block carrying a real average and review count declares the page's aggregate rating outright, in preference to averaging whichever testimonials happen to be on screen.",
-        "<strong>New</strong> Six filters for developers — see the Developers section.",
-        "<strong>Performance</strong> The editor bundle is 81% smaller — 3.89 MB down to 723 KB. The icon picker's three icon sets (Font Awesome, Bootstrap and Lucid) come to 3.35 MB of JSON, and they were compiled into the bundle every one of the forty blocks shares. Opening the editor downloaded and parsed all of it before a single block was on the canvas, whether or not anyone went near an icon. They are now fetched on demand, when the Icon panel is actually opened.",
-        "<strong>Performance</strong> No change to what the picker does or how icons are stored — the same three sets, still saved as inline SVG.",
+        "<strong>New</strong> Six filters for developers: see the Developers section.",
+        "<strong>Performance</strong> The editor bundle is 81% smaller: 3.89 MB down to 723 KB. The icon picker's three icon sets (Font Awesome, Bootstrap and Lucid) come to 3.35 MB of JSON, and they were compiled into the bundle every one of the forty blocks shares. Opening the editor downloaded and parsed all of it before a single block was on the canvas, whether or not anyone went near an icon. They are now fetched on demand, when the Icon panel is actually opened.",
+        "<strong>Performance</strong> No change to what the picker does or how icons are stored: the same three sets, still saved as inline SVG.",
         "<strong>Block patterns</strong> Seven ready-made sections, under \"Testimonials & Social Proof\" in the inserter: Wall of Love, SaaS Hero with Rating, E-commerce Social Proof, Agency Results & Testimonials, Review Platform Trust Bar, Scrolling Testimonial Marquee and Ask for a Review.",
-        "<strong>Block patterns</strong> Each arrives as a finished section — heading, layout, spacing and sample testimonials — rather than as a single default block to build out by hand.",
+        "<strong>Block patterns</strong> Each arrives as a finished section (heading, layout, spacing and sample testimonials) rather than as a single default block to build out by hand.",
       ],
     },
     {
       version: "1.0.4 - 19 August 2026",
       type: "new",
       list: [
-        "<strong>New</strong> Popup panel for the Popup Modal Review Trigger — the modal was inline styles no panel could reach.",
+        "<strong>New</strong> Popup panel for the Popup Modal Review Trigger: the modal was inline styles no panel could reach.",
         "<strong>New</strong> Poll Style, Badge Score, FAQ row box and Trust Badges box/icon/text panels.",
         "<strong>New</strong> Field label, placeholder and input styling controls for the Testimonial Form and NPS Poll.",
         "<strong>New</strong> Badge Logo size control for the Google, Capterra, Facebook, Trustpilot and G2 marks.",
@@ -766,7 +766,7 @@ export const welcomeInfo = (adminUrl) => ({
       list: [
         "<strong>New</strong> Expanded to 40+ child block layouts, plus social proof and rating badges.",
         "<strong>New</strong> Testimonials CPT, Customer Submissions dashboard and NPS Poll dashboard.",
-        "<strong>New</strong> Block Switcher — change layout from the sidebar without losing content.",
+        "<strong>New</strong> Block Switcher: change layout from the sidebar without losing content.",
         "<strong>Fix</strong> Security hardening: output escaping, input sanitization and nonce verification.",
       ],
     },

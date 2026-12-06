@@ -113,7 +113,7 @@ function bpbtb_pending_submissions_notice() {
 				?>
 			</span>
 			<a href="<?php echo esc_url( $url ); ?>" class="button button-primary" style="background: #0b81ee; border-color: #0b81ee; border-radius: 0; font-weight: 600;">
-				<?php esc_html_e( 'View Submissions', 'b-testimonials-block' ); ?> &rarr;
+				<?php esc_html_e( 'View Submissions', 'b-testimonials-block' ); ?>
 			</a>
 		</p>
 	</div>

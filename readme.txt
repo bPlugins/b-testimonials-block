@@ -1,4 +1,4 @@
-=== Testimonials Block – Customer Reviews, Ratings, Badges & Video Testimonials ===
+=== Testimonials Block - Customer Reviews, Ratings, Badges & Video Testimonials ===
 Contributors: bplugins, abuhayat, himur98
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: testimonials, reviews, rating, social proof, video testimonials
@@ -21,7 +21,7 @@ Choose from 40+ testimonial and review layouts, customize the design to match yo
 
 [Testimonials](https://bplugins.com/products/b-testimonials-block/) | [Support](https://bplugins.com/support/) | [Demo](https://bblockswp.com/demo/testimonials-all-demos/)
 
-=== Key Features – Free Version ===
+=== Key Features - Free Version ===
 - **40+ Testimonial Layouts**: Create testimonial grids, sliders, carousels, masonry layouts, card stacks, speech bubbles, timelines, marquees, quote boxes, and more.
 
 - **Customer Reviews & Ratings**: Showcase customer feedback with reviewer names, photos, designations, review text, and star ratings.
@@ -58,7 +58,7 @@ Choose from 40+ testimonial and review layouts, customize the design to match yo
 
 - **Spam-Protected Form**: The submission form is guarded by a honeypot, a timing check, a link cap, a per-visitor rate limit and a duplicate check - no CAPTCHA for your customers to fight.
 
-=== How to Use Testimonials – Quick Start Guide ===
+=== How to Use Testimonials - Quick Start Guide ===
 
 Adding customer testimonials to your WordPress website takes only a few steps.
 
@@ -102,13 +102,13 @@ If the plugin saved you an afternoon, a [review on WordPress.org](https://wordpr
 == Installation ==
 
 = From WordPress Admin: =
-1. Navigate to **Plugins → Add New**.
+1. Navigate to **Plugins > Add New**.
 2. Search for **Testimonials Block**.
 3. Click **Install Now** and then **Activate**.
 
 = Manual Zip Upload: =
 1. Download the `testimonials.zip` file.
-2. In your WordPress admin, go to **Plugins → Add New → Upload Plugin**.
+2. In your WordPress admin, go to **Plugins > Add New > Upload Plugin**.
 3. Choose the `.zip` file and click **Install Now**.
 4. Activate the plugin through the Plugins menu.
 
@@ -267,7 +267,7 @@ This plugin uses the following third-party libraries:
 
 = bpl-tools =
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
-* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
+* License: GPL-2.0-or-later - https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing this plugin's admin dashboard components (Demo & Help, Submissions, Feedback & NPS Poll, Our Plugins) and common Gutenberg editor controls.
 * External Services: see the == External services == section above for exactly which requests this plugin makes through it.
 
@@ -442,13 +442,13 @@ Exclude further blocks from contributing reviews:
 * Structured data output escapes slashes, so a review containing `</script>` cannot break out of the JSON-LD tag.
 
 **Fixed**
-* **Half-star ratings could not be saved.** The rating meta was registered as an integer with `absint()` as its sanitiser, so every fractional rating was silently rounded down on save - 4.5 became 4 - even though the meta box offers 0.1 steps. Ratings are now stored as numbers and clamped to the 0–5 scale, on every path that writes one.
+* **Half-star ratings could not be saved.** The rating meta was registered as an integer with `absint()` as its sanitiser, so every fractional rating was silently rounded down on save (4.5 became 4) even though the meta box offers 0.1 steps. Ratings are now stored as numbers and clamped to the 0 to 5 scale, on every path that writes one.
 
 **Housekeeping**
 * A one-time notice now asks how the plugin is doing. It waits a week, appears only once a testimonial or a block has actually been saved, shows only on this plugin's own screens and the plugins list, and offers a route to support for anyone who needs help rather than a review. "No thanks" is permanent.
 * Uninstalling with "delete all data" enabled now removes that notice's stored state along with everything else.
 
-= 1.0.4 – Controls, Editor Parity & Alignment =
+= 1.0.4 - Controls, Editor Parity & Alignment =
 **New controls**
 * **Popup:** the Popup Modal Review Trigger's modal was built entirely from inline styles, so no panel could reach it and it always opened white out of a dark card. Overlay colour and blur, panel background, width, padding, radius, the close button, the avatar and every text size are now controls.
 * **Poll Style:** typography for the title, description, scale labels and buttons, plus button size, radius, gap, box padding, radius, shadow and the two button text colours - all of which were fixed values in the stylesheet.
@@ -478,13 +478,13 @@ Exclude further blocks from contributing reviews:
 * Corrected the mislabelled Bars & Tracks control on the Feedback & NPS Poll, which painted the card background.
 * Removed the Testimonial Form's duplicate Form Colors panel.
 
-= 1.0.3 – Major Feature Expansion & Security Hardening =
+= 1.0.3 - Major Feature Expansion & Security Hardening =
 * **New:** Expanded from a single Testimonials block to **40+ modern child block layouts** - including Grids, Sliders, Carousels, Masonry, Marquee Tickers, Speech Bubbles, Timelines, Card Stacks, Floating Avatars, Hero Layouts, Quote Boxes, Popup Modals, Video & Audio Testimonials, and more.
 * **New:** Added **Social Proof & Rating Badge** blocks for Google, Trustpilot, G2, Facebook, Capterra, and Verified Buyer seals.
 * **New:** Added **Client Logos** grid block to showcase trusted-by brand logos with grayscale hover effects.
 * **New:** Added interactive **Before / After** image comparison slider block.
 * **New:** Added **Testimonial Form** block for collecting customer reviews directly from the frontend.
-* **New:** Added **Customer Submissions Dashboard** (`Testimonials → Submissions`) with approve, reject, and bulk action workflow.
+* **New:** Added **Customer Submissions Dashboard** (`Testimonials > Submissions`) with approve, reject, and bulk action workflow.
 * **New:** Added **Feedback & NPS Poll** admin dashboard for tracking Net Promoter Score responses.
 * **New:** Added modern React-based **Demo & Help** admin page under Testimonials menu with first-activation redirect.
 * **New:** Added **Block Switcher** - switch between any child block layout instantly from the sidebar without losing content.

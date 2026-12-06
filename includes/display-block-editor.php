@@ -147,7 +147,7 @@ class BPBTB_Display_Block_Editor {
 		printf(
 			'<div class="notice notice-error"><p><strong>%s</strong></p><p>%s</p></div>',
 			esc_html__( 'The Testimonials Block builder cannot load.', 'b-testimonials-block' ),
-			esc_html__( 'Testimonials Block needs the WordPress block editor, and something on this site has switched it off for this screen — usually the Classic Editor plugin, a "Disable Gutenberg" plugin, or a theme option. The empty box below is the classic editor; the layout picker cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work.', 'b-testimonials-block' )
+			esc_html__( 'Testimonials Block needs the WordPress block editor, and something on this site has switched it off for this screen: usually the Classic Editor plugin, a "Disable Gutenberg" plugin, or a theme option. The empty box below is the classic editor; the layout picker cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work.', 'b-testimonials-block' )
 		);
 	}
 }

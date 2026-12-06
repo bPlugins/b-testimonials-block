@@ -157,7 +157,7 @@ const RatingSourcePanel = ({
       return (
         <p className="btbLiveNote">
           <Spinner />
-          {__("Checking…", "b-testimonials-block")}
+          {__("Checking...", "b-testimonials-block")}
         </p>
       );
     }
@@ -172,7 +172,7 @@ const RatingSourcePanel = ({
             {sprintf(
               /* translators: %s: platform name, e.g. G2 */
               __(
-                "Paste %s's embed widget code under Testimonials → Review Sources to show it here.",
+                "Paste %s's embed widget code under Testimonials > Review Sources to show it here.",
                 "b-testimonials-block",
               ),
               platformLabel,
@@ -181,7 +181,7 @@ const RatingSourcePanel = ({
               <>
                 {" "}
                 <a href={settingsUrl} target="_blank" rel="noreferrer">
-                  {__("Open Review Sources ↗", "b-testimonials-block")}
+                  {__("Open Review Sources", "b-testimonials-block")}
                 </a>
               </>
             )}
@@ -200,7 +200,7 @@ const RatingSourcePanel = ({
             <>
               {" "}
               <a href={settingsUrl} target="_blank" rel="noreferrer">
-                {__("Change it in Review Sources ↗", "b-testimonials-block")}
+                {__("Change it in Review Sources", "b-testimonials-block")}
               </a>
             </>
           )}
@@ -223,7 +223,7 @@ const RatingSourcePanel = ({
             <>
               {" "}
               <a href={settingsUrl} target="_blank" rel="noreferrer">
-                {__("Open Review Sources ↗", "b-testimonials-block")}
+                {__("Open Review Sources", "b-testimonials-block")}
               </a>
             </>
           )}
@@ -297,7 +297,7 @@ const RatingSourcePanel = ({
             disabled={refreshing}
             onClick={refresh}>
             {refreshing
-              ? __("Refreshing…", "b-testimonials-block")
+              ? __("Refreshing...", "b-testimonials-block")
               : __("Refresh now", "b-testimonials-block")}
           </Button>
         )}
@@ -306,8 +306,8 @@ const RatingSourcePanel = ({
           <p className="btbLiveNote">
             <a href={settingsUrl} target="_blank" rel="noreferrer">
               {data.api && !data.live
-                ? __("Why, and how to fix it ↗", "b-testimonials-block")
-                : __("Change it in Review Sources ↗", "b-testimonials-block")}
+                ? __("Why, and how to fix it", "b-testimonials-block")
+                : __("Change it in Review Sources", "b-testimonials-block")}
             </a>
           </p>
         )}
@@ -340,7 +340,7 @@ const RatingSourcePanel = ({
         ]}
         onChange={(val) => setAttributes({ ratingSource: val })}
         help={__(
-          "Live uses the site-wide figure for this platform, set under Testimonials → Review Sources, and falls back to the fields below when there is none. Manual always uses the fields below.",
+          "Live uses the site-wide figure for this platform, set under Testimonials > Review Sources, and falls back to the fields below when there is none. Manual always uses the fields below.",
           "b-testimonials-block",
         )}
       />
@@ -351,7 +351,7 @@ const RatingSourcePanel = ({
           label={__("Platform", "b-testimonials-block")}
           value={attributes.ratingPlatform || ""}
           options={[
-            { label: __("— Select —", "b-testimonials-block"), value: "" },
+            { label: __("Select", "b-testimonials-block"), value: "" },
             ...REVIEW_PLATFORM_OPTIONS,
           ]}
           onChange={(val) => setAttributes({ ratingPlatform: val })}
@@ -404,7 +404,7 @@ const RatingSourcePanel = ({
               ? sprintf(
                   /* translators: %s: platform name, e.g. G2 */
                   __(
-                    "%s's own widget, pasted once under Testimonials → Review Sources, in place of the badge above — no API token needed. Falls back to the badge if nothing is pasted yet.",
+                    "%s's own widget, pasted once under Testimonials > Review Sources, in place of the badge above: no API token needed. Falls back to the badge if nothing is pasted yet.",
                     "b-testimonials-block",
                   ),
                   platformLabel,
@@ -565,7 +565,7 @@ const RatingSourcePanel = ({
                   value={quote.time ?? ""}
                   onChange={(val) => update("time", val)}
                   help={__(
-                    "Free text, e.g. \"2 weeks ago\" or a date — copy it from the real review rather than guessing.",
+                    "Free text, e.g. \"2 weeks ago\" or a date: copy it from the real review rather than guessing.",
                     "b-testimonials-block",
                   )}
                 />
@@ -591,7 +591,7 @@ const RatingSourcePanel = ({
           help={
             isQuotesMode
               ? __(
-                  "Opens the platform's own review page in a new tab from the \"See more reviews on…\" link below the quotes. Front end only.",
+                  "Opens the platform's own review page in a new tab from the \"See more reviews on...\" link below the quotes. Front end only.",
                   "b-testimonials-block",
                 )
               : __(

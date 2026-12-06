@@ -281,9 +281,9 @@ class BPBTB_Review_Import {
 	 */
 	public static function endpoint_modes() {
 		return [
-			'auto'   => __( 'Automatic — try the legacy endpoint, fall back to Places API (New)', 'b-testimonials-block' ),
-			'legacy' => __( 'Legacy only — maps.googleapis.com Place Details', 'b-testimonials-block' ),
-			'new'    => __( 'Places API (New) only — places.googleapis.com', 'b-testimonials-block' ),
+			'auto'   => __( 'Automatic: try the legacy endpoint, fall back to Places API (New)', 'b-testimonials-block' ),
+			'legacy' => __( 'Legacy only: maps.googleapis.com Place Details', 'b-testimonials-block' ),
+			'new'    => __( 'Places API (New) only: places.googleapis.com', 'b-testimonials-block' ),
 		];
 	}
 
@@ -754,7 +754,7 @@ class BPBTB_Review_Import {
 		switch ( $state['used'] ) {
 			case 'legacy':
 				return [
-					'text' => __( 'The legacy endpoint answered. Your Cloud project has the old Places API enabled, so it keeps working — but a project created after 1 March 2025 cannot enable it, so anyone setting this up fresh will land on Places API (New) instead.', 'b-testimonials-block' ),
+					'text' => __( 'The legacy endpoint answered. Your Cloud project has the old Places API enabled, so it keeps working, but a project created after 1 March 2025 cannot enable it, so anyone setting this up fresh will land on Places API (New) instead.', 'b-testimonials-block' ),
 					'tone' => 'good',
 				];
 
@@ -775,7 +775,7 @@ class BPBTB_Review_Import {
 				return [
 					'text' => sprintf(
 						/* translators: %s: the legacy endpoint's refusal */
-						__( 'The legacy endpoint refused and this setting forbids falling back: %s — switch the setting above to Automatic or to Places API (New).', 'b-testimonials-block' ),
+						__( 'The legacy endpoint refused and this setting forbids falling back (%s). Switch the setting above to Automatic or to Places API (New).', 'b-testimonials-block' ),
 						$state['note']
 					),
 					'tone' => 'bad',
@@ -795,7 +795,7 @@ class BPBTB_Review_Import {
 				return [
 					'text' => sprintf(
 						/* translators: %s: the legacy endpoint's refusal */
-						__( 'Neither endpoint would answer. The legacy one said: %s — the error beside Google above is what the new one said, and that is the one to fix.', 'b-testimonials-block' ),
+						__( 'Neither endpoint would answer. The legacy one said: %s. The error beside Google above is what the new one said, and that is the one to fix.', 'b-testimonials-block' ),
 						$state['note']
 					),
 					'tone' => 'bad',

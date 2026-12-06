@@ -80,7 +80,7 @@ const TestimonialFilter = ( {
 						type="search"
 						className="btb-filter-input"
 						value={ search }
-						placeholder={ searchPlaceholder || __( 'Search reviews…', 'b-testimonials-block' ) }
+						placeholder={ searchPlaceholder || __( 'Search reviews...', 'b-testimonials-block' ) }
 						onChange={ ( e ) => onSearch( e.target.value ) }
 					/>
 				</div>

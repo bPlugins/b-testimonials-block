@@ -292,7 +292,7 @@ function bpbtb_render_review_sources_page() {
 				<?php elseif ( 'tested' === $msg ) : ?>
 					<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Connected. The figures on the card below were just fetched.', 'b-testimonials-block' ); ?></p></div>
 				<?php elseif ( 'tested_fallback' === $msg ) : ?>
-					<div class="notice notice-warning is-dismissible"><p><?php esc_html_e( 'Saved, but nothing was fetched — the badge is showing the fallback rating. The reason is on the card below.', 'b-testimonials-block' ); ?></p></div>
+					<div class="notice notice-warning is-dismissible"><p><?php esc_html_e( 'Saved, but nothing was fetched: the badge is showing the fallback rating. The reason is on the card below.', 'b-testimonials-block' ); ?></p></div>
 				<?php elseif ( 'test_failed' === $msg ) : ?>
 					<div class="notice notice-error is-dismissible"><p><?php esc_html_e( 'That source could not be read. The reason is on its card below.', 'b-testimonials-block' ); ?></p></div>
 				<?php endif; ?>
@@ -377,7 +377,7 @@ function bpbtb_render_review_sources_page() {
 												autocomplete="new-password"
 												spellcheck="false"
 												placeholder="<?php echo $has_stored
-													? esc_attr__( '•••••••• saved — leave blank to keep', 'b-testimonials-block' )
+													? esc_attr__( 'Saved. Leave blank to keep it.', 'b-testimonials-block' )
 													: esc_attr__( 'Paste the key here', 'b-testimonials-block' ); ?>"
 											/>
 										<?php elseif ( $is_textarea ) : ?>
@@ -496,7 +496,7 @@ function bpbtb_render_review_sources_page() {
 								</button>
 								<?php if ( ! empty( $platform['doc'] ) ) : ?>
 									<a class="bpbtb-cat-note" href="<?php echo esc_url( $platform['doc'] ); ?>" target="_blank" rel="noopener noreferrer">
-										<?php esc_html_e( 'How to get these details ↗', 'b-testimonials-block' ); ?>
+										<?php esc_html_e( 'How to get these details', 'b-testimonials-block' ); ?>
 									</a>
 								<?php endif; ?>
 								<?php

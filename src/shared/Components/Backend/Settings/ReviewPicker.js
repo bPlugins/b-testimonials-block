@@ -87,7 +87,7 @@ const ReviewPicker = ({ reviews = [], selectedIds = [], onChange }) => {
               withText.length,
             )
           : __(
-              "Nothing picked — showing the top few automatically. Check any review to pick by hand.",
+              "Nothing picked: showing the top few automatically. Check any review to pick by hand.",
               "b-testimonials-block",
             )}
       </p>
@@ -108,7 +108,7 @@ const ReviewPicker = ({ reviews = [], selectedIds = [], onChange }) => {
       {withText.length > SEARCH_THRESHOLD && (
         <TextControl
           className="btbReviewPickerSearch mt10"
-          placeholder={__("Search by name or text…", "b-testimonials-block")}
+          placeholder={__("Search by name or text...", "b-testimonials-block")}
           value={search}
           onChange={setSearch}
         />
@@ -127,10 +127,10 @@ const ReviewPicker = ({ reviews = [], selectedIds = [], onChange }) => {
                   <strong>
                     {review.author || __("Anonymous", "b-testimonials-block")}
                   </strong>
-                  {" — "}
+                  {": "}
                   <span className="btbReviewPickerSnippet">
                     {review.text.slice(0, 70)}
-                    {review.text.length > 70 ? "…" : ""}
+                    {review.text.length > 70 ? "..." : ""}
                   </span>
                 </span>
               }

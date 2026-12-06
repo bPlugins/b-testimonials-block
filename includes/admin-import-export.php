@@ -278,7 +278,7 @@ class BPBTB_Import_Export_Page {
 			}
 
 			if ( ! $imported && ! $skipped ) {
-				$message = __( 'Nothing to import — no usable rows were found.', 'b-testimonials-block' );
+				$message = __( 'Nothing to import: no usable rows were found.', 'b-testimonials-block' );
 			}
 
 			printf(
@@ -342,11 +342,11 @@ class BPBTB_Import_Export_Page {
 
 			<?php if ( empty( $survey ) ) : ?>
 				<p>
-					<?php esc_html_e( 'No testimonials from another plugin were found on this site. Strong Testimonials, Real Testimonials, Site Reviews and WooCommerce product reviews are detected automatically — including when the other plugin has been deactivated.', 'b-testimonials-block' ); ?>
+					<?php esc_html_e( 'No testimonials from another plugin were found on this site. Strong Testimonials, Real Testimonials, Site Reviews and WooCommerce product reviews are detected automatically, including when the other plugin has been deactivated.', 'b-testimonials-block' ); ?>
 				</p>
 			<?php else : ?>
 				<p>
-					<?php esc_html_e( 'Nothing is changed or removed in the other plugin. You can run an import again later to pick up anything added since — testimonials already imported are left alone rather than duplicated.', 'b-testimonials-block' ); ?>
+					<?php esc_html_e( 'Nothing is changed or removed in the other plugin. You can run an import again later to pick up anything added since. Testimonials already imported are left alone rather than duplicated.', 'b-testimonials-block' ); ?>
 				</p>
 
 				<table class="widefat striped" style="max-width:820px;">
@@ -413,7 +413,7 @@ class BPBTB_Import_Export_Page {
 									<a href="<?php echo esc_url( admin_url( 'edit.php?post_type=testimonial&page=bpbtb-review-sources' ) ); ?>">
 										<?php esc_html_e( 'Add your credentials on the Review Sources screen', 'b-testimonials-block' ); ?>
 									</a>
-									<?php esc_html_e( '— the same ones the rating badges use.', 'b-testimonials-block' ); ?>
+									<?php esc_html_e( 'These are the same ones the rating badges use.', 'b-testimonials-block' ); ?>
 								<?php elseif ( $bpbtb_error ) : ?>
 									<span style="color:#b32d2e;"><?php echo esc_html( $bpbtb_error ); ?></span>
 								<?php else : ?>
@@ -453,7 +453,7 @@ class BPBTB_Import_Export_Page {
 				<p class="description" style="max-width:820px;">
 					<?php
 					esc_html_e(
-						'Google has two Place Details endpoints. The legacy one still works for Cloud projects that already had it switched on, but it was frozen on 1 March 2025 and cannot be enabled on a project created since — so a key made today only gets Places API (New). Automatic tries the old one first and falls back, which is the safe setting for a site being handed to someone else. Either way the imported reviews are identical, and switching between them re-imports nothing.',
+						'Google has two Place Details endpoints. The legacy one still works for Cloud projects that already had it switched on, but it was frozen on 1 March 2025 and cannot be enabled on a project created since, so a key made today only gets Places API (New). Automatic tries the old one first and falls back, which is the safe setting for a site being handed to someone else. Either way the imported reviews are identical, and switching between them re-imports nothing.',
 						'b-testimonials-block'
 					);
 					?>
@@ -462,7 +462,7 @@ class BPBTB_Import_Export_Page {
 				<p class="description" style="max-width:820px;">
 					<?php
 					esc_html_e(
-						'Google returns at most five reviews per listing. That is a Google limit rather than a plugin one — Place Details has no pagination, and no API key raises it. Facebook returns recommendations for a Page you administer; those with no written text are skipped, because a bare thumbs-up is not a testimonial.',
+						'Google returns at most five reviews per listing. That is a Google limit rather than a plugin one: Place Details has no pagination, and no API key raises it. Facebook returns recommendations for a Page you administer; those with no written text are skipped, because a bare thumbs-up is not a testimonial.',
 						'b-testimonials-block'
 					);
 					?>
@@ -473,7 +473,7 @@ class BPBTB_Import_Export_Page {
 
 			<h2><?php esc_html_e( 'Import a CSV', 'b-testimonials-block' ); ?></h2>
 			<p>
-				<?php esc_html_e( 'The first row must be a header. Columns are matched by name, so Name, Author, Client or Reviewer all work — as do Review, Text, Testimonial or Feedback, and Rating, Stars or Score. Anything unrecognised is ignored.', 'b-testimonials-block' ); ?>
+				<?php esc_html_e( 'The first row must be a header. Columns are matched by name, so Name, Author, Client or Reviewer all work, as do Review, Text, Testimonial or Feedback, and Rating, Stars or Score. Anything unrecognised is ignored.', 'b-testimonials-block' ); ?>
 			</p>
 			<p class="description">
 				<?php
@@ -494,7 +494,7 @@ class BPBTB_Import_Export_Page {
 			<hr />
 
 			<h2><?php esc_html_e( 'Export', 'b-testimonials-block' ); ?></h2>
-			<p><?php esc_html_e( 'Download every testimonial as a CSV — for a backup, for a spreadsheet, or to move to another site.', 'b-testimonials-block' ); ?></p>
+			<p><?php esc_html_e( 'Download every testimonial as a CSV: for a backup, for a spreadsheet, or to move to another site.', 'b-testimonials-block' ); ?></p>
 			<p>
 				<a class="button" href="<?php echo esc_url( wp_nonce_url( self::url( [ 'bpbtb_export' => 'csv' ] ), self::NONCE ) ); ?>">
 					<?php esc_html_e( 'Export CSV', 'b-testimonials-block' ); ?>

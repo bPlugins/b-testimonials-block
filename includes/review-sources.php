@@ -218,7 +218,7 @@ class BPBTB_Review_Sources {
 			],
 			'facebook'   => [
 				'label'  => __( 'Facebook', 'b-testimonials-block' ),
-				'note'   => __( 'Official Graph API. Needs a Page access token with pages_read_engagement — a Page must have recommendations switched on to report a star rating at all.', 'b-testimonials-block' ),
+				'note'   => __( 'Official Graph API. Needs a Page access token with pages_read_engagement. A Page must have recommendations switched on to report a star rating at all.', 'b-testimonials-block' ),
 				'doc'      => BPBTB_DIR . 'DOCUMENTATION.html#rs-facebook',
 				'requires' => [ [ 'page_id', 'access_token' ] ],
 				'fields'   => [
@@ -241,7 +241,7 @@ class BPBTB_Review_Sources {
 				'fields'   => [
 					'domain'  => [
 						'label'    => __( 'Business domain', 'b-testimonials-block' ),
-						'help'     => __( 'The domain your Trustpilot profile is registered under, e.g. bplugins.com — no https://.', 'b-testimonials-block' ),
+						'help'     => __( 'The domain your Trustpilot profile is registered under, e.g. bplugins.com, without https://.', 'b-testimonials-block' ),
 					],
 					'api_key' => [
 						'label'    => __( 'API key', 'b-testimonials-block' ),
@@ -257,7 +257,7 @@ class BPBTB_Review_Sources {
 			],
 			'g2'         => [
 				'label'  => __( 'G2', 'b-testimonials-block' ),
-				'note'   => __( 'Official G2 API, if your G2 plan includes one. Add a token and a product slug below and the star rating and review count are fetched for real. Without a token there is no way to fetch them — G2\'s public product pages answer every server-side request with HTTP 403 — so the figure you type below is used instead, once for every G2 badge on the site.', 'b-testimonials-block' ),
+				'note'   => __( 'Official G2 API, if your G2 plan includes one. Add a token and a product slug below and the star rating and review count are fetched for real. Without a token there is no way to fetch them, G2\'s public product pages answer every server-side request with HTTP 403, so the figure you type below is used instead, once for every G2 badge on the site.', 'b-testimonials-block' ),
 				'doc'    => 'https://documentation.g2.com/docs/developer-portal',
 				// Either half is enough on its own: an API token and slug make
 				// this a real live source, and a typed rating makes it a
@@ -268,12 +268,12 @@ class BPBTB_Review_Sources {
 				'fields'   => [
 					'api_token'    => [
 						'label'  => __( 'G2 API token', 'b-testimonials-block' ),
-						'help'   => __( 'Optional. An access token from my.G2 → Developers → Access Tokens, with Read on the products endpoint. Leave empty to use the typed rating below.', 'b-testimonials-block' ),
+						'help'   => __( 'Optional. An access token from my.G2 > Developers > Access Tokens, with Read on the products endpoint. Leave empty to use the typed rating below.', 'b-testimonials-block' ),
 						'secret' => true,
 					],
 					'product_slug' => [
 						'label' => __( 'G2 product slug', 'b-testimonials-block' ),
-						'help'  => __( 'The last part of your G2 product URL — for g2.com/products/your-product/reviews that is "your-product". Needed with the token above.', 'b-testimonials-block' ),
+						'help'  => __( 'The last part of your G2 product URL: for g2.com/products/your-product/reviews that is "your-product". Needed with the token above.', 'b-testimonials-block' ),
 					],
 					'score'        => [
 						'label' => __( 'Rating (fallback)', 'b-testimonials-block' ),
@@ -282,12 +282,12 @@ class BPBTB_Review_Sources {
 					],
 					'count'       => [
 						'label' => __( 'Review count', 'b-testimonials-block' ),
-						'help'  => __( 'Total reviews. Leave it empty and the badge shows no count line at all. For a category label instead — "Leader, Spring 2026" — type that into the block\'s own Category / Text field; a value there wins over this one.', 'b-testimonials-block' ),
+						'help'  => __( 'Total reviews. Leave it empty and the badge shows no count line at all. For a category label instead, "Leader, Spring 2026", type that into the block\'s own Category / Text field; a value there wins over this one.', 'b-testimonials-block' ),
 						'type'  => 'integer',
 					],
 					'profile_url' => [
 						'label' => __( 'G2 product page URL', 'b-testimonials-block' ),
-						'help'  => __( 'Optional. The badge title links here so a visitor can check the rating. Also read for schema.org data, on the off-chance the page serves any — the figure above is used when it does not.', 'b-testimonials-block' ),
+						'help'  => __( 'Optional. The badge title links here so a visitor can check the rating. Also read for schema.org data, on the off-chance the page serves any. The figure above is used when it does not.', 'b-testimonials-block' ),
 						'type'  => 'url',
 					],
 					'embed_code' => [
@@ -299,7 +299,7 @@ class BPBTB_Review_Sources {
 			],
 			'capterra'   => [
 				'label'  => __( 'Capterra', 'b-testimonials-block' ),
-				'note'   => __( 'Capterra (Gartner) has no public rating API, and it answers every server-side request with HTTP 403 — so its figure cannot be fetched and is entered here instead. Entered once: every Capterra badge on the site reads it.', 'b-testimonials-block' ),
+				'note'   => __( 'Capterra (Gartner) has no public rating API, and it answers every server-side request with HTTP 403, so its figure cannot be fetched and is entered here instead. Entered once. Every Capterra badge on the site reads it.', 'b-testimonials-block' ),
 				'doc'      => 'https://www.capterra.com/',
 				'manual'   => true,
 				'requires' => [ [ 'score' ] ],
@@ -311,12 +311,12 @@ class BPBTB_Review_Sources {
 					],
 					'count'       => [
 						'label' => __( 'Review count', 'b-testimonials-block' ),
-						'help'  => __( 'Total reviews. Leave it empty and the badge shows no count line at all — the rating and the stars, and nothing else. Any text in the block\'s own Review Count / Text field wins over this.', 'b-testimonials-block' ),
+						'help'  => __( 'Total reviews. Leave it empty and the badge shows no count line at all: the rating and the stars, and nothing else. Any text in the block\'s own Review Count / Text field wins over this.', 'b-testimonials-block' ),
 						'type'  => 'integer',
 					],
 					'profile_url' => [
 						'label' => __( 'Capterra product page URL', 'b-testimonials-block' ),
-						'help'  => __( 'Optional. The badge title links here so a visitor can check the rating. Also read for schema.org data, on the off-chance the page serves any — the figure above is used when it does not.', 'b-testimonials-block' ),
+						'help'  => __( 'Optional. The badge title links here so a visitor can check the rating. Also read for schema.org data, on the off-chance the page serves any. The figure above is used when it does not.', 'b-testimonials-block' ),
 						'type'  => 'url',
 					],
 				],
@@ -560,7 +560,7 @@ class BPBTB_Review_Sources {
 			// to swap it should not blank every badge on the site in between.
 			$out = $stored ? $stored : self::blank();
 
-			$out['error'] = __( 'Not connected. Add this platform\'s details under Testimonials → Review Sources.', 'b-testimonials-block' );
+			$out['error'] = __( 'Not connected. Add this platform\'s details under Testimonials > Review Sources.', 'b-testimonials-block' );
 			$out['note']   = '';
 			$out['detail'] = '';
 			$out['live']   = false;
@@ -805,7 +805,7 @@ class BPBTB_Review_Sources {
 		}
 
 		if ( ! isset( $body['rating'] ) ) {
-			return new WP_Error( 'bpbtb_no_rating', __( 'Google returned no rating for this Place ID — the listing may have no reviews yet.', 'b-testimonials-block' ) );
+			return new WP_Error( 'bpbtb_no_rating', __( 'Google returned no rating for this Place ID: the listing may have no reviews yet.', 'b-testimonials-block' ) );
 		}
 
 		return [
@@ -1319,7 +1319,7 @@ class BPBTB_Review_Sources {
 					'bpbtb_no_product',
 					sprintf(
 						/* translators: %s: product slug */
-						__( 'G2 returned no product for the slug "%s". Either the slug is wrong — it is the last part of your G2 product URL — or this token\'s account has no G2 product listing attached to it. Check that the token\'s Resource Owner is your organization rather than your user.', 'b-testimonials-block' ),
+						__( 'G2 returned no product for the slug "%s". Either the slug is wrong (it is the last part of your G2 product URL), or this token\'s account has no G2 product listing attached to it. Check that the token\'s Resource Owner is your organization rather than your user.', 'b-testimonials-block' ),
 						$slug
 					)
 				)
@@ -1331,7 +1331,7 @@ class BPBTB_Review_Sources {
 		if ( ! isset( $attributes['star_rating'] ) || ! ( (float) $attributes['star_rating'] > 0 ) ) {
 			return self::g2_fallback(
 				$config,
-				new WP_Error( 'bpbtb_no_rating', __( 'G2 returned no star rating for that product — it may have no reviews yet.', 'b-testimonials-block' ) )
+				new WP_Error( 'bpbtb_no_rating', __( 'G2 returned no star rating for that product: it may have no reviews yet.', 'b-testimonials-block' ) )
 			);
 		}
 
@@ -1376,7 +1376,7 @@ class BPBTB_Review_Sources {
 		// The reason is a paragraph and the inspector is a narrow column, so
 		// putting the whole thing in both places made the panel unreadable
 		// without making the diagnosis any easier to act on.
-		$entered['note']   = __( 'Showing the fallback rating — the G2 API could not be read.', 'b-testimonials-block' );
+		$entered['note']   = __( 'Showing the fallback rating: the G2 API could not be read.', 'b-testimonials-block' );
 		$entered['detail'] = $why->get_error_message();
 
 		return $entered;
@@ -1478,7 +1478,7 @@ class BPBTB_Review_Sources {
 
 		if ( '' === trim( $entered['url'] ) ) {
 			/* translators: %s: platform name */
-			$entered['note'] = sprintf( __( 'Entered by hand — %s cannot be read automatically.', 'b-testimonials-block' ), $label );
+			$entered['note'] = sprintf( __( 'Entered by hand: %s cannot be read automatically.', 'b-testimonials-block' ), $label );
 
 			return $entered;
 		}
@@ -1488,7 +1488,7 @@ class BPBTB_Review_Sources {
 		if ( is_wp_error( $live ) ) {
 			$entered['note']   = sprintf(
 				/* translators: %s: platform name */
-				__( 'Showing the figure entered here — %s did not serve a readable rating.', 'b-testimonials-block' ),
+				__( 'Showing the figure entered here: %s did not serve a readable rating.', 'b-testimonials-block' ),
 				$label
 			);
 			$entered['detail'] = $live->get_error_message();
@@ -1621,7 +1621,7 @@ class BPBTB_Review_Sources {
 
 		return new WP_Error(
 			'bpbtb_no_rating',
-			__( 'No rating found on that page. Check the URL points at the product page itself — the one showing the star rating.', 'b-testimonials-block' )
+			__( 'No rating found on that page. Check the URL points at the product page itself: the one showing the star rating.', 'b-testimonials-block' )
 		);
 	}
 
@@ -1758,8 +1758,8 @@ class BPBTB_Review_Sources {
 		$detail     = (string) $data['detail'];
 
 		if ( ! $can_manage ) {
-			$error  = '' === $error ? '' : __( 'This platform is not connected properly. An administrator can check Testimonials → Review Sources.', 'b-testimonials-block' );
-			$detail = '' === $detail ? '' : __( 'See Testimonials → Review Sources for details.', 'b-testimonials-block' );
+			$error  = '' === $error ? '' : __( 'This platform is not connected properly. An administrator can check Testimonials > Review Sources.', 'b-testimonials-block' );
+			$detail = '' === $detail ? '' : __( 'See Testimonials > Review Sources for details.', 'b-testimonials-block' );
 		}
 
 		return [

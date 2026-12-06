@@ -1228,6 +1228,14 @@ $brandColor: #146ef5;
 			}
 		}
 
+		// Editor only, under a brand badge that has no real score yet.
+		.btb-badge-sample-note {
+			margin: 0 0 6px;
+			font-size: 12px;
+			line-height: 1.4;
+			color: #757575;
+		}
+
 		.btb-badge-title {
 			font-size: 17px;
 			font-weight: 700;

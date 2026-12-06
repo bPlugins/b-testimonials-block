@@ -159,9 +159,14 @@ const formatCount = (value) => {
  * between them is that a live count is the platform's total while a local one
  * counts the testimonials on this site, so "500+" is honest in one and a lie in
  * the other.
+ *
+ * `thirdParty` marks a badge that speaks for another company. It shows only the
+ * platform's own figure or one the author typed, never the local average, and
+ * its demo text stays in the editor.
  */
 const BADGE_PRESETS = {
   "google-review-badge": {
+    thirdParty: true,
     title: () => __("Google Reviews", "b-testimonials-block"),
     outOfFive: false,
     demoScore: "4.9",
@@ -180,6 +185,7 @@ const BADGE_PRESETS = {
       ),
   },
   "capterra-review-badge": {
+    thirdParty: true,
     title: () => __("Capterra Rating", "b-testimonials-block"),
     outOfFive: false,
     demoScore: "4.8",
@@ -198,6 +204,7 @@ const BADGE_PRESETS = {
       ),
   },
   "facebook-review-badge": {
+    thirdParty: true,
     title: () => __("Facebook Reviews", "b-testimonials-block"),
     outOfFive: false,
     demoScore: "5.0",
@@ -227,6 +234,7 @@ const BADGE_PRESETS = {
       ),
   },
   "trustpilot-review-badge": {
+    thirdParty: true,
     title: () => __("Trustpilot Score", "b-testimonials-block"),
     outOfFive: true,
     demoScore: "4.9 / 5",
@@ -255,10 +263,11 @@ const BADGE_PRESETS = {
       ),
   },
   "g2-review-badge": {
-    title: () => __("G2 High Performer", "b-testimonials-block"),
+    thirdParty: true,
+    title: () => __("G2 Reviews", "b-testimonials-block"),
     outOfFive: true,
     demoScore: "4.8 / 5",
-    demoCount: () => __("Leader Category 2026", "b-testimonials-block"),
+    demoCount: () => __("(120+ Reviews)", "b-testimonials-block"),
     live: (count) =>
       sprintf(
         /* translators: %s: number of reviews */
@@ -320,8 +329,10 @@ export const isReviewBadge = (layout) =>
  *      render.php on the front end and by Edit.js in the editor -- never
  *      saved into the block, so they cannot go stale in post content.
  *   2. Whatever the author typed into the inspector.
- *   3. The average of the testimonials this block is showing.
- *   4. The demo figures, which is what an unconnected badge has always shown.
+ *   3. The average of the testimonials this block is showing. Not for a
+ *      thirdParty badge: the site's own testimonials are not Google reviews.
+ *   4. The demo figures. `isDemo` tells Layout.js to keep a thirdParty badge
+ *      in the editor only.
  *
  * Note that 2 sits above 3 and 4 but below 1: a typed score is a deliberate
  * override of a guess, and the platform's own number is not a guess.
@@ -329,20 +340,20 @@ export const isReviewBadge = (layout) =>
  * @param {string} layout     Layout key.
  * @param {Object} attributes Block attributes, with any live values merged in.
  * @param {Object} stats      Computed local stats: { total, avg }.
- * @return {Object} { title, score, count, url, isLive, ratingValue }
+ * @return {Object} { title, score, count, url, isLive, isDemo, thirdParty, ratingValue }
  */
 export const resolveBadge = (layout, attributes = {}, stats = {}) => {
   const preset = BADGE_PRESETS[layout];
 
   if (!preset) {
-    return { title: "", score: "", count: "", url: "", isLive: false, ratingValue: 5 };
+    return { title: "", score: "", count: "", url: "", isLive: false, isDemo: false, thirdParty: false, ratingValue: 5 };
   }
 
   const manualTitle = attributes.badgeTitle || "";
   const manualScore = attributes.badgeScore || "";
   const manualCount = attributes.badgeCount || "";
 
-  const total = Number(stats.total) || 0;
+  const total = preset.thirdParty ? 0 : Number(stats.total) || 0;
   const localAvg = stats.avg;
 
   // Live only when the block asked for it. `ratingSource` defaults to "live",
@@ -378,6 +389,7 @@ export const resolveBadge = (layout, attributes = {}, stats = {}) => {
   // `score` took, on the same 0-5 scale every platform here reports on.
   let score;
   let ratingValue;
+  let isDemo = false;
   if (isLive) {
     score = withScale(formatScore(liveScore));
     ratingValue = liveScore;
@@ -392,6 +404,7 @@ export const resolveBadge = (layout, attributes = {}, stats = {}) => {
   } else {
     score = preset.demoScore;
     ratingValue = parseFloat(preset.demoScore);
+    isDemo = true;
   }
 
   // A manual score with no number in it (or any other surprise) falls back to
@@ -408,7 +421,7 @@ export const resolveBadge = (layout, attributes = {}, stats = {}) => {
     count = manualCount;
   } else if (total > 0 && preset.local) {
     count = preset.local(total);
-  } else if (isLive) {
+  } else if (!isDemo) {
     /*
      * Deliberately empty rather than the demo string.
      *
@@ -435,6 +448,8 @@ export const resolveBadge = (layout, attributes = {}, stats = {}) => {
     // at the page the score can be verified on.
     url: isLive ? attributes.liveUrl || "" : "",
     isLive,
+    isDemo,
+    thirdParty: !!preset.thirdParty,
     ratingValue,
   };
 };

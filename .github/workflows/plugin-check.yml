@@ -1,0 +1,35 @@
+# Runs the official WordPress.org Plugin Check on the files that go into the
+# release zip (the same list as tools/make-zip.ps1). Errors fail the run.
+#
+# The source imports ../bpl-tools, which is not in this repo, so nothing is
+# built here: the check runs on the committed build/ folder. Commit a
+# production build (npm run build) before a release.
+name: Plugin Check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the release files
+        run: |
+          if find build -name '*.map' | grep -q .; then
+            echo "::error::build/ has .map files, so it is development output. Run npm run build and commit it."
+            exit 1
+          fi
+          mkdir -p "dist/b-testimonials-block"
+          for item in b-testimonials-block.php uninstall.php readme.txt includes assets build languages; do
+            if [ -e "$item" ]; then cp -r "$item" "dist/b-testimonials-block/"; fi
+          done
+          find "dist/b-testimonials-block" \( -name '.*' -o -name '*.zip' \) -prune -exec rm -rf {} +
+
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: dist/b-testimonials-block
+          slug: b-testimonials-block

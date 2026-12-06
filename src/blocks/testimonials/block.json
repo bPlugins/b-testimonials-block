@@ -483,8 +483,8 @@
     },
     "viewportWidth": 1000
   },
-  "editorStyle": "file:../index.css",
-  "style": ["file:../index.css", "file:../view.css"],
+  "editorStyle": "bpbtb-blocks",
+  "style": ["bpbtb-blocks", "bpbtb-blocks-view"],
   "render": "file:./render.php",
-  "viewScript": ["file:../view.js", "jquery"]
+  "viewScript": ["bpbtb-blocks-view", "jquery"]
 }

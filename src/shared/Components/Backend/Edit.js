@@ -89,7 +89,6 @@ const mapCptPost = (post) => ({
     .filter((term) => "testimonial_category" === term?.taxonomy)
     .map((term) => ({ slug: term.slug, name: term.name })),
 });
-import useIframeAssetSync from "../../../../../bpl-tools/hooks/useIframeAssetSync.js";
 
 const Edit = (props) => {
   const { attributes = {}, setAttributes, clientId, isSelected, name } = props;
@@ -109,11 +108,6 @@ const Edit = (props) => {
     icon: true,
     ...(rawElements || {}),
   };
-
-  useIframeAssetSync([
-    "bptmb-b-testimonials-editor-style-css",
-    "bptmb-b-testimonials-editor-script-js",
-  ]);
 
   const DEFAULT_TESTIMONIAL = {
     img: {

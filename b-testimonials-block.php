@@ -117,6 +117,16 @@ class BPBTB_Testimonials_Block{
 			? BPBTB_Admin_Menu::disabled_blocks()
 			: [];
 
+		// Shared by every block. One handle each, so a page loads each file once.
+		wp_register_style( 'bpbtb-blocks', plugins_url( 'build/blocks/index.css', __FILE__ ), [], BPBTB_PLUGIN_VERSION );
+		wp_register_style( 'bpbtb-blocks-view', plugins_url( 'build/blocks/view.css', __FILE__ ), [ 'bpbtb-blocks' ], BPBTB_PLUGIN_VERSION );
+
+		$view_asset = __DIR__ . '/build/blocks/view.asset.php';
+		if ( file_exists( $view_asset ) ) {
+			$view_asset = require $view_asset;
+			wp_register_script( 'bpbtb-blocks-view', plugins_url( 'build/blocks/view.js', __FILE__ ), $view_asset['dependencies'], $view_asset['version'], [ 'strategy' => 'defer' ] );
+		}
+
 		if ( is_dir( $blocks_dir ) ) {
 			foreach ( glob( $blocks_dir . '/*', GLOB_ONLYDIR ) as $block ) {
 				if ( file_exists( $block . '/block.json' ) ) {

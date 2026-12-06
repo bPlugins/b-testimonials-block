@@ -511,10 +511,10 @@
 		"viewportWidth": 1000
 	},
 	"render": "file:./render.php",
-	"viewScript": "file:../view.js",
-	"editorStyle": "file:../index.css",
+	"viewScript": "bpbtb-blocks-view",
+	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"file:../index.css",
-		"file:../view.css"
+		"bpbtb-blocks",
+		"bpbtb-blocks-view"
 	]
 }

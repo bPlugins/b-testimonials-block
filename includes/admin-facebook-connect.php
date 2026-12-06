@@ -206,12 +206,12 @@ class BPBTB_Facebook_Connect {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'bpbtb_facebook_connect' ),
 				'i18n'    => [
-					'opening'   => __( 'Opening Facebook…', 'b-testimonials-block' ),
-					'waiting'   => __( 'Waiting for Facebook…', 'b-testimonials-block' ),
-					'finishing' => __( 'Finishing up…', 'b-testimonials-block' ),
+					'opening'   => __( 'Opening Facebook...', 'b-testimonials-block' ),
+					'waiting'   => __( 'Waiting for Facebook...', 'b-testimonials-block' ),
+					'finishing' => __( 'Finishing up...', 'b-testimonials-block' ),
 					'blocked'   => __( 'The popup was blocked. Allow popups for this site and try again.', 'b-testimonials-block' ),
 					'failed'    => __( 'Could not connect.', 'b-testimonials-block' ),
-					'done'      => __( 'Connected. Reloading…', 'b-testimonials-block' ),
+					'done'      => __( 'Connected. Reloading...', 'b-testimonials-block' ),
 				],
 			]
 		);

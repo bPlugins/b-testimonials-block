@@ -359,7 +359,7 @@ const Edit = (props) => {
         return (
           <div {...blockProps}>
             {/* No FrontShortCode here, deliberately: nothing has been chosen
-                yet, so `[testimonials_block id=…]` would not render anything
+                yet, so `[testimonials_block id=...]` would not render anything
                 either -- showing it at this point just invites someone to
                 copy a shortcode that does nothing yet. It appears once a
                 layout is picked (branch 1 above, and the classic-render

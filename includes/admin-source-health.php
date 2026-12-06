@@ -260,8 +260,8 @@ class BPBTB_Source_Health {
 				<?php
 				echo esc_html(
 					$inventing
-						? __( 'The badge is still drawing a number, but it is no longer the platform\'s own — it falls back to your site\'s own testimonials, or to its placeholder figures. Nothing looks broken to a visitor, which is exactly why this is worth saying out loud.', 'b-testimonials-block' )
-						: __( 'Nothing on your pages is broken — the badge is showing the last figure it managed to fetch, or the one you entered by hand. It is just no longer current.', 'b-testimonials-block' )
+						? __( 'The badge is still drawing a number, but it is no longer the platform\'s own: it falls back to your site\'s own testimonials, or to its placeholder figures. Nothing looks broken to a visitor, which is exactly why this is worth saying out loud.', 'b-testimonials-block' )
+						: __( 'Nothing on your pages is broken: the badge is showing the last figure it managed to fetch, or the one you entered by hand. It is just no longer current.', 'b-testimonials-block' )
 				);
 				?>
 			</p>
@@ -275,7 +275,7 @@ class BPBTB_Source_Health {
 						<?php elseif ( 'typed' === $problem['fallback'] ) : ?>
 							<em><?php esc_html_e( '(the badge is showing the rating you entered by hand, which is the intended fallback)', 'b-testimonials-block' ); ?></em>
 						<?php else : ?>
-							<em><?php esc_html_e( '(this platform has never answered, so the badge is showing a figure worked out from your own site — under this platform\'s logo)', 'b-testimonials-block' ); ?></em>
+							<em><?php esc_html_e( '(this platform has never answered, so the badge is showing a figure worked out from your own site, under this platform\'s logo)', 'b-testimonials-block' ); ?></em>
 						<?php endif; ?>
 					</li>
 				<?php endforeach; ?>
@@ -403,7 +403,7 @@ class BPBTB_Source_Health {
 
 			if ( ! $any ) {
 				$result['label']       = __( 'No review platforms are connected', 'b-testimonials-block' );
-				$result['description'] = '<p>' . esc_html__( 'Nothing to check. Rating badges are showing the figures you typed, or their placeholder ones. This is not a problem — it is only worth knowing if you expected a live score.', 'b-testimonials-block' ) . '</p>';
+				$result['description'] = '<p>' . esc_html__( 'Nothing to check. Rating badges are showing the figures you typed, or their placeholder ones. This is not a problem: it is only worth knowing if you expected a live score.', 'b-testimonials-block' ) . '</p>';
 			}
 
 			return $result;
@@ -427,7 +427,7 @@ class BPBTB_Source_Health {
 		$result['label']       = __( 'A review platform is not answering', 'b-testimonials-block' );
 		$result['description'] = '<p>' . esc_html(
 			$inventing
-				? __( 'A rating badge could not read its platform and is showing a figure worked out from your own site instead — under that platform\'s logo. Visitors still see a number, which is why this is easy to miss.', 'b-testimonials-block' )
+				? __( 'A rating badge could not read its platform and is showing a figure worked out from your own site instead, under that platform\'s logo. Visitors still see a number, which is why this is easy to miss.', 'b-testimonials-block' )
 				: __( 'A rating badge could not read its platform and is falling back to the last figure it had, or to the one you entered by hand. Nothing on the page is broken; the number is just not current.', 'b-testimonials-block' )
 		) . '</p><ul>' . $items . '</ul>';
 		$result['actions']     = sprintf(

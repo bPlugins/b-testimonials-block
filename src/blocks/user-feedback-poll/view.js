@@ -81,7 +81,7 @@ document.addEventListener('click', (e) => {
 		.then((data) => {
 			if (data && data.success) {
 				if (msgEl) {
-					msgEl.innerHTML = `<span class="btb-poll-success">✔ ${data.message || 'Thank you for your feedback!'}</span>`;
+					msgEl.innerHTML = `<span class="btb-poll-success">${data.message || 'Thank you for your feedback!'}</span>`;
 				}
 				return;
 			}

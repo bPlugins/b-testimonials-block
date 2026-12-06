@@ -210,7 +210,7 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 						</span>
 						<input
 							type="text"
-							placeholder={__('Search layouts…', 'b-testimonials-block')}
+							placeholder={__('Search layouts...', 'b-testimonials-block')}
 							value={searchQuery}
 							onChange={(e) => setSearchQuery(e.target.value)}
 						/>
@@ -237,7 +237,7 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 							{searchQuery
 								? __('No layout matches that search.', 'b-testimonials-block')
 								: __(
-									'No layouts are switched on. Turn some back on under Testimonials → Demo & Help → All Blocks.',
+									'No layouts are switched on. Turn some back on under Testimonials > Demo & Help > All Blocks.',
 									'b-testimonials-block',
 								)}
 						</p>

@@ -220,7 +220,7 @@ function bpbtb_testimonial_meta_box_cb( $post ) {
 	$rating      = $rating ? $rating : 5;
 	?>
 	<p>
-		<label for="bpbtb_rating"><strong><?php esc_html_e( 'Rating (0–5)', 'b-testimonials-block' ); ?></strong></label>
+		<label for="bpbtb_rating"><strong><?php esc_html_e( 'Rating (0 to 5)', 'b-testimonials-block' ); ?></strong></label>
 		<input type="number" min="0" max="5" step="0.1" id="bpbtb_rating" name="bpbtb_rating" value="<?php echo esc_attr( $rating ); ?>" style="width:100%;" />
 	</p>
 	<p>

@@ -119,7 +119,7 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 								value={ field?.key }
 								options={ namedFields.map( ( { key, label } ) => ( {
 									value: key,
-									label: fieldLabels?.[ key ] ? `${ label } — ${ fieldLabels[ key ] }` : label,
+									label: fieldLabels?.[ key ] ? `${ label }: ${ fieldLabels[ key ] }` : label,
 								} ) ) }
 								onChange={ setActiveField }
 							/>

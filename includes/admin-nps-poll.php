@@ -256,9 +256,34 @@ function bpbtb_handle_nps_poll_submit( $request ) {
 		);
 	}
 
-	$mark      = min( 10, max( 0, (int) $params['mark'] ) );
-	$page_url  = isset( $params['page_url'] ) ? esc_url_raw( $params['page_url'] ) : '';
-	$page_title = isset( $params['page_title'] ) ? sanitize_text_field( $params['page_title'] ) : '';
+	// Whole marks 0 to 10 only; anything else is refused.
+	$mark_raw = is_scalar( $params['mark'] ) ? (string) $params['mark'] : '';
+	if ( ! preg_match( '/^(?:[0-9]|10)$/', $mark_raw ) ) {
+		return new WP_REST_Response(
+			[
+				'success' => false,
+				'message' => __( 'Invalid mark.', 'b-testimonials-block' ),
+			],
+			400
+		);
+	}
+	$mark = (int) $mark_raw;
+
+	// The page link must be on this site, otherwise it is stored empty.
+	$page_url = '';
+	if ( isset( $params['page_url'] ) && is_scalar( $params['page_url'] ) ) {
+		$candidate = esc_url_raw( (string) $params['page_url'] );
+		$host      = wp_parse_url( $candidate, PHP_URL_HOST );
+		$home_host = wp_parse_url( home_url(), PHP_URL_HOST );
+		if ( $host && $home_host && strtolower( $host ) === strtolower( $home_host ) ) {
+			$page_url = $candidate;
+		}
+	}
+
+	$page_title = '';
+	if ( isset( $params['page_title'] ) && is_scalar( $params['page_title'] ) ) {
+		$page_title = mb_substr( sanitize_text_field( (string) $params['page_title'] ), 0, 200 );
+	}
 
 	$votes = bpbtb_get_nps_poll_votes();
 

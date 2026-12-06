@@ -3,9 +3,8 @@
  * Keeping the block editor on for the Testimonials Block post type.
  *
  * A Testimonials Block post is not a document with a block in it. The post
- * type is registered with `template => [['bptmb/b-testimonials']]` and
- * `template_lock => 'all'`: the editing screen IS that one block, inserted
- * for you and not removable.
+ * type is registered with `template => [['bptmb/b-testimonials']]`: the
+ * editing screen starts with that one block, inserted for you.
  *
  * So when a site has the block editor switched off, this screen does not
  * fall back to a simpler version of itself -- it falls back to an empty

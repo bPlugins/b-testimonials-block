@@ -75,7 +75,6 @@ class BPBTB_Privacy {
 				'orderby'          => 'ID',
 				'order'            => 'ASC',
 				'fields'           => 'ids',
-				'suppress_filters' => true,
 			]
 		);
 	}

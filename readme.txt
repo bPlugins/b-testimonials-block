@@ -324,6 +324,7 @@ Exclude further blocks from contributing reviews:
 * The G2 badge title is now "G2 Reviews" instead of an award name.
 * Poll votes are accepted only from pages that show the poll.
 * Testimonials sent through the form are now part of the WordPress privacy tools: export, erase and suggested privacy policy text.
+* Pages and the editor load the plugin's shared stylesheet and script once, not once for every block type, so they load faster.
 
 = 1.0.7 - 25 October 2026 =
 **Security**

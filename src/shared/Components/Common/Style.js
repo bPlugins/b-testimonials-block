@@ -1977,7 +1977,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     badgeTitleTypo,
     badgeSubtitleTypo,
   ]
-    .map((typo) => getTypoCSS("", typo)?.googleFontLink || "")
+    .map((typo) => (window.bpbtbGoogleFonts ? getTypoCSS("", typo)?.googleFontLink || "" : ""))
     .filter(Boolean)
     .join("\n");
   // Every rule below names `.single` on its own rather than

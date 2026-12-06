@@ -79,7 +79,6 @@ function bpbtb_register_display_cpt() {
 			// editor could never be forced on -- the filter simply never runs.
 			'supports'            => [ 'title', 'editor' ],
 			'template'            => [ [ 'bptmb/b-testimonials' ] ],
-			'template_lock'       => 'all',
 		]
 	);
 }

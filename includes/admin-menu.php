@@ -26,6 +26,11 @@ class BPBTB_Admin_Menu {
 	const UNINSTALL_OPTION = 'bpbtb_delete_data_on_uninstall';
 
 	/**
+	 * Option for the Google Fonts opt-in. Off unless an administrator turns it on.
+	 */
+	const GOOGLE_FONTS_OPTION = 'bpbtb_google_fonts';
+
+	/**
 	 * Option holding the blocks an administrator has switched off.
 	 *
 	 * A list of full block names (`bptmb/testimonials-slider`). Absent means
@@ -99,6 +104,9 @@ class BPBTB_Admin_Menu {
 		add_filter( 'admin_body_class', [ $this, 'admin_body_class' ] );
 		add_action( 'in_admin_header', [ $this, 'render_taxonomy_header' ] );
 		add_action( 'wp_ajax_bpbtbSaveUninstallOption', [ $this, 'save_uninstall_option' ] );
+		add_action( 'wp_ajax_bpbtbSaveGoogleFonts', [ $this, 'save_google_fonts' ] );
+		add_action( 'wp_head', [ $this, 'google_fonts_flag' ], 1 );
+		add_action( 'admin_head', [ $this, 'google_fonts_flag' ], 1 );
 		add_action( 'wp_ajax_bpbtbSaveDisabledBlocks', [ $this, 'save_disabled_blocks' ] );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'editor_disabled_blocks' ] );
 		add_action( 'admin_head', [ $this, 'highlight_demo_help_menu' ] );
@@ -452,6 +460,8 @@ class BPBTB_Admin_Menu {
 				'demoIndex'             => function_exists( 'bpbtb_demo_index_url' ) ? bpbtb_demo_index_url() : '',
 				'deleteDataOnUninstall' => (bool) get_option( self::UNINSTALL_OPTION, false ),
 				'uninstallNonce'        => wp_create_nonce( self::NONCE_ACTION ),
+				'googleFonts'           => (bool) get_option( self::GOOGLE_FONTS_OPTION, false ),
+				'googleFontsNonce'      => wp_create_nonce( 'bpbtb_google_fonts' ),
 				// The All Blocks page. Names of the blocks currently switched
 				// off, so the page paints its switches without a round trip.
 				'disabledBlocks'        => self::disabled_blocks(),
@@ -459,6 +469,35 @@ class BPBTB_Admin_Menu {
 		>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Saves the Google Fonts opt-in from the dashboard Settings page.
+	 */
+	public function save_google_fonts() {
+		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+
+		if ( ! wp_verify_nonce( $nonce, 'bpbtb_google_fonts' ) ) {
+			wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'b-testimonials-block' ) ], 403 );
+		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'b-testimonials-block' ) ], 403 );
+		}
+
+		$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
+		update_option( self::GOOGLE_FONTS_OPTION, $enabled );
+
+		wp_send_json_success( [ 'enabled' => $enabled ] );
+	}
+
+	/**
+	 * Tells the block scripts (editor and frontend) that Google Fonts may be loaded.
+	 */
+	public function google_fonts_flag() {
+		if ( get_option( self::GOOGLE_FONTS_OPTION, false ) ) {
+			wp_print_inline_script_tag( 'window.bpbtbGoogleFonts=true;' );
+		}
 	}
 
 	/**
@@ -516,11 +555,9 @@ class BPBTB_Admin_Menu {
 			wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'b-testimonials-block' ) ] );
 		}
 
-		$raw = isset( $_POST['disabled'] ) ? wp_unslash( $_POST['disabled'] ) : [];
-
-		if ( ! is_array( $raw ) ) {
-			$raw = [];
-		}
+		$raw = isset( $_POST['disabled'] ) && is_array( $_POST['disabled'] )
+			? array_map( 'sanitize_text_field', wp_unslash( $_POST['disabled'] ) )
+			: [];
 
 		// Registered names are the only ones accepted -- but a block that is
 		// currently switched off is not registered, so its own name would fail
@@ -531,7 +568,7 @@ class BPBTB_Admin_Menu {
 		$disabled = array_values(
 			array_unique(
 				array_filter(
-					array_map( 'sanitize_text_field', $raw ),
+					$raw,
 					static function ( $name ) use ( $known ) {
 						return self::PARENT_BLOCK !== $name && in_array( $name, $known, true );
 					}

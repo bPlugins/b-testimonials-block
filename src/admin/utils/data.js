@@ -233,6 +233,8 @@ export const dashboardInfo = (info) => {
     licenseActiveNonce,
     deleteDataOnUninstall = false,
     uninstallNonce = "",
+    googleFonts = false,
+    googleFontsNonce = "",
     disabledBlocks = [],
   } = info;
   const proSuffix = isPremium ? " Pro" : "";
@@ -288,6 +290,8 @@ export const dashboardInfo = (info) => {
     licenseActiveNonce,
     deleteDataOnUninstall,
     uninstallNonce,
+    googleFonts,
+    googleFontsNonce,
     // The All Blocks page's starting state, straight from the option.
     disabledBlocks,
     startButton: {
@@ -686,6 +690,17 @@ export const welcomeInfo = (adminUrl) => ({
     ],
   },
   changelogs: [
+    {
+      version: "1.0.8 - 5 December 2026",
+      type: "fix",
+      list: [
+        "<strong>Fix</strong> All review platforms work. Trustpilot, G2 and Capterra are no longer hidden, including ratings you enter by hand.",
+        "<strong>Fix</strong> Dashboard fonts are bundled with the plugin. Nothing is loaded from Google Fonts until you pick a font in a block.",
+        "<strong>Fix</strong> Opening the dashboard after activation loads nothing from other sites.",
+        "<strong>Fix</strong> The readme lists every outside service with its Terms and Privacy links.",
+        "<strong>Fix</strong> Demos in the dashboard now open in a new browser tab.",
+      ],
+    },
     {
       version: "1.0.7 - 25 October 2026",
       type: "fix",

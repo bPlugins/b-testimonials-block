@@ -2,10 +2,11 @@ import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { __ } from '@wordpress/i18n';
 
 import Welcome from '../../../../bpl-tools/Admin/Welcome';
-import Demos from '../../../../bpl-tools/Admin/Demos';
+import Demos from './DemosNewTab';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 import Settings from '../../../../bpl-tools/Admin/Settings';
 
+import GoogleFontsSetting from './GoogleFontsSetting';
 import Layout from './Layout';
 import AllBlocks from './AllBlocks';
 import { allBlocksInfo, demoInfo, welcomeInfo } from '../utils/data';
@@ -39,6 +40,8 @@ const App = (props) => {
 					<Route
 						path="settings"
 						element={
+							<>
+							<GoogleFontsSetting {...props} ajaxAction="bpbtbSaveGoogleFonts" />
 							<Settings
 								{...props}
 								ajaxAction="bpbtbSaveUninstallOption"
@@ -48,6 +51,7 @@ const App = (props) => {
 									__('Feedback & NPS Poll responses and category settings', 'b-testimonials-block'),
 								]}
 							/>
+							</>
 						}
 					/>
 					<Route path="*" element={<Navigate to="/welcome" replace />} />

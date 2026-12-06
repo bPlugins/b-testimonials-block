@@ -196,6 +196,88 @@ function bpbtb_get_nps_poll_stats() {
 }
 
 /**
+ * Whether a post's content holds the poll, directly, in a synced pattern or
+ * through a [testimonials_block] shortcode.
+ *
+ * @param WP_Post $post  Post to check.
+ * @param int     $depth Guards against patterns that include each other.
+ * @return bool
+ */
+if ( ! function_exists( 'bpbtb_nps_poll_in_post' ) ) {
+function bpbtb_nps_poll_in_post( $post, $depth = 0 ) {
+	if ( ! $post || 'publish' !== $post->post_status || $depth > 3 ) {
+		return false;
+	}
+	$content = (string) $post->post_content;
+	if ( has_block( 'bptmb/user-feedback-poll', $content ) ) {
+		return true;
+	}
+
+	$ids = [];
+	if ( preg_match_all( '/<!-- wp:block \{"ref":(\d+)/', $content, $m ) ) {
+		$ids = array_merge( $ids, $m[1] );
+	}
+	if ( preg_match_all( '/\[testimonials_block[^\]]*\bid=["\']?(\d+)/', $content, $m ) ) {
+		$ids = array_merge( $ids, $m[1] );
+	}
+	foreach ( array_unique( array_map( 'absint', $ids ) ) as $id ) {
+		if ( bpbtb_nps_poll_in_post( get_post( $id ), $depth + 1 ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+}
+
+/**
+ * Whether the page a vote came from really shows the poll.
+ *
+ * A valid nonce only proves someone loaded a page on this site, so without
+ * this a script could post votes for a site that has no poll anywhere.
+ * Polls in templates, template parts and block widgets are not tied to one
+ * URL, so any of those counts for every page.
+ *
+ * @param string $page_url Page URL, already limited to this site.
+ * @return bool
+ */
+if ( ! function_exists( 'bpbtb_nps_poll_page_has_poll' ) ) {
+function bpbtb_nps_poll_page_has_poll( $page_url ) {
+	if ( '' === $page_url ) {
+		return false;
+	}
+
+	$post_id = url_to_postid( $page_url );
+	if ( ! $post_id && untrailingslashit( strtok( $page_url, '?#' ) ) === untrailingslashit( home_url() ) ) {
+		$post_id = (int) get_option( 'page_on_front' );
+	}
+	if ( $post_id ) {
+		// Lets editors try the poll on a draft or a preview.
+		if ( current_user_can( 'edit_post', $post_id ) ) {
+			return true;
+		}
+		if ( bpbtb_nps_poll_in_post( get_post( $post_id ) ) ) {
+			return true;
+		}
+	}
+
+	foreach ( (array) get_option( 'widget_block', [] ) as $widget ) {
+		if ( is_array( $widget ) && isset( $widget['content'] ) && has_block( 'bptmb/user-feedback-poll', (string) $widget['content'] ) ) {
+			return true;
+		}
+	}
+
+	global $wpdb;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one indexed lookup per vote, the votes themselves are rate limited.
+	return (bool) $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('wp_template','wp_template_part') AND post_status = 'publish' AND post_content LIKE %s LIMIT 1",
+			'%' . $wpdb->esc_like( '<!-- wp:bptmb/user-feedback-poll' ) . '%'
+		)
+	);
+}
+}
+
+/**
  * Handle REST API submission for NPS Poll.
  *
  * @param WP_REST_Request $request
@@ -278,6 +360,16 @@ function bpbtb_handle_nps_poll_submit( $request ) {
 		if ( $host && $home_host && strtolower( $host ) === strtolower( $home_host ) ) {
 			$page_url = $candidate;
 		}
+	}
+
+	if ( ! bpbtb_nps_poll_page_has_poll( $page_url ) ) {
+		return new WP_REST_Response(
+			[
+				'success' => false,
+				'message' => __( 'This poll could not be found on the page. Please reload and vote again.', 'b-testimonials-block' ),
+			],
+			403
+		);
 	}
 
 	$page_title = '';

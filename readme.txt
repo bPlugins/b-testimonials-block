@@ -42,7 +42,7 @@ Choose from 40+ testimonial and review layouts, customize the design to match yo
 
 - **Social Proof & Feedback**: Add rating summaries, NPS polls, customer case studies, review accordions, comparison tables, and other trust-building elements.
 
-- **SEO Rich Results**: Automatic Schema.org Review and AggregateRating JSON-LD markup, so Google can show star ratings for your pages. No add-on, no configuration.
+- **SEO Rich Results**: Automatic Schema.org Review and AggregateRating JSON-LD markup, which Google reads for rich results. Whether Google shows stars is up to Google. No add-on, no configuration.
 
 - **Ready-made Patterns**: Seven full sections: Wall of Love, SaaS hero, e-commerce social proof, agency results, review trust bar, scrolling marquee and Ask for a Review (a form next to your testimonials). Insert one and rewrite the text.
 
@@ -160,7 +160,7 @@ Yes. You can showcase video testimonials using YouTube, Vimeo, or MP4 videos.
 
 = Can I display customer ratings and review badges? =
 
-Yes. There are badge blocks for Google, Facebook, Trustpilot, G2 and Capterra. Google, Facebook, Trustpilot and G2 can pull live scores from their official APIs. Capterra has no API, so you type its score once on the Review Sources screen.
+Yes. There are badge blocks for Google, Facebook, Trustpilot, G2 and Capterra. Google, Facebook, Trustpilot and G2 can pull live scores from their official APIs. Capterra has no API, so you type its score once on the Review Sources screen. A badge with no real score shows a sample in the editor only; visitors do not see it until you connect the platform or type your score. These badges are not made or endorsed by Google, Facebook, Trustpilot, G2 or Capterra.
 
 = Does Testimonials Block work with WordPress themes? =
 
@@ -206,9 +206,9 @@ You can ask questions through the WordPress.org support forum or visit bPlugins 
 32. Customer Journey Timeline - reviews laid out along a timeline.
 33. Stacked Review Cards - overlapping stacked review cards.
 34. Customer Case Study - in-depth case study style testimonial.
-35. Google Reviews Badge - official-style Google Business score badge.
-36. Trustpilot Score Badge - official-style Trustpilot score badge.
-37. G2 Review Badge - official-style G2 review score badge.
+35. Google Reviews Badge - your Google Business score.
+36. Trustpilot Score Badge - your Trustpilot score.
+37. G2 Review Badge - your G2 review score.
 38. Floating Review Badge - a floating, fixed-position review badge widget.
 39. Star Rating Progress Bars - rating breakdown shown as progress bars.
 40. Social Proof Toast - recent-activity popup notifications.
@@ -220,8 +220,8 @@ You can ask questions through the WordPress.org support forum or visit bPlugins 
 46. Minimalist Reviews Grid - clean, minimal grid of reviews.
 47. 3D Flip Perspective Carousel - carousel with a 3D flip transition.
 48. Floating Avatar Bubbles - animated floating reviewer avatar bubbles.
-49. Facebook Recommendation Badge - official-style Facebook recommendation badge.
-50. Capterra Score Badge - official-style Capterra score badge.
+49. Facebook Recommendation Badge - your Facebook recommendations.
+50. Capterra Score Badge - your Capterra score.
 51. Verified Buyer Trust Seal - a verified-purchase trust seal badge.
 52. Popup Modal Review Trigger - a review shown inside a popup modal.
 
@@ -312,6 +312,9 @@ Exclude further blocks from contributing reviews:
 * Opening the dashboard after activation loads nothing from other sites.
 * The readme lists every outside service with its Terms and Privacy links.
 * Demos in the dashboard now open in a new browser tab.
+* Google, Facebook, Trustpilot, G2 and Capterra badges no longer show a sample score on the live page. Until the platform is connected or you type a score, the badge shows only in the editor.
+* The G2 badge title is now "G2 Reviews" instead of an award name.
+* Poll votes are accepted only from pages that show the poll.
 
 = 1.0.7 - 25 October 2026 =
 **Security**
@@ -339,7 +342,7 @@ Exclude further blocks from contributing reviews:
 
 = 1.0.5 - 10 September 2026 =
 **New**
-* **Schema.org structured data.** Every testimonial block now feeds Review and AggregateRating JSON-LD, which is what Google reads to show star ratings in search results. It is on by default and needs no setup.
+* **Schema.org structured data.** Every testimonial block now feeds Review and AggregateRating JSON-LD, which Google reads for rich results. It is on by default and needs no setup.
 * One consolidated document per page rather than one per block, so a page carrying a grid and a slider no longer publishes two competing aggregate ratings - which search engines treat as a markup error rather than as two ratings.
 * Testimonials read from the Testimonials post type are included, exactly as displayed.
 * A testimonial shown by more than one block on the same page is counted once, so repeating a wall of love below the fold does not inflate the review count.
@@ -466,7 +469,7 @@ Exclude further blocks from contributing reviews:
 
 = 1.0.3 – Major Feature Expansion & Security Hardening =
 * **New:** Expanded from a single Testimonials block to **40+ modern child block layouts** - including Grids, Sliders, Carousels, Masonry, Marquee Tickers, Speech Bubbles, Timelines, Card Stacks, Floating Avatars, Hero Layouts, Quote Boxes, Popup Modals, Video & Audio Testimonials, and more.
-* **New:** Added official-style **Social Proof & Rating Badge** blocks for Google, Trustpilot, G2, Facebook, Capterra, and Verified Buyer seals.
+* **New:** Added **Social Proof & Rating Badge** blocks for Google, Trustpilot, G2, Facebook, Capterra, and Verified Buyer seals.
 * **New:** Added **Client Logos** grid block to showcase trusted-by brand logos with grayscale hover effects.
 * **New:** Added interactive **Before / After** image comparison slider block.
 * **New:** Added **Testimonial Form** block for collecting customer reviews directly from the frontend.

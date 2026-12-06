@@ -583,6 +583,20 @@ const Layout = ({
   const badgeTitleEl = () => {
     const heading = <h4 className="btb-badge-title">{badge.title}</h4>;
 
+    if (isBackend && badge.isDemo && badge.thirdParty) {
+      return (
+        <>
+          {heading}
+          <p className="btb-badge-sample-note">
+            {__(
+              "Sample score. Connect the platform or type your score; until then this badge stays off the live page.",
+              "b-testimonials-block",
+            )}
+          </p>
+        </>
+      );
+    }
+
     if (isBackend || !badge.url || attributes.showLiveLink === false) {
       return heading;
     }
@@ -805,6 +819,12 @@ const Layout = ({
     "embed" === attributes.displayMode && attributes.liveEmbedCode ? (
       <EmbedWidget html={attributes.liveEmbedCode} isBackend={isBackend} />
     ) : null;
+
+  // A brand badge with only sample figures would show visitors a rating that
+  // company never gave, so it renders nothing on the live page.
+  if (!isBackend && badge?.isDemo && badge.thirdParty && !quotesEl && !embedEl) {
+    return null;
+  }
 
   if (layout === "google-review-badge") {
     if (quotesEl) {

@@ -242,6 +242,14 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 
 On your public site, the **Video Testimonials** block embeds YouTube or Vimeo only for a card that has a YouTube or Vimeo link (the block's sample card has one), and only after a visitor clicks play. A self-hosted MP4 makes no external request at all. [YouTube Terms](https://www.youtube.com/t/terms) | [YouTube Privacy Policy](https://policies.google.com/privacy) | [Vimeo Terms](https://vimeo.com/terms) | [Vimeo Privacy Policy](https://vimeo.com/privacy)
 
+== Privacy ==
+
+Apart from the services listed above, the plugin sends nothing to other sites and does not track visitors.
+
+The **Testimonial Form** block stores what a visitor enters on your own site: name, email address, job title, company, rating, review text and an optional photo. The email address is never shown on the site, and nothing is published until you approve it. The visitor's IP address is not stored.
+
+These details are part of the WordPress privacy tools. **Tools > Export Personal Data** includes them, and **Tools > Erase Personal Data** removes the name, email address, job title, company and photo, keeping the review text without a name. Suggested text for your privacy policy is under **Settings > Privacy > Policy Guide**.
+
 == Source Code ==
 
 The non-minified source code for this plugin is available on our public repository:
@@ -315,6 +323,7 @@ Exclude further blocks from contributing reviews:
 * Google, Facebook, Trustpilot, G2 and Capterra badges no longer show a sample score on the live page. Until the platform is connected or you type a score, the badge shows only in the editor.
 * The G2 badge title is now "G2 Reviews" instead of an award name.
 * Poll votes are accepted only from pages that show the poll.
+* Testimonials sent through the form are now part of the WordPress privacy tools: export, erase and suggested privacy policy text.
 
 = 1.0.7 - 25 October 2026 =
 **Security**

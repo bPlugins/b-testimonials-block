@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Testimonials Block
- * Plugin URI: https://bplugins.com/
+ * Plugin URI: https://wordpress.org/plugins/b-testimonials-block/
  * Description: Boost your website's credibility with Testimonials Block, effortlessly showcasing customer ratings and reviews.
  * Version: 1.0.8
  * Requires at least: 6.5
@@ -96,6 +96,7 @@ class BPBTB_Testimonials_Block{
         require_once __DIR__ . '/includes/patterns.php';
         require_once __DIR__ . '/includes/form-security.php';
         require_once __DIR__ . '/includes/form.php';
+        require_once __DIR__ . '/includes/privacy.php';
         require_once __DIR__ . '/includes/admin-submissions.php';
         require_once __DIR__ . '/includes/admin-nps-poll.php';
         require_once __DIR__ . '/includes/admin-menu.php';

@@ -183,12 +183,17 @@ $brandColor: #146ef5;
 		color: var(--swiper-navigation-color, #ffffff);
 		transition: all 0.2s ease;
 
-		&::after {
-			// Swiper draws the chevron as an icon font sized at 100% of the box.
-			// 0.4 leaves it reading as a glyph inside a button rather than as the
-			// button itself.
-			font-size: calc(var(--swiper-navigation-size, 44px) * 0.4);
-			font-weight: 700;
+		// Swiper draws the chevron as an SVG that fills the box. 0.4 of the box
+		// keeps it a glyph inside the button, and the stroke gives it the weight
+		// the old icon-font chevron had.
+		svg {
+			width: auto;
+			height: calc(var(--swiper-navigation-size, 44px) * 0.4);
+		}
+
+		svg path {
+			stroke: currentColor;
+			stroke-width: 0.6px;
 		}
 
 		// Darkened with an inset wash rather than a second colour. The background

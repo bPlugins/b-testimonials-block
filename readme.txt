@@ -325,6 +325,7 @@ Exclude further blocks from contributing reviews:
 * Poll votes are accepted only from pages that show the poll.
 * Testimonials sent through the form are now part of the WordPress privacy tools: export, erase and suggested privacy policy text.
 * Pages and the editor load the plugin's shared stylesheet and script once, not once for every block type, so they load faster.
+* Swiper, the slider library, is updated to the latest version and loads only on pages that show a slider. The slider arrows look the same, and the arrows in the Coverflow and 3D layouts now move one card at a time.
 
 = 1.0.7 - 25 October 2026 =
 **Security**

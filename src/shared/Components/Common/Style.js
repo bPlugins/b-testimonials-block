@@ -296,11 +296,9 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // Slider arrow navigation.
   //
   // Colour and side offset go through Swiper's own custom properties. Size does
-  // too, but the variable alone is not enough: Swiper makes the arrow a
-  // `size/44 * 27` by `size` rectangle with a glyph as tall as the whole box, so
-  // raising it grows a tall sliver rather than a bigger button, and any
-  // background painted on it reads as a pill. So whenever the arrow is styled at
-  // all, the box is squared off here and the glyph scaled to fit inside it.
+  // too, but the variable alone is not enough: Swiper draws the glyph as tall
+  // as the whole box. So whenever the arrow is styled at all, the box is set
+  // here and the glyph scaled to fit inside it.
   //
   // The vertical centring still comes from Swiper's own
   // `margin-top: calc(0px - size/2)`, which is why the height stays tied to the
@@ -318,7 +316,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   } = slider && "object" === typeof slider ? slider : {};
 
   const arrowEl = `${mainEl} .swiper-button-prev, ${mainEl} .swiper-button-next`;
-  const arrowAfterEl = `${mainEl} .swiper-button-prev::after, ${mainEl} .swiper-button-next::after`;
+  const arrowGlyphEl = `${mainEl} .swiper-button-prev svg, ${mainEl} .swiper-button-next svg`;
   const navBox = "var(--swiper-navigation-size, 44px)";
 
   // Any one of these means the user has taken over the arrow's appearance.
@@ -358,9 +356,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     : "";
 
   // Swiper sizes the glyph at 100% of the box, which overflows a square button.
-  const arrowGlyph = isArrowStyled
-    ? `font-size: calc(${navBox} * 0.45);\n\t\t\tline-height: 1;`
-    : "";
+  const arrowGlyph = isArrowStyled ? `height: calc(${navBox} * 0.45);` : "";
 
   const arrowHover = [
     navHoverColor ? `color: ${navHoverColor};` : "",
@@ -2236,7 +2232,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 
 		${arrowBox ? `${arrowEl} {\n\t\t\t${arrowBox}\n\t\t}` : ""}
 
-		${arrowGlyph ? `${arrowAfterEl} {\n\t\t\t${arrowGlyph}\n\t\t}` : ""}
+		${arrowGlyph ? `${arrowGlyphEl} {\n\t\t\t${arrowGlyph}\n\t\t}` : ""}
 
 		${
       arrowHover

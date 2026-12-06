@@ -1,6 +1,7 @@
 const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
 const path = require("path");
+const postcssNesting = require("postcss-nesting");
 const plugins = defaultConfig.plugins.filter((p) => {
   if (
     Object.values(p).length === 2 &&
@@ -26,6 +27,8 @@ const dropGoogleFontImports = {
   },
 };
 
+// Swiper ships nested CSS, which iOS before 16.5 and other older browsers
+// ignore. Flatten it at build time.
 const withLoaderTweaks = (loader) => {
   if (typeof loader !== "object") {
     return loader;
@@ -41,7 +44,11 @@ const withLoaderTweaks = (loader) => {
         ...loader.options,
         postcssOptions: {
           ...postcssOptions,
-          plugins: [...(postcssOptions.plugins || []), dropGoogleFontImports],
+          plugins: [
+            postcssNesting(),
+            ...(postcssOptions.plugins || []),
+            dropGoogleFontImports,
+          ],
         },
       },
     };

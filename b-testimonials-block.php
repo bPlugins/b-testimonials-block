@@ -152,13 +152,6 @@ class BPBTB_Testimonials_Block{
 		);
 
 		wp_set_script_translations( 'bpbtb-blocks-editor', 'b-testimonials-block', __DIR__ . '/languages' );
-
-		wp_enqueue_style(
-			'bpbtb-blocks-editor',
-			plugin_dir_url( __FILE__ ) . 'build/blocks/index.css',
-			[],
-			$asset['version']
-		);
 	}
 
 	private function block_name( $dir ) {

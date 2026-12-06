@@ -1,5 +1,11 @@
-import { useState, useEffect, useRef } from "react";
+import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
+// Swiper's styles stay in the main bundle: a lazy chunk's CSS would be added
+// to the admin page, not to the editor iframe.
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import "swiper/css/effect-coverflow";
 
 import Default from "../Themes/Default";
 import ThemeOne from "../Themes/ThemeOne";
@@ -8,7 +14,10 @@ import ThemeThree from "../Themes/ThemeThree";
 import ThemeFour from "../Themes/ThemeFour";
 import ThemeFive from "../Themes/ThemeFive";
 import ThemeSix from "../Themes/ThemeSix";
-import Slider from "./Slider";
+// Swiper loads only on pages that show a slider.
+const Slider = lazy(() =>
+  import(/* webpackChunkName: "bpbtb-slider" */ "./Slider")
+);
 import Marquee from "./Marquee";
 import BeforeAfterSlider from "../BeforeAfterSlider";
 import TestimonialForm from "../TestimonialForm";
@@ -2250,15 +2259,17 @@ const Layout = ({
           case "slider-3d":
           case "coverflow":
             return (
-              <Slider
-                attributes={attributes}
-                itemsEls={itemsEls}
-                itemProps={itemProps}
-                isBackend={isBackend}
-                previewCols={previewCols}
-                previewDevice={previewDevice}
-                arrangement={arrangement}
-              />
+              <Suspense fallback={null}>
+                <Slider
+                  attributes={attributes}
+                  itemsEls={itemsEls}
+                  itemProps={itemProps}
+                  isBackend={isBackend}
+                  previewCols={previewCols}
+                  previewDevice={previewDevice}
+                  arrangement={arrangement}
+                />
+              </Suspense>
             );
           case "marquee":
             return (

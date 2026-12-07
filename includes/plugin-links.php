@@ -33,7 +33,7 @@ add_filter( 'plugin_row_meta', function ( $meta, $file ) {
 	};
 
 	$meta[] = $link( 'https://wordpress.org/support/plugin/b-testimonials-block/', __( 'Support', 'b-testimonials-block' ) );
-	$meta[] = $link( 'https://wordpress.org/support/plugin/b-testimonials-block/reviews/#new-post', __( 'Rate ★★★★★', 'b-testimonials-block' ) );
+	$meta[] = $link( 'https://wordpress.org/support/plugin/b-testimonials-block/reviews/#new-post', __( 'Rate this plugin', 'b-testimonials-block' ) );
 
 	return $meta;
 }, 10, 2 );

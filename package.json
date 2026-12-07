@@ -22,8 +22,8 @@
 		"clean": "node -e \"require('fs').rmSync('build',{recursive:true,force:true})\""
 	},
 	"dependencies": {
-		"immer": "^9.0.21",
-		"react-responsive-masonry": "^2.1.7",
+		"immer": "^11.2.14",
+		"react-responsive-masonry": "~2.7.2",
 		"react-router-dom": "^7.18.7",
 		"swiper": "^14.5.0"
 	},

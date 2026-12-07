@@ -321,6 +321,9 @@ Exclude further blocks from contributing reviews:
 * All texts in the block settings can now be translated, including the shared controls.
 * The Google Fonts option on the Settings page is now a card with an on/off switch, like the rest of the page.
 * Opening the dashboard after activation loads nothing from other sites.
+* The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.
+* The plugin's files keep the same version on every page load, so browsers can cache them.
+* The Immer library is updated to its latest version.
 * The readme lists every outside service with its Terms and Privacy links.
 * Demos in the dashboard now open in a new browser tab.
 * Google, Facebook, Trustpilot, G2 and Capterra badges no longer show a sample score on the live page. Until the platform is connected or you type a score, the badge shows only in the editor.

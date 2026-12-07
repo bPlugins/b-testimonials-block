@@ -202,7 +202,7 @@ class BPBTB_Review_Sources {
 			'google'     => [
 				'label'  => __( 'Google', 'b-testimonials-block' ),
 				'note'   => __( 'Official Places API (New). The rating and review count come straight from your Google Business Profile listing.', 'b-testimonials-block' ),
-				'doc'      => BPBTB_DIR . 'DOCUMENTATION.html#rs-google',
+				'doc'      => 'https://developers.google.com/maps/documentation/places/web-service/place-id',
 				'requires' => [ [ 'place_id', 'api_key' ] ],
 				'fields'   => [
 					'place_id' => [
@@ -219,7 +219,7 @@ class BPBTB_Review_Sources {
 			'facebook'   => [
 				'label'  => __( 'Facebook', 'b-testimonials-block' ),
 				'note'   => __( 'Official Graph API. Needs a Page access token with pages_read_engagement. A Page must have recommendations switched on to report a star rating at all.', 'b-testimonials-block' ),
-				'doc'      => BPBTB_DIR . 'DOCUMENTATION.html#rs-facebook',
+				'doc'      => 'https://developers.facebook.com/docs/pages-api/getting-started',
 				'requires' => [ [ 'page_id', 'access_token' ] ],
 				'fields'   => [
 					'page_id'      => [

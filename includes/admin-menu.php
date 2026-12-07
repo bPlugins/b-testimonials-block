@@ -109,34 +109,6 @@ class BPBTB_Admin_Menu {
 		add_action( 'admin_head', [ $this, 'google_fonts_flag' ], 1 );
 		add_action( 'wp_ajax_bpbtbSaveDisabledBlocks', [ $this, 'save_disabled_blocks' ] );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'editor_disabled_blocks' ] );
-		add_action( 'admin_head', [ $this, 'highlight_demo_help_menu' ] );
-	}
-
-	/**
-	 * Color the "Demo & Help" submenu link so it stands out in the sidebar,
-	 * the same treatment other bPlugins products give their own onboarding
-	 * page -- see the "Help & Demos" entry under 3D Viewer.
-	 *
-	 * One inline `<style>` tag rather than a whole enqueued stylesheet: it is
-	 * three lines of CSS needed on every admin screen (the sidebar persists
-	 * across all of them), which is not worth a file and a version-busted
-	 * `wp_enqueue_style()` call.
-	 */
-	public function highlight_demo_help_menu() {
-		?>
-		<style>
-			#adminmenu a[href$="page=bpbtb-dashboard"],
-			#adminmenu a[href$="page=bpbtb-dashboard"] *,
-			#adminmenu a[href$="page=bpbtb-dashboard"]:hover,
-			#adminmenu a[href$="page=bpbtb-dashboard"]:hover *,
-			#adminmenu a[href$="page=bpbtb-dashboard"]:focus,
-			#adminmenu a[href$="page=bpbtb-dashboard"]:focus *,
-			#adminmenu li.current a[href$="page=bpbtb-dashboard"],
-			#adminmenu li.current a[href$="page=bpbtb-dashboard"] * {
-				color: #f18500 !important;
-			}
-		</style>
-		<?php
 	}
 
 	/**
@@ -196,7 +168,7 @@ class BPBTB_Admin_Menu {
 					alt="<?php esc_attr_e( 'Testimonials', 'b-testimonials-block' ); ?>"
 				/>
 				<h1><?php esc_html_e( 'Testimonials', 'b-testimonials-block' ); ?></h1>
-				<div class="pluginVersion">v<?php echo esc_html( BPBTB_DISPLAY_VERSION ); ?></div>
+				<div class="pluginVersion">v<?php echo esc_html( BPBTB_PLUGIN_VERSION ); ?></div>
 			</div>
 
 			<?php // Toggled by the inline script in admin_enqueue_scripts(). ?>
@@ -443,7 +415,7 @@ class BPBTB_Admin_Menu {
 		<div
 			id="bpbtbDashboard"
 			data-info="<?php echo esc_attr( wp_json_encode( [
-				'version'               => BPBTB_DISPLAY_VERSION,
+				'version'               => BPBTB_PLUGIN_VERSION,
 				'logo'                  => BPBTB_DIR . 'assets/icon.svg',
 				'adminUrl'              => admin_url(),
 				// Base for the dashboard's own links back into wp-admin.
@@ -494,8 +466,16 @@ class BPBTB_Admin_Menu {
 	/**
 	 * Tells the block scripts (editor and frontend) that Google Fonts may be loaded.
 	 * While they are off, administrators get the Settings page link for the typography note.
+	 * In admin it is printed only on block editor screens.
 	 */
 	public function google_fonts_flag() {
+		if ( is_admin() ) {
+			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+			if ( ! $screen || ! $screen->is_block_editor() ) {
+				return;
+			}
+		}
+
 		if ( get_option( self::GOOGLE_FONTS_OPTION, false ) ) {
 			wp_print_inline_script_tag( 'window.bpbtbGoogleFonts=true;' );
 		} elseif ( is_admin() && current_user_can( 'manage_options' ) ) {

@@ -3230,7 +3230,7 @@ const Settings = ({
                       />
 
                       <ShadowControl
-                        label={__("Shadow:", "sound-cloud")}
+                        label={__("Shadow:", "b-testimonials-block")}
                         value={shadow}
                         onChange={(val) =>
                           setAttributes({
@@ -3943,7 +3943,7 @@ const Settings = ({
         <BlockControls>
           <ToolbarGroup className="bPlToolbar">
             <ToolbarButton
-              label={__("Add New Item", "b-blocks")}
+              label={__("Add New Item", "b-testimonials-block")}
               onClick={addItem}>
               <Dashicon icon="plus" size={23} />
             </ToolbarButton>

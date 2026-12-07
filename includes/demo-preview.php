@@ -523,8 +523,8 @@ function bpbtb_demo_videos() {
  * disabled, no duration, and in the editor the "Add an audio file in the
  * sidebar" hint. The block itself is fine; nothing was ever handing it a file.
  *
- * The clips are synthesised on request rather than shipped, so the plugin gains
- * no binary payload and the preview still needs no network. They are short tones,
+ * The clips are our own synthesised tones, bundled in assets/, so the preview
+ * needs no network. They are short tones,
  * not speech: this is a demo of the player -- scrub bar, timer, one-at-a-time
  * playback -- and a real voice recording would have to come from a real person
  * whose permission we do not have.

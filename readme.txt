@@ -323,6 +323,7 @@ Exclude further blocks from contributing reviews:
 * Google, Facebook, Trustpilot, G2 and Capterra badges no longer show a sample score on the live page. Until the platform is connected or you type a score, the badge shows only in the editor.
 * The G2 badge title is now "G2 Reviews" instead of an award name.
 * Poll votes are accepted only from pages that show the poll.
+* The new submissions notice shows only on the Testimonials screens and the Plugins page, not across the whole admin.
 * Testimonials sent through the form are now part of the WordPress privacy tools: export, erase and suggested privacy policy text.
 * Pages and the editor load the plugin's shared stylesheet and script once, not once for every block type, so they load faster.
 * Swiper, the slider library, is updated to the latest version and loads only on pages that show a slider. The slider arrows look the same, and the arrows in the Coverflow and 3D layouts now move one card at a time.

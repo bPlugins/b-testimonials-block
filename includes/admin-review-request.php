@@ -75,7 +75,7 @@ class BPBTB_Review_Request {
 	 *
 	 * @return bool
 	 */
-	private static function on_our_screen() {
+	public static function on_our_screen() {
 		if ( ! function_exists( 'get_current_screen' ) ) {
 			return false;
 		}

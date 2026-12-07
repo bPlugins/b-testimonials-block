@@ -2,6 +2,7 @@ import { TabPanel } from "@wordpress/components";
 
 import { tabController } from "../../../../../../bpl-tools/utils/functions";
 import { generalStyleTabs } from "../../../utils/options";
+import { syncGoogleFonts } from "../../../utils/googleFonts";
 
 /**
  * The General / Style tab pair the sidebar is organised around.
@@ -23,19 +24,22 @@ import { generalStyleTabs } from "../../../utils/options";
  * @param {Node}   props.style   Panels for the Style tab: colours, size, spacing
  *                               and typography.
  */
-const SettingsTabs = ({ general, style }) => (
-  <TabPanel
-    className="bPlTabPanel"
-    activeClass="activeTab"
-    tabs={generalStyleTabs}
-    onSelect={tabController}>
-    {(tab) => (
-      <>
-        {"general" === tab.name && general}
-        {"style" === tab.name && style}
-      </>
-    )}
-  </TabPanel>
-);
+const SettingsTabs = ({ general, style }) => {
+  syncGoogleFonts();
+  return (
+    <TabPanel
+      className="bPlTabPanel"
+      activeClass="activeTab"
+      tabs={generalStyleTabs}
+      onSelect={tabController}>
+      {(tab) => (
+        <>
+          {"general" === tab.name && general}
+          {"style" === tab.name && style}
+        </>
+      )}
+    </TabPanel>
+  );
+};
 
 export default SettingsTabs;

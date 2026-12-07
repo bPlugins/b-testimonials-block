@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { __ } from "@wordpress/i18n";
 
-// Opt-in switch for loading Google Fonts. Saved through admin-ajax.
+// Opt-in switch for loading Google Fonts, shown as a card on the Settings page. Saved through admin-ajax.
 const GoogleFontsSetting = ({ googleFonts = false, googleFontsNonce, ajaxAction }) => {
   const [enabled, setEnabled] = useState(!!googleFonts);
   const [busy, setBusy] = useState(false);
@@ -29,16 +29,36 @@ const GoogleFontsSetting = ({ googleFonts = false, googleFontsNonce, ajaxAction 
   };
 
   return (
-    <div style={{ maxWidth: 960, margin: "0 auto 24px", padding: "16px 20px", background: "#fff", border: "1px solid #dcdcde" }}>
-      <label style={{ display: "flex", gap: 10, alignItems: "center", fontWeight: 600 }}>
-        <input type="checkbox" checked={enabled} onChange={onChange} disabled={busy} />
-        {__("Load Google Fonts for typography (sends visitor IP to Google)", "b-testimonials-block")}
-      </label>
-      <p style={{ margin: "8px 0 0", color: "#646970" }}>
-        {__("Off by default. When off, a chosen font family still applies and falls back to the system fonts.", "b-testimonials-block")}
-        {notice && <strong style={{ marginLeft: 8 }}>{notice}</strong>}
-      </p>
-    </div>
+    <section className="settingsCard bpbtbFontsCard">
+      <header className="settingsCardHead">
+        <div>
+          <h2>{__("Google Fonts", "b-testimonials-block")}</h2>
+          <p>{__("Loads a Google font you pick in the block's typography settings. Visitors' browsers then connect to Google, which sees their IP address. When off, the block uses the visitor's system fonts.", "b-testimonials-block")}</p>
+        </div>
+      </header>
+
+      <footer className="settingsCardFoot">
+        <div className="toggleRow">
+          <label className="settingsToggle">
+            <input
+              type="checkbox"
+              checked={enabled}
+              onChange={onChange}
+              disabled={busy}
+              aria-label={__("Load Google Fonts", "b-testimonials-block")}
+            />
+            <span className="toggleSlider" />
+          </label>
+
+          <div className="toggleLabel">
+            <strong>{enabled ? __("Google Fonts are ON", "b-testimonials-block") : __("Google Fonts are OFF", "b-testimonials-block")}</strong>
+            <span>{enabled ? __("Fonts load from Google", "b-testimonials-block") : __("System fonts are used", "b-testimonials-block")}</span>
+          </div>
+        </div>
+
+        {busy ? <span className="settingsSaving">{__("Saving...", "b-testimonials-block")}</span> : notice && <span className="settingsSaving" role="status">{notice}</span>}
+      </footer>
+    </section>
   );
 };
 

@@ -493,10 +493,13 @@ class BPBTB_Admin_Menu {
 
 	/**
 	 * Tells the block scripts (editor and frontend) that Google Fonts may be loaded.
+	 * While they are off, administrators get the Settings page link for the typography note.
 	 */
 	public function google_fonts_flag() {
 		if ( get_option( self::GOOGLE_FONTS_OPTION, false ) ) {
 			wp_print_inline_script_tag( 'window.bpbtbGoogleFonts=true;' );
+		} elseif ( is_admin() && current_user_can( 'manage_options' ) ) {
+			wp_print_inline_script_tag( 'window.bpbtbGoogleFontsUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=testimonial&page=bpbtb-dashboard#/settings' ) ) . ';' );
 		}
 	}
 

@@ -206,7 +206,7 @@ class BPBTB_Source_Health {
 			return false;
 		}
 
-		if ( 'plugins' === $screen->base || 'dashboard' === $screen->base ) {
+		if ( 'plugins' === $screen->base ) {
 			return true;
 		}
 
@@ -318,7 +318,7 @@ class BPBTB_Source_Health {
 	 * @return string
 	 */
 	private static function current_url() {
-		$uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 
 		return $uri ? admin_url( ltrim( str_replace( (string) wp_parse_url( admin_url(), PHP_URL_PATH ), '', $uri ), '/' ) ) : admin_url();
 	}

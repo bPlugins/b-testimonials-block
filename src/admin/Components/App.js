@@ -1,7 +1,7 @@
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
 
-import Welcome from '../../../../bpl-tools/Admin/Welcome';
+import Welcome from './Welcome';
 import Demos from './DemosNewTab';
 import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 import Settings from '../../../../bpl-tools/Admin/Settings';

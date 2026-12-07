@@ -178,6 +178,7 @@ class BPBTB_Review_Request {
 		}
 
 		$nonce = wp_create_nonce( self::NONCE );
+		wp_enqueue_script( 'bpbtb-admin-notices', BPBTB_DIR . 'assets/admin-notices.js', [], BPBTB_PLUGIN_VERSION, true );
 		?>
 		<div class="notice notice-info is-dismissible bpbtb-review-notice" data-nonce="<?php echo esc_attr( $nonce ); ?>">
 			<p>
@@ -201,59 +202,6 @@ class BPBTB_Review_Request {
 				</a>
 			</p>
 		</div>
-		<script>
-		( function () {
-			var notice = document.querySelector( '.bpbtb-review-notice' );
-
-			if ( ! notice ) {
-				return;
-			}
-
-			function respond( answer ) {
-				var body = new FormData();
-				body.append( 'action', 'bpbtb_review_respond' );
-				body.append( 'answer', answer );
-				body.append( 'nonce', notice.dataset.nonce );
-
-				/*
-				 * keepalive so the answer still reaches the server when the
-				 * click also navigates this tab away -- which is exactly what
-				 * the "leave a review" button does.
-				 */
-				window.fetch( <?php echo wp_json_encode( admin_url( 'admin-ajax.php' ) ); ?>, {
-					method: 'POST',
-					credentials: 'same-origin',
-					keepalive: true,
-					body: body
-				} );
-			}
-
-			notice.addEventListener( 'click', function ( e ) {
-				var target = e.target.closest( '[data-bpbtb-review]' );
-
-				if ( ! target ) {
-					return;
-				}
-
-				respond( target.dataset.bpbtbReview );
-
-				// Only swallow the click for the in-place answers; the two real
-				// links must still open.
-				if ( ! target.getAttribute( 'href' ) || '#' === target.getAttribute( 'href' ) ) {
-					e.preventDefault();
-				}
-
-				notice.parentNode.removeChild( notice );
-			} );
-
-			// The core dismiss cross counts as "maybe later", not as a refusal.
-			notice.addEventListener( 'click', function ( e ) {
-				if ( e.target.classList.contains( 'notice-dismiss' ) ) {
-					respond( 'later' );
-				}
-			} );
-		}() );
-		</script>
 		<?php
 	}
 

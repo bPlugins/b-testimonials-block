@@ -108,13 +108,16 @@ function bpbtb_handle_form_submit( $request ) {
 		$review = BPBTB_Form_Security::cap( $review, $limits['review'] );
 	}
 
+	// wp_insert_post() unslashes its input, so backslashes in the review are kept by slashing first.
 	$post_id = wp_insert_post(
-		[
-			'post_type'    => 'testimonial',
-			'post_status'  => 'pending',
-			'post_title'   => $name,
-			'post_content' => $review,
-		],
+		wp_slash(
+			[
+				'post_type'    => 'testimonial',
+				'post_status'  => 'pending',
+				'post_title'   => $name,
+				'post_content' => $review,
+			]
+		),
 		true
 	);
 

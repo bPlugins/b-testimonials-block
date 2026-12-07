@@ -85,6 +85,7 @@ function bpbtb_uninstall_site_data() {
 	delete_option( 'bpbtb_review_state' );
 	delete_transient( 'bpbtb_usage_signal' );
 	delete_metadata( 'user', 0, 'bpbtb_dismissed_source_errors', '', true );
+	delete_metadata( 'user', 0, 'bpbtb_submissions_notice_dismissed_count', '', true );
 	delete_option( 'bpbtb_delete_data_on_uninstall' );
 	delete_option( 'bpbtb_google_fonts' );
 }
@@ -94,6 +95,7 @@ function bpbtb_uninstall_credentials() {
 	delete_option( 'bpbtb_review_sources' );
 	delete_option( 'bpbtb_review_sources_cache' );
 	wp_clear_scheduled_hook( 'bpbtb_refresh_review_sources' );
+	delete_option( 'bpbtb_activation_redirect' );
 
 	foreach ( [ 'google', 'facebook', 'trustpilot', 'g2', 'capterra' ] as $bpbtb_platform ) {
 		delete_transient( 'bpbtb_review_lock_' . $bpbtb_platform );

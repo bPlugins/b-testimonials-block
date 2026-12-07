@@ -275,7 +275,6 @@ export const dashboardInfo = (info) => {
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
       docs: `https://bplugins.com/docs/${slug}/`,
-      pricing: `https://bplugins.com/products/${slug}/pricing`,
     },
     adminUrl,
     demoBase,
@@ -700,6 +699,11 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fix</strong> The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.",
         "<strong>Fix</strong> The plugin's files keep the same version on every page load, so browsers can cache them.",
         "<strong>Improvement</strong> The Immer library is updated to its latest version.",
+        "<strong>Fix</strong> The Welcome page no longer shows an upgrade box. There is no Pro version of this plugin.",
+        "<strong>Fix</strong> Backslashes in a submitted or imported review are kept.",
+        "<strong>Fix</strong> The review source warning no longer shows on the main WordPress Dashboard. It shows on the Plugins page and the plugin's own screens.",
+        "<strong>Fix</strong> Half star ratings no longer cause a PHP notice in the testimonial list.",
+        "<strong>Fix</strong> Deactivating the plugin stops the hourly review refresh. Deleting it also removes its last saved notice settings.",
         "<strong>Fix</strong> The readme lists every outside service with its Terms and Privacy links.",
         "<strong>Fix</strong> Demos in the dashboard now open in a new browser tab.",
       ],
@@ -785,13 +789,4 @@ export const welcomeInfo = (adminUrl) => ({
   ],
   changelogsLimit: 5,
   changelogsReadMoreLabel: "View More Changelogs",
-  proFeatures: [
-    "40+ Modern Child Block Layouts & Widgets",
-    "Full Testimonials CPT & Reusable Content Source",
-    "Customer Submissions & Review Management Dashboard",
-    "Video Lightbox Playback (YouTube, Vimeo, MP4)",
-    "Continuous Marquee Scrolling Ticker",
-    "Star Rating Progress Bar Breakdown",
-    "Google, Trustpilot & G2 Review Badges",
-  ],
 });

@@ -99,6 +99,7 @@ function bpbtb_pending_submissions_notice() {
 
 	$url   = admin_url( 'edit.php?post_type=testimonial&page=bpbtb-submissions' );
 	$nonce = wp_create_nonce( 'bpbtb_dismiss_submissions_notice' );
+	wp_enqueue_script( 'bpbtb-admin-notices', BPBTB_DIR . 'assets/admin-notices.js', [], BPBTB_PLUGIN_VERSION, true );
 	?>
 	<?php // Square and flat: the plugin's own screens are, and wp-admin's notices are too, so the rounded corners this used to carry only ever singled it out. ?>
 	<div id="bpbtb-pending-submissions-notice" class="notice notice-warning is-dismissible" data-nonce="<?php echo esc_attr( $nonce ); ?>" data-count="<?php echo esc_attr( $pending_count ); ?>" style="border-left-color: #0b81ee; padding: 12px 16px;">
@@ -118,23 +119,6 @@ function bpbtb_pending_submissions_notice() {
 			</a>
 		</p>
 	</div>
-	<script>
-	document.addEventListener( 'click', function ( e ) {
-		var btn = e.target.closest && e.target.closest( '.notice-dismiss' );
-		if ( ! btn ) {
-			return;
-		}
-		var notice = btn.closest( '#bpbtb-pending-submissions-notice' );
-		if ( ! notice ) {
-			return;
-		}
-		var body = new URLSearchParams();
-		body.set( 'action', 'bpbtb_dismiss_submissions_notice' );
-		body.set( 'nonce', notice.getAttribute( 'data-nonce' ) );
-		body.set( 'count', notice.getAttribute( 'data-count' ) );
-		fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: body } );
-	} );
-	</script>
 	<?php
 }
 }
@@ -456,7 +440,7 @@ function bpbtb_render_admin_submissions_page() {
 											</td>
 											<td data-label="<?php esc_attr_e( 'Rating', 'b-testimonials-block' ); ?>">
 												<div class="bpbtb-stars-wrap">
-													<?php echo esc_html( str_repeat( '★', max( 1, min( 5, $rating ) ) ) ); ?>
+													<?php echo esc_html( str_repeat( '★', (int) max( 1, min( 5, $rating ) ) ) ); ?>
 												</div>
 											</td>
 											<?php // No label when the row has neither, so the stacked card skips the cell entirely. ?>

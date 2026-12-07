@@ -77,7 +77,8 @@ if ( ! defined( 'BPBTB_SUBMISSIONS_NOTICE_DISMISSED_META' ) ) {
  */
 if ( ! function_exists( 'bpbtb_pending_submissions_notice' ) ) {
 function bpbtb_pending_submissions_notice() {
-	if ( ! current_user_can( 'manage_options' ) ) {
+	// Only on the plugin's own screens and the Plugins page.
+	if ( ! current_user_can( 'manage_options' ) || ! BPBTB_Review_Request::on_our_screen() ) {
 		return;
 	}
 

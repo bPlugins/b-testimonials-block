@@ -314,7 +314,7 @@ if ( ! function_exists( 'bpbtb_testimonial_column_content' ) ) {
 function bpbtb_testimonial_column_content( $col, $post_id ) {
 	if ( 'bpbtb_rating' === $col ) {
 		$rating = (float) get_post_meta( $post_id, 'bpbtb_rating', true );
-		echo esc_html( str_repeat( '★', max( 0, min( 5, $rating ) ) ) );
+		echo esc_html( str_repeat( '★', (int) max( 0, min( 5, $rating ) ) ) );
 	} elseif ( 'bpbtb_designation' === $col ) {
 		echo esc_html( (string) get_post_meta( $post_id, 'bpbtb_designation', true ) );
 	} elseif ( 'bpbtb_shortcode' === $col ) {
@@ -439,8 +439,8 @@ if ( ! function_exists( 'bpbtb_get_testimonial_items' ) ) {
 function bpbtb_get_testimonial_items( $q = [] ) {
 	// Capped at the editor's own maximum: the value comes from block markup.
 	$number   = isset( $q['number'] ) ? min( absint( $q['number'] ), 100 ) : 6;
-	$order_by = isset( $q['orderBy'] ) ? sanitize_key( $q['orderBy'] ) : 'date';
-	$order    = isset( $q['order'] ) && 'asc' === strtolower( $q['order'] ) ? 'ASC' : 'DESC';
+	$order_by = isset( $q['orderBy'] ) && is_string( $q['orderBy'] ) ? sanitize_key( $q['orderBy'] ) : 'date';
+	$order    = isset( $q['order'] ) && is_string( $q['order'] ) && 'asc' === strtolower( $q['order'] ) ? 'ASC' : 'DESC';
 
 	$allowed_orderby = [ 'date', 'title', 'rand', 'menu_order', 'modified' ];
 	if ( ! in_array( $order_by, $allowed_orderby, true ) ) {

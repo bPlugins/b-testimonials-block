@@ -9,7 +9,6 @@ const navigation = [
 ];
 
 const Layout = (props) => {
-	const { isPremium, hasPro } = props;
 	const location = useLocation();
 
 	return (
@@ -26,24 +25,19 @@ const Layout = (props) => {
 			    CSS mask, and the two headers would drift apart again the next time the
 			    button design changes. This way both render the same component.
 
-			    It only reaches Header. The real isPremium is still what filters the nav
-			    above and what data.js reads for the " Pro" name suffix. The one other
-			    thing it changes inside Header is dropping the "Upgrade Pro" button,
-			    which dashboard.scss already hides. */}
+			    It only reaches Header. The one other thing it changes there is
+			    dropping the "Upgrade Pro" button, which this plugin does not need. */}
 			<Header {...props} isPremium={true}>
 				<nav className="bPlDashboardNav">
-					{navigation
-						?.filter((item) => item.href !== '/activation' || hasPro)
-						?.filter((item) => !isPremium || !['/purchase', '/pricing', '/feature-comparison'].includes(item.href))
-						?.map((item, index) => (
-							<Link
-								key={index}
-								to={item.href}
-								className={`navLink ${location.pathname === item.href ? 'active' : ''}`}
-							>
-								{item.name}
-							</Link>
-						))}
+					{navigation.map((item, index) => (
+						<Link
+							key={index}
+							to={item.href}
+							className={`navLink ${location.pathname === item.href ? 'active' : ''}`}
+						>
+							{item.name}
+						</Link>
+					))}
 				</nav>
 			</Header>
 

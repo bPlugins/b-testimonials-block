@@ -148,7 +148,7 @@ function bpbtb_handle_review_sources_actions() {
 
 		foreach ( $platform['fields'] as $key => $field ) {
 			$input_name = $slug . '_' . $key;
-			$raw        = isset( $_POST[ $input_name ] ) ? trim( (string) wp_unslash( $_POST[ $input_name ] ) ) : '';
+			$raw        = isset( $_POST[ $input_name ] ) && is_scalar( $_POST[ $input_name ] ) ? trim( (string) wp_unslash( $_POST[ $input_name ] ) ) : '';
 
 			if ( ! empty( $field['secret'] ) ) {
 				// Write-only. An explicit Remove wins; an empty box means "leave

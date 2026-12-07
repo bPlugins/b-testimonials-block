@@ -324,6 +324,11 @@ Exclude further blocks from contributing reviews:
 * The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.
 * The plugin's files keep the same version on every page load, so browsers can cache them.
 * The Immer library is updated to its latest version.
+* The Welcome page no longer shows an upgrade box. There is no Pro version of this plugin.
+* Backslashes in a submitted or imported review are kept.
+* The review source warning no longer shows on the main WordPress Dashboard. It shows on the Plugins page and the plugin's own screens.
+* Half star ratings no longer cause a PHP notice in the testimonial list.
+* Deactivating the plugin stops the hourly review refresh. Deleting it also removes its last saved notice settings.
 * The readme lists every outside service with its Terms and Privacy links.
 * Demos in the dashboard now open in a new browser tab.
 * Google, Facebook, Trustpilot, G2 and Capterra badges no longer show a sample score on the live page. Until the platform is connected or you type a score, the badge shows only in the editor.

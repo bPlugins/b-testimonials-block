@@ -643,9 +643,8 @@ function bpbtb_render_demo_preview() {
 		return;
 	}
 
-	// The Demo & Help screen this serves is behind `manage_options`, and a
-	// preview is only ever loaded from there, so it is not left open to the
-	// public.
+	// Previews are opened from the plugin's admin screens, so only users who
+	// can edit posts may load one. It is not open to the public.
 	if ( ! current_user_can( 'edit_posts' ) ) {
 		wp_die(
 			esc_html__( 'You do not have permission to preview blocks.', 'b-testimonials-block' ),
@@ -680,6 +679,8 @@ function bpbtb_render_demo_preview() {
 	status_header( 200 );
 	nocache_headers();
 
+	wp_enqueue_style( 'bpbtb-demo-preview', BPBTB_DIR . 'assets/demo-preview.css', [], BPBTB_PLUGIN_VERSION );
+
 	?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
@@ -688,71 +689,6 @@ function bpbtb_render_demo_preview() {
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title><?php echo esc_html( bpbtb_demo_preview_title( $slug ) ); ?></title>
 	<?php wp_head(); ?>
-	<style>
-		/* Preview chrome only -- deliberately plain so the block, not the page
-		   around it, is what the demo shows. */
-		html,
-		body.bpbtb-demo-preview {
-			margin: 0;
-			padding: 0;
-			background: #f6f7f9;
-		}
-
-		body.bpbtb-demo-preview {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			min-height: 100vh;
-			box-sizing: border-box;
-			padding: 40px 24px;
-			-webkit-font-smoothing: antialiased;
-		}
-
-		/*
-		 * A definite width, deliberately.
-		 *
-		 * This was briefly `fit-content` to centre the narrow badge blocks, and
-		 * that broke every layout that measures its own container in JS: masonry
-		 * reads the container width to work out its columns, and against an
-		 * indefinite width it collapsed to a single narrow column with all three
-		 * cards drawn on top of each other. Compact blocks are centred through
-		 * `.is-compact` below instead, which leaves the width alone.
-		 */
-		.bpbtb-demo-stage {
-			width: 100%;
-			max-width: 1100px;
-			margin: 0 auto;
-		}
-
-		/*
-		 * The badges are inline-level widgets inside a full-width wrapper, so
-		 * without this they sit against the left edge with a large empty area
-		 * beside them -- measured at 280px of painted content in a 1100px stage.
-		 *
-		 * Flex rather than `text-align: center`: this centres the badge's box
-		 * and leaves the alignment of the text inside it exactly as the block
-		 * renders it on a real page.
-		 */
-		.bpbtb-demo-stage.is-compact {
-			display: flex;
-			justify-content: center;
-		}
-
-		/* Blocks default to `alignwide`/`alignfull`, which rely on a theme
-		   layout wrapper that is not present here. */
-		.bpbtb-demo-stage .alignwide,
-		.bpbtb-demo-stage .alignfull {
-			max-width: 100%;
-			margin-left: auto;
-			margin-right: auto;
-		}
-
-		@media (max-width: 782px) {
-			body.bpbtb-demo-preview {
-				padding: 20px 12px;
-			}
-		}
-	</style>
 </head>
 <body class="bpbtb-demo-preview wp-site-blocks">
 	<div class="bpbtb-demo-stage<?php echo in_array( $slug, bpbtb_demo_compact_blocks(), true ) ? ' is-compact' : ''; ?>">

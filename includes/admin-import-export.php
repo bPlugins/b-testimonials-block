@@ -209,7 +209,7 @@ class BPBTB_Import_Export_Page {
 	 * before the headers go out.
 	 */
 	public static function handle_export() {
-		if ( ! isset( $_GET['bpbtb_export'] ) || 'csv' !== $_GET['bpbtb_export'] ) {
+		if ( ! isset( $_GET['bpbtb_export'] ) || 'csv' !== sanitize_key( wp_unslash( $_GET['bpbtb_export'] ) ) ) {
 			return;
 		}
 

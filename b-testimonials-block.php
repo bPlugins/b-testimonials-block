@@ -32,6 +32,8 @@ class BPBTB_Testimonials_Block{
 
         // Redirect to Demo & Help page on first activation.
         register_activation_hook( __FILE__, [ $this, 'on_activation' ] );
+        // The hourly review refresh is booked again on init after reactivation.
+        register_deactivation_hook( __FILE__, [ $this, 'on_deactivation' ] );
         add_action( 'admin_init', [ $this, 'maybe_redirect_after_activation' ] );
     }
 
@@ -40,6 +42,10 @@ class BPBTB_Testimonials_Block{
      */
     public function on_activation() {
         update_option( 'bpbtb_activation_redirect', true );
+    }
+
+    public function on_deactivation() {
+        wp_clear_scheduled_hook( 'bpbtb_refresh_review_sources' );
     }
 
     public function maybe_redirect_after_activation() {

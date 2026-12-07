@@ -452,19 +452,22 @@ class BPBTB_Import_Sources {
 			return false;
 		}
 
+		// Slashed, because wp_insert_post() unslashes and would drop backslashes.
 		$post_id = wp_insert_post(
-			[
-				'post_type'    => 'testimonial',
-				// A testimonial with no name still needs a title to be findable
-				// in the admin list, so the opening words of the review stand in.
-				'post_title'   => '' !== $name ? $name : wp_trim_words( wp_strip_all_tags( $content ), 6, '...' ),
-				'post_content' => $content,
-				// CSV and review-site rows carry no status and are published, as
-				// before. Rows from another plugin keep theirs: a review still
-				// waiting for approval there must not go live here.
-				'post_status'  => in_array( $row['status'] ?? '', [ 'pending', 'private' ], true ) ? $row['status'] : 'publish',
-				'post_date'    => ! empty( $row['date'] ) ? (string) $row['date'] : '',
-			],
+			wp_slash(
+				[
+					'post_type'    => 'testimonial',
+					// A testimonial with no name still needs a title to be findable
+					// in the admin list, so the opening words of the review stand in.
+					'post_title'   => '' !== $name ? $name : wp_trim_words( wp_strip_all_tags( $content ), 6, '...' ),
+					'post_content' => $content,
+					// CSV and review-site rows carry no status and are published, as
+					// before. Rows from another plugin keep theirs: a review still
+					// waiting for approval there must not go live here.
+					'post_status'  => in_array( $row['status'] ?? '', [ 'pending', 'private' ], true ) ? $row['status'] : 'publish',
+					'post_date'    => ! empty( $row['date'] ) ? (string) $row['date'] : '',
+				]
+			),
 			true
 		);
 

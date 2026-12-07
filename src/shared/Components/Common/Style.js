@@ -15,6 +15,7 @@ import { getPaletteCSS } from "../../utils/visualControls";
 import { ownBoxForDevice } from "../../utils/responsiveBox";
 import { resolveArrangement } from "../../utils/layoutFeatures";
 import { avatarCircleCSS } from "../../utils/avatarCircle";
+import { syncGoogleFonts } from "../../utils/googleFonts";
 import { SHRINK_TO_FIT_LAYOUTS } from "../../utils/layoutControls";
 import { getBadgePlatform, platformSupportsQuotes } from "../../utils/reviewSources";
 
@@ -134,6 +135,7 @@ const showMoreCSS = (mainEl, showMore) => {
 };
 
 const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
+  const googleFontsOn = syncGoogleFonts();
   // Every value below ends up inside a <style> element; see cssSafe.js.
   const attributes = useMemo(() => cssSafeAttributes(savedAttributes), [savedAttributes]);
   const clientId = cssSafeId(rawClientId);
@@ -1973,7 +1975,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     badgeTitleTypo,
     badgeSubtitleTypo,
   ]
-    .map((typo) => (window.bpbtbGoogleFonts ? getTypoCSS("", typo)?.googleFontLink || "" : ""))
+    .map((typo) => (googleFontsOn ? getTypoCSS("", typo)?.googleFontLink || "" : ""))
     .filter(Boolean)
     .join("\n");
   // Every rule below names `.single` on its own rather than

@@ -85,6 +85,7 @@ import {
   themeOpt,
 } from "./../../../utils/options";
 import BlockSwitcher from "../../Common/BlockSwitcher";
+import { syncGoogleFonts } from "../../../utils/googleFonts";
 
 const Settings = ({
   attributes = {},
@@ -105,6 +106,7 @@ const Settings = ({
   // is confirmed here, even when the block itself is scrolled out of view.
   cptStatus = null,
 }) => {
+  syncGoogleFonts();
   const {
     columns = { desktop: 3, tablet: 2, mobile: 1 },
     columnGap = "30px",

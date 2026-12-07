@@ -236,7 +236,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * **Trustpilot TrustBox** (`widget.trustpilot.com`) - only if you paste a TrustBox embed code on the Review Sources screen and set a block to show it. The visitor's browser then loads Trustpilot's widget script. [Terms](https://legal.trustpilot.com/for-businesses/business-terms-of-use) | [Privacy Policy](https://legal.trustpilot.com/for-reviewers/end-user-privacy-terms)
 * **G2 API** (`data.g2.com`) - used only if you enter a G2 API token and product slug on the Review Sources screen. Your site sends the token and the slug and gets back your star rating, review count and product link. This happens when a G2 badge loads its figures and when you press Refresh. A G2 badge embed code you paste there loads its image from G2 in the visitor's browser. [Terms](https://legal.g2.com/terms-of-use) | [Privacy Policy](https://legal.g2.com/privacy-policy)
 * **G2 and Capterra product pages** - only if you enter a product page URL for G2 or Capterra on the Review Sources screen. Your site requests that page to read a rating published on it, and sends nothing else. [G2 Terms](https://legal.g2.com/terms-of-use) | [G2 Privacy Policy](https://legal.g2.com/privacy-policy) | [Capterra (Gartner) Terms](https://www.gartner.com/en/about/policies/terms-of-use) | [Capterra (Gartner) Privacy Policy](https://www.gartner.com/en/about/policies/privacy)
-* **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`) - used to display a Google font you pick in a block's Typography settings. It is off by default. Nothing is requested from Google until an administrator turns on "Load Google Fonts for typography" on the dashboard Settings page. With it on, the visitor's browser (and the editor, for the author) loads that font from Google when a block that uses one is shown, and Google receives the visitor's IP address and browser details. With it off, the font family falls back to the system fonts. The plugin's own admin screens do not use Google Fonts. [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
+* **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`) - used to display a Google font you pick in a block's Typography settings. It is off by default. Nothing is requested from Google until an administrator turns on "Google Fonts" on the dashboard Settings page. With it on, the visitor's browser (and the editor, for the author) loads that font from Google when a block that uses one is shown, and Google receives the visitor's IP address and browser details. With it off, the font family falls back to the system fonts. The plugin's own admin screens do not use Google Fonts. [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
 * **WordPress.org plugin API** (`api.wordpress.org`) - only when you open the **Our Plugins** tab of the plugin dashboard. It asks WordPress.org for the list of plugins published by bPlugins and shows their icons, versions and ratings. The request names bPlugins as the author and sends nothing about your site. [Privacy Policy](https://wordpress.org/about/privacy/)
 * **Live demo previews** (`bblockswp.com`) - the **Demo & Help** page, which only users who can manage options (administrators) can open, has Live Demo cards. When you click a card, that layout's demo opens in a new browser tab on bPlugins' demo site. Your browser sends its IP address and browser details to that site. No data about your site is sent. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/)
 
@@ -252,8 +252,9 @@ These details are part of the WordPress privacy tools. **Tools > Export Personal
 
 == Source Code ==
 
-The non-minified source code for this plugin is available on our public repository:
-[GitHub Repository](https://github.com/bPlugins/b-testimonials-block)
+The non-minified source code is public on GitHub:
+* **Plugin source:** [github.com/bPlugins/b-testimonials-block](https://github.com/bPlugins/b-testimonials-block)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.0](https://github.com/bPlugins/bpl-tools/tree/v2.0.0)
 
 == Third-Party Libraries ==
 
@@ -313,10 +314,12 @@ Exclude further blocks from contributing reviews:
 
 == Changelog ==
 
-= 1.0.8 - 5 December 2026 =
+= 1.0.8 - 7 December 2026 =
 **Fix**
 * All review platforms work. Trustpilot, G2 and Capterra are no longer hidden, including ratings you enter by hand.
-* Dashboard fonts are bundled with the plugin. Nothing is loaded from Google Fonts until you pick a font in a block.
+* Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.
+* All texts in the block settings can now be translated, including the shared controls.
+* The Google Fonts option on the Settings page is now a card with an on/off switch, like the rest of the page.
 * Opening the dashboard after activation loads nothing from other sites.
 * The readme lists every outside service with its Terms and Privacy links.
 * Demos in the dashboard now open in a new browser tab.

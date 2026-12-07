@@ -139,3 +139,8 @@
         fill: currentColor !important;
     }
 }
+
+// Google Fonts card: an "on" switch here is a normal choice, so blue, not the Danger Zone red.
+.bPlDashboardSettings .bpbtbFontsCard .settingsToggle input:checked + .toggleSlider {
+	background: var(--bpl-dashboard-primary-color, #0b81ee);
+}

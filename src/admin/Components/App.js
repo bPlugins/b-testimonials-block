@@ -40,8 +40,6 @@ const App = (props) => {
 					<Route
 						path="settings"
 						element={
-							<>
-							<GoogleFontsSetting {...props} ajaxAction="bpbtbSaveGoogleFonts" />
 							<Settings
 								{...props}
 								ajaxAction="bpbtbSaveUninstallOption"
@@ -50,8 +48,9 @@ const App = (props) => {
 									__('Submitted photos attached to those testimonials', 'b-testimonials-block'),
 									__('Feedback & NPS Poll responses and category settings', 'b-testimonials-block'),
 								]}
-							/>
-							</>
+							>
+								<GoogleFontsSetting {...props} ajaxAction="bpbtbSaveGoogleFonts" />
+							</Settings>
 						}
 					/>
 					<Route path="*" element={<Navigate to="/welcome" replace />} />

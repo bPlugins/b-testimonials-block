@@ -691,12 +691,15 @@ export const welcomeInfo = (adminUrl) => ({
   },
   changelogs: [
     {
-      version: "1.0.8 - 5 December 2026",
+      version: "1.0.8 - 7 December 2026",
       type: "fix",
       list: [
         "<strong>Fix</strong> All review platforms work. Trustpilot, G2 and Capterra are no longer hidden, including ratings you enter by hand.",
-        "<strong>Fix</strong> Dashboard fonts are bundled with the plugin. Nothing is loaded from Google Fonts until you pick a font in a block.",
+        "<strong>Fix</strong> Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page.",
         "<strong>Fix</strong> Opening the dashboard after activation loads nothing from other sites.",
+        "<strong>Fix</strong> The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.",
+        "<strong>Fix</strong> The plugin's files keep the same version on every page load, so browsers can cache them.",
+        "<strong>Improvement</strong> The Immer library is updated to its latest version.",
         "<strong>Fix</strong> The readme lists every outside service with its Terms and Privacy links.",
         "<strong>Fix</strong> Demos in the dashboard now open in a new browser tab.",
       ],

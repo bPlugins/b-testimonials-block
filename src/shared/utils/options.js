@@ -32,8 +32,8 @@ export const themeOpt = [
 ];
 
 export const layouts = [
-	{ label: __('Vertical', 'block-directory'), value: 'vertical', icon: verticalLineIcon },
-	{ label: __('Horizontal', 'block-directory'), value: 'horizontal', icon: horizontalLineIcon }
+	{ label: __('Vertical', 'b-testimonials-block'), value: 'vertical', icon: verticalLineIcon },
+	{ label: __('Horizontal', 'b-testimonials-block'), value: 'horizontal', icon: horizontalLineIcon }
 ];
 
 export const generalStyleTabs = [

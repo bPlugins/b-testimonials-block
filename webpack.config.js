@@ -27,6 +27,24 @@ const dropGoogleFontImports = {
   },
 };
 
+// bpl-tools' shared control styles carry rules for its Pro labels. Free has no
+// Pro controls, so those selectors are dropped from the build.
+const proLabel = /\.(labelPro|bplProIdentifier)\b/;
+const dropProLabelRules = {
+  postcssPlugin: "drop-pro-label-rules",
+  Rule: (rule) => {
+    if (!proLabel.test(rule.selector)) {
+      return;
+    }
+    const kept = rule.selectors.filter((selector) => !proLabel.test(selector));
+    if (kept.length) {
+      rule.selectors = kept;
+    } else {
+      rule.remove();
+    }
+  },
+};
+
 // Swiper ships nested CSS, which iOS before 16.5 and other older browsers
 // ignore. Flatten it at build time.
 const withLoaderTweaks = (loader) => {
@@ -48,6 +66,7 @@ const withLoaderTweaks = (loader) => {
             postcssNesting(),
             ...(postcssOptions.plugins || []),
             dropGoogleFontImports,
+            dropProLabelRules,
           ],
         },
       },

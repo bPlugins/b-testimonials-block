@@ -67,17 +67,9 @@ class BPBTB_Testimonials_Block{
     }
 
     private function define_constants() {
-        $http_host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
-        $host_only = strtok( $http_host, ':' );
-        $is_local  = in_array( $host_only, array( 'localhost', '127.0.0.1', '::1' ), true )
-            || ( '' !== $host_only && str_ends_with( $host_only, '.local' ) );
-
-        // Constant
+        // Asset version stays fixed between loads, so browsers can cache the files.
         if ( ! defined( 'BPBTB_PLUGIN_VERSION' ) ) {
-            define( 'BPBTB_PLUGIN_VERSION', $is_local ? time() : '1.0.8' );
-        }
-        if ( ! defined( 'BPBTB_DISPLAY_VERSION' ) ) {
-            define( 'BPBTB_DISPLAY_VERSION', '1.0.8' );
+            define( 'BPBTB_PLUGIN_VERSION', '1.0.8' );
         }
         if ( ! defined( 'BPBTB_ASSETS_DIR' ) ) {
             define( 'BPBTB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );
@@ -171,7 +163,7 @@ class BPBTB_Testimonials_Block{
 	}
 
 	public function set_block_asset_version( $metadata ) {
-		if ( isset( $metadata['name'] ) && str_starts_with( $metadata['name'], 'bptmb/' ) && empty( $metadata['version'] ) ) {
+		if ( isset( $metadata['name'] ) && 0 === strpos( $metadata['name'], 'bptmb/' ) && empty( $metadata['version'] ) ) {
 			$metadata['version'] = (string) BPBTB_PLUGIN_VERSION;
 		}
 

@@ -401,6 +401,8 @@ const Layout = ({
   // elements.expandBtn: quote cards are not `items` and are never saved into
   // post content, so there is nothing there to hook into.
   const [expandedQuoteIds, setExpandedQuoteIds] = useState({});
+  // Facebook photo links expire, so a photo that fails falls back to the initial.
+  const [brokenAvatarIds, setBrokenAvatarIds] = useState({});
 
   // Keyboard handling for the Popup Modal layout.
   //
@@ -676,7 +678,7 @@ const Layout = ({
     <div className="btb-quote-widget">
       <div className="btb-quote-grid">
         {quotes.map((review) => {
-          const avatarEl = review.avatarUrl ? (
+          const avatarEl = review.avatarUrl && !brokenAvatarIds[review.id] ? (
             <img
               className="btb-quote-avatar-img"
               src={review.avatarUrl}
@@ -684,6 +686,9 @@ const Layout = ({
               width="32"
               height="32"
               loading="lazy"
+              onError={() =>
+                setBrokenAvatarIds((ids) => ({ ...ids, [review.id]: true }))
+              }
             />
           ) : (
             <span className="btb-quote-avatar" aria-hidden="true">

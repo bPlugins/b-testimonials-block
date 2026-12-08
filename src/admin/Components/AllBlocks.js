@@ -1,16 +1,12 @@
 import { useState } from "react";
 
-import Blocks from "../../../../bpl-tools/Admin/Blocks";
+import Blocks from "./Blocks";
 
 /**
  * The All Blocks page: every block, with a switch.
  *
- * The page itself is bpl-tools' `Admin/Blocks`, which is the same component the
- * other bPlugins dashboards use for this screen. It was written for exactly this
- * and carries the design the rest of the dashboard is built from -- the card,
- * the group headings, the search field, the two All buttons, the toggle and the
- * saving toast -- so a hand-rolled version here would have been a second look
- * for one plugin and one more thing to keep in step with Welcome and Demos.
+ * The page is ./Blocks, which follows bpl-tools' Admin/Blocks and its design
+ * but has no Pro upsell in it.
  *
  * This file is only the wiring: block list in, disabled list out, and one ajax
  * call to store it.
@@ -23,13 +19,11 @@ import Blocks from "../../../../bpl-tools/Admin/Blocks";
  * @param {Array}   props.allBlocks      Groups, each with its blocks.
  * @param {Array}   props.disabledBlocks Names switched off, from the option.
  * @param {string}  props.uninstallNonce Nonce for the dashboard's ajax actions.
- * @param {boolean} props.isPremium      Passed through to the shared component.
  */
 const AllBlocks = ({
   allBlocks = [],
   disabledBlocks = [],
   uninstallNonce = "",
-  isPremium = false,
 }) => {
   // '' | 'loading' | 'success' | 'error' -- the component turns this into its
   // own toast, so nothing here has to render one.
@@ -51,7 +45,6 @@ const AllBlocks = ({
 
   return (
     <Blocks
-      isPremium={isPremium}
       allBlocks={allBlocks}
       disabledBlocks={disabledBlocks}
       status={status}

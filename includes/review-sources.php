@@ -18,14 +18,14 @@
  *   Google      Places API (New) -- rating, userRatingCount
  *   Facebook    Graph API page fields -- overall_star_rating, rating_count
  *
- * Trustpilot offers its own official embed widget, pasted once on the settings
- * screen. G2 and Capterra have nothing on that screen for a new site: their
- * badges use the figures typed into the block.
+ * Trustpilot, G2 and Capterra have nothing on that screen for a new site:
+ * their badges use the figures typed into the block.
  *
  * Before 1.0.8 the screen also took a typed rating for all three, a Trustpilot
- * or G2 API key and a G2 embed code. A site that saved any of those keeps the
- * fields and keeps getting the figure (see hidden_fields()). None of them could
- * be tested with a real account, so nobody else is offered them.
+ * or G2 API key and a Trustpilot or G2 embed code. A site that saved any of
+ * those keeps the fields and keeps using them (see hidden_fields()). None of
+ * them could be fully tested with a real account, so nobody else is offered
+ * them.
  *
  * A failed fetch anywhere here keeps the last good score rather than blanking
  * the badge, and reports the reason on the settings screen.
@@ -218,10 +218,12 @@ class BPBTB_Review_Sources {
 			],
 			'trustpilot' => [
 				'label'  => __( 'Trustpilot', 'b-testimonials-block' ),
-				'note'   => __( 'Paste a TrustBox embed code and every Trustpilot block set to "Official embed widget" shows Trustpilot\'s own widget, with your live TrustScore.', 'b-testimonials-block' ),
+				// Only a site that saved something here before 1.0.8 sees this card.
+				'note'   => __( 'Settings saved here for Trustpilot before version 1.0.8. Your Trustpilot blocks keep using them.', 'b-testimonials-block' ),
 				'manual'   => true,
 				'api'      => [ 'domain', 'api_key' ],
 				'typed'    => [ 'score', 'count', 'profile_url' ],
+				'embed'    => [ 'embed_code' ],
 				'requires' => [ [ 'domain', 'api_key' ], [ 'score' ] ],
 				'fields'   => [
 					'domain'  => [
@@ -419,7 +421,7 @@ class BPBTB_Review_Sources {
 	 * Fields this site does not get on the settings screen.
 	 *
 	 * Since 1.0.8 Trustpilot, G2 and Capterra no longer ask for an API key or a
-	 * typed rating, and G2 no longer asks for an embed code. Each group stays,
+	 * typed rating, or for an embed code. Each group stays,
 	 * fields and all, for a site that already saved something in it, so nothing
 	 * it set up stops working.
 	 *

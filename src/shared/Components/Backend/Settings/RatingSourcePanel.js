@@ -117,12 +117,13 @@ const RatingSourcePanel = ({
   // site-wide to pick, so the block offers its own fields and the embed only.
   const typedOnly =
     !!platform && !LIVE_API_PLATFORMS.includes(platform) && !data?.connected;
-  // G2's embed was never tested with a real code, so it is offered only to a
-  // site that saved one before 1.0.8, or to a block already set to it.
+  // The embed was never tested with a paid plan's widget, so it is offered
+  // only to a site that saved a code before 1.0.8, or to a block already set
+  // to it.
   const offersEmbed =
     supportsEmbed &&
     (isLiveMode || typedOnly) &&
-    ("g2" !== platform || !!data?.embedCode || isEmbedMode);
+    (!!data?.embedCode || isEmbedMode);
 
   // Forcing a refresh spends an API call, and the REST route only honours the
   // request for a user who owns the settings screen. Asking core the same

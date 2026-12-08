@@ -51,6 +51,14 @@ export const GENERIC_BADGE_LAYOUT = "review-badge-widget";
 export const PLATFORMS_WITH_QUOTES = ["google", "facebook"];
 
 /**
+ * Platforms whose site-wide figure comes from their API. The others use a
+ * figure typed once under Review Sources.
+ *
+ * Mirror of the platforms without 'manual' in BPBTB_Review_Sources::platforms().
+ */
+export const LIVE_API_PLATFORMS = ["google", "facebook"];
+
+/**
  * Does this platform support the "Review quotes" display mode?
  *
  * @param {string} platform Platform slug.

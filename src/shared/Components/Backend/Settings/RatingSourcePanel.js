@@ -13,6 +13,7 @@ import Label from "../../../../../../bpl-tools/Components/Label/Label";
 import { InlineDetailMediaUpload } from "../../../../../../bpl-tools/Components/MediaControl/MediaControl";
 import {
   GENERIC_BADGE_LAYOUT,
+  LIVE_API_PLATFORMS,
   REVIEW_PLATFORM_OPTIONS,
   platformSupportsQuotes,
   platformSupportsEmbed,
@@ -146,7 +147,7 @@ const RatingSourcePanel = ({
       return (
         <p className="btbLiveNote is-warn">
           {__(
-            "Pick a platform above to read a live rating.",
+            "Pick a platform above to use its rating from Review Sources.",
             "b-testimonials-block",
           )}
         </p>
@@ -324,13 +325,13 @@ const RatingSourcePanel = ({
         value={ratingSource}
         options={[
           {
-            label: platformLabel
+            label: LIVE_API_PLATFORMS.includes(platform)
               ? sprintf(
                   /* translators: %s: platform name, e.g. Google */
                   __("Live from %s", "b-testimonials-block"),
                   platformLabel,
                 )
-              : __("Live from the platform", "b-testimonials-block"),
+              : __("Site-wide (Review Sources)", "b-testimonials-block"),
             value: "live",
           },
           {
@@ -340,7 +341,7 @@ const RatingSourcePanel = ({
         ]}
         onChange={(val) => setAttributes({ ratingSource: val })}
         help={__(
-          "Live uses the site-wide figure for this platform, set under Testimonials > Review Sources, and falls back to the fields below when there is none. Manual always uses the fields below.",
+          "The first option uses the figure set once for this platform under Testimonials > Review Sources, and falls back to the fields below when there is none. Manual always uses the fields below.",
           "b-testimonials-block",
         )}
       />

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T02:52:27+00:00\n"
+"POT-Creation-Date: 2026-12-08T06:39:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -613,156 +613,129 @@ msgstr ""
 
 #: includes/admin-review-sources.php:94
 #: includes/admin-review-sources.php:95
-#: includes/admin-review-sources.php:302
+#: includes/admin-review-sources.php:306
 msgid "Review Sources"
 msgstr ""
 
-#: includes/admin-review-sources.php:258
+#: includes/admin-review-sources.php:262
 #: build/blocks/index.js
 msgid "never"
 msgstr ""
 
 #. translators: %s: human-readable time difference, e.g. "20 mins"
 #. translators: %s: time since the review, e.g. "3 days"
-#: includes/admin-review-sources.php:262
-#: includes/review-sources.php:1151
+#: includes/admin-review-sources.php:266
+#: includes/review-sources.php:1208
 msgid "%s ago"
 msgstr ""
 
-#: includes/admin-review-sources.php:291
+#: includes/admin-review-sources.php:295
 msgid "Review sources saved."
 msgstr ""
 
-#: includes/admin-review-sources.php:293
+#: includes/admin-review-sources.php:297
 msgid "Connected. The figures on the card below were just fetched."
 msgstr ""
 
-#: includes/admin-review-sources.php:295
+#: includes/admin-review-sources.php:299
 msgid "Saved, but nothing was fetched: the badge is showing the fallback rating. The reason is on the card below."
 msgstr ""
 
-#: includes/admin-review-sources.php:297
+#: includes/admin-review-sources.php:301
 msgid "That source could not be read. The reason is on its card below."
 msgstr ""
 
-#: includes/admin-review-sources.php:301
-msgid "Live Data"
+#: includes/admin-review-sources.php:305
+msgid "Ratings"
 msgstr ""
 
-#: includes/admin-review-sources.php:304
-msgid "Set a platform up once here and every badge for it on the site shows that figure, instead of a number typed into each block. Google, Facebook, Trustpilot and G2 are read from their official APIs and refresh themselves. Capterra has no public API, so its rating is entered below, once for the whole site. A badge whose platform is not set up keeps showing exactly what it shows today."
+#: includes/admin-review-sources.php:308
+msgid "Connect Google and Facebook once here and every badge for them shows your real rating, read from their official APIs and refreshed on its own. Any other badge shows the score and count typed into the block."
 msgstr ""
 
-#: includes/admin-review-sources.php:336
+#: includes/admin-review-sources.php:350
+#: includes/admin-review-sources.php:365
 msgid "In use"
 msgstr ""
 
-#: includes/admin-review-sources.php:337
+#: includes/admin-review-sources.php:351
 msgid "Not set"
 msgstr ""
 
-#: includes/admin-review-sources.php:340
+#: includes/admin-review-sources.php:354
 msgid "Connected"
 msgstr ""
 
-#: includes/admin-review-sources.php:341
-#: includes/admin-review-sources.php:345
+#: includes/admin-review-sources.php:355
+#: includes/admin-review-sources.php:359
 msgid "Not connected"
 msgstr ""
 
-#: includes/admin-review-sources.php:344
+#: includes/admin-review-sources.php:358
 msgid "Fallback"
 msgstr ""
 
-#: includes/admin-review-sources.php:380
+#: includes/admin-review-sources.php:405
 msgid "Saved. Leave blank to keep it."
 msgstr ""
 
-#: includes/admin-review-sources.php:381
+#: includes/admin-review-sources.php:406
 msgid "Paste the key here"
 msgstr ""
 
-#: includes/admin-review-sources.php:389
+#: includes/admin-review-sources.php:414
 msgid "Paste the widget snippet here"
 msgstr ""
 
-#: includes/admin-review-sources.php:419
+#: includes/admin-review-sources.php:444
 msgid "Remove the saved key"
 msgstr ""
 
 #. translators: %s: review count
-#: includes/admin-review-sources.php:437
+#: includes/admin-review-sources.php:462
 msgid "%s review"
 msgid_plural "%s reviews"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: how long ago, e.g. "20 mins ago"
-#: includes/admin-review-sources.php:454
+#: includes/admin-review-sources.php:479
 #: build/blocks/index.js
 msgid "fetched %s"
 msgstr ""
 
 #. translators: %s: how long ago, e.g. "20 mins ago"
-#: includes/admin-review-sources.php:456
+#: includes/admin-review-sources.php:481
 #: build/blocks/index.js
 msgid "last checked %s"
 msgstr ""
 
-#: includes/admin-review-sources.php:461
+#: includes/admin-review-sources.php:486
 msgid "view profile"
 msgstr ""
 
-#: includes/admin-review-sources.php:466
+#: includes/admin-review-sources.php:491
 msgid "Set up, but nothing has been read yet. Use the button below."
 msgstr ""
 
-#: includes/admin-review-sources.php:484
+#: includes/admin-review-sources.php:509
 msgid "Test succeeded."
 msgstr ""
 
-#: includes/admin-review-sources.php:490
+#: includes/admin-review-sources.php:522
 msgid "Save"
 msgstr ""
 
-#: includes/admin-review-sources.php:494
+#: includes/admin-review-sources.php:527
 msgid "Test & fetch now"
 msgstr ""
 
-#: includes/admin-review-sources.php:495
+#: includes/admin-review-sources.php:528
 msgid "Save & re-check"
 msgstr ""
 
-#: includes/admin-review-sources.php:499
+#: includes/admin-review-sources.php:533
 msgid "How to get these details"
-msgstr ""
-
-#: includes/admin-review-sources.php:522
-msgid "Refresh Window"
-msgstr ""
-
-#: includes/admin-review-sources.php:523
-msgid "How long a fetched rating is reused before it is fetched again. Nothing is fetched while a visitor waits: an expired rating is still served immediately and refreshed by WP-Cron in the background, so this number costs page speed nothing. It only trades API calls against how quickly a new review shows up. A rating that is typed in rather than fetched ignores this entirely."
-msgstr ""
-
-#: includes/admin-review-sources.php:527
-msgid "Hours"
-msgstr ""
-
-#: includes/admin-review-sources.php:529
-msgid "Between 1 and 168 (a week). The default of 12 suits almost every site."
-msgstr ""
-
-#: includes/admin-review-sources.php:534
-msgid "Save Settings"
-msgstr ""
-
-#: includes/admin-review-sources.php:542
-msgid "Using this in a block"
-msgstr ""
-
-#: includes/admin-review-sources.php:543
-msgid "Each badge block has a Rating Source setting in its inspector, set to Live by default. Live uses the figure above for that badge's platform; Manual uses the score and count typed into that one block. The Floating Review Badge is not tied to one platform, so it also asks which one to use."
 msgstr ""
 
 #: includes/admin-source-health.php:257
@@ -955,7 +928,8 @@ msgstr ""
 #: includes/admin-submissions.php:441
 #: includes/cpt.php:299
 #: includes/privacy.php:92
-#: includes/review-sources.php:308
+#: includes/review-sources.php:283
+#: includes/review-sources.php:313
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Rating"
 msgstr ""
@@ -1422,8 +1396,8 @@ msgid "312 reviews"
 msgstr ""
 
 #: includes/patterns.php:216
-#: includes/review-sources.php:237
-#: includes/review-sources.php:1197
+#: includes/review-sources.php:220
+#: includes/review-sources.php:1255
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Trustpilot"
 msgstr ""
@@ -1581,7 +1555,7 @@ msgid "Facebook returned no recommendations. The Page needs recommendations swit
 msgstr ""
 
 #: includes/review-import.php:705
-#: includes/review-sources.php:1142
+#: includes/review-sources.php:1199
 msgid "Facebook user"
 msgstr ""
 
@@ -1617,301 +1591,283 @@ msgstr ""
 msgid "Neither endpoint would answer. The legacy one said: %s. The error beside Google above is what the new one said, and that is the one to fix."
 msgstr ""
 
-#: includes/review-sources.php:203
-#: includes/review-sources.php:801
+#: includes/review-sources.php:186
+#: includes/review-sources.php:858
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Google"
 msgstr ""
 
-#: includes/review-sources.php:204
+#: includes/review-sources.php:187
 msgid "Official Places API (New). The rating and review count come straight from your Google Business Profile listing."
 msgstr ""
 
-#: includes/review-sources.php:209
+#: includes/review-sources.php:192
 msgid "Place ID"
 msgstr ""
 
-#: includes/review-sources.php:210
+#: includes/review-sources.php:193
 msgid "Your listing's Place ID, e.g. ChIJN1t_tDeuEmsRUsoyG83frY4. Find it with Google's Place ID Finder."
 msgstr ""
 
-#: includes/review-sources.php:213
-#: includes/review-sources.php:247
+#: includes/review-sources.php:196
+#: includes/review-sources.php:234
 msgid "API key"
 msgstr ""
 
-#: includes/review-sources.php:214
+#: includes/review-sources.php:197
 msgid "A Google Cloud API key with the Places API (New) enabled."
 msgstr ""
 
-#: includes/review-sources.php:220
-#: includes/review-sources.php:904
-#: includes/review-sources.php:1091
+#: includes/review-sources.php:203
+#: includes/review-sources.php:961
+#: includes/review-sources.php:1148
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Facebook"
 msgstr ""
 
-#: includes/review-sources.php:221
+#: includes/review-sources.php:204
 msgid "Official Graph API. Needs a Page access token with pages_read_engagement. A Page must have recommendations switched on to report a star rating at all."
 msgstr ""
 
-#: includes/review-sources.php:226
+#: includes/review-sources.php:209
 msgid "Page ID"
 msgstr ""
 
-#: includes/review-sources.php:227
+#: includes/review-sources.php:210
 msgid "The numeric Page ID, or the Page's username."
 msgstr ""
 
-#: includes/review-sources.php:230
+#: includes/review-sources.php:213
 msgid "Page access token"
 msgstr ""
 
-#: includes/review-sources.php:231
+#: includes/review-sources.php:214
 msgid "A long-lived Page access token. A short-lived one will stop working within hours."
 msgstr ""
 
-#: includes/review-sources.php:238
-msgid "Official Trustpilot Business API. Returns your TrustScore and total review count for the domain below."
+#: includes/review-sources.php:222
+msgid "Settings saved here for Trustpilot before version 1.0.8. Your Trustpilot blocks keep using them."
 msgstr ""
 
-#: includes/review-sources.php:243
+#: includes/review-sources.php:230
 msgid "Business domain"
 msgstr ""
 
-#: includes/review-sources.php:244
+#: includes/review-sources.php:231
 msgid "The domain your Trustpilot profile is registered under, e.g. bplugins.com, without https://."
 msgstr ""
 
-#: includes/review-sources.php:248
+#: includes/review-sources.php:235
 msgid "The API key from your Trustpilot Business account."
 msgstr ""
 
-#: includes/review-sources.php:252
-msgid "TrustBox embed code (optional)"
+#: includes/review-sources.php:239
+#: build/blocks/index.js
+msgid "TrustScore"
 msgstr ""
 
-#: includes/review-sources.php:253
-msgid "Paste a TrustBox snippet from your Trustpilot Business account (Share and promote, then All Widgets, then Get Code on any widget). A block set to \"Official embed widget\" shows this instead of the badge above, and needs no API key. The standard TrustBox snippet, a div plus a script tag that loads Trustpilot's own bootstrap file, works as-is. A snippet with JavaScript written directly between script tags may be altered on save."
+#: includes/review-sources.php:240
+msgid "Out of 5, as shown on your Trustpilot page, e.g. 4.5"
 msgstr ""
 
-#: includes/review-sources.php:259
-#: includes/review-sources.php:1262
-#: includes/review-sources.php:1369
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "G2"
-msgstr ""
-
-#: includes/review-sources.php:260
-msgid "Official G2 API, if your G2 plan includes one. Add a token and a product slug below and the star rating and review count are fetched for real. Without a token there is no way to fetch them, G2's public product pages answer every server-side request with HTTP 403, so the figure you type below is used instead, once for every G2 badge on the site."
-msgstr ""
-
-#: includes/review-sources.php:270
-msgid "G2 API token"
-msgstr ""
-
-#: includes/review-sources.php:271
-msgid "Optional. An access token from my.G2 > Developers > Access Tokens, with Read on the products endpoint. Leave empty to use the typed rating below."
-msgstr ""
-
-#: includes/review-sources.php:275
-msgid "G2 product slug"
-msgstr ""
-
-#: includes/review-sources.php:276
-msgid "The last part of your G2 product URL: for g2.com/products/your-product/reviews that is \"your-product\". Needed with the token above."
-msgstr ""
-
-#: includes/review-sources.php:279
-msgid "Rating (fallback)"
-msgstr ""
-
-#: includes/review-sources.php:280
-msgid "Out of 5, as shown on your G2 product page, e.g. 4.8. Used when there is no API token, and when the API cannot be reached."
-msgstr ""
-
-#: includes/review-sources.php:284
-#: includes/review-sources.php:313
+#: includes/review-sources.php:244
+#: includes/review-sources.php:288
+#: includes/review-sources.php:318
 #: build/blocks/index.js
 msgid "Review count"
 msgstr ""
 
-#: includes/review-sources.php:285
-msgid "Total reviews. Leave it empty and the badge shows no count line at all. For a category label instead, \"Leader, Spring 2026\", type that into the block's own Category / Text field; a value there wins over this one."
+#: includes/review-sources.php:245
+msgid "Total reviews. Leave it empty and the badge shows no count line at all."
+msgstr ""
+
+#: includes/review-sources.php:249
+msgid "Trustpilot page URL"
+msgstr ""
+
+#: includes/review-sources.php:250
+#: includes/review-sources.php:294
+#: includes/review-sources.php:324
+msgid "Optional. The badge title links here so a visitor can check the rating."
+msgstr ""
+
+#: includes/review-sources.php:254
+msgid "TrustBox embed code"
+msgstr ""
+
+#: includes/review-sources.php:255
+msgid "In your Trustpilot Business account: Share and promote, then All Widgets, then Get Code. Paste the code as it is."
+msgstr ""
+
+#: includes/review-sources.php:261
+#: includes/review-sources.php:1359
+#: includes/review-sources.php:1380
+#: includes/review-sources.php:1390
+#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+msgid "G2"
+msgstr ""
+
+#: includes/review-sources.php:263
+msgid "Settings saved here for G2 before version 1.0.8. Your G2 blocks keep using them."
+msgstr ""
+
+#: includes/review-sources.php:274
+msgid "G2 API token"
+msgstr ""
+
+#: includes/review-sources.php:275
+msgid "An access token from my.G2 > Developers > Access Tokens, with Read on the products endpoint."
+msgstr ""
+
+#: includes/review-sources.php:279
+msgid "G2 product slug"
+msgstr ""
+
+#: includes/review-sources.php:280
+msgid "The last part of your G2 product URL: for g2.com/products/your-product/reviews that is \"your-product\"."
+msgstr ""
+
+#: includes/review-sources.php:284
+msgid "Out of 5, as shown on your G2 product page, e.g. 4.8"
 msgstr ""
 
 #: includes/review-sources.php:289
+msgid "Total reviews. Leave it empty and the badge shows no count line at all. For a category label instead, \"Leader, Spring 2026\", type that into the block's own Category / Text field; a value there wins over this one."
+msgstr ""
+
+#: includes/review-sources.php:293
 msgid "G2 product page URL"
 msgstr ""
 
-#: includes/review-sources.php:290
-#: includes/review-sources.php:319
-msgid "Optional. The badge title links here so a visitor can check the rating. Also read for schema.org data, on the off-chance the page serves any. The figure above is used when it does not."
+#: includes/review-sources.php:298
+msgid "G2 Badge embed code"
 msgstr ""
 
-#: includes/review-sources.php:294
-msgid "G2 Badge embed code (optional)"
+#: includes/review-sources.php:299
+msgid "In my.G2: Marketing Content, then G2 Badges. Paste the code as it is."
 msgstr ""
 
-#: includes/review-sources.php:295
-msgid "Paste the embed code from your G2 profile (my.G2, then Marketing Content, then G2 Badges). A block set to \"Official embed widget\" shows this instead of the badge above, and needs no API token. G2's standard badge, a linked image with no inline JavaScript, works as-is."
-msgstr ""
-
-#: includes/review-sources.php:301
+#: includes/review-sources.php:305
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Capterra"
 msgstr ""
 
-#: includes/review-sources.php:302
-msgid "Capterra (Gartner) has no public rating API, and it answers every server-side request with HTTP 403, so its figure cannot be fetched and is entered here instead. Entered once. Every Capterra badge on the site reads it."
-msgstr ""
-
-#: includes/review-sources.php:309
-msgid "Out of 5, as shown on your Capterra product page, e.g. 4.6"
+#: includes/review-sources.php:306
+msgid "Capterra has no public rating API, so type its rating once here. Every Capterra badge on the site reads it."
 msgstr ""
 
 #: includes/review-sources.php:314
+msgid "Out of 5, as shown on your Capterra product page, e.g. 4.6"
+msgstr ""
+
+#: includes/review-sources.php:319
 msgid "Total reviews. Leave it empty and the badge shows no count line at all: the rating and the stars, and nothing else. Any text in the block's own Review Count / Text field wins over this."
 msgstr ""
 
-#: includes/review-sources.php:318
+#: includes/review-sources.php:323
 msgid "Capterra product page URL"
 msgstr ""
 
-#: includes/review-sources.php:563
+#: includes/review-sources.php:617
 msgid "Not connected. Add this platform's details under Testimonials > Review Sources."
 msgstr ""
 
-#: includes/review-sources.php:684
-#: includes/review-sources.php:1995
+#: includes/review-sources.php:741
+#: includes/review-sources.php:1837
 msgid "Unknown review platform."
 msgstr ""
 
 #. translators: 1: platform name, 2: transport error
-#: includes/review-sources.php:697
+#: includes/review-sources.php:754
 msgid "Could not reach %1$s: %2$s"
 msgstr ""
 
 #. translators: 1: platform name, 2: HTTP status code
-#: includes/review-sources.php:704
+#: includes/review-sources.php:761
 msgid "%1$s returned an unreadable response (HTTP %2$d)."
 msgstr ""
 
 #. translators: 1: platform name, 2: error message from the platform
-#: includes/review-sources.php:719
+#: includes/review-sources.php:776
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: platform name, 2: error message from the platform
-#: includes/review-sources.php:719
+#: includes/review-sources.php:776
 msgid "request rejected"
 msgstr ""
 
 #. translators: 1: platform name, 2: HTTP status code
-#: includes/review-sources.php:725
+#: includes/review-sources.php:782
 msgid "%1$s returned HTTP %2$d."
 msgstr ""
 
-#: includes/review-sources.php:808
+#: includes/review-sources.php:865
 msgid "Google returned no rating for this Place ID: the listing may have no reviews yet."
 msgstr ""
 
-#: includes/review-sources.php:921
+#: includes/review-sources.php:978
 msgid "Facebook returned no star rating. The Page needs recommendations switched on, and at least one recommendation."
 msgstr ""
 
-#: includes/review-sources.php:1206
+#: includes/review-sources.php:1267
 msgid "Trustpilot returned no TrustScore for this domain."
 msgstr ""
 
-#: includes/review-sources.php:1265
-msgid "Entered by hand. Add a G2 API token and product slug above to fetch this for real."
-msgstr ""
-
 #. translators: %s: product slug
-#: includes/review-sources.php:1322
+#: includes/review-sources.php:1376
 msgid "G2 returned no product for the slug \"%s\". Either the slug is wrong (it is the last part of your G2 product URL), or this token's account has no G2 product listing attached to it. Check that the token's Resource Owner is your organization rather than your user."
 msgstr ""
 
-#: includes/review-sources.php:1334
+#: includes/review-sources.php:1389
 msgid "G2 returned no star rating for that product: it may have no reviews yet."
 msgstr ""
 
-#: includes/review-sources.php:1346
+#: includes/review-sources.php:1402
 msgid "Read live from the G2 API."
 msgstr ""
 
-#: includes/review-sources.php:1379
-msgid "Showing the fallback rating: the G2 API could not be read."
+#. translators: %s: platform name
+#: includes/review-sources.php:1438
+msgid "Showing the fallback rating: the %s API could not be read."
 msgstr ""
 
 #. translators: %s: transport error
-#: includes/review-sources.php:1401
+#: includes/review-sources.php:1460
 msgid "Could not reach the G2 API: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/review-sources.php:1409
+#: includes/review-sources.php:1468
 msgid "The G2 API returned an unreadable response (HTTP %d)."
 msgstr ""
 
 #. translators: %s: error message from G2
-#: includes/review-sources.php:1424
+#: includes/review-sources.php:1483
 msgid "G2: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/review-sources.php:1426
-#: includes/review-sources.php:1432
+#: includes/review-sources.php:1485
+#: includes/review-sources.php:1491
 msgid "The G2 API returned HTTP %d."
 msgstr ""
 
 #. translators: %s: platform name
-#: includes/review-sources.php:1476
+#: includes/review-sources.php:1513
 msgid "No %s rating has been entered yet."
 msgstr ""
 
 #. translators: %s: platform name
-#: includes/review-sources.php:1481
+#: includes/review-sources.php:1522
 msgid "Entered by hand: %s cannot be read automatically."
 msgstr ""
 
-#. translators: %s: platform name
-#: includes/review-sources.php:1491
-msgid "Showing the figure entered here: %s did not serve a readable rating."
-msgstr ""
-
-#: includes/review-sources.php:1504
-msgid "Read live from the page URL below."
-msgstr ""
-
-#: includes/review-sources.php:1523
-msgid "That does not look like a valid product page URL."
-msgstr ""
-
-#. translators: %s: transport error
-#: includes/review-sources.php:1544
-msgid "Could not reach the product page: %s"
-msgstr ""
-
-#. translators: %d: HTTP status code
-#: includes/review-sources.php:1550
-msgid "The product page returned HTTP %d. It may be blocking automated requests, or the URL may be wrong."
-msgstr ""
-
-#: includes/review-sources.php:1580
-msgid "The product page came back empty."
-msgstr ""
-
-#: includes/review-sources.php:1624
-msgid "No rating found on that page. Check the URL points at the product page itself: the one showing the star rating."
-msgstr ""
-
-#: includes/review-sources.php:1761
+#: includes/review-sources.php:1603
 msgid "This platform is not connected properly. An administrator can check Testimonials > Review Sources."
 msgstr ""
 
-#: includes/review-sources.php:1762
+#: includes/review-sources.php:1604
 msgid "See Testimonials > Review Sources for details."
 msgstr ""
 
@@ -3036,12 +2992,22 @@ msgstr[1] ""
 msgid "Showing the quotes typed in below."
 msgstr ""
 
+#. translators: %s: platform name, e.g. Trustpilot
+#: build/blocks/index.js
+msgid "No score typed yet, so this shows the average of the testimonials in this block. Type your %s score below."
+msgstr ""
+
+#. translators: %s: platform name, e.g. Trustpilot
+#: build/blocks/index.js
+msgid "No score typed yet, so this shows a sample. Type your %s score below."
+msgstr ""
+
 #: build/blocks/index.js
 msgid "Showing the score and count typed below."
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Pick a platform above to read a live rating."
+msgid "Pick a platform above to use its rating from Review Sources."
 msgstr ""
 
 #: build/blocks/index.js
@@ -3097,7 +3063,7 @@ msgid "Live from %s"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Live from the platform"
+msgid "Site-wide (Review Sources)"
 msgstr ""
 
 #: build/blocks/index.js
@@ -3105,7 +3071,7 @@ msgid "Manual (this block only)"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Live uses the site-wide figure for this platform, set under Testimonials > Review Sources, and falls back to the fields below when there is none. Manual always uses the fields below."
+msgid "The first option uses the figure set once for this platform under Testimonials > Review Sources, and falls back to the fields below when there is none. Manual always uses the fields below."
 msgstr ""
 
 #: build/blocks/index.js
@@ -3138,15 +3104,6 @@ msgstr ""
 
 #: build/blocks/index.js
 msgid "Official embed widget"
-msgstr ""
-
-#: build/blocks/index.js
-msgid "This platform's API doesn't hand over review text, so type the ones you want to show below by hand."
-msgstr ""
-
-#. translators: %s: platform name, e.g. G2
-#: build/blocks/index.js
-msgid "%s's own widget, pasted once under Testimonials > Review Sources, in place of the badge above: no API token needed. Falls back to the badge if nothing is pasted yet."
 msgstr ""
 
 #: build/blocks/index.js
@@ -3542,10 +3499,6 @@ msgstr ""
 
 #: build/blocks/index.js
 msgid "Trustpilot Badge Settings"
-msgstr ""
-
-#: build/blocks/index.js
-msgid "TrustScore"
 msgstr ""
 
 #: build/blocks/index.js

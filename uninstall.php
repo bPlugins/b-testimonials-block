@@ -14,68 +14,55 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 /**
+ * Delete every post of one type, trash included.
+ *
+ * @param string $post_type   Post type.
+ * @param bool   $attachments Also delete images attached to each post.
+ */
+function bpbtb_uninstall_posts( $post_type, $attachments ) {
+	$ids = get_posts(
+		[
+			'post_type'        => $post_type,
+			'post_status'      => [ 'any', 'trash', 'auto-draft' ],
+			'numberposts'      => -1,
+			'fields'           => 'ids',
+			'suppress_filters' => false,
+		]
+	);
+
+	foreach ( $ids as $post_id ) {
+		if ( $attachments ) {
+			$attached = get_posts(
+				[
+					'post_type'   => 'attachment',
+					'post_parent' => $post_id,
+					'numberposts' => -1,
+					'fields'      => 'ids',
+				]
+			);
+
+			foreach ( $attached as $attachment_id ) {
+				wp_delete_attachment( $attachment_id, true );
+			}
+		}
+
+		// Force delete skips the trash and takes the post meta with it.
+		wp_delete_post( $post_id, true );
+	}
+}
+
+/**
  * Remove every trace of the plugin from one site.
  */
 function bpbtb_uninstall_site_data() {
-	$testimonials = get_posts(
-		[
-			'post_type'        => 'testimonial',
-			'post_status'      => 'any',
-			'numberposts'      => -1,
-			'fields'           => 'ids',
-			'suppress_filters' => false,
-		]
-	);
-
-	$trashed = get_posts(
-		[
-			'post_type'        => 'testimonial',
-			'post_status'      => 'trash',
-			'numberposts'      => -1,
-			'fields'           => 'ids',
-			'suppress_filters' => false,
-		]
-	);
-
-	foreach ( array_unique( array_merge( $testimonials, $trashed ) ) as $post_id ) {
-		$attachments = get_posts(
-			[
-				'post_type'   => 'attachment',
-				'post_parent' => $post_id,
-				'numberposts' => -1,
-				'fields'      => 'ids',
-			]
-		);
-
-		foreach ( $attachments as $attachment_id ) {
-			wp_delete_attachment( $attachment_id, true );
-		}
-
-		// `true` skips the trash and takes the post meta with it.
-		wp_delete_post( $post_id, true );
+	// This plugin is inactive by now, so if a post type is still registered,
+	// a theme or another plugin owns it too. Its posts are left alone.
+	if ( ! post_type_exists( 'testimonial' ) ) {
+		bpbtb_uninstall_posts( 'testimonial', true );
 	}
 
-	$displays = get_posts(
-		[
-			'post_type'        => 'testimonials-block',
-			'post_status'      => 'any',
-			'numberposts'      => -1,
-			'fields'           => 'ids',
-			'suppress_filters' => false,
-		]
-	);
-	$displays_trashed = get_posts(
-		[
-			'post_type'        => 'testimonials-block',
-			'post_status'      => 'trash',
-			'numberposts'      => -1,
-			'fields'           => 'ids',
-			'suppress_filters' => false,
-		]
-	);
-
-	foreach ( array_unique( array_merge( $displays, $displays_trashed ) ) as $post_id ) {
-		wp_delete_post( $post_id, true );
+	if ( ! post_type_exists( 'testimonials-block' ) ) {
+		bpbtb_uninstall_posts( 'testimonials-block', false );
 	}
 
 	delete_option( 'bpbtb_nps_poll_votes' );

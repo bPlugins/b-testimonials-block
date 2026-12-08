@@ -189,6 +189,8 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 = 1.0.8 - 7 December 2026 =
 * Notices from WordPress and other plugins are no longer hidden on the plugin's admin pages.
 * The Testimonial Form and Feedback & NPS Poll messages can now be translated.
+* Connected review platforms are only refreshed in the background when a badge has shown them in the last 7 days, so unused connections spend no API quota.
+* Deleting the plugin with "delete data" on no longer removes testimonials when a theme or another plugin also uses the testimonial post type.
 * All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again, with their API key, typed rating and embed code fields.
 * Nothing is loaded from other sites on activation or in the dashboard. The admin fonts ship with the plugin, and Google Fonts stay off until you turn them on in Settings.
 * The plugin's styles and scripts load only on its own admin pages and in the block editor.

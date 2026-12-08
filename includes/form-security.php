@@ -34,8 +34,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'BPBTB_Form_Security' ) ) {
-
 class BPBTB_Form_Security {
 
 	/**
@@ -450,5 +448,4 @@ class BPBTB_Form_Security {
 			&& $size[0] > 0 && $size[1] > 0
 			&& $size[0] <= self::MAX_IMAGE_SIDE && $size[1] <= self::MAX_IMAGE_SIDE;
 	}
-}
 }

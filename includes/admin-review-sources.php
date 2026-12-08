@@ -47,7 +47,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  *                       lost, not the whole field.
  * @return array
  */
-if ( ! function_exists( 'bpbtb_embed_code_allowed_html' ) ) {
 function bpbtb_embed_code_allowed_html( $scripts = true ) {
 	$common = [
 		'class' => true,
@@ -82,12 +81,10 @@ function bpbtb_embed_code_allowed_html( $scripts = true ) {
 
 	return $allowed;
 }
-}
 
 /**
  * Register the submenu page.
  */
-if ( ! function_exists( 'bpbtb_register_review_sources_menu' ) ) {
 function bpbtb_register_review_sources_menu() {
 	add_submenu_page(
 		'edit.php?post_type=testimonial',
@@ -98,7 +95,6 @@ function bpbtb_register_review_sources_menu() {
 		'bpbtb_render_review_sources_page'
 	);
 }
-}
 add_action( 'admin_menu', 'bpbtb_register_review_sources_menu' );
 
 /**
@@ -107,18 +103,15 @@ add_action( 'admin_menu', 'bpbtb_register_review_sources_menu' );
  * @param string $msg Message key to append.
  * @return string
  */
-if ( ! function_exists( 'bpbtb_review_sources_url' ) ) {
 function bpbtb_review_sources_url( $msg = '' ) {
 	$url = admin_url( 'edit.php?post_type=testimonial&page=bpbtb-review-sources' );
 
 	return $msg ? add_query_arg( 'msg', $msg, $url ) : $url;
 }
-}
 
 /**
  * Handle the screen's three form actions before anything renders.
  */
-if ( ! function_exists( 'bpbtb_handle_review_sources_actions' ) ) {
 function bpbtb_handle_review_sources_actions() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
@@ -240,7 +233,6 @@ function bpbtb_handle_review_sources_actions() {
 	wp_safe_redirect( bpbtb_review_sources_url( 'saved' ) );
 	exit;
 }
-}
 add_action( 'admin_init', 'bpbtb_handle_review_sources_actions' );
 
 /**
@@ -249,7 +241,6 @@ add_action( 'admin_init', 'bpbtb_handle_review_sources_actions' );
  * @param int $timestamp Unix time, 0 when never.
  * @return string
  */
-if ( ! function_exists( 'bpbtb_review_source_age' ) ) {
 function bpbtb_review_source_age( $timestamp ) {
 	if ( ! $timestamp ) {
 		return __( 'never', 'b-testimonials-block' );
@@ -258,12 +249,10 @@ function bpbtb_review_source_age( $timestamp ) {
 	/* translators: %s: human-readable time difference, e.g. "20 mins" */
 	return sprintf( __( '%s ago', 'b-testimonials-block' ), human_time_diff( $timestamp, time() ) );
 }
-}
 
 /**
  * Render the Review Sources screen.
  */
-if ( ! function_exists( 'bpbtb_render_review_sources_page' ) ) {
 function bpbtb_render_review_sources_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -532,5 +521,4 @@ function bpbtb_render_review_sources_page() {
 		</div>
 	</div>
 	<?php
-}
 }

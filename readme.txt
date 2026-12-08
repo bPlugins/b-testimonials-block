@@ -1,4 +1,4 @@
-=== Testimonials Block - Customer Reviews, Ratings, Badges & Video Testimonials ===
+=== Testimonials Block ===
 Contributors: bplugins, abuhayat, himur98
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: testimonials, reviews, rating, social proof, video testimonials

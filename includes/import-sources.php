@@ -90,7 +90,7 @@ class BPBTB_Import_Sources {
 		$sources = self::post_type_sources();
 
 		$sources['woocommerce'] = [
-			'label'     => 'WooCommerce product reviews',
+			'label'     => __( 'WooCommerce product reviews', 'b-testimonials-block' ),
 			'post_type' => '',
 			'plugin'    => 'woocommerce/woocommerce.php',
 		];

@@ -121,28 +121,11 @@
 }
 
 /*
- * Notices land in #wpbody-content above the page, outside the canvas.
- *
- * The React dashboard hides all of them (`.notice { display: none !important }`
- * in bpl-tools' stylesheet) so nothing breaks the top of its layout. That is too
- * blunt to copy wholesale: this plugin's own "you have N pending submissions"
- * nudge is a `notice-warning`, and a real failure from any plugin is worth more
- * than a tidy first 40 pixels. So only the chatty kinds go -- the success and
- * info banners other plugins print on every screen they can reach -- and
- * warnings and errors stay, restyled to sit on the canvas rather than above it.
- *
- * The plugin's own confirmations are not affected either way: each page prints
- * them inside .bpbtb-admin-wrap, where the rule below styles them.
+ * Notices from WordPress and other plugins land in #wpbody-content above the
+ * page. None are hidden; they are only restyled to sit on the canvas.
  */
-.bpbtb-admin-page-host #wpbody-content > .notice-success,
-.bpbtb-admin-page-host #wpbody-content > .notice-info,
+.bpbtb-admin-page-host #wpbody-content > .notice,
 .bpbtb-admin-page-host #wpbody-content > .updated,
-.bpbtb-admin-page-host #wpbody-content > h1.screen-reader-text {
-	display: none;
-}
-
-.bpbtb-admin-page-host #wpbody-content > .notice-warning,
-.bpbtb-admin-page-host #wpbody-content > .notice-error,
 .bpbtb-admin-page-host #wpbody-content > .error {
 	/* These sit in #wpbody-content, which is outside the .bpbtb-admin-page
 	   wrapper -- so the `.bpbtb-admin-page *` border-box reset never reached
@@ -1387,21 +1370,10 @@
 	color: var(--bpbtb-title);
 }
 
-/*
- * Core's term messages must survive.
- *
- * .bpbtb-admin-page-host hides the success and info banners core and other
- * plugins print above the canvas -- on the four own pages that is right,
- * because each of those prints its own confirmations inside its wrapper. This
- * screen has no wrapper of its own and no confirmations of its own: "Category
- * added", "Category deleted" and the rest are exactly these banners, and
- * hiding them would leave every term action with no feedback at all. So they
- * come back here, styled to sit on the canvas like the warnings already do.
- */
+/* Core's term messages ("Category added" and the rest) on the taxonomy screen. */
 .bpbtb-taxonomy-page #wpbody-content > .notice-success,
 .bpbtb-taxonomy-page #wpbody-content > .notice-info,
 .bpbtb-taxonomy-page #wpbody-content > .updated {
-	display: block;
 	/* Explicit, because there is no box-sizing reset on this screen: the four
 	   own pages get one from `.bpbtb-admin-page *`, and this one has no such
 	   wrapper. Left as content-box, the 32px of side padding would sit outside

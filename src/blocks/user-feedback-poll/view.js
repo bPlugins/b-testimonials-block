@@ -1,5 +1,14 @@
 import '../../shared/styles/frontend.scss';
 import '../../shared/view';
+import { __ } from '@wordpress/i18n';
+
+// Message text from the server goes in as text, never as markup.
+const showMessage = (el, text, type) => {
+	const span = document.createElement('span');
+	span.className = `btb-poll-${type}`;
+	span.textContent = text;
+	el.replaceChildren(span);
+};
 
 // On `document` and outside DOMContentLoaded: a script that runs after that
 // event has already fired would never have bound at all, and delegation from the
@@ -30,7 +39,7 @@ document.addEventListener('click', (e) => {
 	const msgEl = pollWrapper.querySelector('.btb-poll-response-msg');
 	if (msgEl) {
 		msgEl.style.display = 'block';
-		msgEl.textContent = 'Submitting your response...';
+		msgEl.textContent = __('Submitting your response...', 'b-testimonials-block');
 	}
 
 	// A vote that did not save must not read as one that did. Every branch below
@@ -39,7 +48,7 @@ document.addEventListener('click', (e) => {
 	// worked, and the dashboard sat at zero with no way to notice.
 	const failed = (text) => {
 		if (msgEl) {
-			msgEl.innerHTML = `<span class="btb-poll-error">${text}</span>`;
+			showMessage(msgEl, text, 'error');
 		}
 		buttons.forEach((b) => {
 			b.disabled = false;
@@ -81,18 +90,18 @@ document.addEventListener('click', (e) => {
 		.then((data) => {
 			if (data && data.success) {
 				if (msgEl) {
-					msgEl.innerHTML = `<span class="btb-poll-success">${data.message || 'Thank you for your feedback!'}</span>`;
+					showMessage(msgEl, data.message || __('Thank you for your feedback!', 'b-testimonials-block'), 'success');
 				}
 				return;
 			}
 
 			failed(
 				'rest_cookie_invalid_nonce' === (data && data.code)
-					? 'This page has been open too long. Please reload and vote again.'
-					: (data && data.message) || 'Your vote could not be saved. Please try again.'
+					? __('This page has been open too long. Please reload and vote again.', 'b-testimonials-block')
+					: (data && data.message) || __('Your vote could not be saved. Please try again.', 'b-testimonials-block')
 			);
 		})
 		.catch(() => {
-			failed('Your vote could not be saved. Please try again.');
+			failed(__('Your vote could not be saved. Please try again.', 'b-testimonials-block'));
 		});
 });

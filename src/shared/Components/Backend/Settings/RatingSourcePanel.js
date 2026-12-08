@@ -416,25 +416,15 @@ const RatingSourcePanel = ({
                 : { displayMode: val },
             )
           }
+          // The status line below already says what each mode shows for
+          // Trustpilot, G2 and Capterra, so only Google and Facebook need this.
           help={
-            isQuotesMode && !supportsQuotes
+            supportsQuotes
               ? __(
-                  "This platform's API doesn't hand over review text, so type the ones you want to show below by hand.",
-                  "b-testimonials-block",
-                )
-              : supportsEmbed && (isLiveMode || typedOnly)
-              ? sprintf(
-                  /* translators: %s: platform name, e.g. G2 */
-                  __(
-                    "%s's own widget, pasted once under Testimonials > Review Sources, in place of the badge above: no API token needed. Falls back to the badge if nothing is pasted yet.",
-                    "b-testimonials-block",
-                  ),
-                  platformLabel,
-                )
-              : __(
                   "Review quotes shows the actual words customers left, where the platform hands them over. Falls back to the badge if none is available yet.",
                   "b-testimonials-block",
                 )
+              : undefined
           }
         />
       )}

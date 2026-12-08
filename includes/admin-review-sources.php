@@ -137,11 +137,8 @@ function bpbtb_handle_review_sources_actions() {
 
 	$platforms = BPBTB_Review_Sources::platforms();
 	$existing  = BPBTB_Review_Sources::get_settings();
-	$saved     = [
-		'cache_hours' => isset( $_POST['cache_hours'] )
-			? max( 1, min( 168, absint( wp_unslash( $_POST['cache_hours'] ) ) ) )
-			: BPBTB_Review_Sources::DEFAULT_CACHE_HOURS,
-	];
+	// No longer on the screen. A value saved before 1.0.8 is kept as it is.
+	$saved     = [ 'cache_hours' => $existing['cache_hours'] ];
 
 	foreach ( $platforms as $slug => $platform ) {
 		$saved[ $slug ] = [];
@@ -553,25 +550,6 @@ function bpbtb_render_review_sources_page() {
 							</p>
 						</div>
 					<?php endforeach; ?>
-
-					<div class="bpbtb-card">
-						<div class="bpbtb-section-head">
-							<h3><?php esc_html_e( 'Refresh Window', 'b-testimonials-block' ); ?></h3>
-							<p><?php esc_html_e( 'How often ratings read from a platform API are fetched again. Refreshing runs in the background, so it never slows a page. A lower number shows new reviews sooner but uses more API calls.', 'b-testimonials-block' ); ?></p>
-						</div>
-
-						<label class="bpbtb-source-field bpbtb-source-field-narrow">
-							<span class="bpbtb-source-label"><?php esc_html_e( 'Hours', 'b-testimonials-block' ); ?></span>
-							<input type="number" min="1" max="168" name="cache_hours" value="<?php echo esc_attr( $settings['cache_hours'] ); ?>" />
-							<em class="bpbtb-cat-note"><?php esc_html_e( 'Between 1 and 168 (a week). The default of 12 suits almost every site.', 'b-testimonials-block' ); ?></em>
-						</label>
-
-						<p class="bpbtb-cat-actions">
-							<button type="submit" name="bpbtb_save_review_sources" value="1" class="bpbtb-btn">
-								<?php esc_html_e( 'Save Settings', 'b-testimonials-block' ); ?>
-							</button>
-						</p>
-					</div>
 				</form>
 
 				<div class="bpbtb-card">

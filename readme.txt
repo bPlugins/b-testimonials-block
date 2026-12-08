@@ -155,7 +155,7 @@ The **Testimonial Form** stores what a visitor enters on your own site: name, em
 The non-minified source code is public on GitHub:
 
 * **Plugin source:** [github.com/bPlugins/b-testimonials-block](https://github.com/bPlugins/b-testimonials-block)
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.0](https://github.com/bPlugins/bpl-tools/tree/v2.0.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.2](https://github.com/bPlugins/bpl-tools/tree/v2.0.2)
 
 To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder. Then run `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
 
@@ -195,7 +195,7 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 * Testimonials sent through the form are part of the WordPress privacy export and erase tools.
 * Notices show only on the plugin's own screens and the Plugins page.
 * Demos open in a new tab, and the Welcome page has no upgrade box.
-* Swiper and Immer are updated, and shared files load once per page.
+* Swiper, Immer and React Responsive Masonry are updated, and shared files load once per page.
 * Fixed: a PHP notice with half star ratings, lost backslashes in reviews, and poll votes from pages without the poll.
 * Every text in the block settings can be translated.
 

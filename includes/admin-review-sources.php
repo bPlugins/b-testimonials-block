@@ -489,7 +489,7 @@ function bpbtb_render_review_sources_page() {
 											&middot; <a href="<?php echo esc_url( $state['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'view profile', 'b-testimonials-block' ); ?></a>
 										<?php endif; ?>
 									</p>
-								<?php elseif ( $connected ) : ?>
+								<?php elseif ( $connected && ! $state['error'] ) : ?>
 									<p class="bpbtb-cat-note">
 										<?php esc_html_e( 'Set up, but nothing has been read yet. Use the button below.', 'b-testimonials-block' ); ?>
 									</p>

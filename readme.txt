@@ -248,6 +248,8 @@ Apart from the services listed above, the plugin sends nothing to other sites an
 
 The **Testimonial Form** block stores what a visitor enters on your own site: name, email address, job title, company, rating, review text and an optional photo. The email address is never shown on the site, and nothing is published until you approve it. The visitor's IP address is not stored.
 
+To stop spam, the **Testimonial Form** and **Feedback & NPS Poll** blocks count submissions per visitor. The count is kept for one hour under a salted hash of the visitor's network, never the IP address itself, and is then deleted.
+
 These details are part of the WordPress privacy tools. **Tools > Export Personal Data** includes them, and **Tools > Erase Personal Data** removes the name, email address, job title, company and photo, keeping the review text without a name. Suggested text for your privacy policy is under **Settings > Privacy > Policy Guide**.
 
 == Source Code ==
@@ -264,6 +266,9 @@ This plugin uses the following third-party libraries:
 * [react-responsive-masonry](https://github.com/cedricdelpoux/react-responsive-masonry) - MIT License (powers the Testimonials Masonry layout).
 * [immer](https://github.com/immerjs/immer) - MIT License (used internally by the block editor sidebar and admin dashboard to update settings state).
 * [react-router-dom](https://github.com/remix-run/react-router) - MIT License (routes the plugin's admin dashboard screens: Demo & Help, Submissions, Feedback & NPS Poll).
+* [Font Awesome Free](https://github.com/FortAwesome/Font-Awesome) icons - CC BY 4.0 License, Font Awesome by Fonticons, Inc. (one of the three icon sets in the block Icon picker).
+* [Bootstrap Icons](https://github.com/twbs/icons) - MIT License (icon set in the block Icon picker).
+* [Lucide](https://github.com/lucide-icons/lucide) icons - ISC License (icon set in the block Icon picker).
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in assets/fonts for the plugin's admin screens).
 
 = bpl-tools =

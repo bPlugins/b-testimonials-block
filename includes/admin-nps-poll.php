@@ -23,7 +23,8 @@ function bpbtb_register_nps_poll_route() {
 		[
 			'methods'             => 'POST',
 			'callback'            => 'bpbtb_handle_nps_poll_submit',
-			'permission_callback' => '__return_true', // Public poll.
+			// Public poll: no login needed, but the page's nonce is.
+			'permission_callback' => 'bpbtb_nps_poll_permission',
 		]
 	);
 }
@@ -278,6 +279,28 @@ function bpbtb_nps_poll_page_has_poll( $page_url ) {
 }
 
 /**
+ * Permission check for the poll route.
+ *
+ * Without a nonce and the throttle, a script could push 5000 votes in and evict
+ * every real one from the capped list.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return true|WP_Error
+ */
+function bpbtb_nps_poll_permission( $request ) {
+	if ( bpbtb_request_has_valid_nonce( $request, [ 'wp_rest' ] ) ) {
+		return true;
+	}
+
+	// Same code WordPress uses, so the view script shows its reload message.
+	return new WP_Error(
+		'rest_cookie_invalid_nonce',
+		__( 'This page has been open too long. Please reload and vote again.', 'b-testimonials-block' ),
+		[ 'status' => 403 ]
+	);
+}
+
+/**
  * Handle REST API submission for NPS Poll.
  *
  * @param WP_REST_Request $request
@@ -294,35 +317,6 @@ function bpbtb_handle_nps_poll_submit( $request ) {
 				'message' => __( 'No mark selected.', 'b-testimonials-block' ),
 			],
 			400
-		);
-	}
-
-	/*
-	 * This route is public, like the submission form's, and had no nonce and no
-	 * throttle at all -- so anything on the internet could POST votes into it.
-	 *
-	 * The stored list is capped at 5000, which sounds like protection and is the
-	 * opposite: without a limit in front of it, a script could push 5000 votes
-	 * through and evict every genuine one. Losing real data is worse than the
-	 * table growing.
-	 *
-	 * The block's view script already sends X-WP-Nonce, so nothing on the
-	 * browser side changes.
-	 */
-	$nonce        = isset( $params['nonce'] ) ? sanitize_text_field( wp_unslash( $params['nonce'] ) ) : '';
-	$header_nonce = isset( $_SERVER['HTTP_X_WP_NONCE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_WP_NONCE'] ) ) : '';
-
-	$valid_nonce = wp_verify_nonce( $nonce, 'wp_rest' )
-		|| ( '' !== $header_nonce && wp_verify_nonce( $header_nonce, 'wp_rest' ) );
-
-	if ( ! $valid_nonce ) {
-		return new WP_REST_Response(
-			[
-				'success' => false,
-				'code'    => 'rest_cookie_invalid_nonce',
-				'message' => __( 'This page has been open too long. Please reload and vote again.', 'b-testimonials-block' ),
-			],
-			403
 		);
 	}
 
@@ -613,7 +607,7 @@ function bpbtb_render_nps_poll_admin_page() {
 							<a
 								href="<?php echo esc_url( wp_nonce_url( admin_url( 'edit.php?post_type=testimonial&page=bpbtb-nps-poll&action=clear_all' ), 'bpbtb_clear_all_nps_votes' ) ); ?>"
 								class="bpbtb-btn is-danger"
-								onclick="return confirm('<?php esc_attr_e( 'Are you sure you want to clear all poll responses?', 'b-testimonials-block' ); ?>');"
+								onclick="return confirm('<?php echo esc_js( __( 'Are you sure you want to clear all poll responses?', 'b-testimonials-block' ) ); ?>');"
 							>
 								<?php esc_html_e( 'Clear All Responses', 'b-testimonials-block' ); ?>
 							</a>
@@ -808,7 +802,7 @@ function bpbtb_render_nps_poll_admin_page() {
 											<a
 												href="<?php echo esc_url( admin_url( 'edit.php?post_type=testimonial&page=bpbtb-nps-poll&action=delete_vote&vote_id=' . $vote['id'] . '&_wpnonce=' . $del_nonce ) ); ?>"
 												class="bpbtb-row-action is-delete"
-												onclick="return confirm('<?php esc_attr_e( 'Delete this vote entry?', 'b-testimonials-block' ); ?>');"
+												onclick="return confirm('<?php echo esc_js( __( 'Delete this vote entry?', 'b-testimonials-block' ) ); ?>');"
 											>
 												<?php esc_html_e( 'Delete', 'b-testimonials-block' ); ?>
 											</a>

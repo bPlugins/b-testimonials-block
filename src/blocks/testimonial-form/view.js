@@ -1,6 +1,7 @@
 import '../../shared/styles/frontend.scss';
 import '../../shared/view';
 import '../../shared/styles/form.scss';
+import { __ } from '@wordpress/i18n';
 
 const setMessage = ( form, text, type ) => {
 	const msg = form.querySelector( '.btb-tform-msg' );
@@ -18,7 +19,7 @@ const submitForm = async ( form ) => {
 	// Nothing to post to: render.php fills this in, so an empty value means
 	// stale cached markup rather than a visitor mistake.
 	if ( ! endpoint ) {
-		setMessage( form, 'This form is not available right now. Please reload the page.', 'error' );
+		setMessage( form, __( 'This form is not available right now. Please reload the page.', 'b-testimonials-block' ), 'error' );
 		return;
 	}
 
@@ -58,12 +59,12 @@ const submitForm = async ( form ) => {
 			// A page cached long enough for the nonce to expire. WordPress's
 			// own wording here ("Cookie check failed") means nothing to a
 			// visitor, so say what actually helps.
-			setMessage( form, 'This page has been open too long. Please reload and try again.', 'error' );
+			setMessage( form, __( 'This page has been open too long. Please reload and try again.', 'b-testimonials-block' ), 'error' );
 		} else {
-			setMessage( form, json.message || 'Submission failed.', 'error' );
+			setMessage( form, json.message || __( 'Submission failed.', 'b-testimonials-block' ), 'error' );
 		}
 	} catch ( err ) {
-		setMessage( form, 'Submission failed. Please try again.', 'error' );
+		setMessage( form, __( 'Submission failed. Please try again.', 'b-testimonials-block' ), 'error' );
 	} finally {
 		if ( submitBtn ) {
 			submitBtn.disabled = false;

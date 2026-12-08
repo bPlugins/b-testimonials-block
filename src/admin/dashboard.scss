@@ -16,18 +16,6 @@
     text-decoration: none !important;
 }
 
-/* Hide upgrade / pricing / pro buttons */
-.bPlDashboard .upgradeBtn,
-.bPlDashboard .bPlUpgradeBtn,
-.bPlDashboard [class*="upgrade"],
-.bPlDashboard [class*="Upgrade"],
-.bPlDashboard [class*="pricing"],
-.bPlDashboard [class*="Pricing"],
-.bPlDashboard [href*="pricing"],
-.bPlDashboard .proFeatures {
-    display: none !important;
-}
-
 /*
  * Demos: give each block's card the colour of its category.
  *

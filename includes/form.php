@@ -23,7 +23,8 @@ function bpbtb_register_form_route() {
 		[
 			'methods'             => 'POST',
 			'callback'            => 'bpbtb_handle_form_submit',
-			'permission_callback' => '__return_true', // Public form.
+			// Public form: no login needed, but the page's nonce is.
+			'permission_callback' => 'bpbtb_form_permission',
 		]
 	);
 }
@@ -39,6 +40,52 @@ if ( ! function_exists( 'bpbtb_form_nonce_action' ) ) {
 function bpbtb_form_nonce_action() {
 	return 'bpbtb_testimonial_submit';
 }
+}
+
+/**
+ * Whether a request carries a nonce this site issued.
+ *
+ * Both public routes accept the nonce as a `nonce` field or as X-WP-Nonce.
+ *
+ * @param WP_REST_Request $request Request.
+ * @param string[]        $actions Nonce actions to accept.
+ * @return bool
+ */
+function bpbtb_request_has_valid_nonce( $request, $actions ) {
+	$nonces = array_filter(
+		[
+			sanitize_text_field( wp_unslash( (string) $request->get_param( 'nonce' ) ) ),
+			sanitize_text_field( wp_unslash( (string) $request->get_header( 'x_wp_nonce' ) ) ),
+		]
+	);
+
+	foreach ( $nonces as $nonce ) {
+		foreach ( $actions as $action ) {
+			if ( wp_verify_nonce( $nonce, $action ) ) {
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Permission check for the submission route.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return true|WP_Error
+ */
+function bpbtb_form_permission( $request ) {
+	if ( bpbtb_request_has_valid_nonce( $request, [ bpbtb_form_nonce_action(), 'wp_rest' ] ) ) {
+		return true;
+	}
+
+	return new WP_Error(
+		'bpbtb_invalid_nonce',
+		__( 'Security check failed. Please refresh the page and try again.', 'b-testimonials-block' ),
+		[ 'status' => 403 ]
+	);
 }
 
 /**
@@ -68,24 +115,7 @@ function bpbtb_handle_form_submit( $request ) {
 		);
 	}
 
-	$nonce        = isset( $params['nonce'] ) ? sanitize_text_field( wp_unslash( $params['nonce'] ) ) : '';
-	$header_nonce = isset( $_SERVER['HTTP_X_WP_NONCE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_WP_NONCE'] ) ) : '';
-
-	$valid_nonce = wp_verify_nonce( $nonce, bpbtb_form_nonce_action() )
-		|| wp_verify_nonce( $nonce, 'wp_rest' )
-		|| ( ! empty( $header_nonce ) && wp_verify_nonce( $header_nonce, 'wp_rest' ) );
-
-	if ( ! $valid_nonce ) {
-		return new WP_REST_Response(
-			[
-				'success' => false,
-				'message' => __( 'Security check failed. Please refresh the page and try again.', 'b-testimonials-block' ),
-			],
-			403
-		);
-	}
-
-	// Spam, rate and length guards. The nonce above proves the request came
+	// Spam, rate and length guards. The nonce checked in bpbtb_form_permission() proves the request came
 	// from this site; these decide whether it came from a person. See
 	// includes/form-security.php for what each one is for.
 	if ( class_exists( 'BPBTB_Form_Security' ) ) {

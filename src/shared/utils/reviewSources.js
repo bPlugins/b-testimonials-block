@@ -9,11 +9,9 @@ import { __, _n, sprintf } from "@wordpress/i18n";
  * of those is even a claim about the platform whose logo is printed beside it.
  *
  * A fourth source sits above all three now: the platform's own figure, resolved
- * server-side by includes/review-sources.php from one site-wide setting. Google,
- * Facebook and Trustpilot fetch it from their official APIs; G2 and Capterra
- * cannot be fetched at all -- they answer every server-side request with 403 --
- * so theirs is entered once on that screen rather than once per block, which is
- * the part that was actually broken about those two.
+ * server-side by includes/review-sources.php from one site-wide setting. Google
+ * and Facebook fetch it from their official APIs; Trustpilot, G2 and Capterra
+ * take a figure entered once on that screen rather than once per block.
  *
  * The precedence has moved here so it is decided once. `resolveBadge()` is the
  * whole public surface; the presets below are the per-platform wording that used
@@ -64,12 +62,10 @@ export const platformSupportsQuotes = (platform) =>
 /**
  * Platforms that publish their own official embeddable widget (a badge or
  * TrustBox-style script, pasted once under Testimonials → Review Sources) as
- * an alternative to reading the score through an API.
+ * an alternative to a typed score.
  *
  * G2's badge and Trustpilot's TrustBox are both documented, self-contained
- * widgets that need no credentials -- the point of offering this mode at all
- * is a zero-maintenance option beside the token-based one, for a site that
- * would rather not manage a G2 API plan or a Trustpilot Business login.
+ * widgets that need no credentials.
  *
  * Mirror of BPBTB_Review_Sources::PLATFORMS_WITH_EMBED.
  */

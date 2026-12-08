@@ -268,8 +268,8 @@ const RatingSourcePanel = ({
           )}
         </p>
 
-        {/* Where the figure came from. For Capterra, and for G2 without an API
-            token, being entered by hand is the normal state and not a fault, so
+        {/* Where the figure came from. For Trustpilot, G2 and Capterra without
+            a saved API, being entered by hand is the normal state and not a fault, so
             it reads as a plain note. A configured API that could not be read is
             worth an amber one.
 

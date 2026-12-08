@@ -145,9 +145,16 @@ function bpbtb_handle_review_sources_actions() {
 
 	foreach ( $platforms as $slug => $platform ) {
 		$saved[ $slug ] = [];
+		$hidden_api     = BPBTB_Review_Sources::has_saved_api( $slug ) ? [] : (array) ( $platform['api'] ?? [] );
 
 		foreach ( $platform['fields'] as $key => $field ) {
 			$input_name = $slug . '_' . $key;
+
+			// Not on the form, so nothing was submitted for it.
+			if ( in_array( $key, $hidden_api, true ) ) {
+				$saved[ $slug ][ $key ] = $existing[ $slug ][ $key ];
+				continue;
+			}
 			$raw        = isset( $_POST[ $input_name ] ) && is_scalar( $_POST[ $input_name ] ) ? trim( (string) wp_unslash( $_POST[ $input_name ] ) ) : '';
 
 			if ( ! empty( $field['secret'] ) ) {
@@ -301,7 +308,7 @@ function bpbtb_render_review_sources_page() {
 					<span class="bpbtb-eyebrow"><?php esc_html_e( 'Live Data', 'b-testimonials-block' ); ?></span>
 					<h1><?php esc_html_e( 'Review Sources', 'b-testimonials-block' ); ?></h1>
 					<p>
-						<?php esc_html_e( 'Set a platform up once here and every badge for it on the site shows that figure, instead of a number typed into each block. Google, Facebook, Trustpilot and G2 are read from their official APIs and refresh themselves. Capterra has no public API, so its rating is entered below, once for the whole site. A badge whose platform is not set up keeps showing exactly what it shows today.', 'b-testimonials-block' ); ?>
+						<?php esc_html_e( 'Set a platform up once here and every badge for it on the site shows that figure, instead of a number typed into each block. Google and Facebook are read from their official APIs and refresh themselves. For Trustpilot, G2 and Capterra you type the rating below, once for the whole site, or paste the platform\'s own embed code. A badge whose platform is not set up keeps showing exactly what it shows today.', 'b-testimonials-block' ); ?>
 					</p>
 				</header>
 
@@ -320,6 +327,8 @@ function bpbtb_render_review_sources_page() {
 						// in green while quietly serving the typed fallback.
 						$uses_api = ! empty( $state['api'] );
 						$is_live  = ! empty( $state['live'] );
+						// API fields only for a site that saved one before 1.0.8.
+						$hidden_api = BPBTB_Review_Sources::has_saved_api( $slug ) ? [] : (array) ( $platform['api'] ?? [] );
 
 						/*
 						 * Three states worth telling apart, so the pill never
@@ -329,8 +338,7 @@ function bpbtb_render_review_sources_page() {
 						 *   Fallback   an API is set up but could not be read,
 						 *              so the typed rating is on show
 						 *   In use     no API involved; the typed rating is the
-						 *              intended source, which is all Capterra
-						 *              can ever be
+						 *              intended source
 						 */
 						if ( ! $uses_api ) {
 							$pill_on  = __( 'In use', 'b-testimonials-block' );
@@ -360,6 +368,10 @@ function bpbtb_render_review_sources_page() {
 							<div class="bpbtb-source-fields">
 								<?php foreach ( $platform['fields'] as $key => $field ) : ?>
 									<?php
+									if ( in_array( $key, $hidden_api, true ) ) {
+										continue;
+									}
+
 									$input_name  = $slug . '_' . $key;
 									$is_secret   = ! empty( $field['secret'] );
 									$stored      = (string) $settings[ $slug ][ $key ];

@@ -56,6 +56,16 @@ class BPBTB_Review_Sources {
 	const CRON_HOOK = 'bpbtb_refresh_review_sources';
 
 	/**
+	 * Option holding when each platform was last shown in a badge.
+	 */
+	const SEEN = 'bpbtb_review_sources_seen';
+
+	/**
+	 * How long after a platform was last shown the cron keeps it fresh.
+	 */
+	const SEEN_WINDOW = WEEK_IN_SECONDS;
+
+	/**
 	 * Transient prefix for the per-platform "a fetch is already running" lock.
 	 */
 	const LOCK_PREFIX = 'bpbtb_review_lock_';
@@ -556,6 +566,10 @@ class BPBTB_Review_Sources {
 	public static function get_data( $platform, $force = false ) {
 		if ( ! self::is_platform( $platform ) ) {
 			return self::blank();
+		}
+
+		if ( ! is_admin() && ! wp_doing_cron() ) {
+			self::mark_seen( $platform );
 		}
 
 		$cache  = self::read_cache();
@@ -1477,15 +1491,39 @@ class BPBTB_Review_Sources {
 	}
 
 	/**
+	 * Note that a badge on the front end or in the editor asked for a platform.
+	 *
+	 * Written at most once a day per platform, so a busy page adds no writes.
+	 *
+	 * @param string $platform Platform slug.
+	 */
+	private static function mark_seen( $platform ) {
+		$seen = get_option( self::SEEN, [] );
+		$seen = is_array( $seen ) ? $seen : [];
+
+		if ( empty( $seen[ $platform ] ) || time() - (int) $seen[ $platform ] > DAY_IN_SECONDS ) {
+			$seen[ $platform ] = time();
+			update_option( self::SEEN, $seen );
+		}
+	}
+
+	/**
 	 * Refresh every connected platform whose score has gone stale.
 	 *
 	 * The cron hook runs hourly and almost always does nothing: each platform is
 	 * only re-fetched once its own window has passed, so the schedule is a
-	 * heartbeat rather than a fetch rate.
+	 * heartbeat rather than a fetch rate. A platform no badge has shown for a
+	 * week is skipped, so an unused connection spends no API quota. When a badge
+	 * shows it again, the kept figure is served and the next run refreshes it.
 	 */
 	public static function refresh_stale() {
+		$seen = get_option( self::SEEN, [] );
+		$seen = is_array( $seen ) ? $seen : [];
+
 		foreach ( array_keys( self::platforms() ) as $platform ) {
-			if ( self::is_connected( $platform ) ) {
+			$recent = ! empty( $seen[ $platform ] ) && time() - (int) $seen[ $platform ] < self::SEEN_WINDOW;
+
+			if ( $recent && self::is_connected( $platform ) ) {
 				// Not forced -- get_data() decides whether this one is due, and
 				// wp_doing_cron() is what puts it on the blocking path.
 				self::get_data( $platform );

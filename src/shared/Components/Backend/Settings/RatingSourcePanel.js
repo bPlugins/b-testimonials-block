@@ -112,6 +112,11 @@ const RatingSourcePanel = ({
     "quotes" === displayMode && (supportsQuotes || isManualQuotesCapable);
   const supportsEmbed = platformSupportsEmbed(platform);
   const isEmbedMode = supportsEmbed && "embed" === displayMode;
+  // Trustpilot, G2 and Capterra have no figure of their own unless this site
+  // saved one under Review Sources before. Without it there is nothing
+  // site-wide to pick, so the block offers its own fields and the embed only.
+  const typedOnly =
+    !!platform && !LIVE_API_PLATFORMS.includes(platform) && !data?.connected;
 
   // Forcing a refresh spends an API call, and the REST route only honours the
   // request for a user who owns the settings screen. Asking core the same
@@ -127,7 +132,7 @@ const RatingSourcePanel = ({
     REVIEW_PLATFORM_OPTIONS.find((o) => o.value === platform)?.label || "";
 
   const status = () => {
-    if (!isLiveMode) {
+    if (!isLiveMode || (typedOnly && !isEmbedMode)) {
       return (
         <p className="btbLiveNote">
           {isQuotesMode
@@ -318,6 +323,8 @@ const RatingSourcePanel = ({
 
   return (
     <>
+      {!typedOnly && (
+        <>
       <Label>{__("Rating Source", "b-testimonials-block")}</Label>
 
       <SelectControl
@@ -345,6 +352,8 @@ const RatingSourcePanel = ({
           "b-testimonials-block",
         )}
       />
+        </>
+      )}
 
       {isGeneric && (
         <SelectControl
@@ -375,17 +384,18 @@ const RatingSourcePanel = ({
           supportsQuotes/supportsEmbed the way the live options are. */}
       {(supportsQuotes ||
         supportsEmbed ||
-        (isManualQuotesCapable && !!platform)) && (
+        (isManualQuotesCapable && !!platform) ||
+        typedOnly) && (
         <SelectControl
           className="mt10"
           label={__("Display as", "b-testimonials-block")}
           value={displayMode}
           options={[
             { label: __("Rating badge", "b-testimonials-block"), value: "badge" },
-            ...(supportsQuotes || isManualQuotesCapable
+            ...(supportsQuotes || isManualQuotesCapable || typedOnly
               ? [{ label: __("Review quotes", "b-testimonials-block"), value: "quotes" }]
               : []),
-            ...(supportsEmbed && isLiveMode
+            ...(supportsEmbed && (isLiveMode || typedOnly)
               ? [
                   {
                     label: __("Official embed widget", "b-testimonials-block"),
@@ -394,14 +404,25 @@ const RatingSourcePanel = ({
                 ]
               : []),
           ]}
-          onChange={(val) => setAttributes({ displayMode: val })}
+          onChange={(val) =>
+            setAttributes(
+              typedOnly
+                ? {
+                    displayMode: val,
+                    // Typed quotes live in Manual mode, the embed in the default one.
+                    ratingSource:
+                      "quotes" === val ? "manual" : "embed" === val ? "live" : ratingSource,
+                  }
+                : { displayMode: val },
+            )
+          }
           help={
             isQuotesMode && !supportsQuotes
               ? __(
                   "This platform's API doesn't hand over review text, so type the ones you want to show below by hand.",
                   "b-testimonials-block",
                 )
-              : supportsEmbed && isLiveMode
+              : supportsEmbed && (isLiveMode || typedOnly)
               ? sprintf(
                   /* translators: %s: platform name, e.g. G2 */
                   __(

@@ -18,13 +18,14 @@
  *   Google      Places API (New) -- rating, userRatingCount
  *   Facebook    Graph API page fields -- overall_star_rating, rating_count
  *
- * Trustpilot, G2 and Capterra take a rating typed in once on the settings
- * screen, which every badge for that platform reads. See resolve_entered().
- * Trustpilot and G2 can also show their own official embed widget.
+ * Trustpilot and G2 offer their own official embed widget, pasted once on the
+ * settings screen. Capterra has nothing on that screen for a new site: its
+ * badge uses the figures typed into the block.
  *
- * Trustpilot's Business API and G2's data.g2.com API are still read for a site
- * that saved a key before 1.0.8. Their fields are hidden for everyone else,
- * since neither could be tested with a real account (see has_saved_api()).
+ * Before 1.0.8 the screen also took a typed rating for all three, and a
+ * Trustpilot or G2 API key. A site that saved any of those keeps the fields
+ * and keeps getting the figure (see hidden_fields()). The two APIs could never
+ * be tested with a real account, so nobody else is offered them.
  *
  * A failed fetch anywhere here keeps the last good score rather than blanking
  * the badge, and reports the reason on the settings screen.
@@ -217,9 +218,10 @@ class BPBTB_Review_Sources {
 			],
 			'trustpilot' => [
 				'label'  => __( 'Trustpilot', 'b-testimonials-block' ),
-				'note'   => __( 'Type your TrustScore once here and every Trustpilot badge on the site shows it. Or paste a TrustBox embed code to show Trustpilot\'s own widget.', 'b-testimonials-block' ),
+				'note'   => __( 'Paste a TrustBox embed code and every Trustpilot block set to "Official embed widget" shows Trustpilot\'s own widget, with your live TrustScore.', 'b-testimonials-block' ),
 				'manual'   => true,
 				'api'      => [ 'domain', 'api_key' ],
+				'typed'    => [ 'score', 'count', 'profile_url' ],
 				'requires' => [ [ 'domain', 'api_key' ], [ 'score' ] ],
 				'fields'   => [
 					'domain'  => [
@@ -248,19 +250,20 @@ class BPBTB_Review_Sources {
 					],
 					'embed_code' => [
 						'label' => __( 'TrustBox embed code (optional)', 'b-testimonials-block' ),
-						'help'  => __( 'Paste a TrustBox snippet from your Trustpilot Business account (Share and promote, then All Widgets, then Get Code on any widget). A block set to "Official embed widget" shows this instead of the badge above. The standard TrustBox snippet, a div plus a script tag that loads Trustpilot\'s own bootstrap file, works as-is. A snippet with JavaScript written directly between script tags may be altered on save.', 'b-testimonials-block' ),
+						'help'  => __( 'Paste a TrustBox snippet from your Trustpilot Business account (Share and promote, then All Widgets, then Get Code on any widget). A block set to "Official embed widget" shows this instead of a badge. The standard TrustBox snippet, a div plus a script tag that loads Trustpilot\'s own bootstrap file, works as-is. A snippet with JavaScript written directly between script tags may be altered on save.', 'b-testimonials-block' ),
 						'type'  => 'textarea',
 					],
 				],
 			],
 			'g2'         => [
 				'label'  => __( 'G2', 'b-testimonials-block' ),
-				'note'   => __( 'Type your G2 rating once here and every G2 badge on the site shows it. Or paste a G2 Badge embed code to show G2\'s own badge.', 'b-testimonials-block' ),
+				'note'   => __( 'Paste a G2 Badge embed code and every G2 block set to "Official embed widget" shows G2\'s own badge.', 'b-testimonials-block' ),
 				// Either group is enough on its own. A saved API token and slug
-				// (see has_saved_api()) win, and the typed figure is the fallback
-				// for when the API cannot be reached.
+				// win, and the typed figure is the fallback for when the API
+				// cannot be reached. Both only for a site that saved them.
 				'manual'   => true,
 				'api'      => [ 'api_token', 'product_slug' ],
+				'typed'    => [ 'score', 'count', 'profile_url' ],
 				'requires' => [ [ 'api_token', 'product_slug' ], [ 'score' ] ],
 				'fields'   => [
 					'api_token'    => [
@@ -289,7 +292,7 @@ class BPBTB_Review_Sources {
 					],
 					'embed_code' => [
 						'label' => __( 'G2 Badge embed code (optional)', 'b-testimonials-block' ),
-						'help'  => __( 'Paste the embed code from your G2 profile (my.G2, then Marketing Content, then G2 Badges). A block set to "Official embed widget" shows this instead of the badge above. G2\'s standard badge, a linked image with no inline JavaScript, works as-is.', 'b-testimonials-block' ),
+						'help'  => __( 'Paste the embed code from your G2 profile (my.G2, then Marketing Content, then G2 Badges). A block set to "Official embed widget" shows this instead of a badge. G2\'s standard badge, a linked image with no inline JavaScript, works as-is.', 'b-testimonials-block' ),
 						'type'  => 'textarea',
 					],
 				],
@@ -299,6 +302,7 @@ class BPBTB_Review_Sources {
 				'note'   => __( 'Capterra has no public rating API, so type its rating once here. Every Capterra badge on the site reads it.', 'b-testimonials-block' ),
 				'doc'      => 'https://www.capterra.com/',
 				'manual'   => true,
+				'typed'    => [ 'score', 'count', 'profile_url' ],
 				'requires' => [ [ 'score' ] ],
 				'fields'   => [
 					'score'       => [
@@ -403,30 +407,41 @@ class BPBTB_Review_Sources {
 	}
 
 	/**
-	 * Did this site save any of a typed-rating platform's API fields?
+	 * Fields this site does not get on the settings screen.
 	 *
-	 * The Trustpilot and G2 API fields could never be tested with a real
-	 * account, so since 1.0.8 they are only shown, and only read, for a site
-	 * that already saved one. Everyone else gets the typed rating and the
-	 * embed code.
+	 * Since 1.0.8 Trustpilot, G2 and Capterra no longer ask for an API key or a
+	 * typed rating. Each group stays, fields and all, for a site that already
+	 * saved something in it, so nothing it set up stops working.
 	 *
 	 * @param string $platform Platform slug.
-	 * @return bool
+	 * @return string[] Field keys.
 	 */
-	public static function has_saved_api( $platform ) {
-		if ( ! self::is_platform( $platform ) || empty( self::platforms()[ $platform ]['api'] ) ) {
-			return false;
+	public static function hidden_fields( $platform ) {
+		if ( ! self::is_platform( $platform ) ) {
+			return [];
 		}
 
-		$settings = self::get_settings()[ $platform ];
+		$definition = self::platforms()[ $platform ];
+		$settings   = self::get_settings()[ $platform ];
+		$hidden     = [];
 
-		foreach ( self::platforms()[ $platform ]['api'] as $key ) {
-			if ( '' !== trim( (string) $settings[ $key ] ) ) {
-				return true;
+		foreach ( [ 'api', 'typed' ] as $group ) {
+			$keys  = isset( $definition[ $group ] ) ? $definition[ $group ] : [];
+			$saved = false;
+
+			foreach ( $keys as $key ) {
+				if ( '' !== trim( (string) ( $settings[ $key ] ?? '' ) ) ) {
+					$saved = true;
+					break;
+				}
+			}
+
+			if ( ! $saved ) {
+				$hidden = array_merge( $hidden, $keys );
 			}
 		}
 
-		return false;
+		return $hidden;
 	}
 
 	/**
@@ -1201,7 +1216,7 @@ class BPBTB_Review_Sources {
 
 	/**
 	 * Trustpilot TrustScore, via the Business Units API, for a site that saved
-	 * a key before 1.0.8. See has_saved_api().
+	 * a key before 1.0.8. See hidden_fields().
 	 *
 	 * @param array $config Platform settings.
 	 * @return array|WP_Error
@@ -1270,7 +1285,7 @@ class BPBTB_Review_Sources {
 
 	/**
 	 * G2, from the official G2 API, for a site that saved a token before
-	 * 1.0.8. See has_saved_api().
+	 * 1.0.8. See hidden_fields().
 	 *
 	 * The API is real and public at `data.g2.com/api/v2` -- JSON:API, a bearer
 	 * token, and `filter[slug][]` to look a product up by the slug in its own

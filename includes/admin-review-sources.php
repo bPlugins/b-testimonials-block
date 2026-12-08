@@ -145,13 +145,13 @@ function bpbtb_handle_review_sources_actions() {
 
 	foreach ( $platforms as $slug => $platform ) {
 		$saved[ $slug ] = [];
-		$hidden_api     = BPBTB_Review_Sources::has_saved_api( $slug ) ? [] : (array) ( $platform['api'] ?? [] );
+		$hidden         = BPBTB_Review_Sources::hidden_fields( $slug );
 
 		foreach ( $platform['fields'] as $key => $field ) {
 			$input_name = $slug . '_' . $key;
 
 			// Not on the form, so nothing was submitted for it.
-			if ( in_array( $key, $hidden_api, true ) ) {
+			if ( in_array( $key, $hidden, true ) ) {
 				$saved[ $slug ][ $key ] = $existing[ $slug ][ $key ];
 				continue;
 			}
@@ -308,7 +308,7 @@ function bpbtb_render_review_sources_page() {
 					<span class="bpbtb-eyebrow"><?php esc_html_e( 'Ratings', 'b-testimonials-block' ); ?></span>
 					<h1><?php esc_html_e( 'Review Sources', 'b-testimonials-block' ); ?></h1>
 					<p>
-						<?php esc_html_e( 'Set a platform up once here and every badge for it on the site shows that figure, instead of a number typed into each block. Google and Facebook are read from their official APIs and refresh themselves. For Trustpilot, G2 and Capterra you type the rating below, once for the whole site, or paste the platform\'s own embed code. A badge whose platform is not set up keeps showing exactly what it shows today.', 'b-testimonials-block' ); ?>
+						<?php esc_html_e( 'Connect Google and Facebook once here and every badge for them shows your real rating, read from their official APIs and refreshed on its own. For Trustpilot and G2, paste the platform\'s own embed widget. Any other badge shows the score and count typed into the block.', 'b-testimonials-block' ); ?>
 					</p>
 				</header>
 
@@ -327,8 +327,17 @@ function bpbtb_render_review_sources_page() {
 						// in green while quietly serving the typed fallback.
 						$uses_api = ! empty( $state['api'] );
 						$is_live  = ! empty( $state['live'] );
-						// API fields only for a site that saved one before 1.0.8.
-						$hidden_api = BPBTB_Review_Sources::has_saved_api( $slug ) ? [] : (array) ( $platform['api'] ?? [] );
+						// API and typed-rating fields only for a site that saved them before 1.0.8.
+						$hidden = BPBTB_Review_Sources::hidden_fields( $slug );
+
+						// Nothing left to show: Capterra on a new site.
+						if ( count( $hidden ) === count( $platform['fields'] ) ) {
+							continue;
+						}
+
+						$has_embed = BPBTB_Review_Sources::supports_embed( $slug ) && '' !== BPBTB_Review_Sources::get_embed_code( $slug );
+						// Only the embed field is left, so there is no figure to re-check.
+						$embed_only = count( $hidden ) === count( $platform['fields'] ) - 1 && ! in_array( 'embed_code', $hidden, true );
 
 						/*
 						 * Three states worth telling apart, so the pill never
@@ -353,13 +362,20 @@ function bpbtb_render_review_sources_page() {
 							$pill_off = __( 'Not connected', 'b-testimonials-block' );
 							$pill_cls = 'is-warn';
 						}
+
+						// A pasted embed is in use on its own, with no figure here.
+						if ( ! $connected && $has_embed ) {
+							$pill_on  = __( 'In use', 'b-testimonials-block' );
+							$pill_cls = 'is-on';
+						}
+						$active = $connected || $has_embed;
 						?>
-						<div class="bpbtb-card bpbtb-source-card<?php echo $connected ? ( 'is-warn' === $pill_cls ? ' is-fallback' : ' is-connected' ) : ''; ?>">
+						<div class="bpbtb-card bpbtb-source-card<?php echo $active ? ( 'is-warn' === $pill_cls ? ' is-fallback' : ' is-connected' ) : ''; ?>">
 							<div class="bpbtb-section-head">
 								<h3>
 									<?php echo esc_html( $platform['label'] ); ?>
-									<span class="bpbtb-source-pill<?php echo $connected ? ' ' . esc_attr( $pill_cls ) : ''; ?>">
-										<?php echo esc_html( $connected ? $pill_on : $pill_off ); ?>
+									<span class="bpbtb-source-pill<?php echo $active ? ' ' . esc_attr( $pill_cls ) : ''; ?>">
+										<?php echo esc_html( $active ? $pill_on : $pill_off ); ?>
 									</span>
 								</h3>
 								<p><?php echo esc_html( $platform['note'] ); ?></p>
@@ -368,7 +384,7 @@ function bpbtb_render_review_sources_page() {
 							<div class="bpbtb-source-fields">
 								<?php foreach ( $platform['fields'] as $key => $field ) : ?>
 									<?php
-									if ( in_array( $key, $hidden_api, true ) ) {
+									if ( in_array( $key, $hidden, true ) ) {
 										continue;
 									}
 
@@ -435,7 +451,7 @@ function bpbtb_render_review_sources_page() {
 								<?php endforeach; ?>
 							</div>
 
-							<div class="bpbtb-source-state">
+							<?php ob_start(); ?>
 								<?php if ( $has_data ) : ?>
 									<div class="bpbtb-source-figures">
 										<strong><?php echo esc_html( number_format_i18n( (float) $state['score'], 1 ) ); ?></strong>
@@ -495,17 +511,25 @@ function bpbtb_render_review_sources_page() {
 								<?php if ( $is_tested && ! $state['error'] ) : ?>
 									<p class="bpbtb-source-ok"><?php esc_html_e( 'Test succeeded.', 'b-testimonials-block' ); ?></p>
 								<?php endif; ?>
-							</div>
+							<?php
+							// No empty grey box when there is nothing to report.
+							$state_html = trim( ob_get_clean() );
+							if ( '' !== $state_html ) {
+								echo '<div class="bpbtb-source-state">' . wp_kses_post( $state_html ) . '</div>';
+							}
+							?>
 
 							<p class="bpbtb-cat-actions">
 								<button type="submit" name="bpbtb_save_review_sources" value="1" class="bpbtb-btn">
 									<?php esc_html_e( 'Save', 'b-testimonials-block' ); ?>
 								</button>
-								<button type="submit" name="bpbtb_test_review_source" value="<?php echo esc_attr( $slug ); ?>" class="bpbtb-btn is-ghost">
-									<?php echo esc_html( $uses_api
-										? __( 'Test & fetch now', 'b-testimonials-block' )
-										: __( 'Save & re-check', 'b-testimonials-block' ) ); ?>
-								</button>
+								<?php if ( ! $embed_only ) : ?>
+									<button type="submit" name="bpbtb_test_review_source" value="<?php echo esc_attr( $slug ); ?>" class="bpbtb-btn is-ghost">
+										<?php echo esc_html( $uses_api
+											? __( 'Test & fetch now', 'b-testimonials-block' )
+											: __( 'Save & re-check', 'b-testimonials-block' ) ); ?>
+									</button>
+								<?php endif; ?>
 								<?php if ( ! empty( $platform['doc'] ) ) : ?>
 									<a class="bpbtb-cat-note" href="<?php echo esc_url( $platform['doc'] ); ?>" target="_blank" rel="noopener noreferrer">
 										<?php esc_html_e( 'How to get these details', 'b-testimonials-block' ); ?>
@@ -552,7 +576,7 @@ function bpbtb_render_review_sources_page() {
 				<div class="bpbtb-card">
 					<div class="bpbtb-section-head">
 						<h3><?php esc_html_e( 'Using this in a block', 'b-testimonials-block' ); ?></h3>
-						<p><?php esc_html_e( 'Each badge block has a Rating Source setting in its inspector, and by default it uses the figure above for that badge\'s platform. It reads "Live from" for Google and Facebook and "Site-wide" for the others. Manual uses the score and count typed into that one block. The Floating Review Badge is not tied to one platform, so it also asks which one to use.', 'b-testimonials-block' ); ?></p>
+						<p><?php esc_html_e( 'A Google or Facebook badge uses the rating above by default ("Live from" in its Rating Source setting). Manual uses the score and count typed into that one block instead. A Trustpilot or G2 badge can show the embed widget above: pick "Official embed widget" under Display as. The Floating Review Badge is not tied to one platform, so it also asks which one to use.', 'b-testimonials-block' ); ?></p>
 					</div>
 				</div>
 

@@ -10,9 +10,10 @@ import { __, _n, sprintf } from "@wordpress/i18n";
  *
  * A fourth source sits above all three now: the platform's own figure, resolved
  * server-side by includes/review-sources.php from one site-wide setting. Google
- * and Facebook fetch it from their official APIs. Trustpilot, G2 and Capterra
- * use the figure typed into the block, unless a site saved one on that screen
- * before 1.0.8.
+ * and Facebook fetch it from their official APIs. Trustpilot and G2 can too,
+ * with a key. A rating typed once on that screen works for all three of
+ * Trustpilot, G2 and Capterra, and the block's own typed figure is the last
+ * step.
  *
  * The precedence has moved here so it is decided once. `resolveBadge()` is the
  * whole public surface; the presets below are the per-platform wording that used

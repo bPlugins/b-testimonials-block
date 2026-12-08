@@ -10,8 +10,9 @@ import { __, _n, sprintf } from "@wordpress/i18n";
  *
  * A fourth source sits above all three now: the platform's own figure, resolved
  * server-side by includes/review-sources.php from one site-wide setting. Google
- * and Facebook fetch it from their official APIs; Trustpilot, G2 and Capterra
- * take a figure entered once on that screen rather than once per block.
+ * and Facebook fetch it from their official APIs. Trustpilot, G2 and Capterra
+ * use the figure typed into the block, unless a site saved one on that screen
+ * before 1.0.8.
  *
  * The precedence has moved here so it is decided once. `resolveBadge()` is the
  * whole public surface; the presets below are the per-platform wording that used
@@ -51,8 +52,8 @@ export const GENERIC_BADGE_LAYOUT = "review-badge-widget";
 export const PLATFORMS_WITH_QUOTES = ["google", "facebook"];
 
 /**
- * Platforms whose site-wide figure comes from their API. The others use a
- * figure typed once under Review Sources.
+ * Platforms whose site-wide figure comes from their API. The others use the
+ * figure typed into the block.
  *
  * Mirror of the platforms without 'manual' in BPBTB_Review_Sources::platforms().
  */

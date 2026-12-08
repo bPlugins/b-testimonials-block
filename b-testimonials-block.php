@@ -16,8 +16,6 @@
 // ABS PATH
 if ( ! defined('ABSPATH') ) { exit; }
 
-if ( ! class_exists( 'BPBTB_Testimonials_Block' ) ) {
-
 class BPBTB_Testimonials_Block{
     private static $instance;
     private function __construct()
@@ -195,4 +193,3 @@ class BPBTB_Testimonials_Block{
      
 }
 BPBTB_Testimonials_Block::get_instance();
-}

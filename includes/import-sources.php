@@ -23,8 +23,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'BPBTB_Import_Sources' ) ) {
-
 class BPBTB_Import_Sources {
 
 	/**
@@ -726,5 +724,4 @@ class BPBTB_Import_Sources {
 
 		return (int) attachment_url_to_postid( $url );
 	}
-}
 }

@@ -18,7 +18,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param mixed $value Raw meta value.
  * @return float
  */
-if ( ! function_exists( 'bpbtb_sanitize_rating' ) ) {
 function bpbtb_sanitize_rating( $value ) {
 	if ( ! is_numeric( $value ) ) {
 		return 0.0;
@@ -26,12 +25,10 @@ function bpbtb_sanitize_rating( $value ) {
 
 	return round( min( 5, max( 0, (float) $value ) ), 1 );
 }
-}
 
 /**
  * Register the `testimonial` post type and its meta fields.
  */
-if ( ! function_exists( 'bpbtb_register_testimonial_cpt' ) ) {
 function bpbtb_register_testimonial_cpt() {
 	$labels = [
 		'name'               => __( 'Testimonials', 'b-testimonials-block' ),
@@ -150,7 +147,6 @@ function bpbtb_register_testimonial_cpt() {
 		]
 	);
 }
-}
 add_action( 'init', 'bpbtb_register_testimonial_cpt' );
 
 /**
@@ -161,17 +157,14 @@ add_action( 'init', 'bpbtb_register_testimonial_cpt' );
  * @param string $type Post type being edited.
  * @return bool
  */
-if ( ! function_exists( 'bpbtb_testimonial_classic_editor' ) ) {
 function bpbtb_testimonial_classic_editor( $use, $type ) {
 	return 'testimonial' === $type ? false : $use;
-}
 }
 add_filter( 'use_block_editor_for_post_type', 'bpbtb_testimonial_classic_editor', 10, 2 );
 
 /**
  * Register the details meta box.
  */
-if ( ! function_exists( 'bpbtb_testimonial_meta_box' ) ) {
 function bpbtb_testimonial_meta_box() {
 	add_meta_box(
 		'bpbtb_testimonial_details',
@@ -181,7 +174,6 @@ function bpbtb_testimonial_meta_box() {
 		'side',
 		'high'
 	);
-}
 }
 add_action( 'add_meta_boxes', 'bpbtb_testimonial_meta_box' );
 
@@ -197,11 +189,9 @@ add_action( 'add_meta_boxes', 'bpbtb_testimonial_meta_box' );
  * It would list rating, designation and company a second time as raw keys,
  * next to the Testimonial Details box that already edits them properly.
  */
-if ( ! function_exists( 'bpbtb_testimonial_remove_slug_box' ) ) {
 function bpbtb_testimonial_remove_slug_box() {
 	remove_meta_box( 'slugdiv', 'testimonial', 'normal' );
 	remove_meta_box( 'postcustom', 'testimonial', 'normal' );
-}
 }
 add_action( 'add_meta_boxes_testimonial', 'bpbtb_testimonial_remove_slug_box' );
 
@@ -210,7 +200,6 @@ add_action( 'add_meta_boxes_testimonial', 'bpbtb_testimonial_remove_slug_box' );
  *
  * @param WP_Post $post Current post.
  */
-if ( ! function_exists( 'bpbtb_testimonial_meta_box_cb' ) ) {
 function bpbtb_testimonial_meta_box_cb( $post ) {
 	wp_nonce_field( 'bpbtb_save_testimonial', 'bpbtb_testimonial_nonce' );
 
@@ -234,14 +223,12 @@ function bpbtb_testimonial_meta_box_cb( $post ) {
 	<p class="description"><?php esc_html_e( 'Use the title for the person\'s name, the content for the review, and the featured image for their photo.', 'b-testimonials-block' ); ?></p>
 	<?php
 }
-}
 
 /**
  * Save the details meta box.
  *
  * @param int $post_id Post ID.
  */
-if ( ! function_exists( 'bpbtb_save_testimonial_meta' ) ) {
 function bpbtb_save_testimonial_meta( $post_id ) {
 	if ( ! isset( $_POST['bpbtb_testimonial_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bpbtb_testimonial_nonce'] ) ), 'bpbtb_save_testimonial' ) ) {
 		return;
@@ -269,7 +256,6 @@ function bpbtb_save_testimonial_meta( $post_id ) {
 		update_post_meta( $post_id, 'bpbtb_company', sanitize_text_field( wp_unslash( $_POST['bpbtb_company'] ) ) );
 	}
 }
-}
 add_action( 'save_post_testimonial', 'bpbtb_save_testimonial_meta' );
 
 /**
@@ -278,7 +264,6 @@ add_action( 'save_post_testimonial', 'bpbtb_save_testimonial_meta' );
  * @param array $cols Columns.
  * @return array
  */
-if ( ! function_exists( 'bpbtb_testimonial_columns' ) ) {
 function bpbtb_testimonial_columns( $cols ) {
 	$new = [];
 	foreach ( $cols as $key => $label ) {
@@ -301,7 +286,6 @@ function bpbtb_testimonial_columns( $cols ) {
 	}
 	return $new;
 }
-}
 add_filter( 'manage_testimonial_posts_columns', 'bpbtb_testimonial_columns' );
 
 /**
@@ -310,7 +294,6 @@ add_filter( 'manage_testimonial_posts_columns', 'bpbtb_testimonial_columns' );
  * @param string $col     Column key.
  * @param int    $post_id Post ID.
  */
-if ( ! function_exists( 'bpbtb_testimonial_column_content' ) ) {
 function bpbtb_testimonial_column_content( $col, $post_id ) {
 	if ( 'bpbtb_rating' === $col ) {
 		$rating = (float) get_post_meta( $post_id, 'bpbtb_rating', true );
@@ -332,7 +315,6 @@ function bpbtb_testimonial_column_content( $col, $post_id ) {
 		<?php
 	}
 }
-}
 add_action( 'manage_testimonial_posts_custom_column', 'bpbtb_testimonial_column_content', 10, 2 );
 
 /**
@@ -340,7 +322,6 @@ add_action( 'manage_testimonial_posts_custom_column', 'bpbtb_testimonial_column_
  *
  * @param string $hook Current admin page hook suffix.
  */
-if ( ! function_exists( 'bpbtb_testimonial_admin_enqueue' ) ) {
 function bpbtb_testimonial_admin_enqueue( $hook ) {
 	global $typenow;
 
@@ -367,7 +348,6 @@ function bpbtb_testimonial_admin_enqueue( $hook ) {
 		$asset['version']
 	);
 }
-}
 add_action( 'admin_enqueue_scripts', 'bpbtb_testimonial_admin_enqueue' );
 
 /**
@@ -379,7 +359,6 @@ add_action( 'admin_enqueue_scripts', 'bpbtb_testimonial_admin_enqueue' );
  * @param int|null $remove ID to remove.
  * @return int[]
  */
-if ( ! function_exists( 'bpbtb_trusted_testimonial_ids' ) ) {
 function bpbtb_trusted_testimonial_ids( $add = null, $remove = null ) {
 	static $ids = [];
 
@@ -397,7 +376,6 @@ function bpbtb_trusted_testimonial_ids( $add = null, $remove = null ) {
 
 	return $ids;
 }
-}
 
 /**
  * Card fields that hold a URL, cleaned before a block is handed to the front
@@ -407,7 +385,6 @@ function bpbtb_trusted_testimonial_ids( $add = null, $remove = null ) {
  * @param array $attributes Block attributes.
  * @return array
  */
-if ( ! function_exists( 'bpbtb_clean_item_urls' ) ) {
 function bpbtb_clean_item_urls( $attributes ) {
 	if ( empty( $attributes['items'] ) || ! is_array( $attributes['items'] ) ) {
 		return $attributes;
@@ -427,7 +404,6 @@ function bpbtb_clean_item_urls( $attributes ) {
 
 	return $attributes;
 }
-}
 
 /**
  * Query testimonials and map them to the block item shape used by the front end.
@@ -435,7 +411,6 @@ function bpbtb_clean_item_urls( $attributes ) {
  * @param array $q Query options: number, orderBy, order.
  * @return array
  */
-if ( ! function_exists( 'bpbtb_get_testimonial_items' ) ) {
 function bpbtb_get_testimonial_items( $q = [] ) {
 	// Capped at the editor's own maximum: the value comes from block markup.
 	$number   = isset( $q['number'] ) ? min( absint( $q['number'] ), 100 ) : 6;
@@ -533,7 +508,6 @@ function bpbtb_get_testimonial_items( $q = [] ) {
 
 	return $items;
 }
-}
 
 /**
  * `[testimonial id=N]` -- embed one testimonial anywhere a shortcode runs.
@@ -548,7 +522,6 @@ function bpbtb_get_testimonial_items( $q = [] ) {
  * @param array $atts Shortcode attributes.
  * @return string
  */
-if ( ! function_exists( 'bpbtb_testimonial_shortcode' ) ) {
 function bpbtb_testimonial_shortcode( $atts ) {
 	$atts = shortcode_atts( [ 'id' => 0 ], $atts, 'testimonial' );
 
@@ -607,7 +580,6 @@ function bpbtb_testimonial_shortcode( $atts ) {
 
 	return $html;
 }
-}
 add_shortcode( 'testimonial', 'bpbtb_testimonial_shortcode' );
 
 /**
@@ -626,7 +598,6 @@ add_shortcode( 'testimonial', 'bpbtb_testimonial_shortcode' );
  * @param array $attributes Block attributes.
  * @return array
  */
-if ( ! function_exists( 'bpbtb_prepare_block_items' ) ) {
 function bpbtb_prepare_block_items( $attributes ) {
 	$source = isset( $attributes['dataSource'] ) ? $attributes['dataSource'] : 'manual';
 
@@ -642,5 +613,4 @@ function bpbtb_prepare_block_items( $attributes ) {
 	}
 
 	return $attributes;
-}
 }

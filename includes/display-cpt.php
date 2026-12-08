@@ -28,7 +28,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * BlockSwitcher in shared/Components/Backend/Edit.js), so one root block is
  * all the template needs to allow.
  */
-if ( ! function_exists( 'bpbtb_register_display_cpt' ) ) {
 function bpbtb_register_display_cpt() {
 	$labels = [
 		'name'               => __( 'Testimonials Block', 'b-testimonials-block' ),
@@ -82,7 +81,6 @@ function bpbtb_register_display_cpt() {
 		]
 	);
 }
-}
 add_action( 'init', 'bpbtb_register_display_cpt' );
 
 require_once __DIR__ . '/display-block-editor.php';
@@ -93,7 +91,6 @@ require_once __DIR__ . '/display-block-editor.php';
  * @param array $atts Shortcode attributes.
  * @return string
  */
-if ( ! function_exists( 'bpbtb_display_shortcode' ) ) {
 function bpbtb_display_shortcode( $atts ) {
 	$atts = shortcode_atts( [ 'id' => 0 ], $atts, 'testimonials_block' );
 
@@ -127,7 +124,6 @@ function bpbtb_display_shortcode( $atts ) {
 			return '';
 	}
 }
-}
 add_shortcode( 'testimonials_block', 'bpbtb_display_shortcode' );
 
 /**
@@ -142,7 +138,6 @@ add_shortcode( 'testimonials_block', 'bpbtb_display_shortcode' );
  * @param WP_Post $post Post to render.
  * @return string
  */
-if ( ! function_exists( 'bpbtb_display_content' ) ) {
 function bpbtb_display_content( $post ) {
 	$blocks = parse_blocks( $post->post_content );
 
@@ -152,7 +147,6 @@ function bpbtb_display_content( $post ) {
 
 	return render_block( $blocks[0] );
 }
-}
 
 /**
  * Add a "Shortcode" column to the Testimonials Block list table.
@@ -160,7 +154,6 @@ function bpbtb_display_content( $post ) {
  * @param array $cols Columns.
  * @return array
  */
-if ( ! function_exists( 'bpbtb_display_columns' ) ) {
 function bpbtb_display_columns( $cols ) {
 	$new = [];
 	foreach ( $cols as $key => $label ) {
@@ -173,7 +166,6 @@ function bpbtb_display_columns( $cols ) {
 	}
 	return $new;
 }
-}
 add_filter( 'manage_testimonials-block_posts_columns', 'bpbtb_display_columns' );
 
 /**
@@ -182,7 +174,6 @@ add_filter( 'manage_testimonials-block_posts_columns', 'bpbtb_display_columns' )
  * @param string $col     Column key.
  * @param int    $post_id Post ID.
  */
-if ( ! function_exists( 'bpbtb_display_column_content' ) ) {
 function bpbtb_display_column_content( $col, $post_id ) {
 	if ( 'bpbtb_shortcode' !== $col ) {
 		return;
@@ -201,7 +192,6 @@ function bpbtb_display_column_content( $col, $post_id ) {
 	</div>
 	<?php
 }
-}
 add_action( 'manage_testimonials-block_posts_custom_column', 'bpbtb_display_column_content', 10, 2 );
 
 /**
@@ -209,7 +199,6 @@ add_action( 'manage_testimonials-block_posts_custom_column', 'bpbtb_display_colu
  *
  * @param string $hook Current admin page hook suffix.
  */
-if ( ! function_exists( 'bpbtb_display_admin_enqueue' ) ) {
 function bpbtb_display_admin_enqueue( $hook ) {
 	global $typenow;
 
@@ -235,6 +224,5 @@ function bpbtb_display_admin_enqueue( $hook ) {
 		[],
 		$asset['version']
 	);
-}
 }
 add_action( 'admin_enqueue_scripts', 'bpbtb_display_admin_enqueue' );

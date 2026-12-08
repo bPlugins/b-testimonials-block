@@ -13,7 +13,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'BPBTB_Privacy' ) ) {
 class BPBTB_Privacy {
 
 	const PER_PAGE = 50;
@@ -161,4 +160,3 @@ class BPBTB_Privacy {
 	}
 }
 BPBTB_Privacy::init();
-}

@@ -59,8 +59,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'BPBTB_Review_Import' ) ) {
-
 class BPBTB_Review_Import {
 
 	/**
@@ -871,7 +869,6 @@ class BPBTB_Review_Import {
 		);
 		exit;
 	}
-}
 }
 
 BPBTB_Review_Import::init();

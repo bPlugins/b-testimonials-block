@@ -30,7 +30,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return bool
  */
-if ( ! function_exists( 'bpbtb_schema_enabled' ) ) {
 function bpbtb_schema_enabled() {
 	if ( is_admin() || is_feed() ) {
 		return false;
@@ -43,7 +42,6 @@ function bpbtb_schema_enabled() {
 	}
 
 	return (bool) apply_filters( 'bpbtb_schema_enabled', true );
-}
 }
 
 /**
@@ -60,7 +58,6 @@ function bpbtb_schema_enabled() {
  *
  * @return string[]
  */
-if ( ! function_exists( 'bpbtb_schema_excluded_blocks' ) ) {
 function bpbtb_schema_excluded_blocks() {
 	return (array) apply_filters(
 		'bpbtb_schema_excluded_blocks',
@@ -82,7 +79,6 @@ function bpbtb_schema_excluded_blocks() {
 		]
 	);
 }
-}
 
 /**
  * Whether a review body is sample content rather than a customer's words.
@@ -102,7 +98,6 @@ function bpbtb_schema_excluded_blocks() {
  * @param string $body Review body.
  * @return bool
  */
-if ( ! function_exists( 'bpbtb_schema_is_sample_body' ) ) {
 function bpbtb_schema_is_sample_body( $body ) {
 	$body = strtolower( trim( $body ) );
 
@@ -122,7 +117,6 @@ function bpbtb_schema_is_sample_body( $body ) {
 
 	return false;
 }
-}
 
 /**
  * The page-wide review bucket.
@@ -130,7 +124,6 @@ function bpbtb_schema_is_sample_body( $body ) {
  * @param array|null $add Review to append, or null to read the bucket.
  * @return array
  */
-if ( ! function_exists( 'bpbtb_schema_bucket' ) ) {
 function bpbtb_schema_bucket( $add = null ) {
 	static $reviews = [];
 
@@ -139,7 +132,6 @@ function bpbtb_schema_bucket( $add = null ) {
 	}
 
 	return $reviews;
-}
 }
 
 /**
@@ -152,7 +144,6 @@ function bpbtb_schema_bucket( $add = null ) {
  * @param array|null $set Aggregate to store, or null to read.
  * @return array|null
  */
-if ( ! function_exists( 'bpbtb_schema_declared_aggregate' ) ) {
 function bpbtb_schema_declared_aggregate( $set = null ) {
 	static $aggregate = null;
 
@@ -162,7 +153,6 @@ function bpbtb_schema_declared_aggregate( $set = null ) {
 
 	return $aggregate;
 }
-}
 
 /**
  * Normalise one block item into the review shape used below.
@@ -170,7 +160,6 @@ function bpbtb_schema_declared_aggregate( $set = null ) {
  * @param array $item Block item.
  * @return array|null Review, or null when the item carries nothing to publish.
  */
-if ( ! function_exists( 'bpbtb_schema_normalise_item' ) ) {
 function bpbtb_schema_normalise_item( $item ) {
 	if ( ! is_array( $item ) ) {
 		return null;
@@ -208,7 +197,6 @@ function bpbtb_schema_normalise_item( $item ) {
 		'date'        => trim( $str( $item['date'] ?? '' ) ),
 	];
 }
-}
 
 /**
  * Collect reviews from each testimonial block as it renders.
@@ -217,7 +205,6 @@ function bpbtb_schema_normalise_item( $item ) {
  * @param array  $block         Parsed block.
  * @return string Unchanged; this filter only observes.
  */
-if ( ! function_exists( 'bpbtb_schema_collect_block' ) ) {
 function bpbtb_schema_collect_block( $block_content, $block ) {
 	$name = $block['blockName'] ?? '';
 
@@ -274,7 +261,6 @@ function bpbtb_schema_collect_block( $block_content, $block ) {
 
 	return $block_content;
 }
-}
 add_filter( 'render_block', 'bpbtb_schema_collect_block', 10, 2 );
 
 /**
@@ -283,7 +269,6 @@ add_filter( 'render_block', 'bpbtb_schema_collect_block', 10, 2 );
  * @param array $reviews Normalised reviews.
  * @return array|null
  */
-if ( ! function_exists( 'bpbtb_schema_build' ) ) {
 function bpbtb_schema_build( $reviews ) {
 	/*
 	 * The same testimonial often appears twice on a page -- a grid above the
@@ -428,12 +413,10 @@ function bpbtb_schema_build( $reviews ) {
 	 */
 	return (array) apply_filters( 'bpbtb_schema_data', $data, $deduped );
 }
-}
 
 /**
  * Print the consolidated JSON-LD once, at the end of the page.
  */
-if ( ! function_exists( 'bpbtb_schema_print' ) ) {
 function bpbtb_schema_print() {
 	if ( ! bpbtb_schema_enabled() ) {
 		return;
@@ -458,6 +441,5 @@ function bpbtb_schema_print() {
 	}
 
 	echo '<script type="application/ld+json">' . $json . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode output, slashes escaped above.
-}
 }
 add_action( 'wp_footer', 'bpbtb_schema_print', 20 );

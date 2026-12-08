@@ -26,7 +26,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Review request notice.
  */
-if ( ! class_exists( 'BPBTB_Review_Request' ) ) {
 class BPBTB_Review_Request {
 
 	const INSTALLED_OPTION = 'bpbtb_first_seen';
@@ -225,7 +224,6 @@ class BPBTB_Review_Request {
 
 		wp_send_json_success();
 	}
-}
 }
 
 BPBTB_Review_Request::init();

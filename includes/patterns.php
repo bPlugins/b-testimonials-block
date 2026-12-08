@@ -26,7 +26,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array  $attrs Block attributes.
  * @return string
  */
-if ( ! function_exists( 'bpbtb_pattern_block' ) ) {
 function bpbtb_pattern_block( $name, $attrs = [] ) {
 	// Self-closing block comments: every block here renders from render.php and
 	// stores nothing between its delimiters.
@@ -39,7 +38,6 @@ function bpbtb_pattern_block( $name, $attrs = [] ) {
 	// whole pattern from the inserter instead of showing it.
 	return '<!-- wp:bptmb/b-testimonials -->' . $child . '<!-- /wp:bptmb/b-testimonials -->';
 }
-}
 
 /**
  * A core heading, centred, for the patterns that open with one.
@@ -48,12 +46,10 @@ function bpbtb_pattern_block( $name, $attrs = [] ) {
  * @param int    $level Heading level.
  * @return string
  */
-if ( ! function_exists( 'bpbtb_pattern_heading' ) ) {
 function bpbtb_pattern_heading( $text, $level = 2 ) {
 	return '<!-- wp:heading {"textAlign":"center","level":' . (int) $level . '} -->'
 		. '<h' . (int) $level . ' class="wp-block-heading has-text-align-center">' . esc_html( $text ) . '</h' . (int) $level . '>'
 		. '<!-- /wp:heading -->';
-}
 }
 
 /**
@@ -62,12 +58,10 @@ function bpbtb_pattern_heading( $text, $level = 2 ) {
  * @param string $text Paragraph text.
  * @return string
  */
-if ( ! function_exists( 'bpbtb_pattern_subheading' ) ) {
 function bpbtb_pattern_subheading( $text ) {
 	return '<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"1.05rem"}}} -->'
 		. '<p class="has-text-align-center" style="font-size:1.05rem">' . esc_html( $text ) . '</p>'
 		. '<!-- /wp:paragraph -->';
-}
 }
 
 /**
@@ -76,16 +70,13 @@ function bpbtb_pattern_subheading( $text ) {
  * @param int $count How many.
  * @return array[]
  */
-if ( ! function_exists( 'bpbtb_pattern_items' ) ) {
 function bpbtb_pattern_items( $count ) {
 	return array_slice( bpbtb_sample_testimonials(), 0, max( 1, (int) $count ) );
-}
 }
 
 /**
  * Register the pattern category and the patterns themselves.
  */
-if ( ! function_exists( 'bpbtb_register_patterns' ) ) {
 function bpbtb_register_patterns() {
 	if ( ! function_exists( 'register_block_pattern' ) ) {
 		return;
@@ -286,7 +277,6 @@ function bpbtb_register_patterns() {
 			]
 		);
 	}
-}
 }
 
 /*

@@ -40,8 +40,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'BPBTB_Source_Health' ) ) {
-
 class BPBTB_Source_Health {
 
 	/**
@@ -64,9 +62,7 @@ class BPBTB_Source_Health {
 	 * @return array[] { platform, label, error, checked }
 	 */
 	public static function problems() {
-		if ( ! class_exists( 'BPBTB_Review_Sources' ) ) {
 			return [];
-		}
 
 		$cache = get_option( BPBTB_Review_Sources::CACHE, [] );
 		$cache = is_array( $cache ) ? $cache : [];
@@ -389,9 +385,7 @@ class BPBTB_Source_Health {
 		$problems = self::problems();
 
 		if ( ! $problems ) {
-			if ( ! class_exists( 'BPBTB_Review_Sources' ) ) {
 				return $result;
-			}
 
 			$any = false;
 			foreach ( array_keys( BPBTB_Review_Sources::platforms() ) as $slug ) {
@@ -441,4 +435,3 @@ class BPBTB_Source_Health {
 }
 
 BPBTB_Source_Health::init();
-}

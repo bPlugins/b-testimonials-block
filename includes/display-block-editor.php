@@ -22,8 +22,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'BPBTB_Display_Block_Editor' ) ) {
-
 class BPBTB_Display_Block_Editor {
 
 	/**
@@ -153,4 +151,3 @@ class BPBTB_Display_Block_Editor {
 }
 
 new BPBTB_Display_Block_Editor();
-}

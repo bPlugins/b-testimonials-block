@@ -12,8 +12,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'BPBTB_Import_Export_Page' ) ) {
-
 class BPBTB_Import_Export_Page {
 
 	const PAGE_SLUG = 'bpbtb-import-export';
@@ -506,7 +504,6 @@ class BPBTB_Import_Export_Page {
 		</div><?php // .bpbtb-admin-page ?>
 		<?php
 	}
-}
 }
 
 BPBTB_Import_Export_Page::init();

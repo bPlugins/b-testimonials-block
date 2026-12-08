@@ -31,7 +31,6 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return array[]
  */
-if ( ! function_exists( 'bpbtb_sample_testimonials' ) ) {
 function bpbtb_sample_testimonials() {
 	return [
 		[
@@ -84,14 +83,12 @@ function bpbtb_sample_testimonials() {
 		],
 	];
 }
-}
 
 /**
  * Review bodies that are sample content rather than a customer's words.
  *
  * @return string[]
  */
-if ( ! function_exists( 'bpbtb_sample_review_bodies' ) ) {
 function bpbtb_sample_review_bodies() {
 	$bodies = wp_list_pluck( bpbtb_sample_testimonials(), 'reviewText' );
 
@@ -109,5 +106,4 @@ function bpbtb_sample_review_bodies() {
 	 * @param string[] $bodies Sample review bodies.
 	 */
 	return (array) apply_filters( 'bpbtb_sample_review_bodies', $bodies );
-}
 }

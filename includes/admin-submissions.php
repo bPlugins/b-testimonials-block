@@ -17,17 +17,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return int
  */
-if ( ! function_exists( 'bpbtb_get_pending_submissions_count' ) ) {
 function bpbtb_get_pending_submissions_count() {
 	$count_posts = wp_count_posts( 'testimonial' );
 	return isset( $count_posts->pending ) ? (int) $count_posts->pending : 0;
-}
 }
 
 /**
  * Add "Submissions" submenu item under Testimonials in the WP admin menu.
  */
-if ( ! function_exists( 'bpbtb_register_admin_submissions_menu' ) ) {
 function bpbtb_register_admin_submissions_menu() {
 	$pending_count = bpbtb_get_pending_submissions_count();
 	$badge         = '';
@@ -47,7 +44,6 @@ function bpbtb_register_admin_submissions_menu() {
 		'bpbtb-submissions',
 		'bpbtb_render_admin_submissions_page'
 	);
-}
 }
 add_action( 'admin_menu', 'bpbtb_register_admin_submissions_menu' );
 
@@ -75,7 +71,6 @@ if ( ! defined( 'BPBTB_SUBMISSIONS_NOTICE_DISMISSED_META' ) ) {
  * count higher than what was dismissed -- is different information and
  * surfaces again; the count dropping from someone being reviewed is not.
  */
-if ( ! function_exists( 'bpbtb_pending_submissions_notice' ) ) {
 function bpbtb_pending_submissions_notice() {
 	// Only on the plugin's own screens and the Plugins page.
 	if ( ! current_user_can( 'manage_options' ) || ! BPBTB_Review_Request::on_our_screen() ) {
@@ -121,13 +116,11 @@ function bpbtb_pending_submissions_notice() {
 	</div>
 	<?php
 }
-}
 add_action( 'admin_notices', 'bpbtb_pending_submissions_notice' );
 
 /**
  * Persist the pending-submissions notice dismissal for the current user.
  */
-if ( ! function_exists( 'bpbtb_ajax_dismiss_submissions_notice' ) ) {
 function bpbtb_ajax_dismiss_submissions_notice() {
 	$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 
@@ -145,13 +138,11 @@ function bpbtb_ajax_dismiss_submissions_notice() {
 
 	wp_send_json_success();
 }
-}
 add_action( 'wp_ajax_bpbtb_dismiss_submissions_notice', 'bpbtb_ajax_dismiss_submissions_notice' );
 
 /**
  * Handle submission action GET requests (Approve, Trash, Delete).
  */
-if ( ! function_exists( 'bpbtb_handle_admin_submission_actions' ) ) {
 function bpbtb_handle_admin_submission_actions() {
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 	if ( 'bpbtb-submissions' !== $page ) {
@@ -222,13 +213,11 @@ function bpbtb_handle_admin_submission_actions() {
 		exit;
 	}
 }
-}
 add_action( 'admin_init', 'bpbtb_handle_admin_submission_actions' );
 
 /**
  * Render the Ultra-Modern Admin Submissions Dashboard Page.
  */
-if ( ! function_exists( 'bpbtb_render_admin_submissions_page' ) ) {
 function bpbtb_render_admin_submissions_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -503,5 +492,4 @@ function bpbtb_render_admin_submissions_page() {
 		</div>
 	</div>
 	<?php
-}
 }

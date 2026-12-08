@@ -36,7 +36,6 @@ if ( ! defined( 'BPBTB_DEMO_QUERY_VAR' ) ) {
  *
  * @return array<string, string> preview slug => full block name.
  */
-if ( ! function_exists( 'bpbtb_demo_previewable_blocks' ) ) {
 function bpbtb_demo_previewable_blocks() {
 	$blocks = [];
 
@@ -51,7 +50,6 @@ function bpbtb_demo_previewable_blocks() {
 	}
 
 	return $blocks;
-}
 }
 
 /**
@@ -68,7 +66,6 @@ function bpbtb_demo_previewable_blocks() {
  * @param string $slug Preview slug.
  * @return array Attributes to set on the previewed block, possibly empty.
  */
-if ( ! function_exists( 'bpbtb_demo_preview_attributes' ) ) {
 function bpbtb_demo_preview_attributes( $slug ) {
 	$attributes = [];
 
@@ -138,7 +135,6 @@ function bpbtb_demo_preview_attributes( $slug ) {
 
 	return $attributes;
 }
-}
 
 /**
  * A flat initials avatar, inline as a data URI.
@@ -150,7 +146,6 @@ function bpbtb_demo_preview_attributes( $slug ) {
  * @param string $bg       Circle fill.
  * @return string data: URI.
  */
-if ( ! function_exists( 'bpbtb_demo_avatar' ) ) {
 function bpbtb_demo_avatar( $initials, $bg ) {
 	$svg = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">'
 		. '<circle cx="60" cy="60" r="60" fill="' . esc_attr( $bg ) . '"/>'
@@ -163,7 +158,6 @@ function bpbtb_demo_avatar( $initials, $bg ) {
 	// and a `data-attributes` HTML attribute, and `#` in a colour would end the
 	// URI early if it were left unencoded.
 	return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
-}
 }
 
 /**
@@ -188,7 +182,6 @@ function bpbtb_demo_avatar( $initials, $bg ) {
  *                     original circle, so an added brand still renders.
  * @return string data: URI.
  */
-if ( ! function_exists( 'bpbtb_demo_logo' ) ) {
 function bpbtb_demo_logo( $text, $fg, $mark = 'dot' ) {
 	$fill = esc_attr( $fg );
 
@@ -227,14 +220,12 @@ function bpbtb_demo_logo( $text, $fg, $mark = 'dot' ) {
 
 	return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 }
-}
 
 /**
  * Four wordmarks for the Client Logos preview.
  *
  * @return array
  */
-if ( ! function_exists( 'bpbtb_demo_logos' ) ) {
 function bpbtb_demo_logos() {
 	$brands = [
 		[ 'Northwind', '#146ef5', 'compass' ],
@@ -253,7 +244,6 @@ function bpbtb_demo_logos() {
 
 	return $logos;
 }
-}
 
 /**
  * A pair of visibly different images for the Before / After preview.
@@ -269,7 +259,6 @@ function bpbtb_demo_logos() {
  * @param string $accent Colour of the shapes.
  * @return string data: URI.
  */
-if ( ! function_exists( 'bpbtb_demo_compare_image' ) ) {
 function bpbtb_demo_compare_image( $label, $from, $to, $accent ) {
 	$id  = 'g' . substr( md5( $label ), 0, 6 );
 	$svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">'
@@ -288,7 +277,6 @@ function bpbtb_demo_compare_image( $label, $from, $to, $accent ) {
 
 	return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 }
-}
 
 /**
  * Three sample reviews for the layouts that show more than one.
@@ -303,7 +291,6 @@ function bpbtb_demo_compare_image( $label, $from, $to, $accent ) {
  *
  * @return array
  */
-if ( ! function_exists( 'bpbtb_demo_items' ) ) {
 function bpbtb_demo_items() {
 	return [
 		[
@@ -329,7 +316,6 @@ function bpbtb_demo_items() {
 		],
 	];
 }
-}
 
 /**
  * Three case studies, in that block's own richer item shape.
@@ -345,7 +331,6 @@ function bpbtb_demo_items() {
  *
  * @return array
  */
-if ( ! function_exists( 'bpbtb_demo_case_studies' ) ) {
 function bpbtb_demo_case_studies() {
 	$studies = [
 		[
@@ -413,7 +398,6 @@ function bpbtb_demo_case_studies() {
 
 	return $items;
 }
-}
 /**
  * A video-still poster for the Video Testimonials preview, as a data URI.
  *
@@ -434,7 +418,6 @@ function bpbtb_demo_case_studies() {
  * @param string $to       Gradient end.
  * @return string data: URI.
  */
-if ( ! function_exists( 'bpbtb_demo_video_poster' ) ) {
 function bpbtb_demo_video_poster( $initials, $from, $to ) {
 	$id  = 'v' . substr( md5( $initials . $from ), 0, 6 );
 	// 16:9, matching the frame's aspect-ratio exactly, so `cover` crops nothing.
@@ -470,7 +453,6 @@ function bpbtb_demo_video_poster( $initials, $from, $to ) {
 
 	return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
 }
-}
 
 /**
  * Three video testimonials, in that block's own item shape.
@@ -490,7 +472,6 @@ function bpbtb_demo_video_poster( $initials, $from, $to ) {
  *
  * @return array
  */
-if ( ! function_exists( 'bpbtb_demo_videos' ) ) {
 function bpbtb_demo_videos() {
 	$people = [
 		[ __( 'Amelia Hartwell', 'b-testimonials-block' ), __( 'Head of Product', 'b-testimonials-block' ), __( 'Northwind', 'b-testimonials-block' ), 'AH', '#146ef5', '#0a2f6b' ],
@@ -512,7 +493,6 @@ function bpbtb_demo_videos() {
 
 	return $items;
 }
-}
 
 /**
  * The three sample reviews, each with a playable clip attached.
@@ -531,7 +511,6 @@ function bpbtb_demo_videos() {
  *
  * @return array
  */
-if ( ! function_exists( 'bpbtb_demo_audio_items' ) ) {
 function bpbtb_demo_audio_items() {
 	$items = bpbtb_demo_items();
 
@@ -542,7 +521,6 @@ function bpbtb_demo_audio_items() {
 	}
 
 	return $items;
-}
 }
 
 /**
@@ -563,7 +541,6 @@ function bpbtb_demo_audio_items() {
  *
  * @return string[]
  */
-if ( ! function_exists( 'bpbtb_demo_multi_item_blocks' ) ) {
 function bpbtb_demo_multi_item_blocks() {
 	return [
 		'b-testimonials',
@@ -589,7 +566,6 @@ function bpbtb_demo_multi_item_blocks() {
 		'social-proof-toast',
 	];
 }
-}
 
 /**
  * Blocks that render one compact widget and so need centring in the stage.
@@ -612,7 +588,6 @@ function bpbtb_demo_multi_item_blocks() {
  *
  * @return string[]
  */
-if ( ! function_exists( 'bpbtb_demo_compact_blocks' ) ) {
 function bpbtb_demo_compact_blocks() {
 	return [
 		'google-review-badge',
@@ -625,7 +600,6 @@ function bpbtb_demo_compact_blocks() {
 		'social-proof-toast',
 	];
 }
-}
 
 /**
  * Render the preview and stop, when the query var names a block of ours.
@@ -634,7 +608,6 @@ function bpbtb_demo_compact_blocks() {
  * through the normal `wp_head()` / `wp_footer()` path -- a preview assembled
  * any earlier would render the markup without the scripts that drive it.
  */
-if ( ! function_exists( 'bpbtb_render_demo_preview' ) ) {
 function bpbtb_render_demo_preview() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only preview, no state is changed.
 	$slug = isset( $_GET[ BPBTB_DEMO_QUERY_VAR ] ) ? sanitize_key( wp_unslash( $_GET[ BPBTB_DEMO_QUERY_VAR ] ) ) : '';
@@ -704,7 +677,6 @@ function bpbtb_render_demo_preview() {
 	<?php
 	exit;
 }
-}
 add_action( 'template_redirect', 'bpbtb_render_demo_preview' );
 
 /**
@@ -713,7 +685,6 @@ add_action( 'template_redirect', 'bpbtb_render_demo_preview' );
  * @param string $slug Preview slug.
  * @return string
  */
-if ( ! function_exists( 'bpbtb_demo_preview_title' ) ) {
 function bpbtb_demo_preview_title( $slug ) {
 	$blocks = bpbtb_demo_previewable_blocks();
 
@@ -725,7 +696,6 @@ function bpbtb_demo_preview_title( $slug ) {
 	}
 
 	return __( 'Block preview', 'b-testimonials-block' );
-}
 }
 
 /**
@@ -748,7 +718,6 @@ function bpbtb_demo_preview_title( $slug ) {
  * @param string $slug Preview slug, e.g. `testimonials-slider`.
  * @return string Absolute URL.
  */
-if ( ! function_exists( 'bpbtb_demo_url' ) ) {
 function bpbtb_demo_url( $slug ) {
 	$url = add_query_arg( BPBTB_DEMO_QUERY_VAR, $slug, home_url( '/' ) );
 
@@ -760,7 +729,6 @@ function bpbtb_demo_url( $slug ) {
 	 */
 	return (string) apply_filters( 'bpbtb_demo_url', $url, $slug );
 }
-}
 
 /**
  * Where the whole collection is browsed.
@@ -771,7 +739,6 @@ function bpbtb_demo_url( $slug ) {
  *
  * @return string Absolute URL.
  */
-if ( ! function_exists( 'bpbtb_demo_index_url' ) ) {
 function bpbtb_demo_index_url() {
 	$url = admin_url( 'edit.php?post_type=testimonial&page=bpbtb-dashboard#/demos' );
 
@@ -782,7 +749,6 @@ function bpbtb_demo_index_url() {
 	 */
 	return (string) apply_filters( 'bpbtb_demo_index_url', $url );
 }
-}
 
 /**
  * Demo URL for every block that has one, keyed by preview slug.
@@ -792,7 +758,6 @@ function bpbtb_demo_index_url() {
  *
  * @return array<string, string> preview slug => demo URL.
  */
-if ( ! function_exists( 'bpbtb_demo_urls' ) ) {
 function bpbtb_demo_urls() {
 	$urls = [];
 
@@ -801,7 +766,6 @@ function bpbtb_demo_urls() {
 	}
 
 	return $urls;
-}
 }
 
 /**
@@ -830,7 +794,6 @@ function bpbtb_demo_urls() {
  *
  * @return array<string, string> preview slug => hosted demo URL.
  */
-if ( ! function_exists( 'bpbtb_hosted_demo_urls' ) ) {
 function bpbtb_hosted_demo_urls() {
 	return [
 		'b-testimonials'               => 'https://bblockswp.com/demo/testimonials-default/',
@@ -875,25 +838,19 @@ function bpbtb_hosted_demo_urls() {
 		'testimonials-popup-modal'     => 'https://bblockswp.com/demo/testimonials-popup-modal-review-trigger/',
 	];
 }
-}
 
-if ( ! function_exists( 'bpbtb_filter_demo_url' ) ) {
 function bpbtb_filter_demo_url( $url, $slug ) {
 	$hosted = bpbtb_hosted_demo_urls();
 
 	return isset( $hosted[ $slug ] ) ? $hosted[ $slug ] : $url;
 }
-}
 add_filter( 'bpbtb_demo_url', 'bpbtb_filter_demo_url', 10, 2 );
 
-if ( ! function_exists( 'bpbtb_filter_demo_index_url' ) ) {
 function bpbtb_filter_demo_index_url( $url ) {
 	return 'https://bblockswp.com/demo/testimonials-all-demos/';
 }
-}
 add_filter( 'bpbtb_demo_index_url', 'bpbtb_filter_demo_index_url' );
 
-if ( ! function_exists( 'bpbtb_demo_editor_data' ) ) {
 function bpbtb_demo_editor_data() {
 	wp_add_inline_script(
 		'wp-blocks',
@@ -905,6 +862,5 @@ function bpbtb_demo_editor_data() {
 		) . ';',
 		'before'
 	);
-}
 }
 add_action( 'enqueue_block_editor_assets', 'bpbtb_demo_editor_data' );

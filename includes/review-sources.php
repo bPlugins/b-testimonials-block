@@ -32,8 +32,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-if ( ! class_exists( 'BPBTB_Review_Sources' ) ) {
-
 class BPBTB_Review_Sources {
 
 	/**
@@ -1596,7 +1594,6 @@ class BPBTB_Review_Sources {
 
 add_action( BPBTB_Review_Sources::CRON_HOOK, [ 'BPBTB_Review_Sources', 'refresh_stale' ] );
 add_action( 'init', [ 'BPBTB_Review_Sources', 'maybe_schedule' ] );
-}
 
 /**
  * Tell the editor where the Review Sources screen is.
@@ -1609,7 +1606,6 @@ add_action( 'init', [ 'BPBTB_Review_Sources', 'maybe_schedule' ] );
  * The URL only, and only for a user who could act on it. Nothing about the
  * credentials themselves crosses this line.
  */
-if ( ! function_exists( 'bpbtb_editor_review_sources_url' ) ) {
 function bpbtb_editor_review_sources_url() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -1624,7 +1620,6 @@ function bpbtb_editor_review_sources_url() {
 		) . ';',
 		'before'
 	);
-}
 }
 add_action( 'enqueue_block_editor_assets', 'bpbtb_editor_review_sources_url' );
 
@@ -1644,7 +1639,6 @@ add_action( 'enqueue_block_editor_assets', 'bpbtb_editor_review_sources_url' );
  * @param array $attributes Block attributes.
  * @return array
  */
-if ( ! function_exists( 'bpbtb_apply_live_review_data' ) ) {
 function bpbtb_apply_live_review_data( $attributes ) {
 	if ( ! class_exists( 'BPBTB_Review_Sources' ) || ! is_array( $attributes ) ) {
 		return $attributes;
@@ -1712,12 +1706,10 @@ function bpbtb_apply_live_review_data( $attributes ) {
 
 	return $attributes;
 }
-}
 
 /**
  * REST routes the editor reads a platform's live state from.
  */
-if ( ! function_exists( 'bpbtb_register_review_source_routes' ) ) {
 function bpbtb_register_review_source_routes() {
 	register_rest_route(
 		'bptmb/v1',
@@ -1754,7 +1746,6 @@ function bpbtb_register_review_source_routes() {
 		]
 	);
 }
-}
 add_action( 'rest_api_init', 'bpbtb_register_review_source_routes' );
 
 /**
@@ -1762,7 +1753,6 @@ add_action( 'rest_api_init', 'bpbtb_register_review_source_routes' );
  *
  * @return WP_REST_Response
  */
-if ( ! function_exists( 'bpbtb_rest_review_sources' ) ) {
 function bpbtb_rest_review_sources() {
 	$out = [];
 
@@ -1771,7 +1761,6 @@ function bpbtb_rest_review_sources() {
 	}
 
 	return rest_ensure_response( $out );
-}
 }
 
 /**
@@ -1783,7 +1772,6 @@ function bpbtb_rest_review_sources() {
  * @param WP_REST_Request $request Request.
  * @return WP_REST_Response|WP_Error
  */
-if ( ! function_exists( 'bpbtb_rest_review_source' ) ) {
 function bpbtb_rest_review_source( $request ) {
 	$platform = sanitize_key( $request['platform'] );
 
@@ -1794,5 +1782,4 @@ function bpbtb_rest_review_source( $request ) {
 	$force =(bool) $request->get_param( 'refresh' ) && current_user_can( 'manage_options' );
 
 	return rest_ensure_response( BPBTB_Review_Sources::get_public_state( $platform, $force ) );
-}
 }

@@ -112,17 +112,17 @@ const RatingSourcePanel = ({
     "quotes" === displayMode && (supportsQuotes || isManualQuotesCapable);
   const supportsEmbed = platformSupportsEmbed(platform);
   const isEmbedMode = supportsEmbed && "embed" === displayMode;
+  // Trustpilot, G2 and Capterra have no figure of their own unless this site
+  // saved one under Review Sources before. Without it there is nothing
+  // site-wide to pick, so the block offers its own fields and the embed only.
+  const typedOnly =
+    !!platform && !LIVE_API_PLATFORMS.includes(platform) && !data?.connected;
   // G2's embed was never tested with a real code, so it is offered only to a
   // site that saved one before 1.0.8, or to a block already set to it.
   const offersEmbed =
     supportsEmbed &&
     (isLiveMode || typedOnly) &&
     ("g2" !== platform || !!data?.embedCode || isEmbedMode);
-  // Trustpilot, G2 and Capterra have no figure of their own unless this site
-  // saved one under Review Sources before. Without it there is nothing
-  // site-wide to pick, so the block offers its own fields and the embed only.
-  const typedOnly =
-    !!platform && !LIVE_API_PLATFORMS.includes(platform) && !data?.connected;
 
   // Forcing a refresh spends an API call, and the REST route only honours the
   // request for a user who owns the settings screen. Asking core the same

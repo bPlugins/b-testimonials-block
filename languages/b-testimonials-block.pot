@@ -1,15 +1,15 @@
 # Copyright (C) 2026 bPlugins
-# This file is distributed under the GPLv3.
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Testimonials Block 1.0.7\n"
+"Project-Id-Version: Testimonials Block 1.0.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-testimonials-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T05:38:55+00:00\n"
+"POT-Creation-Date: 2026-12-08T02:52:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -19,13 +19,13 @@ msgstr ""
 #: includes/display-cpt.php:34
 #: includes/display-cpt.php:35
 #: includes/display-cpt.php:55
+#: includes/privacy.php:35
 msgid "Testimonials Block"
 msgstr ""
 
 #. Plugin URI of the plugin
-#. Author URI of the plugin
 #: b-testimonials-block.php
-msgid "https://bplugins.com/"
+msgid "https://wordpress.org/plugins/b-testimonials-block/"
 msgstr ""
 
 #. Description of the plugin
@@ -35,8 +35,24 @@ msgstr ""
 
 #. Author of the plugin
 #: b-testimonials-block.php
-#: b-testimonials-block.php:187
 msgid "bPlugins"
+msgstr ""
+
+#. Author URI of the plugin
+#: b-testimonials-block.php
+msgid "https://bplugins.com/"
+msgstr ""
+
+#: b-testimonials-block.php:189
+#: includes/admin-menu.php:168
+#: includes/admin-menu.php:170
+#: includes/admin-source-health.php:381
+#: includes/cpt.php:37
+#: includes/cpt.php:48
+#: includes/privacy.php:40
+#: includes/privacy.php:48
+#: includes/privacy.php:111
+msgid "Testimonials"
 msgstr ""
 
 #: includes/admin-facebook-connect.php:143
@@ -55,60 +71,60 @@ msgstr ""
 msgid "or disconnect"
 msgstr ""
 
-#: includes/admin-facebook-connect.php:215
-msgid "Opening Facebook…"
+#: includes/admin-facebook-connect.php:209
+msgid "Opening Facebook..."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:216
-msgid "Waiting for Facebook…"
+#: includes/admin-facebook-connect.php:210
+msgid "Waiting for Facebook..."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:217
-msgid "Finishing up…"
+#: includes/admin-facebook-connect.php:211
+msgid "Finishing up..."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:218
+#: includes/admin-facebook-connect.php:212
 msgid "The popup was blocked. Allow popups for this site and try again."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:219
+#: includes/admin-facebook-connect.php:213
 msgid "Could not connect."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:220
-msgid "Connected. Reloading…"
+#: includes/admin-facebook-connect.php:214
+msgid "Connected. Reloading..."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:358
+#: includes/admin-facebook-connect.php:255
 msgid "That login attempt has expired. Press Connect and try again."
 msgstr ""
 
 #. translators: %s: transport error
-#: includes/admin-facebook-connect.php:376
+#: includes/admin-facebook-connect.php:273
 msgid "Could not reach the authorisation service: %s"
 msgstr ""
 
-#: includes/admin-facebook-connect.php:388
+#: includes/admin-facebook-connect.php:285
 msgid "The authorisation service returned something unreadable."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:398
+#: includes/admin-facebook-connect.php:295
 msgid "Facebook rejected the request."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:409
+#: includes/admin-facebook-connect.php:306
 msgid "Facebook did not return a Page. The account you logged in with needs to administer at least one Page, and the Page needs recommendations switched on."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:465
-#: includes/admin-facebook-connect.php:498
+#: includes/admin-facebook-connect.php:362
+#: includes/admin-facebook-connect.php:395
 #: includes/admin-source-health.php:331
 #: includes/review-import.php:813
 #: includes/review-import.php:850
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:504
+#: includes/admin-facebook-connect.php:401
 msgid "This page has been open too long. Reload it and try again."
 msgstr ""
 
@@ -144,7 +160,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/admin-import-export.php:281
-msgid "Nothing to import — no usable rows were found."
+msgid "Nothing to import: no usable rows were found."
 msgstr ""
 
 #: includes/admin-import-export.php:292
@@ -180,11 +196,11 @@ msgid "Import from another plugin"
 msgstr ""
 
 #: includes/admin-import-export.php:345
-msgid "No testimonials from another plugin were found on this site. Strong Testimonials, Real Testimonials, Site Reviews and WooCommerce product reviews are detected automatically — including when the other plugin has been deactivated."
+msgid "No testimonials from another plugin were found on this site. Strong Testimonials, Real Testimonials, Site Reviews and WooCommerce product reviews are detected automatically, including when the other plugin has been deactivated."
 msgstr ""
 
 #: includes/admin-import-export.php:349
-msgid "Nothing is changed or removed in the other plugin. You can run an import again later to pick up anything added since — testimonials already imported are left alone rather than duplicated."
+msgid "Nothing is changed or removed in the other plugin. You can run an import again later to pick up anything added since. Testimonials already imported are left alone rather than duplicated."
 msgstr ""
 
 #: includes/admin-import-export.php:355
@@ -229,7 +245,7 @@ msgid "Add your credentials on the Review Sources screen"
 msgstr ""
 
 #: includes/admin-import-export.php:416
-msgid "— the same ones the rating badges use."
+msgid "These are the same ones the rating badges use."
 msgstr ""
 
 #: includes/admin-import-export.php:420
@@ -249,11 +265,11 @@ msgid "Last read:"
 msgstr ""
 
 #: includes/admin-import-export.php:455
-msgid "Google has two Place Details endpoints. The legacy one still works for Cloud projects that already had it switched on, but it was frozen on 1 March 2025 and cannot be enabled on a project created since — so a key made today only gets Places API (New). Automatic tries the old one first and falls back, which is the safe setting for a site being handed to someone else. Either way the imported reviews are identical, and switching between them re-imports nothing."
+msgid "Google has two Place Details endpoints. The legacy one still works for Cloud projects that already had it switched on, but it was frozen on 1 March 2025 and cannot be enabled on a project created since, so a key made today only gets Places API (New). Automatic tries the old one first and falls back, which is the safe setting for a site being handed to someone else. Either way the imported reviews are identical, and switching between them re-imports nothing."
 msgstr ""
 
 #: includes/admin-import-export.php:464
-msgid "Google returns at most five reviews per listing. That is a Google limit rather than a plugin one — Place Details has no pagination, and no API key raises it. Facebook returns recommendations for a Page you administer; those with no written text are skipped, because a bare thumbs-up is not a testimonial."
+msgid "Google returns at most five reviews per listing. That is a Google limit rather than a plugin one: Place Details has no pagination, and no API key raises it. Facebook returns recommendations for a Page you administer; those with no written text are skipped, because a bare thumbs-up is not a testimonial."
 msgstr ""
 
 #: includes/admin-import-export.php:474
@@ -261,7 +277,7 @@ msgid "Import a CSV"
 msgstr ""
 
 #: includes/admin-import-export.php:476
-msgid "The first row must be a header. Columns are matched by name, so Name, Author, Client or Reviewer all work — as do Review, Text, Testimonial or Feedback, and Rating, Stars or Score. Anything unrecognised is ignored."
+msgid "The first row must be a header. Columns are matched by name, so Name, Author, Client or Reviewer all work, as do Review, Text, Testimonial or Feedback, and Rating, Stars or Score. Anything unrecognised is ignored."
 msgstr ""
 
 #. translators: %s: comma-separated list of column names.
@@ -278,77 +294,72 @@ msgid "Export"
 msgstr ""
 
 #: includes/admin-import-export.php:497
-msgid "Download every testimonial as a CSV — for a backup, for a spreadsheet, or to move to another site."
+msgid "Download every testimonial as a CSV: for a backup, for a spreadsheet, or to move to another site."
 msgstr ""
 
 #: includes/admin-import-export.php:500
 msgid "Export CSV"
 msgstr ""
 
-#: includes/admin-menu.php:177
+#: includes/admin-menu.php:157
 msgid "Welcome"
 msgstr ""
 
-#: includes/admin-menu.php:178
+#: includes/admin-menu.php:158
 msgid "All Blocks"
 msgstr ""
 
-#: includes/admin-menu.php:179
+#: includes/admin-menu.php:159
 msgid "Demos"
 msgstr ""
 
-#: includes/admin-menu.php:180
+#: includes/admin-menu.php:160
 msgid "Settings"
 msgstr ""
 
-#: includes/admin-menu.php:205
-#: includes/admin-menu.php:207
-#: includes/admin-source-health.php:381
-#: includes/cpt.php:37
-#: includes/cpt.php:48
-msgid "Testimonials"
-msgstr ""
-
-#: includes/admin-menu.php:215
+#: includes/admin-menu.php:178
 msgid "Toggle navigation"
 msgstr ""
 
-#: includes/admin-menu.php:251
+#: includes/admin-menu.php:214
 msgid "Our Plugins"
 msgstr ""
 
-#: includes/admin-menu.php:459
-#: includes/admin-menu.php:460
+#: includes/admin-menu.php:405
+#: includes/admin-menu.php:406
 msgid "Demo & Help"
 msgstr ""
 
-#: includes/admin-menu.php:508
-#: includes/admin-menu.php:545
-#: includes/admin-submissions.php:150
+#: includes/admin-menu.php:453
+#: includes/admin-menu.php:497
+#: includes/admin-menu.php:534
+#: includes/admin-submissions.php:135
 msgid "Invalid security token."
 msgstr ""
 
-#: includes/admin-menu.php:512
-#: includes/admin-menu.php:549
-#: includes/admin-submissions.php:154
+#: includes/admin-menu.php:457
+#: includes/admin-menu.php:501
+#: includes/admin-menu.php:538
+#: includes/admin-submissions.php:139
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/admin-menu.php:526
+#: includes/admin-menu.php:515
 msgid "Plugin data will be deleted when the plugin is uninstalled."
 msgstr ""
 
-#: includes/admin-menu.php:527
+#: includes/admin-menu.php:516
 msgid "Plugin data will be kept when the plugin is uninstalled."
 msgstr ""
 
-#: includes/admin-menu.php:582
+#. translators: %d is how many blocks are switched off.
+#: includes/admin-menu.php:569
 msgid "%d block switched off."
 msgid_plural "%d blocks switched off."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-menu.php:583
+#: includes/admin-menu.php:570
 msgid "Every block is switched on."
 msgstr ""
 
@@ -364,384 +375,394 @@ msgstr ""
 msgid "Detractor"
 msgstr ""
 
-#: includes/admin-nps-poll.php:212
+#: includes/admin-nps-poll.php:294
 msgid "No mark selected."
 msgstr ""
 
-#: includes/admin-nps-poll.php:241
+#: includes/admin-nps-poll.php:323
 msgid "This page has been open too long. Please reload and vote again."
 msgstr ""
 
-#: includes/admin-nps-poll.php:253
+#: includes/admin-nps-poll.php:335
 msgid "You have already voted several times. Please try again later."
 msgstr ""
 
+#: includes/admin-nps-poll.php:347
+msgid "Invalid mark."
+msgstr ""
+
+#: includes/admin-nps-poll.php:369
+msgid "This poll could not be found on the page. Please reload and vote again."
+msgstr ""
+
 #. translators: %d: rating score selected by user
-#: includes/admin-nps-poll.php:290
+#: includes/admin-nps-poll.php:407
 msgid "Thank you for your feedback! You selected mark %d."
 msgstr ""
 
-#: includes/admin-nps-poll.php:315
-#: includes/admin-nps-poll.php:316
-#: includes/admin-nps-poll.php:448
+#: includes/admin-nps-poll.php:432
+#: includes/admin-nps-poll.php:433
+#: includes/admin-nps-poll.php:565
 #: build/admin-dashboard.js build/blocks/index.js
 msgid "Feedback & NPS Poll"
 msgstr ""
 
-#: includes/admin-nps-poll.php:437
+#: includes/admin-nps-poll.php:554
 msgid "Poll response entry deleted."
 msgstr ""
 
-#: includes/admin-nps-poll.php:439
+#: includes/admin-nps-poll.php:556
 msgid "All poll response entries cleared."
 msgstr ""
 
-#: includes/admin-nps-poll.php:441
+#: includes/admin-nps-poll.php:558
 msgid "Category settings saved. Existing responses were re-sorted into the new bands."
 msgstr ""
 
-#: includes/admin-nps-poll.php:443
+#: includes/admin-nps-poll.php:560
 msgid "Category settings restored to the NPS defaults."
 msgstr ""
 
-#: includes/admin-nps-poll.php:447
+#: includes/admin-nps-poll.php:564
 msgid "Feedback Poll"
 msgstr ""
 
-#: includes/admin-nps-poll.php:449
+#: includes/admin-nps-poll.php:566
 msgid "Track and analyze all visitor Net Promoter Score (NPS) marks submitted on your site."
 msgstr ""
 
-#: includes/admin-nps-poll.php:455
+#: includes/admin-nps-poll.php:572
 msgid "Net Promoter Score"
 msgstr ""
 
-#: includes/admin-nps-poll.php:459
+#: includes/admin-nps-poll.php:576
 msgid "Total Marks Selected"
 msgstr ""
 
-#: includes/admin-nps-poll.php:463
+#: includes/admin-nps-poll.php:580
 msgid "Average Selected Mark"
 msgstr ""
 
 #. translators: 1: promoter label, 2: lowest promoter mark, 3: highest mark on the scale
-#: includes/admin-nps-poll.php:472
+#: includes/admin-nps-poll.php:589
 msgid "%1$s (Marks %2$d-%3$d)"
 msgstr ""
 
 #. translators: %s: number of poll responses recorded.
-#: includes/admin-nps-poll.php:488
+#: includes/admin-nps-poll.php:605
 msgid "%s response recorded"
 msgid_plural "%s responses recorded"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-nps-poll.php:499
+#: includes/admin-nps-poll.php:616
 msgid "Are you sure you want to clear all poll responses?"
 msgstr ""
 
-#: includes/admin-nps-poll.php:501
+#: includes/admin-nps-poll.php:618
 msgid "Clear All Responses"
 msgstr ""
 
-#: includes/admin-nps-poll.php:509
+#: includes/admin-nps-poll.php:626
 msgid "Selected Marks Breakdown"
 msgstr ""
 
-#: includes/admin-nps-poll.php:510
+#: includes/admin-nps-poll.php:627
 msgid "Number of times each specific mark score was selected by visitors."
 msgstr ""
 
 #. translators: 1: vote count, 2: share of all votes as a percentage.
-#: includes/admin-nps-poll.php:542
+#: includes/admin-nps-poll.php:659
 msgid "%1$s vote (%2$s%%)"
 msgid_plural "%1$s votes (%2$s%%)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-nps-poll.php:555
+#: includes/admin-nps-poll.php:672
 msgid "Category Settings"
 msgstr ""
 
-#: includes/admin-nps-poll.php:556
-msgid "A response is sorted into a category by the mark the visitor picked — the category is not stored on the response, so changing these re-sorts every existing entry as well as new ones."
+#: includes/admin-nps-poll.php:673
+msgid "A response is sorted into a category by the mark the visitor picked. The category is not stored on the response, so changing these re-sorts every existing entry as well as new ones."
 msgstr ""
 
 #. translators: %d: lowest mark in the band
-#: includes/admin-nps-poll.php:567
+#: includes/admin-nps-poll.php:684
 msgid "Marks %1$d and above"
 msgstr ""
 
 #. translators: 1: lowest mark in the band, 2: highest mark in the band
-#: includes/admin-nps-poll.php:572
+#: includes/admin-nps-poll.php:689
 msgid "Marks %1$d to %2$d"
 msgstr ""
 
 #. translators: %d: highest mark in the band
-#: includes/admin-nps-poll.php:577
+#: includes/admin-nps-poll.php:694
 msgid "Marks 0 to %d"
 msgstr ""
 
-#: includes/admin-nps-poll.php:588
+#: includes/admin-nps-poll.php:705
 #: build/blocks/index.js
 msgid "Label"
 msgstr ""
 
-#: includes/admin-nps-poll.php:593
+#: includes/admin-nps-poll.php:710
 #: build/blocks/index.js
 msgid "Color"
 msgstr ""
 
-#: includes/admin-nps-poll.php:598
+#: includes/admin-nps-poll.php:715
 msgid "Starts at mark"
 msgstr ""
 
-#: includes/admin-nps-poll.php:602
+#: includes/admin-nps-poll.php:719
 msgid "everything below"
 msgstr ""
 
-#: includes/admin-nps-poll.php:613
+#: includes/admin-nps-poll.php:730
 msgid "Save Categories"
 msgstr ""
 
-#: includes/admin-nps-poll.php:616
+#: includes/admin-nps-poll.php:733
 msgid "Reset to NPS defaults"
 msgstr ""
 
-#: includes/admin-nps-poll.php:619
-msgid "Defaults (9 and 7) are the standard NPS bands — change them only if this poll is not a Net Promoter Score, or the number stops being comparable to anyone else’s."
+#: includes/admin-nps-poll.php:736
+msgid "Defaults (9 and 7) are the standard NPS bands. Change them only if this poll is not a Net Promoter Score, or the number stops being comparable to anyone else's."
 msgstr ""
 
-#: includes/admin-nps-poll.php:627
+#: includes/admin-nps-poll.php:744
 msgid "Individual Submissions Log"
 msgstr ""
 
-#: includes/admin-nps-poll.php:628
+#: includes/admin-nps-poll.php:745
 msgid "The 50 most recent marks, newest first."
 msgstr ""
 
-#: includes/admin-nps-poll.php:642
-#: includes/admin-nps-poll.php:668
+#: includes/admin-nps-poll.php:759
+#: includes/admin-nps-poll.php:785
 msgid "Mark"
 msgstr ""
 
-#: includes/admin-nps-poll.php:643
-#: includes/admin-nps-poll.php:673
+#: includes/admin-nps-poll.php:760
+#: includes/admin-nps-poll.php:790
 #: build/blocks/index.js
 msgid "Category"
 msgstr ""
 
-#: includes/admin-nps-poll.php:644
-#: includes/admin-nps-poll.php:678
+#: includes/admin-nps-poll.php:761
+#: includes/admin-nps-poll.php:795
 msgid "Page / Source"
 msgstr ""
 
-#: includes/admin-nps-poll.php:645
-#: includes/admin-nps-poll.php:687
+#: includes/admin-nps-poll.php:762
+#: includes/admin-nps-poll.php:804
 msgid "Submitted Date"
 msgstr ""
 
-#: includes/admin-nps-poll.php:646
-#: includes/admin-nps-poll.php:690
-#: includes/admin-submissions.php:416
-#: includes/admin-submissions.php:483
+#: includes/admin-nps-poll.php:763
+#: includes/admin-nps-poll.php:807
+#: includes/admin-submissions.php:401
+#: includes/admin-submissions.php:468
 msgid "Actions"
 msgstr ""
 
-#: includes/admin-nps-poll.php:655
+#: includes/admin-nps-poll.php:772
 msgid "No poll marks submitted yet."
 msgstr ""
 
-#: includes/admin-nps-poll.php:656
+#: includes/admin-nps-poll.php:773
 msgid "Marks visitors pick in the Feedback & NPS Poll block will show up here."
 msgstr ""
 
-#: includes/admin-nps-poll.php:684
+#: includes/admin-nps-poll.php:801
 msgid "N/A"
 msgstr ""
 
-#: includes/admin-nps-poll.php:694
+#: includes/admin-nps-poll.php:811
 msgid "Delete this vote entry?"
 msgstr ""
 
-#: includes/admin-nps-poll.php:696
+#: includes/admin-nps-poll.php:813
 msgid "Delete"
 msgstr ""
 
-#: includes/admin-review-request.php:184
+#: includes/admin-review-request.php:185
 msgid "Enjoying Testimonials Block?"
 msgstr ""
 
-#: includes/admin-review-request.php:187
+#: includes/admin-review-request.php:188
 msgid "It is built and supported by a small team, and a rating on WordPress.org is the single most useful thing you can do for it. It takes about a minute."
 msgstr ""
 
-#: includes/admin-review-request.php:191
+#: includes/admin-review-request.php:192
 msgid "Sure, leave a review"
 msgstr ""
 
-#: includes/admin-review-request.php:194
+#: includes/admin-review-request.php:195
 msgid "Maybe later"
 msgstr ""
 
-#: includes/admin-review-request.php:197
+#: includes/admin-review-request.php:198
 msgid "I need help first"
 msgstr ""
 
-#: includes/admin-review-request.php:200
+#: includes/admin-review-request.php:201
 msgid "No thanks"
 msgstr ""
 
 #: includes/admin-review-sources.php:94
 #: includes/admin-review-sources.php:95
-#: includes/admin-review-sources.php:309
+#: includes/admin-review-sources.php:302
 msgid "Review Sources"
 msgstr ""
 
-#: includes/admin-review-sources.php:265
+#: includes/admin-review-sources.php:258
 #: build/blocks/index.js
 msgid "never"
 msgstr ""
 
 #. translators: %s: human-readable time difference, e.g. "20 mins"
 #. translators: %s: time since the review, e.g. "3 days"
-#: includes/admin-review-sources.php:269
-#: includes/review-sources.php:1186
+#: includes/admin-review-sources.php:262
+#: includes/review-sources.php:1151
 msgid "%s ago"
 msgstr ""
 
-#: includes/admin-review-sources.php:298
+#: includes/admin-review-sources.php:291
 msgid "Review sources saved."
 msgstr ""
 
-#: includes/admin-review-sources.php:300
+#: includes/admin-review-sources.php:293
 msgid "Connected. The figures on the card below were just fetched."
 msgstr ""
 
-#: includes/admin-review-sources.php:302
-msgid "Saved, but nothing was fetched — the badge is showing the fallback rating. The reason is on the card below."
+#: includes/admin-review-sources.php:295
+msgid "Saved, but nothing was fetched: the badge is showing the fallback rating. The reason is on the card below."
 msgstr ""
 
-#: includes/admin-review-sources.php:304
+#: includes/admin-review-sources.php:297
 msgid "That source could not be read. The reason is on its card below."
 msgstr ""
 
-#: includes/admin-review-sources.php:308
+#: includes/admin-review-sources.php:301
 msgid "Live Data"
 msgstr ""
 
-#: includes/admin-review-sources.php:311
-msgid "Set a platform up once here and every badge for it on the site shows that figure, instead of a number typed into each block. Google and Facebook are read from their official APIs and refresh themselves. Trustpilot, G2 and Capterra badges use the rating and reviews typed into each block. A badge whose platform is not set up keeps showing exactly what it shows today."
+#: includes/admin-review-sources.php:304
+msgid "Set a platform up once here and every badge for it on the site shows that figure, instead of a number typed into each block. Google, Facebook, Trustpilot and G2 are read from their official APIs and refresh themselves. Capterra has no public API, so its rating is entered below, once for the whole site. A badge whose platform is not set up keeps showing exactly what it shows today."
 msgstr ""
 
-#: includes/admin-review-sources.php:343
+#: includes/admin-review-sources.php:336
 msgid "In use"
 msgstr ""
 
-#: includes/admin-review-sources.php:344
+#: includes/admin-review-sources.php:337
 msgid "Not set"
 msgstr ""
 
-#: includes/admin-review-sources.php:347
+#: includes/admin-review-sources.php:340
 msgid "Connected"
 msgstr ""
 
-#: includes/admin-review-sources.php:348
-#: includes/admin-review-sources.php:352
+#: includes/admin-review-sources.php:341
+#: includes/admin-review-sources.php:345
 msgid "Not connected"
 msgstr ""
 
-#: includes/admin-review-sources.php:351
+#: includes/admin-review-sources.php:344
 msgid "Fallback"
 msgstr ""
 
-#: includes/admin-review-sources.php:387
-msgid "•••••••• saved — leave blank to keep"
+#: includes/admin-review-sources.php:380
+msgid "Saved. Leave blank to keep it."
 msgstr ""
 
-#: includes/admin-review-sources.php:388
+#: includes/admin-review-sources.php:381
 msgid "Paste the key here"
 msgstr ""
 
-#: includes/admin-review-sources.php:396
+#: includes/admin-review-sources.php:389
 msgid "Paste the widget snippet here"
 msgstr ""
 
-#: includes/admin-review-sources.php:426
+#: includes/admin-review-sources.php:419
 msgid "Remove the saved key"
 msgstr ""
 
 #. translators: %s: review count
-#: includes/admin-review-sources.php:444
+#: includes/admin-review-sources.php:437
 msgid "%s review"
 msgid_plural "%s reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-review-sources.php:461
+#. translators: %s: how long ago, e.g. "20 mins ago"
+#: includes/admin-review-sources.php:454
 #: build/blocks/index.js
 msgid "fetched %s"
 msgstr ""
 
-#: includes/admin-review-sources.php:462
+#. translators: %s: how long ago, e.g. "20 mins ago"
+#: includes/admin-review-sources.php:456
 #: build/blocks/index.js
 msgid "last checked %s"
 msgstr ""
 
-#: includes/admin-review-sources.php:467
+#: includes/admin-review-sources.php:461
 msgid "view profile"
 msgstr ""
 
-#: includes/admin-review-sources.php:472
+#: includes/admin-review-sources.php:466
 msgid "Set up, but nothing has been read yet. Use the button below."
 msgstr ""
 
-#: includes/admin-review-sources.php:490
+#: includes/admin-review-sources.php:484
 msgid "Test succeeded."
 msgstr ""
 
-#: includes/admin-review-sources.php:496
+#: includes/admin-review-sources.php:490
 msgid "Save"
 msgstr ""
 
-#: includes/admin-review-sources.php:500
+#: includes/admin-review-sources.php:494
 msgid "Test & fetch now"
 msgstr ""
 
-#: includes/admin-review-sources.php:501
+#: includes/admin-review-sources.php:495
 msgid "Save & re-check"
 msgstr ""
 
-#: includes/admin-review-sources.php:505
-msgid "How to get these details ↗"
+#: includes/admin-review-sources.php:499
+msgid "How to get these details"
 msgstr ""
 
-#: includes/admin-review-sources.php:528
+#: includes/admin-review-sources.php:522
 msgid "Refresh Window"
 msgstr ""
 
-#: includes/admin-review-sources.php:529
+#: includes/admin-review-sources.php:523
 msgid "How long a fetched rating is reused before it is fetched again. Nothing is fetched while a visitor waits: an expired rating is still served immediately and refreshed by WP-Cron in the background, so this number costs page speed nothing. It only trades API calls against how quickly a new review shows up. A rating that is typed in rather than fetched ignores this entirely."
 msgstr ""
 
-#: includes/admin-review-sources.php:533
+#: includes/admin-review-sources.php:527
 msgid "Hours"
 msgstr ""
 
-#: includes/admin-review-sources.php:535
+#: includes/admin-review-sources.php:529
 msgid "Between 1 and 168 (a week). The default of 12 suits almost every site."
 msgstr ""
 
-#: includes/admin-review-sources.php:540
+#: includes/admin-review-sources.php:534
 msgid "Save Settings"
 msgstr ""
 
-#: includes/admin-review-sources.php:548
+#: includes/admin-review-sources.php:542
 msgid "Using this in a block"
 msgstr ""
 
-#: includes/admin-review-sources.php:549
-msgid "Google and Facebook badges have a Rating Source setting in their inspector, set to Live by default. Live uses the figure above; Manual uses the score and count typed into that one block. Trustpilot, G2 and Capterra badges always use what is typed into the block. The Floating Review Badge is not tied to one platform, so it also asks which one to use."
+#: includes/admin-review-sources.php:543
+msgid "Each badge block has a Rating Source setting in its inspector, set to Live by default. Live uses the figure above for that badge's platform; Manual uses the score and count typed into that one block. The Floating Review Badge is not tied to one platform, so it also asks which one to use."
 msgstr ""
 
 #: includes/admin-source-health.php:257
@@ -749,11 +770,11 @@ msgid "Testimonials Block: a review platform stopped answering."
 msgstr ""
 
 #: includes/admin-source-health.php:263
-msgid "The badge is still drawing a number, but it is no longer the platform's own — it falls back to your site's own testimonials, or to its placeholder figures. Nothing looks broken to a visitor, which is exactly why this is worth saying out loud."
+msgid "The badge is still drawing a number, but it is no longer the platform's own: it falls back to your site's own testimonials, or to its placeholder figures. Nothing looks broken to a visitor, which is exactly why this is worth saying out loud."
 msgstr ""
 
 #: includes/admin-source-health.php:264
-msgid "Nothing on your pages is broken — the badge is showing the last figure it managed to fetch, or the one you entered by hand. It is just no longer current."
+msgid "Nothing on your pages is broken: the badge is showing the last figure it managed to fetch, or the one you entered by hand. It is just no longer current."
 msgstr ""
 
 #: includes/admin-source-health.php:274
@@ -765,7 +786,7 @@ msgid "(the badge is showing the rating you entered by hand, which is the intend
 msgstr ""
 
 #: includes/admin-source-health.php:278
-msgid "(this platform has never answered, so the badge is showing a figure worked out from your own site — under this platform's logo)"
+msgid "(this platform has never answered, so the badge is showing a figure worked out from your own site, under this platform's logo)"
 msgstr ""
 
 #: includes/admin-source-health.php:285
@@ -794,7 +815,7 @@ msgid "No review platforms are connected"
 msgstr ""
 
 #: includes/admin-source-health.php:406
-msgid "Nothing to check. Rating badges are showing the figures you typed, or their placeholder ones. This is not a problem — it is only worth knowing if you expected a live score."
+msgid "Nothing to check. Rating badges are showing the figures you typed, or their placeholder ones. This is not a problem: it is only worth knowing if you expected a live score."
 msgstr ""
 
 #: includes/admin-source-health.php:427
@@ -802,7 +823,7 @@ msgid "A review platform is not answering"
 msgstr ""
 
 #: includes/admin-source-health.php:430
-msgid "A rating badge could not read its platform and is showing a figure worked out from your own site instead — under that platform's logo. Visitors still see a number, which is why this is easy to miss."
+msgid "A rating badge could not read its platform and is showing a figure worked out from your own site instead, under that platform's logo. Visitors still see a number, which is why this is easy to miss."
 msgstr ""
 
 #: includes/admin-source-health.php:431
@@ -814,162 +835,164 @@ msgid "User Submissions"
 msgstr ""
 
 #: includes/admin-submissions.php:45
-#: includes/admin-submissions.php:338
+#: includes/admin-submissions.php:323
 msgid "Submissions"
 msgstr ""
 
-#: includes/admin-submissions.php:106
+#: includes/admin-submissions.php:108
 msgid "B Testimonials Block:"
 msgstr ""
 
 #. translators: %d: number of pending submissions
-#: includes/admin-submissions.php:110
+#: includes/admin-submissions.php:112
 msgid "You have %d pending customer submission awaiting review."
 msgid_plural "You have %d pending customer submissions awaiting review."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-submissions.php:116
+#: includes/admin-submissions.php:118
 msgid "View Submissions"
 msgstr ""
 
-#: includes/admin-submissions.php:186
+#: includes/admin-submissions.php:171
 msgid "Security check failed."
 msgstr ""
 
-#: includes/admin-submissions.php:283
-#: includes/admin-submissions.php:451
+#: includes/admin-submissions.php:268
+#: includes/admin-submissions.php:436
 msgid "Pending Review"
 msgstr ""
 
-#: includes/admin-submissions.php:288
-#: includes/admin-submissions.php:350
-#: includes/admin-submissions.php:453
+#: includes/admin-submissions.php:273
+#: includes/admin-submissions.php:335
+#: includes/admin-submissions.php:438
 msgid "Approved"
 msgstr ""
 
-#: includes/admin-submissions.php:293
+#: includes/admin-submissions.php:278
 msgid "All Submissions"
 msgstr ""
 
-#: includes/admin-submissions.php:298
+#: includes/admin-submissions.php:283
 msgid "Trash"
 msgstr ""
 
-#: includes/admin-submissions.php:324
+#: includes/admin-submissions.php:309
 msgid "Testimonial submission approved and published successfully!"
 msgstr ""
 
-#: includes/admin-submissions.php:326
+#: includes/admin-submissions.php:311
 msgid "Submission moved to trash."
 msgstr ""
 
-#: includes/admin-submissions.php:328
+#: includes/admin-submissions.php:313
 msgid "Submission permanently deleted."
 msgstr ""
 
-#: includes/admin-submissions.php:330
+#: includes/admin-submissions.php:315
 msgid "Bulk action completed successfully."
 msgstr ""
 
-#: includes/admin-submissions.php:339
+#: includes/admin-submissions.php:324
 msgid "Customer submissions & feedback"
 msgstr ""
 
-#: includes/admin-submissions.php:340
+#: includes/admin-submissions.php:325
 msgid "Review, approve, and manage customer reviews submitted from your website frontend."
 msgstr ""
 
-#: includes/admin-submissions.php:346
+#: includes/admin-submissions.php:331
 msgid "Pending"
 msgstr ""
 
-#: includes/admin-submissions.php:354
+#: includes/admin-submissions.php:339
 msgid "In Trash"
 msgstr ""
 
-#: includes/admin-submissions.php:358
+#: includes/admin-submissions.php:343
 msgid "Total"
 msgstr ""
 
-#: includes/admin-submissions.php:381
+#: includes/admin-submissions.php:366
 msgid "Bulk Actions"
 msgstr ""
 
-#: includes/admin-submissions.php:383
+#: includes/admin-submissions.php:368
 msgid "Approve & Publish"
 msgstr ""
 
-#: includes/admin-submissions.php:384
+#: includes/admin-submissions.php:369
 msgid "Move to Trash"
 msgstr ""
 
-#: includes/admin-submissions.php:386
-#: includes/admin-submissions.php:493
+#: includes/admin-submissions.php:371
+#: includes/admin-submissions.php:478
 msgid "Delete Permanently"
 msgstr ""
 
-#: includes/admin-submissions.php:389
+#: includes/admin-submissions.php:374
 msgid "Apply"
 msgstr ""
 
 #. translators: 1: number of submissions on this page, 2: name of the active filter.
-#: includes/admin-submissions.php:398
+#: includes/admin-submissions.php:383
 msgid "%1$s submission in %2$s"
 msgid_plural "%1$s submissions in %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-submissions.php:410
+#: includes/admin-submissions.php:395
+#: includes/privacy.php:94
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Photo"
 msgstr ""
 
-#: includes/admin-submissions.php:411
+#: includes/admin-submissions.php:396
 msgid "Customer"
 msgstr ""
 
-#: includes/admin-submissions.php:412
-#: includes/admin-submissions.php:456
+#: includes/admin-submissions.php:397
+#: includes/admin-submissions.php:441
 #: includes/cpt.php:299
-#: includes/review-sources.php:341
+#: includes/privacy.php:92
+#: includes/review-sources.php:308
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Rating"
 msgstr ""
 
-#: includes/admin-submissions.php:413
-#: includes/admin-submissions.php:462
+#: includes/admin-submissions.php:398
+#: includes/admin-submissions.php:447
 msgid "Designation / Email"
 msgstr ""
 
-#: includes/admin-submissions.php:414
-#: includes/admin-submissions.php:470
+#: includes/admin-submissions.php:399
+#: includes/admin-submissions.php:455
 msgid "Feedback Content"
 msgstr ""
 
-#: includes/admin-submissions.php:415
-#: includes/admin-submissions.php:479
+#: includes/admin-submissions.php:400
+#: includes/admin-submissions.php:464
 #: build/blocks/index.js
 msgid "Date"
 msgstr ""
 
-#: includes/admin-submissions.php:486
+#: includes/admin-submissions.php:471
 msgid "Approve"
 msgstr ""
 
-#: includes/admin-submissions.php:489
+#: includes/admin-submissions.php:474
 msgid "Reject"
 msgstr ""
 
-#: includes/admin-submissions.php:496
+#: includes/admin-submissions.php:481
 msgid "Published"
 msgstr ""
 
-#: includes/admin-submissions.php:507
+#: includes/admin-submissions.php:492
 msgid "No customer submissions found."
 msgstr ""
 
-#: includes/admin-submissions.php:508
+#: includes/admin-submissions.php:493
 msgid "Submissions received from frontend form blocks will show up here."
 msgstr ""
 
@@ -1052,7 +1075,7 @@ msgid "Testimonial Details"
 msgstr ""
 
 #: includes/cpt.php:223
-msgid "Rating (0–5)"
+msgid "Rating (0 to 5)"
 msgstr ""
 
 #: includes/cpt.php:227
@@ -1062,6 +1085,7 @@ msgid "Designation"
 msgstr ""
 
 #: includes/cpt.php:231
+#: includes/privacy.php:91
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Company"
 msgstr ""
@@ -1075,154 +1099,154 @@ msgid "Classic Shortcode"
 msgstr ""
 
 #: includes/cpt.php:330
-#: includes/display-cpt.php:201
+#: includes/display-cpt.php:200
 #: build/admin/post.js build/blocks/index.js
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: includes/demo-preview.php:314
-#: includes/demo-preview.php:357
-#: includes/demo-preview.php:499
+#: includes/demo-preview.php:311
+#: includes/demo-preview.php:354
+#: includes/demo-preview.php:496
 msgid "Amelia Hartwell"
 msgstr ""
 
-#: includes/demo-preview.php:315
-#: includes/demo-preview.php:358
+#: includes/demo-preview.php:312
+#: includes/demo-preview.php:355
 msgid "Head of Product, Northwind"
 msgstr ""
 
-#: includes/demo-preview.php:316
+#: includes/demo-preview.php:313
 msgid "Setting this up took an afternoon, not a sprint. The layouts matched our brand straight away and support answered within the hour every time we asked."
 msgstr ""
 
-#: includes/demo-preview.php:321
-#: includes/demo-preview.php:366
-#: includes/demo-preview.php:500
+#: includes/demo-preview.php:318
+#: includes/demo-preview.php:363
+#: includes/demo-preview.php:497
 msgid "Rajesh Menon"
 msgstr ""
 
-#: includes/demo-preview.php:322
-#: includes/demo-preview.php:367
+#: includes/demo-preview.php:319
+#: includes/demo-preview.php:364
 msgid "Engineering Manager, Blue Harbour"
 msgstr ""
 
-#: includes/demo-preview.php:323
+#: includes/demo-preview.php:320
 msgid "We replaced three separate plugins with this one. Page weight went down and the reviews finally look like part of the site rather than bolted on."
 msgstr ""
 
-#: includes/demo-preview.php:328
-#: includes/demo-preview.php:375
-#: includes/demo-preview.php:501
+#: includes/demo-preview.php:325
+#: includes/demo-preview.php:372
+#: includes/demo-preview.php:498
 msgid "Sofia Almeida"
 msgstr ""
 
-#: includes/demo-preview.php:329
-#: includes/demo-preview.php:376
+#: includes/demo-preview.php:326
+#: includes/demo-preview.php:373
 msgid "Marketing Director, Lumen"
 msgstr ""
 
-#: includes/demo-preview.php:330
+#: includes/demo-preview.php:327
 msgid "The whole team picked it up without training. Being able to switch layout without rebuilding the section is the part we use most."
 msgstr ""
 
-#: includes/demo-preview.php:359
+#: includes/demo-preview.php:356
 msgid "Reviews were scattered across three tools and none of them matched the site."
 msgstr ""
 
-#: includes/demo-preview.php:360
+#: includes/demo-preview.php:357
 msgid "Collected everything through one form and published it with the grid layout."
 msgstr ""
 
-#: includes/demo-preview.php:361
+#: includes/demo-preview.php:358
 msgid "Review volume up 60% in the first quarter."
 msgstr ""
 
-#: includes/demo-preview.php:368
+#: includes/demo-preview.php:365
 msgid "Three review plugins between them added 400KB to every page."
 msgstr ""
 
-#: includes/demo-preview.php:369
+#: includes/demo-preview.php:366
 msgid "Replaced all three with one block and dropped the rest."
 msgstr ""
 
-#: includes/demo-preview.php:370
+#: includes/demo-preview.php:367
 msgid "Page weight down 38%, largest paint under a second."
 msgstr ""
 
-#: includes/demo-preview.php:377
+#: includes/demo-preview.php:374
 msgid "Every campaign needed a developer to restyle the testimonial section."
 msgstr ""
 
-#: includes/demo-preview.php:378
+#: includes/demo-preview.php:375
 msgid "Marketing switches layout and colours from the sidebar themselves."
 msgstr ""
 
-#: includes/demo-preview.php:379
+#: includes/demo-preview.php:376
 msgid "Landing pages ship the same week they are briefed."
 msgstr ""
 
-#: includes/demo-preview.php:393
-#: includes/demo-preview.php:401
+#: includes/demo-preview.php:390
+#: includes/demo-preview.php:398
 msgid "Challenge"
 msgstr ""
 
-#: includes/demo-preview.php:395
-#: includes/demo-preview.php:405
+#: includes/demo-preview.php:392
+#: includes/demo-preview.php:402
 msgid "Solution"
 msgstr ""
 
-#: includes/demo-preview.php:397
-#: includes/demo-preview.php:409
+#: includes/demo-preview.php:394
+#: includes/demo-preview.php:406
 msgid "Result"
 msgstr ""
 
-#: includes/demo-preview.php:499
+#: includes/demo-preview.php:496
 msgid "Head of Product"
 msgstr ""
 
-#: includes/demo-preview.php:499
+#: includes/demo-preview.php:496
 msgid "Northwind"
 msgstr ""
 
-#: includes/demo-preview.php:500
+#: includes/demo-preview.php:497
 msgid "Engineering Manager"
 msgstr ""
 
-#: includes/demo-preview.php:500
+#: includes/demo-preview.php:497
 msgid "Blue Harbour"
 msgstr ""
 
-#: includes/demo-preview.php:501
+#: includes/demo-preview.php:498
 msgid "Marketing Director"
 msgstr ""
 
-#: includes/demo-preview.php:501
+#: includes/demo-preview.php:498
 msgid "Lumen"
 msgstr ""
 
-#: includes/demo-preview.php:654
+#: includes/demo-preview.php:650
 msgid "You do not have permission to preview blocks."
 msgstr ""
 
-#: includes/demo-preview.php:655
-#: includes/demo-preview.php:665
+#: includes/demo-preview.php:651
+#: includes/demo-preview.php:661
 msgid "Preview unavailable"
 msgstr ""
 
-#: includes/demo-preview.php:664
+#: includes/demo-preview.php:660
 msgid "That block does not exist."
 msgstr ""
 
-#: includes/demo-preview.php:794
+#: includes/demo-preview.php:727
 msgid "Block preview"
 msgstr ""
 
-#: includes/display-block-editor.php:150
+#: includes/display-block-editor.php:149
 msgid "The Testimonials Block builder cannot load."
 msgstr ""
 
-#: includes/display-block-editor.php:151
-msgid "Testimonials Block needs the WordPress block editor, and something on this site has switched it off for this screen — usually the Classic Editor plugin, a \"Disable Gutenberg\" plugin, or a theme option. The empty box below is the classic editor; the layout picker cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work."
+#: includes/display-block-editor.php:150
+msgid "Testimonials Block needs the WordPress block editor, and something on this site has switched it off for this screen: usually the Classic Editor plugin, a \"Disable Gutenberg\" plugin, or a theme option. The empty box below is the classic editor; the layout picker cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work."
 msgstr ""
 
 #: includes/display-cpt.php:37
@@ -1259,7 +1283,7 @@ msgstr ""
 msgid "Shortcode"
 msgstr ""
 
-#: includes/display-cpt.php:171
+#: includes/display-cpt.php:170
 msgid "Block Shortcode"
 msgstr ""
 
@@ -1300,11 +1324,11 @@ msgstr ""
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 
-#: includes/form.php:125
+#: includes/form.php:128
 msgid "Could not save your testimonial. Please try again later."
 msgstr ""
 
-#: includes/form.php:195
+#: includes/form.php:198
 msgid "Thank you! Your testimonial has been submitted and is awaiting review."
 msgstr ""
 
@@ -1312,11 +1336,11 @@ msgstr ""
 msgid "Verified buyer"
 msgstr ""
 
-#: includes/import-sources.php:646
+#: includes/import-sources.php:649
 msgid "That file has no rows under its header."
 msgstr ""
 
-#: includes/import-sources.php:656
+#: includes/import-sources.php:659
 msgid "No column in that file looks like a name or a review. Expected a header row with columns such as Name, Review and Rating."
 msgstr ""
 
@@ -1398,8 +1422,8 @@ msgid "312 reviews"
 msgstr ""
 
 #: includes/patterns.php:216
-#: includes/review-sources.php:270
-#: includes/review-sources.php:1232
+#: includes/review-sources.php:237
+#: includes/review-sources.php:1197
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Trustpilot"
 msgstr ""
@@ -1453,7 +1477,52 @@ msgid "Support"
 msgstr ""
 
 #: includes/plugin-links.php:36
-msgid "Rate ★★★★★"
+msgid "Rate this plugin"
+msgstr ""
+
+#: includes/privacy.php:32
+msgid "When you send a testimonial through our form, we store the name, email address, job title, company, rating, review text and photo you enter. Your email address is never shown on the site. The testimonial is published only after we approve it."
+msgstr ""
+
+#: includes/privacy.php:33
+msgid "You can ask us for a copy of this data or ask us to erase it. Erasing removes your name, email address, job title, company and photo; the review text stays without your name."
+msgstr ""
+
+#: includes/privacy.php:88
+#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+msgid "Name"
+msgstr ""
+
+#: includes/privacy.php:89
+#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+msgid "Email"
+msgstr ""
+
+#: includes/privacy.php:90
+msgid "Job title"
+msgstr ""
+
+#: includes/privacy.php:93
+#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+msgid "Review"
+msgstr ""
+
+#: includes/privacy.php:95
+msgid "Sent on"
+msgstr ""
+
+#: includes/privacy.php:96
+msgid "Status"
+msgstr ""
+
+#: includes/privacy.php:147
+#: includes/schema.php:326
+#: build/blocks/index.js
+msgid "Anonymous"
+msgstr ""
+
+#: includes/privacy.php:158
+msgid "Testimonials: the review text was kept without the sender's name."
 msgstr ""
 
 #: includes/review-import.php:116
@@ -1465,15 +1534,15 @@ msgid "Facebook recommendations"
 msgstr ""
 
 #: includes/review-import.php:284
-msgid "Automatic — try the legacy endpoint, fall back to Places API (New)"
+msgid "Automatic: try the legacy endpoint, fall back to Places API (New)"
 msgstr ""
 
 #: includes/review-import.php:285
-msgid "Legacy only — maps.googleapis.com Place Details"
+msgid "Legacy only: maps.googleapis.com Place Details"
 msgstr ""
 
 #: includes/review-import.php:286
-msgid "Places API (New) only — places.googleapis.com"
+msgid "Places API (New) only: places.googleapis.com"
 msgstr ""
 
 #: includes/review-import.php:336
@@ -1512,7 +1581,7 @@ msgid "Facebook returned no recommendations. The Page needs recommendations swit
 msgstr ""
 
 #: includes/review-import.php:705
-#: includes/review-sources.php:1177
+#: includes/review-sources.php:1142
 msgid "Facebook user"
 msgstr ""
 
@@ -1521,7 +1590,7 @@ msgid "Not read yet. Press Refresh to try."
 msgstr ""
 
 #: includes/review-import.php:757
-msgid "The legacy endpoint answered. Your Cloud project has the old Places API enabled, so it keeps working — but a project created after 1 March 2025 cannot enable it, so anyone setting this up fresh will land on Places API (New) instead."
+msgid "The legacy endpoint answered. Your Cloud project has the old Places API enabled, so it keeps working, but a project created after 1 March 2025 cannot enable it, so anyone setting this up fresh will land on Places API (New) instead."
 msgstr ""
 
 #: includes/review-import.php:762
@@ -1535,7 +1604,7 @@ msgstr ""
 
 #. translators: %s: the legacy endpoint's refusal
 #: includes/review-import.php:778
-msgid "The legacy endpoint refused and this setting forbids falling back: %s — switch the setting above to Automatic or to Places API (New)."
+msgid "The legacy endpoint refused and this setting forbids falling back (%s). Switch the setting above to Automatic or to Places API (New)."
 msgstr ""
 
 #. translators: %s: the new endpoint's error
@@ -1545,310 +1614,305 @@ msgstr ""
 
 #. translators: %s: the legacy endpoint's refusal
 #: includes/review-import.php:798
-msgid "Neither endpoint would answer. The legacy one said: %s — the error beside Google above is what the new one said, and that is the one to fix."
+msgid "Neither endpoint would answer. The legacy one said: %s. The error beside Google above is what the new one said, and that is the one to fix."
 msgstr ""
 
-#: includes/review-sources.php:236
-#: includes/review-sources.php:836
+#: includes/review-sources.php:203
+#: includes/review-sources.php:801
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Google"
 msgstr ""
 
-#: includes/review-sources.php:237
+#: includes/review-sources.php:204
 msgid "Official Places API (New). The rating and review count come straight from your Google Business Profile listing."
 msgstr ""
 
-#: includes/review-sources.php:242
+#: includes/review-sources.php:209
 msgid "Place ID"
 msgstr ""
 
-#: includes/review-sources.php:243
+#: includes/review-sources.php:210
 msgid "Your listing's Place ID, e.g. ChIJN1t_tDeuEmsRUsoyG83frY4. Find it with Google's Place ID Finder."
 msgstr ""
 
-#: includes/review-sources.php:246
-#: includes/review-sources.php:280
+#: includes/review-sources.php:213
+#: includes/review-sources.php:247
 msgid "API key"
 msgstr ""
 
-#: includes/review-sources.php:247
+#: includes/review-sources.php:214
 msgid "A Google Cloud API key with the Places API (New) enabled."
 msgstr ""
 
-#: includes/review-sources.php:253
-#: includes/review-sources.php:939
-#: includes/review-sources.php:1126
+#: includes/review-sources.php:220
+#: includes/review-sources.php:904
+#: includes/review-sources.php:1091
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Facebook"
 msgstr ""
 
-#: includes/review-sources.php:254
-msgid "Official Graph API. Needs a Page access token with pages_read_engagement — a Page must have recommendations switched on to report a star rating at all."
+#: includes/review-sources.php:221
+msgid "Official Graph API. Needs a Page access token with pages_read_engagement. A Page must have recommendations switched on to report a star rating at all."
 msgstr ""
 
-#: includes/review-sources.php:259
+#: includes/review-sources.php:226
 msgid "Page ID"
 msgstr ""
 
-#: includes/review-sources.php:260
+#: includes/review-sources.php:227
 msgid "The numeric Page ID, or the Page's username."
 msgstr ""
 
-#: includes/review-sources.php:263
+#: includes/review-sources.php:230
 msgid "Page access token"
 msgstr ""
 
-#: includes/review-sources.php:264
+#: includes/review-sources.php:231
 msgid "A long-lived Page access token. A short-lived one will stop working within hours."
 msgstr ""
 
-#: includes/review-sources.php:271
+#: includes/review-sources.php:238
 msgid "Official Trustpilot Business API. Returns your TrustScore and total review count for the domain below."
 msgstr ""
 
-#: includes/review-sources.php:276
+#: includes/review-sources.php:243
 msgid "Business domain"
 msgstr ""
 
-#: includes/review-sources.php:277
-msgid "The domain your Trustpilot profile is registered under, e.g. bplugins.com — no https://."
+#: includes/review-sources.php:244
+msgid "The domain your Trustpilot profile is registered under, e.g. bplugins.com, without https://."
 msgstr ""
 
-#: includes/review-sources.php:281
+#: includes/review-sources.php:248
 msgid "The API key from your Trustpilot Business account."
 msgstr ""
 
-#: includes/review-sources.php:285
+#: includes/review-sources.php:252
 msgid "TrustBox embed code (optional)"
 msgstr ""
 
-#: includes/review-sources.php:286
+#: includes/review-sources.php:253
 msgid "Paste a TrustBox snippet from your Trustpilot Business account (Share and promote, then All Widgets, then Get Code on any widget). A block set to \"Official embed widget\" shows this instead of the badge above, and needs no API key. The standard TrustBox snippet, a div plus a script tag that loads Trustpilot's own bootstrap file, works as-is. A snippet with JavaScript written directly between script tags may be altered on save."
 msgstr ""
 
-#: includes/review-sources.php:292
-#: includes/review-sources.php:1297
-#: includes/review-sources.php:1404
+#: includes/review-sources.php:259
+#: includes/review-sources.php:1262
+#: includes/review-sources.php:1369
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "G2"
 msgstr ""
 
-#: includes/review-sources.php:293
-msgid "Official G2 API, if your G2 plan includes one. Add a token and a product slug below and the star rating and review count are fetched for real. Without a token there is no way to fetch them — G2's public product pages answer every server-side request with HTTP 403 — so the figure you type below is used instead, once for every G2 badge on the site."
+#: includes/review-sources.php:260
+msgid "Official G2 API, if your G2 plan includes one. Add a token and a product slug below and the star rating and review count are fetched for real. Without a token there is no way to fetch them, G2's public product pages answer every server-side request with HTTP 403, so the figure you type below is used instead, once for every G2 badge on the site."
 msgstr ""
 
-#: includes/review-sources.php:303
+#: includes/review-sources.php:270
 msgid "G2 API token"
 msgstr ""
 
-#: includes/review-sources.php:304
-msgid "Optional. An access token from my.G2 → Developers → Access Tokens, with Read on the products endpoint. Leave empty to use the typed rating below."
+#: includes/review-sources.php:271
+msgid "Optional. An access token from my.G2 > Developers > Access Tokens, with Read on the products endpoint. Leave empty to use the typed rating below."
 msgstr ""
 
-#: includes/review-sources.php:308
+#: includes/review-sources.php:275
 msgid "G2 product slug"
 msgstr ""
 
-#: includes/review-sources.php:309
-msgid "The last part of your G2 product URL — for g2.com/products/your-product/reviews that is \"your-product\". Needed with the token above."
+#: includes/review-sources.php:276
+msgid "The last part of your G2 product URL: for g2.com/products/your-product/reviews that is \"your-product\". Needed with the token above."
 msgstr ""
 
-#: includes/review-sources.php:312
+#: includes/review-sources.php:279
 msgid "Rating (fallback)"
 msgstr ""
 
-#: includes/review-sources.php:313
+#: includes/review-sources.php:280
 msgid "Out of 5, as shown on your G2 product page, e.g. 4.8. Used when there is no API token, and when the API cannot be reached."
 msgstr ""
 
-#: includes/review-sources.php:317
-#: includes/review-sources.php:346
+#: includes/review-sources.php:284
+#: includes/review-sources.php:313
 #: build/blocks/index.js
 msgid "Review count"
 msgstr ""
 
-#: includes/review-sources.php:318
-msgid "Total reviews. Leave it empty and the badge shows no count line at all. For a category label instead — \"Leader, Spring 2026\" — type that into the block's own Category / Text field; a value there wins over this one."
+#: includes/review-sources.php:285
+msgid "Total reviews. Leave it empty and the badge shows no count line at all. For a category label instead, \"Leader, Spring 2026\", type that into the block's own Category / Text field; a value there wins over this one."
 msgstr ""
 
-#: includes/review-sources.php:322
+#: includes/review-sources.php:289
 msgid "G2 product page URL"
 msgstr ""
 
-#: includes/review-sources.php:323
-#: includes/review-sources.php:352
-msgid "Optional. The badge title links here so a visitor can check the rating. Also read for schema.org data, on the off-chance the page serves any — the figure above is used when it does not."
+#: includes/review-sources.php:290
+#: includes/review-sources.php:319
+msgid "Optional. The badge title links here so a visitor can check the rating. Also read for schema.org data, on the off-chance the page serves any. The figure above is used when it does not."
 msgstr ""
 
-#: includes/review-sources.php:327
+#: includes/review-sources.php:294
 msgid "G2 Badge embed code (optional)"
 msgstr ""
 
-#: includes/review-sources.php:328
+#: includes/review-sources.php:295
 msgid "Paste the embed code from your G2 profile (my.G2, then Marketing Content, then G2 Badges). A block set to \"Official embed widget\" shows this instead of the badge above, and needs no API token. G2's standard badge, a linked image with no inline JavaScript, works as-is."
 msgstr ""
 
-#: includes/review-sources.php:334
+#: includes/review-sources.php:301
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Capterra"
 msgstr ""
 
-#: includes/review-sources.php:335
-msgid "Capterra (Gartner) has no public rating API, and it answers every server-side request with HTTP 403 — so its figure cannot be fetched and is entered here instead. Entered once: every Capterra badge on the site reads it."
+#: includes/review-sources.php:302
+msgid "Capterra (Gartner) has no public rating API, and it answers every server-side request with HTTP 403, so its figure cannot be fetched and is entered here instead. Entered once. Every Capterra badge on the site reads it."
 msgstr ""
 
-#: includes/review-sources.php:342
+#: includes/review-sources.php:309
 msgid "Out of 5, as shown on your Capterra product page, e.g. 4.6"
 msgstr ""
 
-#: includes/review-sources.php:347
-msgid "Total reviews. Leave it empty and the badge shows no count line at all — the rating and the stars, and nothing else. Any text in the block's own Review Count / Text field wins over this."
+#: includes/review-sources.php:314
+msgid "Total reviews. Leave it empty and the badge shows no count line at all: the rating and the stars, and nothing else. Any text in the block's own Review Count / Text field wins over this."
 msgstr ""
 
-#: includes/review-sources.php:351
+#: includes/review-sources.php:318
 msgid "Capterra product page URL"
 msgstr ""
 
-#: includes/review-sources.php:598
-msgid "Not connected. Add this platform's details under Testimonials → Review Sources."
+#: includes/review-sources.php:563
+msgid "Not connected. Add this platform's details under Testimonials > Review Sources."
 msgstr ""
 
-#: includes/review-sources.php:719
-#: includes/review-sources.php:2043
+#: includes/review-sources.php:684
+#: includes/review-sources.php:1995
 msgid "Unknown review platform."
 msgstr ""
 
 #. translators: 1: platform name, 2: transport error
-#: includes/review-sources.php:732
+#: includes/review-sources.php:697
 msgid "Could not reach %1$s: %2$s"
 msgstr ""
 
 #. translators: 1: platform name, 2: HTTP status code
-#: includes/review-sources.php:739
+#: includes/review-sources.php:704
 msgid "%1$s returned an unreadable response (HTTP %2$d)."
 msgstr ""
 
 #. translators: 1: platform name, 2: error message from the platform
-#: includes/review-sources.php:754
+#: includes/review-sources.php:719
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: platform name, 2: error message from the platform
-#: includes/review-sources.php:754
+#: includes/review-sources.php:719
 msgid "request rejected"
 msgstr ""
 
 #. translators: 1: platform name, 2: HTTP status code
-#: includes/review-sources.php:760
+#: includes/review-sources.php:725
 msgid "%1$s returned HTTP %2$d."
 msgstr ""
 
-#: includes/review-sources.php:843
-msgid "Google returned no rating for this Place ID — the listing may have no reviews yet."
+#: includes/review-sources.php:808
+msgid "Google returned no rating for this Place ID: the listing may have no reviews yet."
 msgstr ""
 
-#: includes/review-sources.php:956
+#: includes/review-sources.php:921
 msgid "Facebook returned no star rating. The Page needs recommendations switched on, and at least one recommendation."
 msgstr ""
 
-#: includes/review-sources.php:1241
+#: includes/review-sources.php:1206
 msgid "Trustpilot returned no TrustScore for this domain."
 msgstr ""
 
-#: includes/review-sources.php:1300
+#: includes/review-sources.php:1265
 msgid "Entered by hand. Add a G2 API token and product slug above to fetch this for real."
 msgstr ""
 
 #. translators: %s: product slug
-#: includes/review-sources.php:1357
-msgid "G2 returned no product for the slug \"%s\". Either the slug is wrong — it is the last part of your G2 product URL — or this token's account has no G2 product listing attached to it. Check that the token's Resource Owner is your organization rather than your user."
+#: includes/review-sources.php:1322
+msgid "G2 returned no product for the slug \"%s\". Either the slug is wrong (it is the last part of your G2 product URL), or this token's account has no G2 product listing attached to it. Check that the token's Resource Owner is your organization rather than your user."
 msgstr ""
 
-#: includes/review-sources.php:1369
-msgid "G2 returned no star rating for that product — it may have no reviews yet."
+#: includes/review-sources.php:1334
+msgid "G2 returned no star rating for that product: it may have no reviews yet."
 msgstr ""
 
-#: includes/review-sources.php:1381
+#: includes/review-sources.php:1346
 msgid "Read live from the G2 API."
 msgstr ""
 
-#: includes/review-sources.php:1414
-msgid "Showing the fallback rating — the G2 API could not be read."
+#: includes/review-sources.php:1379
+msgid "Showing the fallback rating: the G2 API could not be read."
 msgstr ""
 
 #. translators: %s: transport error
-#: includes/review-sources.php:1436
+#: includes/review-sources.php:1401
 msgid "Could not reach the G2 API: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/review-sources.php:1444
+#: includes/review-sources.php:1409
 msgid "The G2 API returned an unreadable response (HTTP %d)."
 msgstr ""
 
 #. translators: %s: error message from G2
-#: includes/review-sources.php:1459
+#: includes/review-sources.php:1424
 msgid "G2: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/review-sources.php:1461
-#: includes/review-sources.php:1467
+#: includes/review-sources.php:1426
+#: includes/review-sources.php:1432
 msgid "The G2 API returned HTTP %d."
 msgstr ""
 
 #. translators: %s: platform name
-#: includes/review-sources.php:1511
+#: includes/review-sources.php:1476
 msgid "No %s rating has been entered yet."
 msgstr ""
 
 #. translators: %s: platform name
-#: includes/review-sources.php:1516
-msgid "Entered by hand — %s cannot be read automatically."
+#: includes/review-sources.php:1481
+msgid "Entered by hand: %s cannot be read automatically."
 msgstr ""
 
 #. translators: %s: platform name
-#: includes/review-sources.php:1526
-msgid "Showing the figure entered here — %s did not serve a readable rating."
+#: includes/review-sources.php:1491
+msgid "Showing the figure entered here: %s did not serve a readable rating."
 msgstr ""
 
-#: includes/review-sources.php:1539
+#: includes/review-sources.php:1504
 msgid "Read live from the page URL below."
 msgstr ""
 
-#: includes/review-sources.php:1558
+#: includes/review-sources.php:1523
 msgid "That does not look like a valid product page URL."
 msgstr ""
 
 #. translators: %s: transport error
-#: includes/review-sources.php:1579
+#: includes/review-sources.php:1544
 msgid "Could not reach the product page: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/review-sources.php:1585
+#: includes/review-sources.php:1550
 msgid "The product page returned HTTP %d. It may be blocking automated requests, or the URL may be wrong."
 msgstr ""
 
-#: includes/review-sources.php:1615
+#: includes/review-sources.php:1580
 msgid "The product page came back empty."
 msgstr ""
 
-#: includes/review-sources.php:1659
-msgid "No rating found on that page. Check the URL points at the product page itself — the one showing the star rating."
+#: includes/review-sources.php:1624
+msgid "No rating found on that page. Check the URL points at the product page itself: the one showing the star rating."
 msgstr ""
 
-#: includes/review-sources.php:1796
-msgid "This platform is not connected properly. An administrator can check Testimonials → Review Sources."
+#: includes/review-sources.php:1761
+msgid "This platform is not connected properly. An administrator can check Testimonials > Review Sources."
 msgstr ""
 
-#: includes/review-sources.php:1797
-msgid "See Testimonials → Review Sources for details."
-msgstr ""
-
-#: includes/schema.php:326
-#: build/blocks/index.js
-msgid "Anonymous"
+#: includes/review-sources.php:1762
+msgid "See Testimonials > Review Sources for details."
 msgstr ""
 
 #: includes/schema.php:397
@@ -1865,6 +1929,64 @@ msgstr ""
 
 #: build/admin-dashboard.js
 msgid "Feedback & NPS Poll responses and category settings"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Saved."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Could not save the setting."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Google Fonts"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Loads a Google font you pick in the block's typography settings. Visitors' browsers then connect to Google, which sees their IP address. When off, the block uses the visitor's system fonts."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Load Google Fonts"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Google Fonts are ON"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Google Fonts are OFF"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Fonts load from Google"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "System fonts are used"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Saving..."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Plugin active"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin-dashboard.js
+msgid "Welcome to %s"
+msgstr ""
+
+#. translators: %s: Current user's first name.
+#: build/admin-dashboard.js
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Read Documentation"
 msgstr ""
 
 #: build/admin/post.js build/blocks/index.js
@@ -2087,20 +2209,8 @@ msgstr ""
 msgid "Star color"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "Name"
-msgstr ""
-
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "Email"
-msgstr ""
-
 #: build/blocks/index.js
 msgid "Photo upload"
-msgstr ""
-
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "Review"
 msgstr ""
 
 #: build/blocks/index.js
@@ -2372,7 +2482,7 @@ msgid "Enter your review"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Copy this Block Shortcode and use it anywhere — it's different from the Classic Shortcode for a single testimonial in All Testimonials."
+msgid "Copy this Block Shortcode and use it anywhere: it's different from the Classic Shortcode for a single testimonial in All Testimonials."
 msgstr ""
 
 #: build/blocks/index.js
@@ -2935,16 +3045,16 @@ msgid "Pick a platform above to read a live rating."
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Checking…"
+msgid "Checking..."
 msgstr ""
 
 #. translators: %s: platform name, e.g. G2
 #: build/blocks/index.js
-msgid "Paste %s's embed widget code under Testimonials → Review Sources to show it here."
+msgid "Paste %s's embed widget code under Testimonials > Review Sources to show it here."
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Open Review Sources ↗"
+msgid "Open Review Sources"
 msgstr ""
 
 #. translators: %s: platform name, e.g. G2
@@ -2953,7 +3063,7 @@ msgid "Showing %s's official embed widget."
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Change it in Review Sources ↗"
+msgid "Change it in Review Sources"
 msgstr ""
 
 #. translators: %s: platform name, e.g. Google
@@ -2966,7 +3076,7 @@ msgid "Connected, but nothing fetched yet."
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Refreshing…"
+msgid "Refreshing..."
 msgstr ""
 
 #: build/blocks/index.js
@@ -2974,7 +3084,7 @@ msgid "Refresh now"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Why, and how to fix it ↗"
+msgid "Why, and how to fix it"
 msgstr ""
 
 #: build/blocks/index.js
@@ -2995,7 +3105,7 @@ msgid "Manual (this block only)"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Live uses the site-wide figure for this platform, set under Testimonials → Review Sources, and falls back to the fields below when there is none. Manual always uses the fields below."
+msgid "Live uses the site-wide figure for this platform, set under Testimonials > Review Sources, and falls back to the fields below when there is none. Manual always uses the fields below."
 msgstr ""
 
 #: build/blocks/index.js
@@ -3003,11 +3113,11 @@ msgid "Platform"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "— Select —"
+msgid "Select"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "This badge is not tied to one platform, so it asks which one to read. For Trustpilot, G2 or Capterra, switch Rating Source to Manual and type the figures in."
+msgid "This badge is not tied to one platform, so it asks which one to read."
 msgstr ""
 
 #: build/blocks/index.js
@@ -3036,7 +3146,7 @@ msgstr ""
 
 #. translators: %s: platform name, e.g. G2
 #: build/blocks/index.js
-msgid "%s's own widget, pasted once under Testimonials → Review Sources, in place of the badge above — no API token needed. Falls back to the badge if nothing is pasted yet."
+msgid "%s's own widget, pasted once under Testimonials > Review Sources, in place of the badge above: no API token needed. Falls back to the badge if nothing is pasted yet."
 msgstr ""
 
 #: build/blocks/index.js
@@ -3121,7 +3231,7 @@ msgid "When (optional, shown as typed)"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Free text, e.g. \"2 weeks ago\" or a date — copy it from the real review rather than guessing."
+msgid "Free text, e.g. \"2 weeks ago\" or a date: copy it from the real review rather than guessing."
 msgstr ""
 
 #: build/blocks/index.js
@@ -3133,7 +3243,7 @@ msgid "Link the title to the profile"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Opens the platform's own review page in a new tab from the \"See more reviews on…\" link below the quotes. Front end only."
+msgid "Opens the platform's own review page in a new tab from the \"See more reviews on...\" link below the quotes. Front end only."
 msgstr ""
 
 #: build/blocks/index.js
@@ -3150,7 +3260,7 @@ msgid "%1$d of %2$d selected. Clear all to go back to showing the top few automa
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Nothing picked — showing the top few automatically. Check any review to pick by hand."
+msgid "Nothing picked: showing the top few automatically. Check any review to pick by hand."
 msgstr ""
 
 #: build/blocks/index.js
@@ -3158,7 +3268,7 @@ msgid "The reviews picked earlier are no longer in this list -- likely the Place
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Search by name or text…"
+msgid "Search by name or text..."
 msgstr ""
 
 #: build/blocks/index.js
@@ -3338,7 +3448,7 @@ msgstr ""
 msgid "\"All\" button text"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/admin-dashboard.js build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "All"
 msgstr ""
 
@@ -3355,7 +3465,7 @@ msgid "Search placeholder"
 msgstr ""
 
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "Search reviews…"
+msgid "Search reviews..."
 msgstr ""
 
 #: build/blocks/index.js
@@ -3363,7 +3473,343 @@ msgid "Buttons come from the Category field on each card, under Add or Remove Te
 msgstr ""
 
 #: build/blocks/index.js
-msgid "In Review quotes mode this only appears in the \"See more reviews on…\" link below the quotes."
+msgid "Google Review Badge Settings"
+msgstr ""
+
+#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+msgid "Badge Title"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Rating Score"
+msgstr ""
+
+#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+msgid "Review Count"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Title for Google badge"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Rating score e.g. 4.9"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Total review count e.g. (128+ Reviews)"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Capterra Rating Badge Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Review Count / Text"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Title for Capterra badge"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Rating score e.g. 4.8"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Subtext for Capterra badge"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Facebook Review Badge Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Recommendation Text"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Title for Facebook badge"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Rating score e.g. 5.0"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Text e.g. Recommended by 250+ Customers"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Trustpilot Badge Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "TrustScore"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Title for Trustpilot badge"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "TrustScore e.g. 4.9 / 5"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Subtext e.g. TrustScore | 500+ Reviews"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "G2 Badge Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Category / Text"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Title for G2 badge"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Rating score e.g. 4.8 / 5"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Subtext e.g. Leader Category 2026"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Verified Buyer Badge Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Title for Verified badge"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Subtext e.g. All customer testimonials are authenticated & verified."
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Review Badge Widget Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Widget Title"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Title for review widget"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Subtext e.g. Based on 320+ reviews"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Rating Summary Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Overall Rating Score"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Review Count Text"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Average score e.g. 4.8"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Subtext e.g. Based on 256 reviews"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Before & After Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Section Title"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Main heading above the comparison"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Form Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Form Title"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Submit Button Text"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Heading above the form"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Text shown on the submit button"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Poll Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Poll Question"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Poll Subtitle"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "The main question displayed to visitors"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Short description below the question"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Toast Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Toast Message"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Time Label"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Notification message text"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Timestamp text (e.g. \"Just now\", \"2 min ago\")"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Stats Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Stat 1 Label"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Stat 2 Label"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Stat 1 Number"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Stat 2 Number"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Label for first stat card"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Label for second stat card"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Number for first stat card (e.g. 10K+)"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Number for second stat card (e.g. 98%)"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Rating Bars Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Heading above the rating breakdown"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Table Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Table Title"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Heading above the comparison table"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "FAQ Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "FAQ Title"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Heading above the FAQ accordion"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Trust Badges Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Badge 1 Text"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Badge 2 Text"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Badge 3 Text"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Badge 4 Text"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Text for first trust badge"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Text for second trust badge"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Text for third trust badge"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Text for fourth trust badge"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Avatar Reviews List Settings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "In Review quotes mode this only appears in the \"See more reviews on...\" link below the quotes."
 msgstr ""
 
 #: build/blocks/index.js
@@ -3532,10 +3978,6 @@ msgstr ""
 
 #: build/blocks/index.js
 msgid "Remove Section"
-msgstr ""
-
-#: build/blocks/index.js
-msgid "Section Title"
 msgstr ""
 
 #: build/blocks/index.js
@@ -3975,6 +4417,10 @@ msgid "100% is the shipped tint. Lower lets the Background Color through; higher
 msgstr ""
 
 #: build/blocks/index.js
+msgid "Add New Item"
+msgstr ""
+
+#: build/blocks/index.js
 msgid "Show More"
 msgstr ""
 
@@ -4075,7 +4521,7 @@ msgid "Where the block sits in its column. Only does something once the block is
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Saved per device. For space inside a card use Card → Padding, and for the gap between cards use Layout → Column and Row Gap."
+msgid "Saved per device. For space inside a card use Card > Padding, and for the gap between cards use Layout > Column and Row Gap."
 msgstr ""
 
 #: build/blocks/index.js
@@ -4256,7 +4702,7 @@ msgid "Close modal"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Search layouts…"
+msgid "Search layouts..."
 msgstr ""
 
 #: build/blocks/index.js
@@ -4264,10 +4710,10 @@ msgid "No layout matches that search."
 msgstr ""
 
 #: build/blocks/index.js
-msgid "No layouts are switched on. Turn some back on under Testimonials → Demo & Help → All Blocks."
+msgid "No layouts are switched on. Turn some back on under Testimonials > Demo & Help > All Blocks."
 msgstr ""
 
-#: build/blocks/index.js
+#: build/admin-dashboard.js build/blocks/index.js
 msgid "Active"
 msgstr ""
 
@@ -4298,15 +4744,19 @@ msgid "Score %1$s of %2$s"
 msgstr ""
 
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "Official embed widget — shown on the published page."
+msgid "Official embed widget: shown on the published page."
 msgstr ""
 
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "👎 Not Recommended"
+msgid "Sample score. Connect the platform or type your score; until then this badge stays off the live page."
 msgstr ""
 
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "👍 Recommended"
+msgid "Not Recommended"
+msgstr ""
+
+#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+msgid "Recommended"
 msgstr ""
 
 msgid "Read less"
@@ -4318,7 +4768,7 @@ msgstr ""
 
 #. translators: %s: platform title, e.g. "Google Reviews"
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "See more reviews on %s ↗"
+msgid "See more reviews on %s"
 msgstr ""
 
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
@@ -4333,7 +4783,7 @@ msgstr ""
 msgid "Enter designation"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/admin-dashboard.js build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
 msgid "Close"
 msgstr ""
 
@@ -4747,14 +5197,6 @@ msgstr ""
 msgid "Forms & Polls"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "Badge Title"
-msgstr ""
-
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "Review Count"
-msgstr ""
-
 #: build/blocks/index.js
 msgid "Masonry"
 msgstr ""
@@ -4849,11 +5291,11 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "G2 High Performer"
+msgid "G2 Reviews"
 msgstr ""
 
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
-msgid "Leader Category 2026"
+msgid "(120+ Reviews)"
 msgstr ""
 
 #: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js

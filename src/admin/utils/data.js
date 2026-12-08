@@ -224,20 +224,16 @@ export const dashboardInfo = (info) => {
   const {
     version,
     logo = "",
-    isPremium,
-    hasPro,
     adminUrl,
     demoBase = "/",
     demoUrls = {},
     demoIndex = "",
-    licenseActiveNonce,
     deleteDataOnUninstall = false,
     uninstallNonce = "",
     googleFonts = false,
     googleFontsNonce = "",
     disabledBlocks = [],
   } = info;
-  const proSuffix = isPremium ? " Pro" : "";
 
   return {
     /*
@@ -251,14 +247,12 @@ export const dashboardInfo = (info) => {
      * rather than decorates a heading: the Plugin Name header, the readme title,
      * the block titles and `slug` below.
      */
-    name: `Testimonials${proSuffix}`,
-    displayName: `B Testimonials Block${proSuffix} - Show Customer Reviews, Ratings, Badges & Video Testimonials`,
+    name: "Testimonials",
+    displayName: "B Testimonials Block - Show Customer Reviews, Ratings, Badges & Video Testimonials",
     description:
       "Testimonials is a WordPress plugin that lets you showcase customer reviews, star ratings, video testimonials, trust badges, and interactive feedback forms.",
     slug,
     version,
-    isPremium,
-    hasPro,
     // Drives the Header's own "Our Plugins" button in the top-right corner.
     // It links to `#our-plugins`, so the matching route in App.js has to stay
     // even though the page is deliberately absent from the nav.
@@ -286,7 +280,6 @@ export const dashboardInfo = (info) => {
     // only its host, which a base plus a pattern in JS could not follow.
     demoUrls,
     demoIndex,
-    licenseActiveNonce,
     deleteDataOnUninstall,
     uninstallNonce,
     googleFonts,

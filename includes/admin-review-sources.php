@@ -552,13 +552,6 @@ function bpbtb_render_review_sources_page() {
 					<?php endforeach; ?>
 				</form>
 
-				<div class="bpbtb-card">
-					<div class="bpbtb-section-head">
-						<h3><?php esc_html_e( 'Using this in a block', 'b-testimonials-block' ); ?></h3>
-						<p><?php esc_html_e( 'A Google or Facebook badge uses the rating above by default ("Live from" in its Rating Source setting). Manual uses the score and count typed into that one block instead. The Floating Review Badge is not tied to one platform, so it also asks which one to use.', 'b-testimonials-block' ); ?></p>
-					</div>
-				</div>
-
 			</div>
 		</div>
 	</div>

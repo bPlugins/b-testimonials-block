@@ -326,6 +326,7 @@ Exclude further blocks from contributing reviews:
 * The Refresh Window setting is gone from Review Sources. Google and Facebook ratings refresh every 12 hours. A value saved earlier keeps working, and developers can change it with the `bpbtb_review_sources_cache_hours` filter.
 * **Fixed:** A pasted TrustBox code without Trustpilot's loader script showed only a "Trustpilot" link. The block now loads the loader itself, so the widget appears.
 * Review Sources no longer asks for a Trustpilot or G2 embed code, because the widgets could not be fully tested with real accounts. A code saved earlier keeps working.
+* The Review Sources screen no longer has the "Using this in a block" box. It only repeated what the block settings already say.
 * **Fixed:** The Review Badge Widget with a platform picked no longer shows the number of testimonials on your site as that platform's review count.
 * **Fixed:** With no score typed, the Floating Review Badge settings now say the badge shows the average of its own testimonials, or a sample, instead of claiming it shows a typed score.
 * The plugin no longer tries to read ratings from G2 or Capterra product pages. The page URL is only the badge link.

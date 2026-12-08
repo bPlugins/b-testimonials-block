@@ -324,7 +324,7 @@ Exclude further blocks from contributing reviews:
 * The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.
 * The plugin's files keep the same version on every page load, so browsers can cache them.
 * The Immer library is updated to its latest version.
-* The Welcome page no longer shows an upgrade box, an "Upgrade to Pro" link or a "Free Plan" badge. There is no Pro version of this plugin.
+* The Welcome page no longer shows an upgrade box, an Upgrade to Pro link or a Free Plan badge. There is no Pro version of this plugin.
 * Backslashes in a submitted or imported review are kept.
 * The review source warning no longer shows on the main WordPress Dashboard. It shows on the Plugins page and the plugin's own screens.
 * Half star ratings no longer cause a PHP notice in the testimonial list.

@@ -368,7 +368,14 @@ class BPBTB_Review_Sources {
 	public static function cache_ttl() {
 		$settings = self::get_settings();
 
-		return (int) $settings['cache_hours'] * HOUR_IN_SECONDS;
+		/**
+		 * Hours a fetched rating is reused before it is fetched again.
+		 *
+		 * @param int $hours 12 by default, or the value a site saved before 1.0.8.
+		 */
+		$hours = (int) apply_filters( 'bpbtb_review_sources_cache_hours', $settings['cache_hours'] );
+
+		return max( 1, min( 168, $hours ) ) * HOUR_IN_SECONDS;
 	}
 
 	/**

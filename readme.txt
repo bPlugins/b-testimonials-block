@@ -28,7 +28,7 @@ Choose from 40+ testimonial and review layouts, customize the design to match yo
 
 - **Video & Audio Testimonials**: Display video reviews from YouTube, Vimeo, or MP4 files and add audio testimonials with waveform-style players.
 
-- **Social Proof Badges**: Show rating badges for Google, Facebook, Trustpilot, G2, Capterra and verified buyers. Google and Facebook can update from their official APIs. Trustpilot and G2 can show their own official embed widget. Any badge can show a score and count you type into the block.
+- **Social Proof Badges**: Show rating badges for Google, Facebook, Trustpilot, G2, Capterra and verified buyers. Google and Facebook can update from their official APIs. Trustpilot can show its own official embed widget. Any badge can show a score and count you type into the block.
 
 - **Testimonial Form**: Collect customer testimonials directly from your website and review submissions before publishing.
 
@@ -160,7 +160,7 @@ Yes. You can showcase video testimonials using YouTube, Vimeo, or MP4 videos.
 
 = Can I display customer ratings and review badges? =
 
-Yes. There are badge blocks for Google, Facebook, Trustpilot, G2 and Capterra. Google and Facebook can pull live scores from their official APIs. For Trustpilot and G2, paste Trustpilot's TrustBox or G2's badge embed code on the Review Sources screen. For any badge you can also type the score and count into the block. A badge with no real score shows a sample in the editor only; visitors do not see it until you connect the platform or type your score. These badges are not made or endorsed by Google, Facebook, Trustpilot, G2 or Capterra.
+Yes. There are badge blocks for Google, Facebook, Trustpilot, G2 and Capterra. Google and Facebook can pull live scores from their official APIs. For Trustpilot, paste its TrustBox embed code on the Review Sources screen. For any badge you can also type the score and count into the block. A badge with no real score shows a sample in the editor only; visitors do not see it until you connect the platform or type your score. These badges are not made or endorsed by Google, Facebook, Trustpilot, G2 or Capterra.
 
 = Does Testimonials Block work with WordPress themes? =
 
@@ -235,7 +235,7 @@ Nothing is sent anywhere when you install or activate the plugin. The admin font
 * **Trustpilot Business API** (`api.trustpilot.com`) - used only on sites that saved a Trustpilot API key and business domain on the Review Sources screen before version 1.0.8. New sites are not asked for one. Your site sends the key and the domain and gets back your TrustScore, review count and profile link. This happens when a Trustpilot badge loads its figures and when you press Refresh. [Terms](https://legal.trustpilot.com/for-businesses/business-terms-of-use) | [Privacy Policy](https://legal.trustpilot.com/for-reviewers/end-user-privacy-terms)
 * **Trustpilot TrustBox** (`widget.trustpilot.com`) - only if you paste a TrustBox embed code on the Review Sources screen and set a block to show it. The visitor's browser then loads Trustpilot's widget script. [Terms](https://legal.trustpilot.com/for-businesses/business-terms-of-use) | [Privacy Policy](https://legal.trustpilot.com/for-reviewers/end-user-privacy-terms)
 * **G2 API** (`data.g2.com`) - used only on sites that saved a G2 API token and product slug on the Review Sources screen before version 1.0.8. New sites are not asked for one. Your site sends the token and the slug and gets back your star rating, review count and product link. This happens when a G2 badge loads its figures and when you press Refresh. [Terms](https://legal.g2.com/terms-of-use) | [Privacy Policy](https://legal.g2.com/privacy-policy)
-* **G2 Badge** - only if you paste a G2 badge embed code on the Review Sources screen and set a block to show it. The visitor's browser then loads the badge image from G2. [Terms](https://legal.g2.com/terms-of-use) | [Privacy Policy](https://legal.g2.com/privacy-policy)
+* **G2 Badge** - used only on sites that saved a G2 badge embed code on the Review Sources screen before version 1.0.8, and only when a block is set to show it. The visitor's browser then loads the badge image from G2. [Terms](https://legal.g2.com/terms-of-use) | [Privacy Policy](https://legal.g2.com/privacy-policy)
 * **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`) - used to display a Google font you pick in a block's Typography settings. It is off by default. Nothing is requested from Google until an administrator turns on "Google Fonts" on the dashboard Settings page. With it on, the visitor's browser (and the editor, for the author) loads that font from Google when a block that uses one is shown, and Google receives the visitor's IP address and browser details. With it off, the font family falls back to the system fonts. The plugin's own admin screens do not use Google Fonts. [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
 * **WordPress.org plugin API** (`api.wordpress.org`) - only when you open the **Our Plugins** tab of the plugin dashboard. It asks WordPress.org for the list of plugins published by bPlugins and shows their icons, versions and ratings. The request names bPlugins as the author and sends nothing about your site. [Privacy Policy](https://wordpress.org/about/privacy/)
 * **Live demo previews** (`bblockswp.com`) - the **Demo & Help** page, which only users who can manage options (administrators) can open, has Live Demo cards. When you click a card, that layout's demo opens in a new browser tab on bPlugins' demo site. Your browser sends its IP address and browser details to that site. No data about your site is sent. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/)
@@ -321,10 +321,11 @@ Exclude further blocks from contributing reviews:
 
 = 1.0.8 - 7 December 2026 =
 **Fix**
-* All review platforms work. Trustpilot and G2 take their own embed widget on the Review Sources screen. Capterra uses the score typed into the block.
+* All review platforms work. Trustpilot takes its own embed widget on the Review Sources screen. G2 and Capterra use the score typed into the block.
 * Review Sources no longer asks for a Trustpilot or G2 API key, or for a site-wide typed rating. A key or rating saved earlier keeps working.
 * The Refresh Window setting is gone from Review Sources. Google and Facebook ratings refresh every 12 hours. A value saved earlier keeps working, and developers can change it with the `bpbtb_review_sources_cache_hours` filter.
 * **Fixed:** A pasted TrustBox code without Trustpilot's loader script showed only a "Trustpilot" link. The block now loads the loader itself, so the widget appears.
+* Review Sources no longer asks for a G2 badge embed code, because it could not be tested with a real G2 account. A code saved earlier keeps working.
 * **Fixed:** The Review Badge Widget with a platform picked no longer shows the number of testimonials on your site as that platform's review count.
 * The plugin no longer tries to read ratings from G2 or Capterra product pages. The page URL is only the badge link.
 * Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.

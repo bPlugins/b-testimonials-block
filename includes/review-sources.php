@@ -18,13 +18,13 @@
  *   Google      Places API (New) -- rating, userRatingCount
  *   Facebook    Graph API page fields -- overall_star_rating, rating_count
  *
- * Trustpilot and G2 offer their own official embed widget, pasted once on the
- * settings screen. Capterra has nothing on that screen for a new site: its
- * badge uses the figures typed into the block.
+ * Trustpilot offers its own official embed widget, pasted once on the settings
+ * screen. G2 and Capterra have nothing on that screen for a new site: their
+ * badges use the figures typed into the block.
  *
- * Before 1.0.8 the screen also took a typed rating for all three, and a
- * Trustpilot or G2 API key. A site that saved any of those keeps the fields
- * and keeps getting the figure (see hidden_fields()). The two APIs could never
+ * Before 1.0.8 the screen also took a typed rating for all three, a Trustpilot
+ * or G2 API key and a G2 embed code. A site that saved any of those keeps the
+ * fields and keeps getting the figure (see hidden_fields()). None of them could
  * be tested with a real account, so nobody else is offered them.
  *
  * A failed fetch anywhere here keeps the last good score rather than blanking
@@ -257,13 +257,15 @@ class BPBTB_Review_Sources {
 			],
 			'g2'         => [
 				'label'  => __( 'G2', 'b-testimonials-block' ),
-				'note'   => __( 'Paste a G2 Badge embed code and every G2 block set to "Official embed widget" shows G2\'s own badge.', 'b-testimonials-block' ),
+				// Only a site that saved something here before 1.0.8 sees this card.
+				'note'   => __( 'Settings saved here for G2 before version 1.0.8. Your G2 blocks keep using them.', 'b-testimonials-block' ),
 				// Either group is enough on its own. A saved API token and slug
 				// win, and the typed figure is the fallback for when the API
 				// cannot be reached. Both only for a site that saved them.
 				'manual'   => true,
 				'api'      => [ 'api_token', 'product_slug' ],
 				'typed'    => [ 'score', 'count', 'profile_url' ],
+				'embed'    => [ 'embed_code' ],
 				'requires' => [ [ 'api_token', 'product_slug' ], [ 'score' ] ],
 				'fields'   => [
 					'api_token'    => [
@@ -417,8 +419,9 @@ class BPBTB_Review_Sources {
 	 * Fields this site does not get on the settings screen.
 	 *
 	 * Since 1.0.8 Trustpilot, G2 and Capterra no longer ask for an API key or a
-	 * typed rating. Each group stays, fields and all, for a site that already
-	 * saved something in it, so nothing it set up stops working.
+	 * typed rating, and G2 no longer asks for an embed code. Each group stays,
+	 * fields and all, for a site that already saved something in it, so nothing
+	 * it set up stops working.
 	 *
 	 * @param string $platform Platform slug.
 	 * @return string[] Field keys.
@@ -432,7 +435,7 @@ class BPBTB_Review_Sources {
 		$settings   = self::get_settings()[ $platform ];
 		$hidden     = [];
 
-		foreach ( [ 'api', 'typed' ] as $group ) {
+		foreach ( [ 'api', 'typed', 'embed' ] as $group ) {
 			$keys  = isset( $definition[ $group ] ) ? $definition[ $group ] : [];
 			$saved = false;
 

@@ -324,6 +324,7 @@ Exclude further blocks from contributing reviews:
 * All review platforms work. Trustpilot and G2 take their own embed widget on the Review Sources screen. Capterra uses the score typed into the block.
 * Review Sources no longer asks for a Trustpilot or G2 API key, or for a site-wide typed rating. A key or rating saved earlier keeps working.
 * The Refresh Window setting is gone from Review Sources. Google and Facebook ratings refresh every 12 hours. A value saved earlier keeps working, and developers can change it with the `bpbtb_review_sources_cache_hours` filter.
+* **Fixed:** A pasted TrustBox code without Trustpilot's loader script showed only a "Trustpilot" link. The block now loads the loader itself, so the widget appears.
 * The plugin no longer tries to read ratings from G2 or Capterra product pages. The page URL is only the badge link.
 * Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.
 * All texts in the block settings can now be translated, including the shared controls.

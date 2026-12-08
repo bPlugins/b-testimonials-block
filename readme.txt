@@ -28,7 +28,7 @@ Choose from 40+ testimonial and review layouts, customize the design to match yo
 
 - **Video & Audio Testimonials**: Display video reviews from YouTube, Vimeo, or MP4 files and add audio testimonials with waveform-style players.
 
-- **Social Proof Badges**: Show rating badges for Google, Facebook, Trustpilot, G2, Capterra and verified buyers. Google and Facebook can update from their official APIs. For Trustpilot, G2 and Capterra you type the score once for the whole site, or paste the platform's own embed code.
+- **Social Proof Badges**: Show rating badges for Google, Facebook, Trustpilot, G2, Capterra and verified buyers. Google and Facebook can update from their official APIs. Trustpilot and G2 can show their own official embed widget. Any badge can show a score and count you type into the block.
 
 - **Testimonial Form**: Collect customer testimonials directly from your website and review submissions before publishing.
 
@@ -160,7 +160,7 @@ Yes. You can showcase video testimonials using YouTube, Vimeo, or MP4 videos.
 
 = Can I display customer ratings and review badges? =
 
-Yes. There are badge blocks for Google, Facebook, Trustpilot, G2 and Capterra. Google and Facebook can pull live scores from their official APIs. For Trustpilot, G2 and Capterra you type the score once on the Review Sources screen, or paste Trustpilot's TrustBox or G2's badge embed code. A badge with no real score shows a sample in the editor only; visitors do not see it until you connect the platform or type your score. These badges are not made or endorsed by Google, Facebook, Trustpilot, G2 or Capterra.
+Yes. There are badge blocks for Google, Facebook, Trustpilot, G2 and Capterra. Google and Facebook can pull live scores from their official APIs. For Trustpilot and G2, paste Trustpilot's TrustBox or G2's badge embed code on the Review Sources screen. For any badge you can also type the score and count into the block. A badge with no real score shows a sample in the editor only; visitors do not see it until you connect the platform or type your score. These badges are not made or endorsed by Google, Facebook, Trustpilot, G2 or Capterra.
 
 = Does Testimonials Block work with WordPress themes? =
 
@@ -321,8 +321,8 @@ Exclude further blocks from contributing reviews:
 
 = 1.0.8 - 7 December 2026 =
 **Fix**
-* All review platforms work. Trustpilot, G2 and Capterra are no longer hidden. You type their rating once on the Review Sources screen, or paste their own embed code.
-* Review Sources no longer asks for a Trustpilot or G2 API key. A key saved earlier keeps working.
+* All review platforms work. Trustpilot and G2 take their own embed widget on the Review Sources screen. Capterra uses the score typed into the block.
+* Review Sources no longer asks for a Trustpilot or G2 API key, or for a site-wide typed rating. A key or rating saved earlier keeps working.
 * The plugin no longer tries to read ratings from G2 or Capterra product pages. The page URL is only the badge link.
 * Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.
 * All texts in the block settings can now be translated, including the shared controls.

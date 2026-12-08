@@ -305,7 +305,7 @@ function bpbtb_render_review_sources_page() {
 				<?php endif; ?>
 
 				<header class="bpbtb-hero">
-					<span class="bpbtb-eyebrow"><?php esc_html_e( 'Live Data', 'b-testimonials-block' ); ?></span>
+					<span class="bpbtb-eyebrow"><?php esc_html_e( 'Ratings', 'b-testimonials-block' ); ?></span>
 					<h1><?php esc_html_e( 'Review Sources', 'b-testimonials-block' ); ?></h1>
 					<p>
 						<?php esc_html_e( 'Set a platform up once here and every badge for it on the site shows that figure, instead of a number typed into each block. Google and Facebook are read from their official APIs and refresh themselves. For Trustpilot, G2 and Capterra you type the rating below, once for the whole site, or paste the platform\'s own embed code. A badge whose platform is not set up keeps showing exactly what it shows today.', 'b-testimonials-block' ); ?>
@@ -552,7 +552,7 @@ function bpbtb_render_review_sources_page() {
 				<div class="bpbtb-card">
 					<div class="bpbtb-section-head">
 						<h3><?php esc_html_e( 'Using this in a block', 'b-testimonials-block' ); ?></h3>
-						<p><?php esc_html_e( 'Each badge block has a Rating Source setting in its inspector, set to Live by default. Live uses the figure above for that badge\'s platform; Manual uses the score and count typed into that one block. The Floating Review Badge is not tied to one platform, so it also asks which one to use.', 'b-testimonials-block' ); ?></p>
+						<p><?php esc_html_e( 'Each badge block has a Rating Source setting in its inspector, and by default it uses the figure above for that badge\'s platform. It reads "Live from" for Google and Facebook and "Site-wide" for the others. Manual uses the score and count typed into that one block. The Floating Review Badge is not tied to one platform, so it also asks which one to use.', 'b-testimonials-block' ); ?></p>
 					</div>
 				</div>
 

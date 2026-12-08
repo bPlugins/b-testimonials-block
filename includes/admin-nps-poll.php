@@ -752,7 +752,7 @@ function bpbtb_render_nps_poll_admin_page() {
 								foreach ( array_slice( $votes, 0, 50 ) as $vote ) :
 									$mk        = isset( $vote['mark'] ) ? (int) $vote['mark'] : 0;
 									$band      = bpbtb_get_nps_category_for_mark( $mk );
-									$del_nonce = wp_create_nonce( 'bpbtb_delete_nps_vote_' . $vote['id'] );
+									$vote_id   = isset( $vote['id'] ) ? (string) $vote['id'] : '';
 									?>
 									<tr>
 										<td data-label="<?php esc_attr_e( 'Mark', 'b-testimonials-block' ); ?>">
@@ -778,13 +778,15 @@ function bpbtb_render_nps_poll_admin_page() {
 											<?php echo esc_html( isset( $vote['date'] ) ? $vote['date'] : '-' ); ?>
 										</td>
 										<td data-label="<?php esc_attr_e( 'Actions', 'b-testimonials-block' ); ?>" class="bpbtb-cell-actions">
+											<?php if ( '' !== $vote_id ) : ?>
 											<a
-												href="<?php echo esc_url( admin_url( 'edit.php?post_type=testimonial&page=bpbtb-nps-poll&action=delete_vote&vote_id=' . $vote['id'] . '&_wpnonce=' . $del_nonce ) ); ?>"
+												href="<?php echo esc_url( add_query_arg( [ 'post_type' => 'testimonial', 'page' => 'bpbtb-nps-poll', 'action' => 'delete_vote', 'vote_id' => rawurlencode( $vote_id ), '_wpnonce' => wp_create_nonce( 'bpbtb_delete_nps_vote_' . $vote_id ) ], admin_url( 'edit.php' ) ) ); ?>"
 												class="bpbtb-row-action is-delete"
 												onclick="return confirm('<?php echo esc_js( __( 'Delete this vote entry?', 'b-testimonials-block' ) ); ?>');"
 											>
 												<?php esc_html_e( 'Delete', 'b-testimonials-block' ); ?>
 											</a>
+											<?php endif; ?>
 										</td>
 									</tr>
 								<?php endforeach; ?>

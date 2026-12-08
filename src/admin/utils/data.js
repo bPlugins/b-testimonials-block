@@ -699,7 +699,7 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fix</strong> The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.",
         "<strong>Fix</strong> The plugin's files keep the same version on every page load, so browsers can cache them.",
         "<strong>Improvement</strong> The Immer library is updated to its latest version.",
-        "<strong>Fix</strong> The Welcome page no longer shows an upgrade box. There is no Pro version of this plugin.",
+        "<strong>Fix</strong> The Welcome page no longer shows an upgrade box, an "Upgrade to Pro" link or a "Free Plan" badge. There is no Pro version of this plugin.",
         "<strong>Fix</strong> Backslashes in a submitted or imported review are kept.",
         "<strong>Fix</strong> The review source warning no longer shows on the main WordPress Dashboard. It shows on the Plugins page and the plugin's own screens.",
         "<strong>Fix</strong> Half star ratings no longer cause a PHP notice in the testimonial list.",

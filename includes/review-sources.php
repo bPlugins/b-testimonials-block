@@ -249,8 +249,8 @@ class BPBTB_Review_Sources {
 						'type'  => 'url',
 					],
 					'embed_code' => [
-						'label' => __( 'TrustBox embed code (optional)', 'b-testimonials-block' ),
-						'help'  => __( 'Paste a TrustBox snippet from your Trustpilot Business account (Share and promote, then All Widgets, then Get Code on any widget). A block set to "Official embed widget" shows this instead of a badge. The standard TrustBox snippet, a div plus a script tag that loads Trustpilot\'s own bootstrap file, works as-is. A snippet with JavaScript written directly between script tags may be altered on save.', 'b-testimonials-block' ),
+						'label' => __( 'TrustBox embed code', 'b-testimonials-block' ),
+						'help'  => __( 'In your Trustpilot Business account: Share and promote, then All Widgets, then Get Code. Paste the code as it is.', 'b-testimonials-block' ),
 						'type'  => 'textarea',
 					],
 				],
@@ -291,8 +291,8 @@ class BPBTB_Review_Sources {
 						'type'  => 'url',
 					],
 					'embed_code' => [
-						'label' => __( 'G2 Badge embed code (optional)', 'b-testimonials-block' ),
-						'help'  => __( 'Paste the embed code from your G2 profile (my.G2, then Marketing Content, then G2 Badges). A block set to "Official embed widget" shows this instead of a badge. G2\'s standard badge, a linked image with no inline JavaScript, works as-is.', 'b-testimonials-block' ),
+						'label' => __( 'G2 Badge embed code', 'b-testimonials-block' ),
+						'help'  => __( 'In my.G2: Marketing Content, then G2 Badges. Paste the code as it is.', 'b-testimonials-block' ),
 						'type'  => 'textarea',
 					],
 				],

@@ -512,9 +512,10 @@ function bpbtb_render_review_sources_page() {
 									<p class="bpbtb-source-ok"><?php esc_html_e( 'Test succeeded.', 'b-testimonials-block' ); ?></p>
 								<?php endif; ?>
 							<?php
-							// No empty grey box when there is nothing to report.
+							// No empty grey box when there is nothing to report. An embed-only
+							// card has no rating of its own, so it never gets one.
 							$state_html = trim( ob_get_clean() );
-							if ( '' !== $state_html ) {
+							if ( '' !== $state_html && ! $embed_only ) {
 								echo '<div class="bpbtb-source-state">' . wp_kses_post( $state_html ) . '</div>';
 							}
 							?>
@@ -556,7 +557,7 @@ function bpbtb_render_review_sources_page() {
 					<div class="bpbtb-card">
 						<div class="bpbtb-section-head">
 							<h3><?php esc_html_e( 'Refresh Window', 'b-testimonials-block' ); ?></h3>
-							<p><?php esc_html_e( 'How long a fetched rating is reused before it is fetched again. Nothing is fetched while a visitor waits: an expired rating is still served immediately and refreshed by WP-Cron in the background, so this number costs page speed nothing. It only trades API calls against how quickly a new review shows up. A rating that is typed in rather than fetched ignores this entirely.', 'b-testimonials-block' ); ?></p>
+							<p><?php esc_html_e( 'How often ratings read from a platform API are fetched again. Refreshing runs in the background, so it never slows a page. A lower number shows new reviews sooner but uses more API calls.', 'b-testimonials-block' ); ?></p>
 						</div>
 
 						<label class="bpbtb-source-field bpbtb-source-field-narrow">

@@ -142,16 +142,9 @@ function bpbtb_handle_review_sources_actions() {
 
 	foreach ( $platforms as $slug => $platform ) {
 		$saved[ $slug ] = [];
-		$hidden         = BPBTB_Review_Sources::hidden_fields( $slug );
 
 		foreach ( $platform['fields'] as $key => $field ) {
 			$input_name = $slug . '_' . $key;
-
-			// Not on the form, so nothing was submitted for it.
-			if ( in_array( $key, $hidden, true ) ) {
-				$saved[ $slug ][ $key ] = $existing[ $slug ][ $key ];
-				continue;
-			}
 			$raw        = isset( $_POST[ $input_name ] ) && is_scalar( $_POST[ $input_name ] ) ? trim( (string) wp_unslash( $_POST[ $input_name ] ) ) : '';
 
 			if ( ! empty( $field['secret'] ) ) {
@@ -305,7 +298,7 @@ function bpbtb_render_review_sources_page() {
 					<span class="bpbtb-eyebrow"><?php esc_html_e( 'Ratings', 'b-testimonials-block' ); ?></span>
 					<h1><?php esc_html_e( 'Review Sources', 'b-testimonials-block' ); ?></h1>
 					<p>
-						<?php esc_html_e( 'Connect Google and Facebook once here and every badge for them shows your real rating, read from their official APIs and refreshed on its own. Any other badge shows the score and count typed into the block.', 'b-testimonials-block' ); ?>
+						<?php esc_html_e( 'Set up each platform once here and every badge for it shows the same rating. Google and Facebook are read from their official APIs, and Trustpilot and G2 can be too with a key. For any platform you can also type the rating here, or in the block itself.', 'b-testimonials-block' ); ?>
 					</p>
 				</header>
 
@@ -324,17 +317,7 @@ function bpbtb_render_review_sources_page() {
 						// in green while quietly serving the typed fallback.
 						$uses_api = ! empty( $state['api'] );
 						$is_live  = ! empty( $state['live'] );
-						// API and typed-rating fields only for a site that saved them before 1.0.8.
-						$hidden = BPBTB_Review_Sources::hidden_fields( $slug );
-
-						// Nothing left to show: Capterra on a new site.
-						if ( count( $hidden ) === count( $platform['fields'] ) ) {
-							continue;
-						}
-
 						$has_embed = BPBTB_Review_Sources::supports_embed( $slug ) && '' !== BPBTB_Review_Sources::get_embed_code( $slug );
-						// Only the embed field is left, so there is no figure to re-check.
-						$embed_only = count( $hidden ) === count( $platform['fields'] ) - 1 && ! in_array( 'embed_code', $hidden, true );
 
 						/*
 						 * Three states worth telling apart, so the pill never
@@ -381,10 +364,6 @@ function bpbtb_render_review_sources_page() {
 							<div class="bpbtb-source-fields">
 								<?php foreach ( $platform['fields'] as $key => $field ) : ?>
 									<?php
-									if ( in_array( $key, $hidden, true ) ) {
-										continue;
-									}
-
 									$input_name  = $slug . '_' . $key;
 									$is_secret   = ! empty( $field['secret'] );
 									$stored      = (string) $settings[ $slug ][ $key ];
@@ -509,10 +488,9 @@ function bpbtb_render_review_sources_page() {
 									<p class="bpbtb-source-ok"><?php esc_html_e( 'Test succeeded.', 'b-testimonials-block' ); ?></p>
 								<?php endif; ?>
 							<?php
-							// No empty grey box when there is nothing to report. An embed-only
-							// card has no rating of its own, so it never gets one.
+							// No empty grey box when there is nothing to report.
 							$state_html = trim( ob_get_clean() );
-							if ( '' !== $state_html && ! $embed_only ) {
+							if ( '' !== $state_html ) {
 								echo '<div class="bpbtb-source-state">' . wp_kses_post( $state_html ) . '</div>';
 							}
 							?>
@@ -521,13 +499,11 @@ function bpbtb_render_review_sources_page() {
 								<button type="submit" name="bpbtb_save_review_sources" value="1" class="bpbtb-btn">
 									<?php esc_html_e( 'Save', 'b-testimonials-block' ); ?>
 								</button>
-								<?php if ( ! $embed_only ) : ?>
-									<button type="submit" name="bpbtb_test_review_source" value="<?php echo esc_attr( $slug ); ?>" class="bpbtb-btn is-ghost">
-										<?php echo esc_html( $uses_api
-											? __( 'Test & fetch now', 'b-testimonials-block' )
-											: __( 'Save & re-check', 'b-testimonials-block' ) ); ?>
-									</button>
-								<?php endif; ?>
+								<button type="submit" name="bpbtb_test_review_source" value="<?php echo esc_attr( $slug ); ?>" class="bpbtb-btn is-ghost">
+									<?php echo esc_html( $uses_api
+										? __( 'Test & fetch now', 'b-testimonials-block' )
+										: __( 'Save & re-check', 'b-testimonials-block' ) ); ?>
+								</button>
 								<?php if ( ! empty( $platform['doc'] ) ) : ?>
 									<a class="bpbtb-cat-note" href="<?php echo esc_url( $platform['doc'] ); ?>" target="_blank" rel="noopener noreferrer">
 										<?php esc_html_e( 'How to get these details', 'b-testimonials-block' ); ?>

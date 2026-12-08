@@ -18,14 +18,9 @@
  *   Google      Places API (New) -- rating, userRatingCount
  *   Facebook    Graph API page fields -- overall_star_rating, rating_count
  *
- * Trustpilot, G2 and Capterra have nothing on that screen for a new site:
- * their badges use the figures typed into the block.
- *
- * Before 1.0.8 the screen also took a typed rating for all three, a Trustpilot
- * or G2 API key and a Trustpilot or G2 embed code. A site that saved any of
- * those keeps the fields and keeps using them (see hidden_fields()). None of
- * them could be fully tested with a real account, so nobody else is offered
- * them.
+ * Trustpilot and G2 can be read from their own APIs when the site has a key.
+ * All three of Trustpilot, G2 and Capterra also take a rating typed once on
+ * that screen, and Trustpilot and G2 take the platform's own embed widget.
  *
  * A failed fetch anywhere here keeps the last good score rather than blanking
  * the badge, and reports the reason on the settings screen.
@@ -218,8 +213,8 @@ class BPBTB_Review_Sources {
 			],
 			'trustpilot' => [
 				'label'  => __( 'Trustpilot', 'b-testimonials-block' ),
-				// Only a site that saved something here before 1.0.8 sees this card.
-				'note'   => __( 'Settings saved here for Trustpilot before version 1.0.8. Your Trustpilot blocks keep using them.', 'b-testimonials-block' ),
+				'note'   => __( 'Add a Trustpilot Business API key to read your TrustScore and review count, or type them below. You can also paste a TrustBox embed code.', 'b-testimonials-block' ),
+				'doc'    => 'https://developers.trustpilot.com/business-units-api',
 				'manual'   => true,
 				'api'      => [ 'domain', 'api_key' ],
 				'typed'    => [ 'score', 'count', 'profile_url' ],
@@ -259,11 +254,11 @@ class BPBTB_Review_Sources {
 			],
 			'g2'         => [
 				'label'  => __( 'G2', 'b-testimonials-block' ),
-				// Only a site that saved something here before 1.0.8 sees this card.
-				'note'   => __( 'Settings saved here for G2 before version 1.0.8. Your G2 blocks keep using them.', 'b-testimonials-block' ),
+				'note'   => __( 'Add a G2 API token and product slug to read your rating and review count, if your G2 plan includes the API, or type them below. You can also paste a G2 Badge embed code.', 'b-testimonials-block' ),
+				'doc'    => 'https://documentation.g2.com/docs/developer-portal',
 				// Either group is enough on its own. A saved API token and slug
 				// win, and the typed figure is the fallback for when the API
-				// cannot be reached. Both only for a site that saved them.
+				// cannot be reached.
 				'manual'   => true,
 				'api'      => [ 'api_token', 'product_slug' ],
 				'typed'    => [ 'score', 'count', 'profile_url' ],
@@ -415,45 +410,6 @@ class BPBTB_Review_Sources {
 		}
 
 		return false;
-	}
-
-	/**
-	 * Fields this site does not get on the settings screen.
-	 *
-	 * Since 1.0.8 Trustpilot, G2 and Capterra no longer ask for an API key or a
-	 * typed rating, or for an embed code. Each group stays,
-	 * fields and all, for a site that already saved something in it, so nothing
-	 * it set up stops working.
-	 *
-	 * @param string $platform Platform slug.
-	 * @return string[] Field keys.
-	 */
-	public static function hidden_fields( $platform ) {
-		if ( ! self::is_platform( $platform ) ) {
-			return [];
-		}
-
-		$definition = self::platforms()[ $platform ];
-		$settings   = self::get_settings()[ $platform ];
-		$hidden     = [];
-
-		foreach ( [ 'api', 'typed', 'embed' ] as $group ) {
-			$keys  = isset( $definition[ $group ] ) ? $definition[ $group ] : [];
-			$saved = false;
-
-			foreach ( $keys as $key ) {
-				if ( '' !== trim( (string) ( $settings[ $key ] ?? '' ) ) ) {
-					$saved = true;
-					break;
-				}
-			}
-
-			if ( ! $saved ) {
-				$hidden = array_merge( $hidden, $keys );
-			}
-		}
-
-		return $hidden;
 	}
 
 	/**
@@ -1227,8 +1183,7 @@ class BPBTB_Review_Sources {
 	}
 
 	/**
-	 * Trustpilot TrustScore, via the Business Units API, for a site that saved
-	 * a key before 1.0.8. See hidden_fields().
+	 * Trustpilot TrustScore, via the Business Units API.
 	 *
 	 * @param array $config Platform settings.
 	 * @return array|WP_Error
@@ -1296,8 +1251,7 @@ class BPBTB_Review_Sources {
 	}
 
 	/**
-	 * G2, from the official G2 API, for a site that saved a token before
-	 * 1.0.8. See hidden_fields().
+	 * G2, from the official G2 API.
 	 *
 	 * The API is real and public at `data.g2.com/api/v2` -- JSON:API, a bearer
 	 * token, and `filter[slug][]` to look a product up by the slug in its own

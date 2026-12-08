@@ -424,7 +424,9 @@ export const resolveBadge = (layout, attributes = {}, stats = {}) => {
     count = preset.live(liveCount);
   } else if (manualCount) {
     count = manualCount;
-  } else if (total > 0 && preset.local) {
+  } else if (total > 0 && preset.local && !getBadgePlatform(layout, attributes)) {
+    // Not once a platform is picked: the site's own testimonial count is not
+    // that platform's review count.
     count = preset.local(total);
   } else if (!isDemo) {
     /*

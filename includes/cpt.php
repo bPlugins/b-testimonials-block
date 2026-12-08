@@ -243,9 +243,7 @@ function bpbtb_save_testimonial_meta( $post_id ) {
 	}
 
 	if ( isset( $_POST['bpbtb_rating'] ) ) {
-		// Clamping happens in bpbtb_sanitize_rating(), which the registered meta
-		// runs on every write -- from here and from the importer alike.
-		update_post_meta( $post_id, 'bpbtb_rating', wp_unslash( $_POST['bpbtb_rating'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised by the registered callback.
+		update_post_meta( $post_id, 'bpbtb_rating', bpbtb_sanitize_rating( sanitize_text_field( wp_unslash( $_POST['bpbtb_rating'] ) ) ) );
 	}
 
 	if ( isset( $_POST['bpbtb_designation'] ) ) {

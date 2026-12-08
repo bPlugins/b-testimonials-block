@@ -6,6 +6,8 @@ The readme shows only the latest release. This file has every release.
 **Fix**
 * Notices from WordPress and other plugins are no longer hidden on the plugin's admin pages.
 * The Testimonial Form and Feedback & NPS Poll messages can now be translated.
+* Connected review platforms are only refreshed in the background when a badge has shown them in the last 7 days, so unused connections spend no API quota.
+* Deleting the plugin with "delete data" on no longer removes testimonials when a theme or another plugin also uses the testimonial post type.
 * All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again, with their API key, typed rating and embed code fields, so nothing in the plugin is hidden or limited.
 * The Refresh Window setting is gone from Review Sources. Ratings read from an API refresh every 12 hours. A value saved earlier keeps working, and developers can change it with the `bpbtb_review_sources_cache_hours` filter.
 * **Fixed:** A pasted TrustBox code without Trustpilot's loader script showed only a "Trustpilot" link. The block now loads the loader itself, so the widget appears.

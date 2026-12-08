@@ -163,15 +163,15 @@ To build it, clone both repositories into the same parent folder, so `bpl-tools`
 
 == Third-Party Libraries ==
 
-* [Swiper](https://github.com/nolimits4web/Swiper) - MIT License (slider and carousel layouts).
-* [react-responsive-masonry](https://github.com/cedricdelpoux/react-responsive-masonry) - MIT License (Masonry layout).
-* [immer](https://github.com/immerjs/immer) - MIT License (settings state in the editor and dashboard).
-* [react-router-dom](https://github.com/remix-run/react-router) - MIT License (dashboard screens).
+* [Swiper](https://github.com/nolimits4web/Swiper) 14.5.0 - MIT License (slider and carousel layouts).
+* [react-responsive-masonry](https://github.com/cedricdelpoux/react-responsive-masonry) 2.9.0 - MIT License (Masonry layout).
+* [immer](https://github.com/immerjs/immer) 11.2.14 - MIT License (settings state in the editor and dashboard).
+* [react-router-dom](https://github.com/remix-run/react-router) 7.18.7 - MIT License (dashboard screens).
 * [Font Awesome Free](https://github.com/FortAwesome/Font-Awesome) icons - CC BY 4.0 License, by Fonticons, Inc. (block Icon picker).
 * [Bootstrap Icons](https://github.com/twbs/icons) - MIT License (block Icon picker).
 * [Lucide](https://github.com/lucide-icons/lucide) icons - ISC License (block Icon picker).
-* [Roboto](https://github.com/googlefonts/roboto-3-classic) and [Lato](https://www.latofonts.com/) fonts - SIL Open Font License 1.1 (bundled in assets/fonts for the admin screens).
-* [bpl-tools](https://github.com/bPlugins/bpl-tools) - GPL-2.0-or-later (bPlugins' shared dashboard and editor components).
+* [Roboto](https://github.com/googlefonts/roboto-3-classic) 3.015 and [Lato](https://www.latofonts.com/) 1.104 fonts - SIL Open Font License 1.1 (bundled in assets/fonts for the admin screens, licence in assets/fonts/OFL.txt).
+* [bpl-tools](https://github.com/bPlugins/bpl-tools) 2.0.2 - GPL-2.0-or-later (bPlugins' shared dashboard and editor components).
 
 == Developers ==
 

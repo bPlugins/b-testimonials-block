@@ -138,6 +138,13 @@ const RatingSourcePanel = ({
   const platformLabel =
     REVIEW_PLATFORM_OPTIONS.find((o) => o.value === platform)?.label || "";
 
+  // With nothing typed, the generic widget falls back to the average of its
+  // own testimonials, or to a sample with none (see resolveBadge()). Neither
+  // is a figure from the platform.
+  const nothingTyped = isGeneric && !attributes.badgeScore;
+  const hasOwnItems =
+    Array.isArray(attributes.items) && attributes.items.length > 0;
+
   const status = () => {
     if (!isLiveMode || (typedOnly && !isEmbedMode)) {
       return (
@@ -147,10 +154,25 @@ const RatingSourcePanel = ({
                 "Showing the quotes typed in below.",
                 "b-testimonials-block",
               )
-            : __(
-                "Showing the score and count typed below.",
-                "b-testimonials-block",
-              )}
+            : nothingTyped
+              ? sprintf(
+                  hasOwnItems
+                    ? /* translators: %s: platform name, e.g. Trustpilot */
+                      __(
+                        "No score typed yet, so this shows the average of the testimonials in this block. Type your %s score below.",
+                        "b-testimonials-block",
+                      )
+                    : /* translators: %s: platform name, e.g. Trustpilot */
+                      __(
+                        "No score typed yet, so this shows a sample. Type your %s score below.",
+                        "b-testimonials-block",
+                      ),
+                  platformLabel,
+                )
+              : __(
+                  "Showing the score and count typed below.",
+                  "b-testimonials-block",
+                )}
         </p>
       );
     }

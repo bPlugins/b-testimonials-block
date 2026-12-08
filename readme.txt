@@ -327,6 +327,7 @@ Exclude further blocks from contributing reviews:
 * **Fixed:** A pasted TrustBox code without Trustpilot's loader script showed only a "Trustpilot" link. The block now loads the loader itself, so the widget appears.
 * Review Sources no longer asks for a Trustpilot or G2 embed code, because the widgets could not be fully tested with real accounts. A code saved earlier keeps working.
 * **Fixed:** The Review Badge Widget with a platform picked no longer shows the number of testimonials on your site as that platform's review count.
+* **Fixed:** With no score typed, the Floating Review Badge settings now say the badge shows the average of its own testimonials, or a sample, instead of claiming it shows a typed score.
 * The plugin no longer tries to read ratings from G2 or Capterra product pages. The page URL is only the badge link.
 * Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.
 * All texts in the block settings can now be translated, including the shared controls.

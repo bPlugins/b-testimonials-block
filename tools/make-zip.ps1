@@ -65,6 +65,7 @@ $include = @(
 	$mainFile,
 	'uninstall.php',
 	'readme.txt',
+	'changelog.txt',
 	'includes',
 	'assets',
 	'build',

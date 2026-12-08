@@ -966,158 +966,158 @@ const Settings = ({
                     // Define context-specific labels per layout type
                     const fieldLabels = {
                       "google-review-badge": {
-                        panel: "Google Review Badge Settings",
-                        title: "Badge Title",
-                        score: "Rating Score",
-                        count: "Review Count",
-                        titleHelp: "Title for Google badge",
-                        scoreHelp: "Rating score e.g. 4.9",
-                        countHelp: "Total review count e.g. (128+ Reviews)",
+                        panel: __("Google Review Badge Settings", "b-testimonials-block"),
+                        title: __("Badge Title", "b-testimonials-block"),
+                        score: __("Rating Score", "b-testimonials-block"),
+                        count: __("Review Count", "b-testimonials-block"),
+                        titleHelp: __("Title for Google badge", "b-testimonials-block"),
+                        scoreHelp: __("Rating score e.g. 4.9", "b-testimonials-block"),
+                        countHelp: __("Total review count e.g. (128+ Reviews)", "b-testimonials-block"),
                       },
                       "capterra-review-badge": {
-                        panel: "Capterra Rating Badge Settings",
-                        title: "Badge Title",
-                        score: "Rating Score",
-                        count: "Review Count / Text",
-                        titleHelp: "Title for Capterra badge",
-                        scoreHelp: "Rating score e.g. 4.8",
-                        countHelp: "Subtext for Capterra badge",
+                        panel: __("Capterra Rating Badge Settings", "b-testimonials-block"),
+                        title: __("Badge Title", "b-testimonials-block"),
+                        score: __("Rating Score", "b-testimonials-block"),
+                        count: __("Review Count / Text", "b-testimonials-block"),
+                        titleHelp: __("Title for Capterra badge", "b-testimonials-block"),
+                        scoreHelp: __("Rating score e.g. 4.8", "b-testimonials-block"),
+                        countHelp: __("Subtext for Capterra badge", "b-testimonials-block"),
                       },
                       "facebook-review-badge": {
-                        panel: "Facebook Review Badge Settings",
-                        title: "Badge Title",
-                        score: "Rating Score",
-                        count: "Recommendation Text",
-                        titleHelp: "Title for Facebook badge",
-                        scoreHelp: "Rating score e.g. 5.0",
-                        countHelp: "Text e.g. Recommended by 250+ Customers",
+                        panel: __("Facebook Review Badge Settings", "b-testimonials-block"),
+                        title: __("Badge Title", "b-testimonials-block"),
+                        score: __("Rating Score", "b-testimonials-block"),
+                        count: __("Recommendation Text", "b-testimonials-block"),
+                        titleHelp: __("Title for Facebook badge", "b-testimonials-block"),
+                        scoreHelp: __("Rating score e.g. 5.0", "b-testimonials-block"),
+                        countHelp: __("Text e.g. Recommended by 250+ Customers", "b-testimonials-block"),
                       },
                       "trustpilot-review-badge": {
-                        panel: "Trustpilot Badge Settings",
-                        title: "Badge Title",
-                        score: "TrustScore",
-                        count: "Review Count",
-                        titleHelp: "Title for Trustpilot badge",
-                        scoreHelp: "TrustScore e.g. 4.9 / 5",
-                        countHelp: "Subtext e.g. TrustScore | 500+ Reviews",
+                        panel: __("Trustpilot Badge Settings", "b-testimonials-block"),
+                        title: __("Badge Title", "b-testimonials-block"),
+                        score: __("TrustScore", "b-testimonials-block"),
+                        count: __("Review Count", "b-testimonials-block"),
+                        titleHelp: __("Title for Trustpilot badge", "b-testimonials-block"),
+                        scoreHelp: __("TrustScore e.g. 4.9 / 5", "b-testimonials-block"),
+                        countHelp: __("Subtext e.g. TrustScore | 500+ Reviews", "b-testimonials-block"),
                       },
                       "g2-review-badge": {
-                        panel: "G2 Badge Settings",
-                        title: "Badge Title",
-                        score: "Rating Score",
-                        count: "Category / Text",
-                        titleHelp: "Title for G2 badge",
-                        scoreHelp: "Rating score e.g. 4.8 / 5",
-                        countHelp: "Subtext e.g. Leader Category 2026",
+                        panel: __("G2 Badge Settings", "b-testimonials-block"),
+                        title: __("Badge Title", "b-testimonials-block"),
+                        score: __("Rating Score", "b-testimonials-block"),
+                        count: __("Category / Text", "b-testimonials-block"),
+                        titleHelp: __("Title for G2 badge", "b-testimonials-block"),
+                        scoreHelp: __("Rating score e.g. 4.8 / 5", "b-testimonials-block"),
+                        countHelp: __("Subtext e.g. Leader Category 2026", "b-testimonials-block"),
                       },
                       "verified-buyer-badge": {
-                        panel: "Verified Buyer Badge Settings",
-                        title: "Badge Title",
-                        desc: "Description",
-                        titleHelp: "Title for Verified badge",
+                        panel: __("Verified Buyer Badge Settings", "b-testimonials-block"),
+                        title: __("Badge Title", "b-testimonials-block"),
+                        desc: __("Description", "b-testimonials-block"),
+                        titleHelp: __("Title for Verified badge", "b-testimonials-block"),
                         descHelp:
-                          "Subtext e.g. All customer testimonials are authenticated & verified.",
+                          __("Subtext e.g. All customer testimonials are authenticated & verified.", "b-testimonials-block"),
                       },
                       "review-badge-widget": {
-                        panel: "Review Badge Widget Settings",
-                        title: "Widget Title",
-                        score: "Rating Score",
-                        count: "Review Count",
-                        titleHelp: "Title for review widget",
-                        scoreHelp: "Rating score e.g. 4.9",
-                        countHelp: "Subtext e.g. Based on 320+ reviews",
+                        panel: __("Review Badge Widget Settings", "b-testimonials-block"),
+                        title: __("Widget Title", "b-testimonials-block"),
+                        score: __("Rating Score", "b-testimonials-block"),
+                        count: __("Review Count", "b-testimonials-block"),
+                        titleHelp: __("Title for review widget", "b-testimonials-block"),
+                        scoreHelp: __("Rating score e.g. 4.9", "b-testimonials-block"),
+                        countHelp: __("Subtext e.g. Based on 320+ reviews", "b-testimonials-block"),
                       },
                       "rating-summary": {
-                        panel: "Rating Summary Settings",
-                        score: "Overall Rating Score",
-                        count: "Review Count Text",
-                        scoreHelp: "Average score e.g. 4.8",
-                        countHelp: "Subtext e.g. Based on 256 reviews",
+                        panel: __("Rating Summary Settings", "b-testimonials-block"),
+                        score: __("Overall Rating Score", "b-testimonials-block"),
+                        count: __("Review Count Text", "b-testimonials-block"),
+                        scoreHelp: __("Average score e.g. 4.8", "b-testimonials-block"),
+                        countHelp: __("Subtext e.g. Based on 256 reviews", "b-testimonials-block"),
                       },
                       "before-after": {
-                        panel: "Before & After Settings",
-                        title: "Section Title",
+                        panel: __("Before & After Settings", "b-testimonials-block"),
+                        title: __("Section Title", "b-testimonials-block"),
                         desc: "",
                         score: "",
                         count: "",
-                        titleHelp: "Main heading above the comparison",
+                        titleHelp: __("Main heading above the comparison", "b-testimonials-block"),
                       },
                       "testimonial-form": {
-                        panel: "Form Settings",
-                        title: "Form Title",
+                        panel: __("Form Settings", "b-testimonials-block"),
+                        title: __("Form Title", "b-testimonials-block"),
                         desc: "",
                         score: "",
-                        count: "Submit Button Text",
-                        titleHelp: "Heading above the form",
-                        countHelp: "Text shown on the submit button",
+                        count: __("Submit Button Text", "b-testimonials-block"),
+                        titleHelp: __("Heading above the form", "b-testimonials-block"),
+                        countHelp: __("Text shown on the submit button", "b-testimonials-block"),
                       },
                       "user-feedback-poll": {
-                        panel: "Poll Settings",
-                        title: "Poll Question",
-                        desc: "Poll Subtitle",
+                        panel: __("Poll Settings", "b-testimonials-block"),
+                        title: __("Poll Question", "b-testimonials-block"),
+                        desc: __("Poll Subtitle", "b-testimonials-block"),
                         score: "",
                         count: "",
-                        titleHelp: "The main question displayed to visitors",
-                        descHelp: "Short description below the question",
+                        titleHelp: __("The main question displayed to visitors", "b-testimonials-block"),
+                        descHelp: __("Short description below the question", "b-testimonials-block"),
                       },
                       "social-proof-toast": {
-                        panel: "Toast Settings",
-                        title: "Toast Message",
-                        desc: "Time Label",
+                        panel: __("Toast Settings", "b-testimonials-block"),
+                        title: __("Toast Message", "b-testimonials-block"),
+                        desc: __("Time Label", "b-testimonials-block"),
                         score: "",
                         count: "",
-                        titleHelp: "Notification message text",
+                        titleHelp: __("Notification message text", "b-testimonials-block"),
                         descHelp:
-                          'Timestamp text (e.g. "Just now", "2 min ago")',
+                          __('Timestamp text (e.g. "Just now", "2 min ago")', "b-testimonials-block"),
                       },
                       "testimonial-stats": {
-                        panel: "Stats Settings",
-                        title: "Stat 1 Label",
-                        desc: "Stat 2 Label",
-                        score: "Stat 1 Number",
-                        count: "Stat 2 Number",
-                        titleHelp: "Label for first stat card",
-                        descHelp: "Label for second stat card",
-                        scoreHelp: "Number for first stat card (e.g. 10K+)",
-                        countHelp: "Number for second stat card (e.g. 98%)",
+                        panel: __("Stats Settings", "b-testimonials-block"),
+                        title: __("Stat 1 Label", "b-testimonials-block"),
+                        desc: __("Stat 2 Label", "b-testimonials-block"),
+                        score: __("Stat 1 Number", "b-testimonials-block"),
+                        count: __("Stat 2 Number", "b-testimonials-block"),
+                        titleHelp: __("Label for first stat card", "b-testimonials-block"),
+                        descHelp: __("Label for second stat card", "b-testimonials-block"),
+                        scoreHelp: __("Number for first stat card (e.g. 10K+)", "b-testimonials-block"),
+                        countHelp: __("Number for second stat card (e.g. 98%)", "b-testimonials-block"),
                       },
                       "star-rating-bars": {
-                        panel: "Rating Bars Settings",
-                        title: "Section Title",
+                        panel: __("Rating Bars Settings", "b-testimonials-block"),
+                        title: __("Section Title", "b-testimonials-block"),
                         desc: "",
                         score: "",
                         count: "",
-                        titleHelp: "Heading above the rating breakdown",
+                        titleHelp: __("Heading above the rating breakdown", "b-testimonials-block"),
                       },
                       "comparison-testimonial-table": {
-                        panel: "Table Settings",
-                        title: "Table Title",
+                        panel: __("Table Settings", "b-testimonials-block"),
+                        title: __("Table Title", "b-testimonials-block"),
                         desc: "",
                         score: "",
                         count: "",
-                        titleHelp: "Heading above the comparison table",
+                        titleHelp: __("Heading above the comparison table", "b-testimonials-block"),
                       },
                       "faq-testimonial-accordion": {
-                        panel: "FAQ Settings",
-                        title: "FAQ Title",
+                        panel: __("FAQ Settings", "b-testimonials-block"),
+                        title: __("FAQ Title", "b-testimonials-block"),
                         desc: "",
                         score: "",
                         count: "",
-                        titleHelp: "Heading above the FAQ accordion",
+                        titleHelp: __("Heading above the FAQ accordion", "b-testimonials-block"),
                       },
                       "trust-badges": {
-                        panel: "Trust Badges Settings",
-                        title: "Badge 1 Text",
-                        desc: "Badge 2 Text",
-                        score: "Badge 3 Text",
-                        count: "Badge 4 Text",
-                        titleHelp: "Text for first trust badge",
-                        descHelp: "Text for second trust badge",
-                        scoreHelp: "Text for third trust badge",
-                        countHelp: "Text for fourth trust badge",
+                        panel: __("Trust Badges Settings", "b-testimonials-block"),
+                        title: __("Badge 1 Text", "b-testimonials-block"),
+                        desc: __("Badge 2 Text", "b-testimonials-block"),
+                        score: __("Badge 3 Text", "b-testimonials-block"),
+                        count: __("Badge 4 Text", "b-testimonials-block"),
+                        titleHelp: __("Text for first trust badge", "b-testimonials-block"),
+                        descHelp: __("Text for second trust badge", "b-testimonials-block"),
+                        scoreHelp: __("Text for third trust badge", "b-testimonials-block"),
+                        countHelp: __("Text for fourth trust badge", "b-testimonials-block"),
                       },
                       "testimonials-avatar-list": {
-                        panel: "Avatar Reviews List Settings",
+                        panel: __("Avatar Reviews List Settings", "b-testimonials-block"),
                       },
                     };
 
@@ -1141,7 +1141,7 @@ const Settings = ({
                     return (
                       <PanelBody
                         className="bPlPanelBody"
-                        title={__(labels.panel, "b-testimonials-block")}
+                        title={labels.panel}
                         initialOpen={true}>
                         {/*
                           Above the manual fields, not below them, because it
@@ -1164,7 +1164,7 @@ const Settings = ({
 
                         {labels.title && (
                           <TextControl
-                            label={__(labels.title, "b-testimonials-block")}
+                            label={labels.title}
                             value={attributes.badgeTitle ?? ""}
                             onChange={(val) =>
                               setAttributes({
@@ -1178,14 +1178,14 @@ const Settings = ({
                                     "b-testimonials-block",
                                   )
                                 : labels.titleHelp
-                                ? __(labels.titleHelp, "b-testimonials-block")
+                                ? labels.titleHelp
                                 : ""
                             }
                           />
                         )}
                         {labels.desc && (
                           <TextControl
-                            label={__(labels.desc, "b-testimonials-block")}
+                            label={labels.desc}
                             value={attributes.badgeDesc ?? ""}
                             onChange={(val) =>
                               setAttributes({
@@ -1194,7 +1194,7 @@ const Settings = ({
                             }
                             help={
                               labels.descHelp
-                                ? __(labels.descHelp, "b-testimonials-block")
+                                ? labels.descHelp
                                 : ""
                             }
                           />
@@ -1203,7 +1203,7 @@ const Settings = ({
                             cards show no score and no count, live or manual. */}
                         {labels.score && !isQuoteDisplay && (
                           <TextControl
-                            label={__(labels.score, "b-testimonials-block")}
+                            label={labels.score}
                             value={attributes.badgeScore ?? ""}
                             onChange={(val) =>
                               setAttributes({
@@ -1212,14 +1212,14 @@ const Settings = ({
                             }
                             help={
                               labels.scoreHelp
-                                ? __(labels.scoreHelp, "b-testimonials-block")
+                                ? labels.scoreHelp
                                 : ""
                             }
                           />
                         )}
                         {labels.count && !isQuoteDisplay && (
                           <TextControl
-                            label={__(labels.count, "b-testimonials-block")}
+                            label={labels.count}
                             value={attributes.badgeCount ?? ""}
                             onChange={(val) =>
                               setAttributes({
@@ -1228,7 +1228,7 @@ const Settings = ({
                             }
                             help={
                               labels.countHelp
-                                ? __(labels.countHelp, "b-testimonials-block")
+                                ? labels.countHelp
                                 : ""
                             }
                           />

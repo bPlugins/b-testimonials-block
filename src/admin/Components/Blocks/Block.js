@@ -37,6 +37,7 @@ const Block = ({ block, disableBlockName, handleCheckboxChange, isSaving }) => {
           disabled={isSaving || required}
         />
         <span className="slider"></span>
+        <span className="screen-reader-text">{title}</span>
       </label>
     </div>
   );

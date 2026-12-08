@@ -16,11 +16,9 @@ const Blocks = ({ disabledBlocks, onChange, allBlocks, status }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [toast, setToast] = useState(null);
 
-  useEffect(() => {
-    if (disabledBlocks) {
-      setDisableBlockName(disabledBlocks);
-    }
-  }, [JSON.stringify(disabledBlocks)]);
+  // Compared by value, so a new array with the same names does not reset it.
+  const disabledKey = JSON.stringify(disabledBlocks || []);
+  useEffect(() => setDisableBlockName(JSON.parse(disabledKey)), [disabledKey]);
 
   useEffect(() => {
     if ("loading" === status) {
@@ -100,7 +98,17 @@ const Blocks = ({ disabledBlocks, onChange, allBlocks, status }) => {
             className="search-input"
           />
 
-          {searchTerm && <span onClick={() => setSearchTerm("")}>{closeIcon}</span>}
+          {searchTerm && (
+            <span
+              role="button"
+              tabIndex={0}
+              aria-label={__("Clear search", T)}
+              onClick={() => setSearchTerm("")}
+              onKeyDown={(e) => ("Enter" === e.key || " " === e.key) && setSearchTerm("")}
+            >
+              {closeIcon}
+            </span>
+          )}
         </div>
 
         <Button className="bBlocksDashboardBtn actionBtn activeAllBtn" onClick={() => save([])}>

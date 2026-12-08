@@ -255,6 +255,9 @@ const SocialProofToast = ({
   );
 };
 
+const TRUSTBOX_LOADER =
+  "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
+
 /**
  * A platform's own official embed snippet (G2 Badge, Trustpilot TrustBox),
  * pasted once under Testimonials → Review Sources instead of the score being
@@ -292,6 +295,24 @@ const EmbedWidget = ({ html, isBackend }) => {
 
       old.replaceWith(fresh);
     });
+
+    // Trustpilot gives its loader script as a separate "add to <head>" step,
+    // so a pasted TrustBox is often only the widget div. Load it when missing.
+    const boxes = ref.current.querySelectorAll(".trustpilot-widget");
+
+    if (!boxes.length) {
+      return;
+    }
+
+    if (window.Trustpilot) {
+      boxes.forEach((box) => window.Trustpilot.loadFromElement(box, true));
+    } else if (!document.querySelector('script[src*="tp.widget.bootstrap"]')) {
+      const loader = document.createElement("script");
+
+      loader.src = TRUSTBOX_LOADER;
+      loader.async = true;
+      document.body.appendChild(loader);
+    }
   }, [html, isBackend]);
 
   if (isBackend) {

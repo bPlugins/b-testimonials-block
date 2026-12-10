@@ -665,7 +665,7 @@ export const welcomeInfo = (adminUrl) => ({
       type: "fix",
       list: [
         "<strong>Fix</strong> All review platforms work. Trustpilot, G2 and Capterra are no longer hidden, including ratings you enter by hand.",
-        "<strong>Fix</strong> Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page.",
+        "<strong>Fix</strong> Dashboard fonts are bundled with the plugin. On new installs Google Fonts are off until you turn them on in the dashboard Settings page. Sites that used the plugin before keep their fonts.",
         "<strong>Fix</strong> Opening the dashboard after activation loads nothing from other sites.",
         "<strong>Fix</strong> The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.",
         "<strong>Fix</strong> The plugin's files keep the same version on every page load, so browsers can cache them.",

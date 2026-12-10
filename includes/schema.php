@@ -31,7 +31,7 @@ const BPBTB_SCHEMA_OPTION = 'bpbtb_review_schema';
  *
  * Sites that had the plugin before 1.0.8 never saved one and keep the schema
  * they always had. New installs save off on activation, see
- * bpbtb_schema_default_for_new_install().
+ * bpbtb_new_install_defaults().
  *
  * @return bool
  */
@@ -42,14 +42,20 @@ function bpbtb_schema_setting() {
 }
 
 /**
- * On activation, save the schema switch as off unless the site already has
- * testimonials or our blocks, so a site that deleted and re-uploaded the
- * plugin to update keeps its schema.
+ * On activation, save the schema and Google Fonts switches as off unless the
+ * site already has testimonials or our blocks, so a site that deleted and
+ * re-uploaded the plugin to update keeps its schema and fonts.
  */
-function bpbtb_schema_default_for_new_install() {
+function bpbtb_new_install_defaults() {
 	global $wpdb;
 
-	if ( null !== get_option( BPBTB_SCHEMA_OPTION, null ) ) {
+	$unset = array_filter(
+		[ BPBTB_SCHEMA_OPTION, BPBTB_Admin_Menu::GOOGLE_FONTS_OPTION ],
+		function ( $option ) {
+			return null === get_option( $option, null );
+		}
+	);
+	if ( ! $unset ) {
 		return;
 	}
 
@@ -57,7 +63,9 @@ function bpbtb_schema_default_for_new_install() {
 	$has_blocks       = $has_testimonials || (bool) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s LIMIT 1", '%' . $wpdb->esc_like( '<!-- wp:bptmb/' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 	if ( ! $has_blocks ) {
-		add_option( BPBTB_SCHEMA_OPTION, '0' );
+		foreach ( $unset as $option ) {
+			add_option( $option, '0' );
+		}
 	}
 }
 

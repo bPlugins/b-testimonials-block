@@ -25,7 +25,7 @@ class BPBTB_Admin_Menu {
 	const UNINSTALL_OPTION = 'bpbtb_delete_data_on_uninstall';
 
 	/**
-	 * Option for the Google Fonts opt-in. Off unless an administrator turns it on.
+	 * Option for the Google Fonts opt-in. Off on new installs until an administrator turns it on.
 	 */
 	const GOOGLE_FONTS_OPTION = 'bpbtb_google_fonts';
 
@@ -403,7 +403,7 @@ class BPBTB_Admin_Menu {
 				'demoIndex'             => function_exists( 'bpbtb_demo_index_url' ) ? bpbtb_demo_index_url() : '',
 				'deleteDataOnUninstall' => (bool) get_option( self::UNINSTALL_OPTION, false ),
 				'uninstallNonce'        => wp_create_nonce( self::NONCE_ACTION ),
-				'googleFonts'           => (bool) get_option( self::GOOGLE_FONTS_OPTION, false ),
+				'googleFonts'           => self::google_fonts_on(),
 				'googleFontsNonce'      => wp_create_nonce( 'bpbtb_google_fonts' ),
 				'reviewSchema'          => bpbtb_schema_setting(),
 				'reviewSchemaNonce'     => wp_create_nonce( 'bpbtb_review_schema' ),
@@ -454,6 +454,19 @@ class BPBTB_Admin_Menu {
 	}
 
 	/**
+	 * Whether Google Fonts may load. Sites that had the plugin before 1.0.8 never
+	 * saved a choice and keep the fonts they picked. New installs save off on
+	 * activation, see bpbtb_new_install_defaults().
+	 *
+	 * @return bool
+	 */
+	public static function google_fonts_on() {
+		$value = get_option( self::GOOGLE_FONTS_OPTION, null );
+
+		return null === $value ? true : (bool) $value;
+	}
+
+	/**
 	 * Tells the block scripts (editor and frontend) that Google Fonts may be loaded.
 	 * While they are off, administrators get the Settings page link for the typography note.
 	 * In admin it is printed only on block editor screens.
@@ -466,7 +479,7 @@ class BPBTB_Admin_Menu {
 			}
 		}
 
-		if ( get_option( self::GOOGLE_FONTS_OPTION, false ) ) {
+		if ( self::google_fonts_on() ) {
 			wp_print_inline_script_tag( 'window.bpbtbGoogleFonts=true;' );
 		} elseif ( is_admin() && current_user_can( 'manage_options' ) ) {
 			wp_print_inline_script_tag( 'window.bpbtbGoogleFontsUrl=' . wp_json_encode( admin_url( 'edit.php?post_type=testimonial&page=bpbtb-dashboard#/settings' ) ) . ';' );

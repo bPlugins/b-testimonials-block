@@ -185,30 +185,17 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 
 == Changelog ==
 
-= 1.0.8 - 7 December 2026 =
-* Notices from WordPress and other plugins are no longer hidden on the plugin's admin pages.
-* The Testimonial Form and Feedback & NPS Poll messages can now be translated.
-* Connected review platforms are only refreshed in the background when a badge has shown them in the last 7 days, so unused connections spend no API quota.
-* Deleting the plugin with "delete data" on no longer removes testimonials when a theme or another plugin also uses the testimonial post type.
-* Review quote cards show the reviewer initial when a Google or Facebook photo can no longer be loaded.
-* Connect with Facebook saves the Page again, and the review source warning shows again when a connected platform stops answering.
-* Disconnecting or reconnecting Facebook, saving Review Sources or deleting the plugin removes the cached Facebook Page token.
-* Removed the old local demo preview page and its sample audio files. Every demo link opens the block's page on bblockswp.com.
-* Removed the Our Plugins tab and button from the dashboard, so the admin screens no longer ask api.wordpress.org for a plugin list.
+= 1.0.8 - 10 December 2026 =
+* All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again.
+* Nothing is loaded from other sites on activation or in the dashboard. Google Fonts stay off until you turn them on in Settings.
+* The plugin loads its files only on its own admin pages and in the block editor, and its notices show only there and on the Plugins page.
 * New: Review schema switch on the Settings page. It is off on new installs. Sites that used the plugin before keep their schema on.
-* New: `[bpbtb_testimonial]` and `[bpbtb_testimonials_block]` shortcodes. The admin screens now show these names. The old `[testimonial]` and `[testimonials_block]` keep working.
-* All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again, with their API key, typed rating and embed code fields.
-* Nothing is loaded from other sites on activation or in the dashboard. The admin fonts ship with the plugin, and Google Fonts stay off until you turn them on in Settings.
-* The plugin's styles and scripts load only on its own admin pages and in the block editor.
-* Review badges no longer show a sample score on the live page.
-* A TrustBox code without Trustpilot's loader script now shows the widget.
-* The Review Badge Widget no longer shows your testimonial count as a platform's review count.
-* Ratings read from an API refresh every 12 hours. The Refresh Window setting is gone, and a value saved earlier still works.
+* New: `[bpbtb_testimonial]` and `[bpbtb_testimonials_block]` shortcodes. The old `[testimonial]` and `[testimonials_block]` keep working.
+* Removed the Our Plugins tab and the local demo preview. Demos open on bblockswp.com in a new tab.
+* Review badges no longer show a sample score on the live page, and the Review Badge Widget no longer shows your testimonial count as a platform count.
+* Connect with Facebook saves the Page again, and a TrustBox code without the loader script now shows the widget.
 * Testimonials sent through the form are part of the WordPress privacy export and erase tools.
-* Notices show only on the plugin's own screens and the Plugins page.
-* Demos open in a new tab, and the Welcome page has no upgrade box.
-* Swiper, Immer and React Responsive Masonry are updated, and shared files load once per page.
-* Fixed: a PHP notice with half star ratings, lost backslashes in reviews, and poll votes from pages without the poll.
-* Every text in the block settings can be translated.
+* Every text in the plugin can be translated.
+* Swiper and Immer are updated, and several small fixes.
 
-Earlier releases are listed in changelog.txt in the plugin folder.
+The full list for this release and every earlier release is in changelog.txt in the plugin folder.

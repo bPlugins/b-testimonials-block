@@ -2,7 +2,7 @@ Testimonials Block changelog
 
 The readme shows only the latest release. This file has every release.
 
-= 1.0.8 - 7 December 2026 =
+= 1.0.8 - 10 December 2026 =
 **Fix**
 * Notices from WordPress and other plugins are no longer hidden on the plugin's admin pages.
 * The Testimonial Form and Feedback & NPS Poll messages can now be translated.

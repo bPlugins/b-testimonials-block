@@ -488,11 +488,12 @@ function bpbtb_render_review_sources_page() {
 								<button type="submit" name="bpbtb_save_review_sources" value="1" class="bpbtb-btn">
 									<?php esc_html_e( 'Save', 'b-testimonials-block' ); ?>
 								</button>
-								<button type="submit" name="bpbtb_test_review_source" value="<?php echo esc_attr( $slug ); ?>" class="bpbtb-btn is-ghost">
-									<?php echo esc_html( $uses_api
-										? __( 'Test & fetch now', 'b-testimonials-block' )
-										: __( 'Save & re-check', 'b-testimonials-block' ) ); ?>
-								</button>
+								<?php // A typed rating has nothing to fetch, so no test button. ?>
+								<?php if ( $uses_api ) : ?>
+									<button type="submit" name="bpbtb_test_review_source" value="<?php echo esc_attr( $slug ); ?>" class="bpbtb-btn is-ghost">
+										<?php esc_html_e( 'Test & fetch now', 'b-testimonials-block' ); ?>
+									</button>
+								<?php endif; ?>
 								<?php if ( ! empty( $platform['doc'] ) ) : ?>
 									<a class="bpbtb-cat-note" href="<?php echo esc_url( $platform['doc'] ); ?>" target="_blank" rel="noopener noreferrer">
 										<?php esc_html_e( 'How to get these details', 'b-testimonials-block' ); ?>

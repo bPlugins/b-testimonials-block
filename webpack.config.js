@@ -75,9 +75,17 @@ const withLoaderTweaks = (loader) => {
   return loader;
 };
 
-const rules = defaultConfig.module.rules.map((rule) =>
-  Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withLoaderTweaks) } : rule,
-);
+const rules = [
+  ...defaultConfig.module.rules.map((rule) =>
+    Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withLoaderTweaks) } : rule,
+  ),
+  // The Video Testimonials sample video ships with the plugin.
+  {
+    test: /\.mp4$/i,
+    type: "asset/resource",
+    generator: { filename: "media/[name].[hash:8][ext]" },
+  },
+];
 
 const minimizer = (defaultConfig.optimization?.minimizer || []).map(
   (plugin) => {

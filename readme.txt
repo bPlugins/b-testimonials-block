@@ -141,7 +141,7 @@ Once a review platform below is connected, your site also asks it again in these
 * **G2 Badge**: used only if you paste a G2 badge embed code on the Review Sources screen and a block is set to show it. The visitor's browser then loads the badge image from G2 (`www.g2.com` or `images.g2crowd.com`, whichever the embed code points to). [Terms](https://legal.g2.com/terms-of-use) | [Privacy Policy](https://legal.g2.com/privacy-policy)
 * **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`): off by default. Only after an administrator turns on "Google Fonts" on the dashboard Settings page, a Google font picked in a block's Typography settings is loaded from Google in the visitor's browser and in the editor. Google then receives the visitor's IP address and browser details. While it is off, system fonts are used. The plugin's admin screens never use Google Fonts. [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
 * **Live demos** (`bblockswp.com`): when an administrator clicks a Live Demo card on the **Demo & Help** page, or a user who can edit posts clicks a demo link in a block's layout picker in the editor, the demo opens in a new tab on bPlugins' demo site. The browser sends its IP address and browser details to that site. No data about your site is sent. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/)
-* **YouTube and Vimeo**: the **Video Testimonials** block embeds a YouTube or Vimeo video only for a card with such a link (the block's sample card has one), and only after a visitor clicks play. MP4 videos make no outside request. [YouTube Terms](https://www.youtube.com/t/terms) | [YouTube Privacy Policy](https://policies.google.com/privacy) | [Vimeo Terms](https://vimeo.com/terms) | [Vimeo Privacy Policy](https://vimeo.com/privacy)
+* **YouTube and Vimeo**: the **Video Testimonials** block embeds a YouTube or Vimeo video only for a card where you added such a link, and only after a visitor clicks play. MP4 videos and the sample video, which ships with the plugin, make no outside request. [YouTube Terms](https://www.youtube.com/t/terms) | [YouTube Privacy Policy](https://policies.google.com/privacy) | [Vimeo Terms](https://vimeo.com/terms) | [Vimeo Privacy Policy](https://vimeo.com/privacy)
 
 == Privacy ==
 
@@ -196,6 +196,7 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 * Connect with Facebook saves the Page again, and a TrustBox code without the loader script now shows the widget.
 * Testimonials sent through the form are part of the WordPress privacy export and erase tools.
 * Every text in the plugin can be translated.
+* The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.
 * Swiper and Immer are updated, and several small fixes.
 
 The full list for this release and every earlier release is in changelog.txt in the plugin folder.

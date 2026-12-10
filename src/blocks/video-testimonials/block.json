@@ -107,7 +107,8 @@
 			"type": "array",
 			"default": [
 				{
-					"videoUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+					"videoUrl": "",
+					"sample": true,
 					"poster": {
 						"url": ""
 					},

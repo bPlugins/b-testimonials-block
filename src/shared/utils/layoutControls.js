@@ -354,11 +354,6 @@ export const SCORED_BADGE_LAYOUTS = [
  * with empty space beside them, and nothing in the sidebar moved them. Every
  * other layout is a grid, a slider or a card that fills its column, where an
  * alignment control would be a control that changes nothing.
- *
- * The same eight the demo previews centre inside their stage, measured there
- * across all forty blocks -- see `bpbtb_demo_compact_blocks()` in
- * includes/demo-preview.php. Kept as two lists because one is PHP and one is
- * JS, not because they answer different questions.
  */
 export const SHRINK_TO_FIT_LAYOUTS = [
   "google-review-badge",

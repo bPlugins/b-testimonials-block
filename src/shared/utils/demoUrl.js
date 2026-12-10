@@ -2,11 +2,7 @@
  * Demo links for the editor's two block pickers.
  *
  * The URLs are resolved in PHP by `bpbtb_demo_url()` and handed over on
- * `window.bpbtbDemos` -- see includes/demo-preview.php. Nothing is assembled
- * here on purpose: the demos are served by this install today and will be moved
- * to a hosted site later, and that move can change the shape of the URL and not
- * only its host. A base plus a pattern written in JavaScript could not follow
- * that; a resolved map can.
+ * `window.bpbtbDemos` -- see includes/demo-links.php.
  *
  * Both helpers return an empty string when there is nothing to link to, so the
  * caller renders no link rather than a dead one. That is the honest answer for a

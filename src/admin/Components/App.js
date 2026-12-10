@@ -20,16 +20,13 @@ const App = (props) => {
 				<Route path="/" element={<Layout {...props} />}>
 					<Route index element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
 					<Route path="welcome" element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
-					{/* The previews are served by this install, so the demo
-					    cards need the site's own address. */}
 					<Route path="demos" element={<Demos {...props} demoInfo={demoInfo(demoBase, demoUrls)} />} />
 					{/* Every block with a switch, the plugin's own page rather
 					    than a bpl-tools one -- no other plugin here has forty
-					    blocks to thin out. Same `demoBase`, so a card's Live
-					    Demo opens the preview this install serves. */}
+					    blocks to thin out. */}
 					<Route
 						path="all-blocks"
-						element={<AllBlocks {...props} allBlocks={allBlocksInfo(demoBase, demoUrls)} />}
+						element={<AllBlocks {...props} allBlocks={allBlocksInfo(demoUrls)} />}
 					/>
 					{/* Reached from the Header's top-right button, which links to
 					    `#our-plugins`. Intentionally not in Layout's nav. */}

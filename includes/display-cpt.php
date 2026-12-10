@@ -86,7 +86,9 @@ add_action( 'init', 'bpbtb_register_display_cpt' );
 require_once __DIR__ . '/display-block-editor.php';
 
 /**
- * `[testimonials_block id=N]` -- render one Testimonials Block post's content.
+ * `[bpbtb_testimonials_block id=N]` -- render one Testimonials Block post's
+ * content. The old `[testimonials_block id=N]` name keeps working for content
+ * saved before 1.0.8.
  *
  * @param array $atts Shortcode attributes.
  * @return string
@@ -124,6 +126,7 @@ function bpbtb_display_shortcode( $atts ) {
 			return '';
 	}
 }
+add_shortcode( 'bpbtb_testimonials_block', 'bpbtb_display_shortcode' );
 add_shortcode( 'testimonials_block', 'bpbtb_display_shortcode' );
 
 /**
@@ -169,7 +172,7 @@ function bpbtb_display_columns( $cols ) {
 add_filter( 'manage_testimonials-block_posts_columns', 'bpbtb_display_columns' );
 
 /**
- * Render the Shortcode column: a click-to-copy `[testimonials_block id=N]`.
+ * Render the Shortcode column: a click-to-copy `[bpbtb_testimonials_block id=N]`.
  *
  * @param string $col     Column key.
  * @param int    $post_id Post ID.
@@ -179,7 +182,7 @@ function bpbtb_display_column_content( $col, $post_id ) {
 		return;
 	}
 
-	$shortcode = '[testimonials_block id=' . absint( $post_id ) . ']';
+	$shortcode = '[bpbtb_testimonials_block id=' . absint( $post_id ) . ']';
 	?>
 	<div class="bPlAdminShortcode" id="bPlAdminShortcode-<?php echo esc_attr( $post_id ); ?>">
 		<input

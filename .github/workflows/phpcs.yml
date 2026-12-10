@@ -1,0 +1,29 @@
+# Runs PHP_CodeSniffer with the rules in phpcs.xml.dist: WordPress security,
+# database, i18n and PHP 7.4+ compatibility checks. Errors fail the run.
+name: PHPCS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  phpcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+          coverage: none
+
+      - name: Install the coding standards
+        run: |
+          composer global config allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction wp-coding-standards/wpcs:^3.1 phpcompatibility/phpcompatibility-wp:"*"
+
+      - name: Run PHPCS
+        run: |
+          "$(composer global config bin-dir --absolute --quiet)/phpcs" --standard=phpcs.xml.dist -n

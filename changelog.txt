@@ -13,6 +13,8 @@ The readme shows only the latest release. This file has every release.
 * Disconnecting or reconnecting Facebook, saving Review Sources or deleting the plugin removes the cached Facebook Page token.
 * Removed the old local demo preview page and its sample audio files. Every demo link opens the block's page on bblockswp.com.
 * Removed the Our Plugins tab and button from the dashboard, so the admin screens no longer ask api.wordpress.org for a plugin list.
+* New: Review schema switch on the Settings page. It is off on new installs. Sites that used the plugin before keep their schema on.
+* New: `[bpbtb_testimonial]` and `[bpbtb_testimonials_block]` shortcodes. The admin screens now show these names. The old `[testimonial]` and `[testimonials_block]` keep working.
 * All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again, with their API key, typed rating and embed code fields, so nothing in the plugin is hidden or limited.
 * The Refresh Window setting is gone from Review Sources. Ratings read from an API refresh every 12 hours. A value saved earlier keeps working, and developers can change it with the `bpbtb_review_sources_cache_hours` filter.
 * **Fixed:** A pasted TrustBox code without Trustpilot's loader script showed only a "Trustpilot" link. The block now loads the loader itself, so the widget appears.

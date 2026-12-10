@@ -85,6 +85,7 @@ class BPBTB_Import_Export_Page {
 	public static function handle_import() {
 		self::require_permission();
 
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in require_permission().
 		$slug    = isset( $_POST['source'] ) ? sanitize_key( wp_unslash( $_POST['source'] ) ) : '';
 		$sources = BPBTB_Import_Sources::all();
 
@@ -114,7 +115,7 @@ class BPBTB_Import_Export_Page {
 	public static function handle_csv_upload() {
 		self::require_permission();
 
-		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- $_FILES, validated below.
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- $_FILES, validated below; nonce checked in require_permission().
 		$file = isset( $_FILES['bpbtb_csv'] ) ? $_FILES['bpbtb_csv'] : null;
 
 		if ( ! $file || ! isset( $file['tmp_name'] ) || ! is_uploaded_file( $file['tmp_name'] ) ) {

@@ -22,9 +22,49 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Option behind the "Review schema" switch on the dashboard Settings page.
+ */
+const BPBTB_SCHEMA_OPTION = 'bpbtb_review_schema';
+
+/**
+ * The saved "Review schema" choice.
+ *
+ * Sites that had the plugin before 1.0.8 never saved one and keep the schema
+ * they always had. New installs save off on activation, see
+ * bpbtb_schema_default_for_new_install().
+ *
+ * @return bool
+ */
+function bpbtb_schema_setting() {
+	$value = get_option( BPBTB_SCHEMA_OPTION, null );
+
+	return null === $value ? true : (bool) $value;
+}
+
+/**
+ * On activation, save the schema switch as off unless the site already has
+ * testimonials or our blocks, so a site that deleted and re-uploaded the
+ * plugin to update keeps its schema.
+ */
+function bpbtb_schema_default_for_new_install() {
+	global $wpdb;
+
+	if ( null !== get_option( BPBTB_SCHEMA_OPTION, null ) ) {
+		return;
+	}
+
+	$has_testimonials = (bool) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s LIMIT 1", 'testimonial' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$has_blocks       = $has_testimonials || (bool) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s LIMIT 1", '%' . $wpdb->esc_like( '<!-- wp:bptmb/' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+	if ( ! $has_blocks ) {
+		add_option( BPBTB_SCHEMA_OPTION, '0' );
+	}
+}
+
+/**
  * Whether JSON-LD output is enabled.
  *
- * Sites that already emit review markup from an SEO plugin can turn it off:
+ * Follows the Settings switch. Sites that need to force it can still filter:
  *
  *     add_filter( 'bpbtb_schema_enabled', '__return_false' );
  *
@@ -41,7 +81,7 @@ function bpbtb_schema_enabled() {
 		return false;
 	}
 
-	return (bool) apply_filters( 'bpbtb_schema_enabled', true );
+	return (bool) apply_filters( 'bpbtb_schema_enabled', bpbtb_schema_setting() );
 }
 
 /**

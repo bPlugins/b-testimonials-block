@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { __ } from "@wordpress/i18n";
 
-// Opt-in switch for loading Google Fonts, shown as a card on the Settings page. Saved through admin-ajax.
-const GoogleFontsSetting = ({ googleFonts = false, googleFontsNonce, ajaxAction }) => {
-  const [enabled, setEnabled] = useState(!!googleFonts);
+// An on/off card on the Settings page, saved through admin-ajax.
+const SettingToggle = ({ value = false, nonce, ajaxAction, title, description, label, onText, offText }) => {
+  const [enabled, setEnabled] = useState(!!value);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
 
@@ -11,7 +11,7 @@ const GoogleFontsSetting = ({ googleFonts = false, googleFontsNonce, ajaxAction 
     const next = e.target.checked;
     const body = new FormData();
     body.append("action", ajaxAction);
-    body.append("nonce", googleFontsNonce);
+    body.append("nonce", nonce);
     body.append("enabled", String(next));
 
     setBusy(true);
@@ -28,31 +28,27 @@ const GoogleFontsSetting = ({ googleFonts = false, googleFontsNonce, ajaxAction 
     setBusy(false);
   };
 
+  const [stateTitle, stateText] = enabled ? onText : offText;
+
   return (
-    <section className="settingsCard bpbtbFontsCard">
+    <section className="settingsCard bpbtbToggleCard">
       <header className="settingsCardHead">
         <div>
-          <h2>{__("Google Fonts", "b-testimonials-block")}</h2>
-          <p>{__("Loads a Google font you pick in the block's typography settings. Visitors' browsers then connect to Google, which sees their IP address. When off, the block uses the visitor's system fonts.", "b-testimonials-block")}</p>
+          <h2>{title}</h2>
+          <p>{description}</p>
         </div>
       </header>
 
       <footer className="settingsCardFoot">
         <div className="toggleRow">
           <label className="settingsToggle">
-            <input
-              type="checkbox"
-              checked={enabled}
-              onChange={onChange}
-              disabled={busy}
-              aria-label={__("Load Google Fonts", "b-testimonials-block")}
-            />
+            <input type="checkbox" checked={enabled} onChange={onChange} disabled={busy} aria-label={label} />
             <span className="toggleSlider" />
           </label>
 
           <div className="toggleLabel">
-            <strong>{enabled ? __("Google Fonts are ON", "b-testimonials-block") : __("Google Fonts are OFF", "b-testimonials-block")}</strong>
-            <span>{enabled ? __("Fonts load from Google", "b-testimonials-block") : __("System fonts are used", "b-testimonials-block")}</span>
+            <strong>{stateTitle}</strong>
+            <span>{stateText}</span>
           </div>
         </div>
 
@@ -62,4 +58,4 @@ const GoogleFontsSetting = ({ googleFonts = false, googleFontsNonce, ajaxAction 
   );
 };
 
-export default GoogleFontsSetting;
+export default SettingToggle;

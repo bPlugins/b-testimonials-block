@@ -2,7 +2,7 @@ import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { __ } from '@wordpress/i18n';
 
 import Welcome from './Welcome';
-import Demos from './DemosNewTab';
+import Demos from '../../../../bpl-tools/Admin/Demos';
 import Settings from '../../../../bpl-tools/Admin/Settings';
 
 import SettingToggle from './SettingToggle';
@@ -11,7 +11,7 @@ import AllBlocks from './AllBlocks';
 import { allBlocksInfo, demoInfo, welcomeInfo } from '../utils/data';
 
 const App = (props) => {
-	const { adminUrl, demoBase, demoUrls } = props;
+	const { adminUrl, demoUrls } = props;
 
 	return (
 		<Router>
@@ -19,7 +19,7 @@ const App = (props) => {
 				<Route path="/" element={<Layout {...props} />}>
 					<Route index element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
 					<Route path="welcome" element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
-					<Route path="demos" element={<Demos {...props} demoInfo={demoInfo(demoBase, demoUrls)} />} />
+					<Route path="demos" element={<Demos {...props} demoInfo={demoInfo(demoUrls)} />} />
 					{/* Every block with a switch, the plugin's own page rather
 					    than a bpl-tools one -- no other plugin here has forty
 					    blocks to thin out. */}

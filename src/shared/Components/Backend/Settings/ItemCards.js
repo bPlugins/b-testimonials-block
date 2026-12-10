@@ -58,11 +58,16 @@ const ItemCards = ({
   const index = Math.min(activeIndex, Math.max(0, items.length - 1));
   const current = items[index];
 
-  // One field of one item. Spread rather than mutated: an attribute array has to
-  // be a new reference or the editor does not see the change.
+  // One field of one item, or several when key is an object. Spread rather than
+  // mutated: an attribute array has to be a new reference or the editor does not
+  // see the change.
   const update = (key, val) =>
     onChange(
-      items.map((item, i) => (i === index ? { ...item, [key]: val } : item)),
+      items.map((item, i) =>
+        i === index
+          ? { ...item, ...("object" === typeof key ? key : { [key]: val }) }
+          : item,
+      ),
     );
 
   const add = () => {

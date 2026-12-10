@@ -225,7 +225,6 @@ export const dashboardInfo = (info) => {
     version,
     logo = "",
     adminUrl,
-    demoBase = "/",
     demoUrls = {},
     demoIndex = "",
     deleteDataOnUninstall = false,
@@ -269,7 +268,6 @@ export const dashboardInfo = (info) => {
       docs: `https://bplugins.com/docs/${slug}/`,
     },
     adminUrl,
-    demoBase,
     // Reach App, which hands them to demoInfo() and allBlocksInfo().
     // Resolved in PHP by bpbtb_demo_url() rather than assembled here: that is
     // the one place that decides where a demo lives, so pointing the plugin at
@@ -423,10 +421,6 @@ const demoGroups = [
 const blockDemoUrl = (demoUrls, slug) => demoUrls?.[slug] || "";
 
 /**
- * @param {string} demoBase Site home URL, passed through from home_url( '/' ).
- * @param {Object} demoUrls Preview slug => URL, resolved in PHP.
- */
-/**
  * A demo group whose `icon` answers with the icon of the child being read.
  *
  * The Demos screen draws one glyph per card, and it takes it from the group
@@ -489,17 +483,15 @@ const perCardIcons = (title, groupIcon, children) => {
   return group;
 };
 
-export const demoInfo = (demoBase = "/", demoUrls = {}) => ({
-  allInOneLabel: "Browse All Blocks",
-  // The plugin's own block list, rather than an off-site demo index.
-  allInOneLink: `${demoBase}wp-admin/edit.php?post_type=testimonial&page=bpbtb-dashboard#/welcome`,
+// Each card is a plain link that opens the demo in a new tab. A block that is
+// switched off has no URL, so it gets no card.
+export const demoInfo = (demoUrls = {}) => ({
   demos: demoGroups.map(({ icon, title, blocks }) =>
     perCardIcons(
       title,
       icon,
-      blocks.map(([slug, label]) => ({
+      blocks.filter(([slug]) => blockDemoUrl(demoUrls, slug)).map(([slug, label]) => ({
         title: label,
-        type: "iframe",
         url: blockDemoUrl(demoUrls, slug),
         // The block's own icon rather than this group's -- see demoBlockIcon().
         icon: demoBlockIcon(slug),
@@ -669,7 +661,7 @@ export const welcomeInfo = (adminUrl) => ({
   },
   changelogs: [
     {
-      version: "1.0.8 - 7 December 2026",
+      version: "1.0.8 - 10 December 2026",
       type: "fix",
       list: [
         "<strong>Fix</strong> All review platforms work. Trustpilot, G2 and Capterra are no longer hidden, including ratings you enter by hand.",
@@ -685,6 +677,7 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fix</strong> Deactivating the plugin stops the hourly review refresh. Deleting it also removes its last saved notice settings.",
         "<strong>Fix</strong> The readme lists every outside service with its Terms and Privacy links.",
         "<strong>Fix</strong> Demos in the dashboard now open in a new browser tab.",
+        "<strong>Fix</strong> The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.",
       ],
     },
     {

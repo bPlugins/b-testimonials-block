@@ -201,6 +201,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                         media.url keeps that shape, so no deprecation is needed
                         and existing content is untouched.
                       */}
+                      {/* Any edit ends the sample, so a cleared URL leaves an empty card. */}
                       <Label className="mb5">
                         {__("Video URL", "b-testimonials-block")}
                       </Label>
@@ -208,13 +209,13 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                         <TextControl
                           placeholder="YouTube / Vimeo / .mp4"
                           value={item?.videoUrl || ""}
-                          onChange={(val) => update("videoUrl", val)}
+                          onChange={(val) => update({ videoUrl: val, sample: false })}
                         />
 
                         <MediaUploadCheck>
                           <MediaUpload
                             allowedTypes={["video"]}
-                            onSelect={({ url }) => update("videoUrl", url)}
+                            onSelect={({ url }) => update({ videoUrl: url, sample: false })}
                             render={({ open }) => (
                               <Button
                                 className="button button-primary"

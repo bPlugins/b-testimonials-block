@@ -104,6 +104,7 @@ class BPBTB_Admin_Menu {
 		add_action( 'in_admin_header', [ $this, 'render_taxonomy_header' ] );
 		add_action( 'wp_ajax_bpbtbSaveUninstallOption', [ $this, 'save_uninstall_option' ] );
 		add_action( 'wp_ajax_bpbtbSaveGoogleFonts', [ $this, 'save_google_fonts' ] );
+		add_action( 'wp_ajax_bpbtbSaveReviewSchema', [ $this, 'save_review_schema' ] );
 		add_action( 'wp_head', [ $this, 'google_fonts_flag' ], 1 );
 		add_action( 'admin_head', [ $this, 'google_fonts_flag' ], 1 );
 		add_action( 'wp_ajax_bpbtbSaveDisabledBlocks', [ $this, 'save_disabled_blocks' ] );
@@ -409,6 +410,8 @@ class BPBTB_Admin_Menu {
 				'uninstallNonce'        => wp_create_nonce( self::NONCE_ACTION ),
 				'googleFonts'           => (bool) get_option( self::GOOGLE_FONTS_OPTION, false ),
 				'googleFontsNonce'      => wp_create_nonce( 'bpbtb_google_fonts' ),
+				'reviewSchema'          => bpbtb_schema_setting(),
+				'reviewSchemaNonce'     => wp_create_nonce( 'bpbtb_review_schema' ),
 				// The All Blocks page. Names of the blocks currently switched
 				// off, so the page paints its switches without a round trip.
 				'disabledBlocks'        => self::disabled_blocks(),
@@ -422,9 +425,26 @@ class BPBTB_Admin_Menu {
 	 * Saves the Google Fonts opt-in from the dashboard Settings page.
 	 */
 	public function save_google_fonts() {
+		$this->save_toggle( self::GOOGLE_FONTS_OPTION, 'bpbtb_google_fonts' );
+	}
+
+	/**
+	 * Saves the Review schema switch from the dashboard Settings page.
+	 */
+	public function save_review_schema() {
+		$this->save_toggle( BPBTB_SCHEMA_OPTION, 'bpbtb_review_schema' );
+	}
+
+	/**
+	 * Saves an on/off Settings card sent through admin-ajax.
+	 *
+	 * @param string $option       Option name.
+	 * @param string $nonce_action Nonce action the card was given.
+	 */
+	private function save_toggle( $option, $nonce_action ) {
 		$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 
-		if ( ! wp_verify_nonce( $nonce, 'bpbtb_google_fonts' ) ) {
+		if ( ! wp_verify_nonce( $nonce, $nonce_action ) ) {
 			wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'b-testimonials-block' ) ], 403 );
 		}
 
@@ -433,7 +453,7 @@ class BPBTB_Admin_Menu {
 		}
 
 		$enabled = isset( $_POST['enabled'] ) && 'true' === sanitize_text_field( wp_unslash( $_POST['enabled'] ) );
-		update_option( self::GOOGLE_FONTS_OPTION, $enabled );
+		update_option( $option, $enabled ? '1' : '0' );
 
 		wp_send_json_success( [ 'enabled' => $enabled ] );
 	}

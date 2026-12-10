@@ -232,6 +232,8 @@ export const dashboardInfo = (info) => {
     uninstallNonce = "",
     googleFonts = false,
     googleFontsNonce = "",
+    reviewSchema = false,
+    reviewSchemaNonce = "",
     disabledBlocks = [],
   } = info;
 
@@ -280,6 +282,8 @@ export const dashboardInfo = (info) => {
     uninstallNonce,
     googleFonts,
     googleFontsNonce,
+    reviewSchema,
+    reviewSchemaNonce,
     // The All Blocks page's starting state, straight from the option.
     disabledBlocks,
     startButton: {
@@ -591,12 +595,12 @@ export const welcomeInfo = (adminUrl) => ({
           {
             num: 2,
             title: "Copy the Classic Shortcode",
-            body: "In the <strong>All Testimonials</strong> list, click the shortcode in the <strong>Classic Shortcode</strong> column to copy it (e.g. <code>[testimonial id=123]</code>). It renders that single review.",
+            body: "In the <strong>All Testimonials</strong> list, click the shortcode in the <strong>Classic Shortcode</strong> column to copy it (e.g. <code>[bpbtb_testimonial id=123]</code>). It renders that single review.",
           },
           {
             num: 3,
             title: "Or Copy a Block Shortcode",
-            body: "Go to <strong>Testimonials &rsaquo; Shortcode</strong>, pick a layout (grid, slider, video, and more), publish it, then copy the <strong>Block Shortcode</strong> shown above the block (e.g. <code>[testimonials_block id=456]</code>): it renders that whole saved layout.",
+            body: "Go to <strong>Testimonials &rsaquo; Shortcode</strong>, pick a layout (grid, slider, video, and more), publish it, then copy the <strong>Block Shortcode</strong> shown above the block (e.g. <code>[bpbtb_testimonials_block id=456]</code>): it renders that whole saved layout.",
             link: {
               url: `${adminUrl}edit.php?post_type=testimonials-block`,
               label: "Testimonials Shortcode",

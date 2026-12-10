@@ -299,7 +299,7 @@ function bpbtb_testimonial_column_content( $col, $post_id ) {
 	} elseif ( 'bpbtb_designation' === $col ) {
 		echo esc_html( (string) get_post_meta( $post_id, 'bpbtb_designation', true ) );
 	} elseif ( 'bpbtb_shortcode' === $col ) {
-		$shortcode = '[testimonial id=' . absint( $post_id ) . ']';
+		$shortcode = '[bpbtb_testimonial id=' . absint( $post_id ) . ']';
 		?>
 		<div class="bPlAdminShortcode" id="bPlAdminShortcode-<?php echo esc_attr( $post_id ); ?>">
 			<input
@@ -508,7 +508,8 @@ function bpbtb_get_testimonial_items( $q = [] ) {
 }
 
 /**
- * `[testimonial id=N]` -- embed one testimonial anywhere a shortcode runs.
+ * `[bpbtb_testimonial id=N]` -- embed one testimonial anywhere a shortcode runs.
+ * The old `[testimonial id=N]` name keeps working for content saved before 1.0.8.
  *
  * Reuses the `bptmb/b-testimonials` block's own "Content Source: Testimonials"
  * path (`dataSource: 'cpt'`) rather than hand-rolling a second markup and
@@ -578,6 +579,7 @@ function bpbtb_testimonial_shortcode( $atts ) {
 
 	return $html;
 }
+add_shortcode( 'bpbtb_testimonial', 'bpbtb_testimonial_shortcode' );
 add_shortcode( 'testimonial', 'bpbtb_testimonial_shortcode' );
 
 /**

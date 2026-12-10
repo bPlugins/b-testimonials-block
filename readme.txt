@@ -27,7 +27,7 @@ Build testimonial, review, rating and social proof sections in the block editor.
 * **One place to manage**: the Testimonials post type keeps every testimonial, with categories, ready for any layout.
 * **Filter, search and Show More**: visitors filter by category, search by keyword and load more without reloading the page.
 * **Responsive and easy to style**: columns and gaps per device, plus colors, typography, spacing, borders, shadows, avatars and stars. Long reviews get a Read More link.
-* **Rich results**: Schema.org Review and AggregateRating JSON-LD is added for you. Google decides whether to show stars.
+* **Rich results**: turn on **Review schema** in Settings to add Schema.org Review and AggregateRating JSON-LD. Google decides whether to show stars.
 * **Patterns**: seven ready sections, such as Wall of Love and Ask for a Review.
 * **Import**: bring testimonials from Strong Testimonials, Real Testimonials, Site Reviews or WooCommerce reviews, import Google reviews and Facebook recommendations, or use CSV. The other plugin is not changed.
 * **Accessible**: ratings, filters, toggles and dialogs work with the keyboard and screen readers.
@@ -53,7 +53,7 @@ Yes. Go to **Testimonials > Import / Export**. Strong Testimonials, Real Testimo
 
 = Do my testimonials show as stars in Google? =
 
-The plugin adds Review and AggregateRating JSON-LD, which Google reads. Google decides whether to show stars. If another plugin already adds review markup, turn this off with `add_filter( 'bpbtb_schema_enabled', '__return_false' );`.
+Turn on **Review schema** on the dashboard Settings page and the plugin adds Review and AggregateRating JSON-LD, which Google reads. Google decides whether to show stars. It is off on new installs, and stays on for sites that used the plugin before 1.0.8. If another plugin already adds review markup, leave it off.
 
 = How do I show one category in a block? =
 
@@ -176,7 +176,7 @@ To build it, clone both repositories into the same parent folder, so `bpl-tools`
 
 Every testimonial block on a page adds to one Schema.org JSON-LD document, printed once in the footer. These filters change it:
 
-* `bpbtb_schema_enabled`: return false to turn it off.
+* `bpbtb_schema_enabled`: return true or false to override the Settings switch.
 * `bpbtb_schema_item_name`: the name of the reviewed item (default: the site name).
 * `bpbtb_schema_item_type`: the schema.org type (default: `Product`).
 * `bpbtb_schema_max_reviews`: the most reviews in the document (default: 50).
@@ -195,6 +195,8 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 * Disconnecting or reconnecting Facebook, saving Review Sources or deleting the plugin removes the cached Facebook Page token.
 * Removed the old local demo preview page and its sample audio files. Every demo link opens the block's page on bblockswp.com.
 * Removed the Our Plugins tab and button from the dashboard, so the admin screens no longer ask api.wordpress.org for a plugin list.
+* New: Review schema switch on the Settings page. It is off on new installs. Sites that used the plugin before keep their schema on.
+* New: `[bpbtb_testimonial]` and `[bpbtb_testimonials_block]` shortcodes. The admin screens now show these names. The old `[testimonial]` and `[testimonials_block]` keep working.
 * All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again, with their API key, typed rating and embed code fields.
 * Nothing is loaded from other sites on activation or in the dashboard. The admin fonts ship with the plugin, and Google Fonts stay off until you turn them on in Settings.
 * The plugin's styles and scripts load only on its own admin pages and in the block editor.

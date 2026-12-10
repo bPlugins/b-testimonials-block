@@ -336,7 +336,7 @@ const Edit = (props) => {
         return (
           <div {...blockProps}>
             {isDisplayCpt && (
-              <FrontShortCode shortCode={`[testimonials_block id=${currentPostId}]`} />
+              <FrontShortCode shortCode={`[bpbtb_testimonials_block id=${currentPostId}]`} />
             )}
             <InspectorControls>
               <BlockSwitcher
@@ -359,7 +359,7 @@ const Edit = (props) => {
         return (
           <div {...blockProps}>
             {/* No FrontShortCode here, deliberately: nothing has been chosen
-                yet, so `[testimonials_block id=…]` would not render anything
+                yet, so `[bpbtb_testimonials_block id=…]` would not render anything
                 either -- showing it at this point just invites someone to
                 copy a shortcode that does nothing yet. It appears once a
                 layout is picked (branch 1 above, and the classic-render
@@ -513,7 +513,7 @@ const Edit = (props) => {
             screen showed a second copy of the bar -- the wrapper's branch 1
             above already shows the one that matters. */}
         {isDisplayCpt && isMainParentBlock && (
-          <FrontShortCode shortCode={`[testimonials_block id=${currentPostId}]`} />
+          <FrontShortCode shortCode={`[bpbtb_testimonials_block id=${currentPostId}]`} />
         )}
 
         {isCpt ? (

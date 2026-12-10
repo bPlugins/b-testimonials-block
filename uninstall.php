@@ -75,6 +75,7 @@ function bpbtb_uninstall_site_data() {
 	delete_metadata( 'user', 0, 'bpbtb_submissions_notice_dismissed_count', '', true );
 	delete_option( 'bpbtb_delete_data_on_uninstall' );
 	delete_option( 'bpbtb_google_fonts' );
+	delete_option( 'bpbtb_review_schema' );
 }
 
 

@@ -188,7 +188,7 @@ function bpbtb_get_nps_poll_stats() {
 
 /**
  * Whether a post's content holds the poll, directly, in a synced pattern or
- * through a [testimonials_block] shortcode.
+ * through a [bpbtb_testimonials_block] or old [testimonials_block] shortcode.
  *
  * @param WP_Post $post  Post to check.
  * @param int     $depth Guards against patterns that include each other.
@@ -207,7 +207,7 @@ function bpbtb_nps_poll_in_post( $post, $depth = 0 ) {
 	if ( preg_match_all( '/<!-- wp:block \{"ref":(\d+)/', $content, $m ) ) {
 		$ids = array_merge( $ids, $m[1] );
 	}
-	if ( preg_match_all( '/\[testimonials_block[^\]]*\bid=["\']?(\d+)/', $content, $m ) ) {
+	if ( preg_match_all( '/\[(?:bpbtb_)?testimonials_block[^\]]*\bid=["\']?(\d+)/', $content, $m ) ) {
 		$ids = array_merge( $ids, $m[1] );
 	}
 	foreach ( array_unique( array_map( 'absint', $ids ) ) as $id ) {

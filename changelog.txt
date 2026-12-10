@@ -23,7 +23,7 @@ The readme shows only the latest release. This file has every release.
 * **Fixed:** The Review Badge Widget with a platform picked no longer shows the number of testimonials on your site as that platform's review count.
 * **Fixed:** With no score typed, the Floating Review Badge settings now say the badge shows the average of its own testimonials, or a sample, instead of claiming it shows a typed score.
 * The plugin no longer tries to read ratings from G2 or Capterra product pages. The page URL is only the badge link.
-* Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.
+* Dashboard fonts are bundled with the plugin. On new installs Google Fonts are off until you turn them on in the dashboard Settings page. Sites that used the plugin before keep their fonts. While off, the font note in the block settings links there for administrators.
 * All texts in the block settings can now be translated, including the shared controls.
 * The Google Fonts option on the Settings page is now a card with an on/off switch, like the rest of the page.
 * Opening the dashboard after activation loads nothing from other sites.

@@ -40,7 +40,7 @@ class BPBTB_Testimonials_Block{
      */
     public function on_activation() {
         update_option( 'bpbtb_activation_redirect', true );
-        bpbtb_schema_default_for_new_install();
+        bpbtb_new_install_defaults();
     }
 
     public function on_deactivation() {

@@ -121,6 +121,7 @@ class BPBTB_Testimonials_Block{
 		if ( file_exists( $view_asset ) ) {
 			$view_asset = require $view_asset;
 			wp_register_script( 'bpbtb-blocks-view', plugins_url( 'build/blocks/view.js', __FILE__ ), $view_asset['dependencies'], $view_asset['version'], [ 'strategy' => 'defer' ] );
+			wp_set_script_translations( 'bpbtb-blocks-view', 'b-testimonials-block', __DIR__ . '/languages' );
 		}
 
 		if ( is_dir( $blocks_dir ) ) {

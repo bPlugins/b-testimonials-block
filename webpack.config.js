@@ -27,9 +27,9 @@ const dropGoogleFontImports = {
   },
 };
 
-// bpl-tools' shared control styles carry rules for its Pro labels. Free has no
-// Pro controls, so those selectors are dropped from the build.
-const proLabel = /\.(labelPro|bplProIdentifier)\b/;
+// bpl-tools' shared styles carry rules for its Pro labels, plan badge and
+// upgrade button. Free renders none of them, so those selectors are dropped.
+const proLabel = /\.(labelPro|bplProIdentifier|planBadge|upgrade)\b/;
 const dropProLabelRules = {
   postcssPlugin: "drop-pro-label-rules",
   Rule: (rule) => {

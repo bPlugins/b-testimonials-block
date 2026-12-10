@@ -82,6 +82,7 @@ function bpbtb_uninstall_credentials() {
 	delete_option( 'bpbtb_review_sources' );
 	delete_option( 'bpbtb_review_sources_cache' );
 	delete_option( 'bpbtb_review_sources_seen' );
+	delete_transient( 'bpbtb_fb_page_token' );
 	wp_clear_scheduled_hook( 'bpbtb_refresh_review_sources' );
 	delete_option( 'bpbtb_activation_redirect' );
 

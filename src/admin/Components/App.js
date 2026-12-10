@@ -3,7 +3,6 @@ import { __ } from '@wordpress/i18n';
 
 import Welcome from './Welcome';
 import Demos from './DemosNewTab';
-import OurPlugins from '../../../../bpl-tools/Admin/OurPlugins';
 import Settings from '../../../../bpl-tools/Admin/Settings';
 
 import GoogleFontsSetting from './GoogleFontsSetting';
@@ -28,9 +27,6 @@ const App = (props) => {
 						path="all-blocks"
 						element={<AllBlocks {...props} allBlocks={allBlocksInfo(demoUrls)} />}
 					/>
-					{/* Reached from the Header's top-right button, which links to
-					    `#our-plugins`. Intentionally not in Layout's nav. */}
-					<Route path="our-plugins" element={<OurPlugins {...props} />} />
 					{/* Same shared page the other free blocks route to, so the
 					    uninstall toggle behaves identically across plugins. The
 					    action name matches the wp_ajax_ hook in admin-menu.php. */}

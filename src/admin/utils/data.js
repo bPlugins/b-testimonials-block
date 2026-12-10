@@ -253,10 +253,6 @@ export const dashboardInfo = (info) => {
       "Testimonials is a WordPress plugin that lets you showcase customer reviews, star ratings, video testimonials, trust badges, and interactive feedback forms.",
     slug,
     version,
-    // Drives the Header's own "Our Plugins" button in the top-right corner.
-    // It links to `#our-plugins`, so the matching route in App.js has to stay
-    // even though the page is deliberately absent from the nav.
-    displayOurPlugins: true,
     media: {
       // Shipped in assets/, so the dashboard makes no request to wordpress.org.
       logo,

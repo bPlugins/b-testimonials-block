@@ -2,6 +2,19 @@ import { useState } from "react";
 import BlockIcon from "./BlockIcon";
 import { getVideoEmbed } from "../../utils/functions";
 import { safeCssUrl } from "../../utils/safeCssUrl";
+import sampleVideo from "../../assets/sample-video.mp4";
+import samplePoster from "../../assets/sample-poster.jpg";
+
+// The block's default card plays a short video that ships with the plugin,
+// until a video URL is typed in. Nothing is loaded from another site.
+const withSample = (item) =>
+  item?.sample && !item?.videoUrl
+    ? {
+        ...item,
+        videoUrl: sampleVideo,
+        poster: item?.poster?.url ? item.poster : { url: samplePoster },
+      }
+    : item;
 
 /**
  * One video testimonial: poster, play button, and the embed once it is clicked.
@@ -31,7 +44,7 @@ import { safeCssUrl } from "../../utils/safeCssUrl";
  */
 
 const VideoCard = ({
-  item,
+  item: rawItem,
   accentColor,
   playIcon = {},
   autoplay = true,
@@ -41,6 +54,7 @@ const VideoCard = ({
   SandBox,
 }) => {
   const [isPlaying, setIsPlaying] = useState(false);
+  const item = withSample(rawItem);
   const embedHtml = item?.videoUrl
     ? getVideoEmbed(item.videoUrl, { autoplay, loop, muted, controls })
     : "";

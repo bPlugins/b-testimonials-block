@@ -1490,8 +1490,7 @@ class BPBTB_Review_Sources {
 			'count' => '' === trim( (string) $config['count'] ) ? null : (int) $config['count'],
 			'title' => '',
 			'url'   => (string) $config['profile_url'],
-			/* translators: %s: platform name */
-			'note'  => sprintf( __( 'Entered by hand: %s cannot be read automatically.', 'b-testimonials-block' ), $label ),
+			'note'  => __( 'Entered by hand on the Review Sources screen.', 'b-testimonials-block' ),
 			'live'  => false,
 		];
 	}

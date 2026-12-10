@@ -429,12 +429,13 @@ function bpbtb_schema_print() {
 	}
 
 	/*
-	 * Slashes stay escaped. A testimonial containing the literal text
-	 * "</script>" would otherwise close this tag and turn review text into
+	 * Slashes stay escaped and < > are written as \u003C \u003E. A
+	 * testimonial containing the literal text "</script>" would otherwise
+	 * close this tag and turn review text into
 	 * markup; `<\/script>` inside JSON is both safe and read identically by
 	 * every parser.
 	 */
-	$json = wp_json_encode( $data, JSON_UNESCAPED_UNICODE );
+	$json = wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG );
 
 	if ( ! $json ) {
 		return;

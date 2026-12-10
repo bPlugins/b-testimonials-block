@@ -66,6 +66,11 @@ class BPBTB_Review_Sources {
 	const SEEN_WINDOW = WEEK_IN_SECONDS;
 
 	/**
+	 * Transient holding the Facebook Page token traded from a user token.
+	 */
+	const FB_PAGE_TOKEN = 'bpbtb_fb_page_token';
+
+	/**
 	 * Transient prefix for the per-platform "a fetch is already running" lock.
 	 */
 	const LOCK_PREFIX = 'bpbtb_review_lock_';
@@ -919,7 +924,7 @@ class BPBTB_Review_Sources {
 			add_query_arg(
 				[
 					'fields'       => 'name,overall_star_rating,rating_count,link',
-					'access_token' => $token,
+					'access_token' => rawurlencode( $token ),
 				],
 				'https://graph.facebook.com/v21.0/' . rawurlencode( $page_id )
 			),
@@ -1028,8 +1033,9 @@ class BPBTB_Review_Sources {
 	 * the matching id. A token that is already a Page token has no accounts
 	 * edge, Facebook says so, and it is used as it is.
 	 *
-	 * Remembered for twelve hours, keyed on the stored token, so the exchange
-	 * is not repeated on every refresh and reconnecting starts afresh. A
+	 * Remembered for twelve hours under one key, tagged with the stored token,
+	 * so the exchange is not repeated on every refresh, reconnecting starts
+	 * afresh, and flush_cache() and uninstall can delete it. A
 	 * transport failure is not remembered -- that would pin the wrong token
 	 * for half a day over one dropped request.
 	 *
@@ -1044,11 +1050,11 @@ class BPBTB_Review_Sources {
 			return $token;
 		}
 
-		$key    = 'bpbtb_fb_page_token_' . md5( $page_id . '|' . $token );
-		$cached = get_transient( $key );
+		$for    = md5( $page_id . '|' . $token );
+		$cached = get_transient( self::FB_PAGE_TOKEN );
 
-		if ( is_string( $cached ) && '' !== $cached ) {
-			return $cached;
+		if ( is_array( $cached ) && ( $cached['for'] ?? '' ) === $for && ! empty( $cached['token'] ) ) {
+			return (string) $cached['token'];
 		}
 
 		$response = wp_remote_get(
@@ -1056,7 +1062,7 @@ class BPBTB_Review_Sources {
 				[
 					'fields'       => 'id,access_token',
 					'limit'        => 250,
-					'access_token' => $token,
+					'access_token' => rawurlencode( $token ),
 				],
 				'https://graph.facebook.com/v21.0/me/accounts'
 			),
@@ -1082,7 +1088,7 @@ class BPBTB_Review_Sources {
 			}
 		}
 
-		set_transient( $key, $resolved, 12 * HOUR_IN_SECONDS );
+		set_transient( self::FB_PAGE_TOKEN, [ 'for' => $for, 'token' => $resolved ], 12 * HOUR_IN_SECONDS );
 
 		return $resolved;
 	}
@@ -1106,7 +1112,7 @@ class BPBTB_Review_Sources {
 				[
 					'fields'       => 'reviewer{id,name,picture.width(120).height(120)},created_time,rating,recommendation_type,review_text',
 					'limit'        => 100,
-					'access_token' => $token,
+					'access_token' => rawurlencode( $token ),
 				],
 				'https://graph.facebook.com/v21.0/' . rawurlencode( trim( (string) $page_id ) ) . '/ratings'
 			),
@@ -1211,8 +1217,8 @@ class BPBTB_Review_Sources {
 		$response = wp_remote_get(
 			add_query_arg(
 				[
-					'name'   => $domain,
-					'apikey' => trim( $config['api_key'] ),
+					'name'   => rawurlencode( $domain ),
+					'apikey' => rawurlencode( trim( $config['api_key'] ) ),
 				],
 				'https://api.trustpilot.com/v1/business-units/find'
 			),
@@ -1557,6 +1563,7 @@ class BPBTB_Review_Sources {
 	 */
 	public static function flush_cache() {
 		delete_option( self::CACHE );
+		delete_transient( self::FB_PAGE_TOKEN );
 
 		foreach ( array_keys( self::platforms() ) as $platform ) {
 			delete_transient( self::LOCK_PREFIX . $platform );

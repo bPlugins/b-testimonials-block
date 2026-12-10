@@ -419,7 +419,7 @@ function bpbtb_render_admin_submissions_page() {
 											</td>
 											<td class="bpbtb-cell-name">
 												<div class="bpbtb-cell-title">
-													<a href="<?php echo esc_url( get_edit_post_link( $pid ) ); ?>"><?php the_title(); ?></a>
+													<a href="<?php echo esc_url( get_edit_post_link( $pid ) ); ?>"><?php echo esc_html( get_the_title( $pid ) ); ?></a>
 												</div>
 												<?php if ( 'pending' === $p_status ) : ?>
 													<span class="bpbtb-badge bpbtb-badge-pending"><?php esc_html_e( 'Pending Review', 'b-testimonials-block' ); ?></span>

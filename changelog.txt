@@ -2,7 +2,10 @@ Testimonials Block changelog
 
 The readme shows only the latest release. This file has every release.
 
-= 1.0.8 - 10 December 2026 =
+= 1.0.7 - 10 December 2026 =
+**Security**
+* Sanitized testimonial text, icons and poster image URLs.
+
 **Fix**
 * The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video. A YouTube link you added yourself keeps working.
 * Notices from WordPress and other plugins are no longer hidden on the plugin's admin pages.
@@ -44,10 +47,6 @@ The readme shows only the latest release. This file has every release.
 * Testimonials sent through the form are now part of the WordPress privacy tools: export, erase and suggested privacy policy text.
 * Pages and the editor load the plugin's shared stylesheet and script once, not once for every block type, so they load faster.
 * Swiper, the slider library, is updated to the latest version and loads only on pages that show a slider. The slider arrows look the same, and the arrows in the Coverflow and 3D layouts now move one card at a time.
-
-= 1.0.7 - 25 October 2026 =
-**Security**
-* Sanitized testimonial text, icons and poster image URLs.
 
 = 1.0.6 - 30 September 2026 =
 **New**

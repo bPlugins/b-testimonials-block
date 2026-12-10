@@ -130,7 +130,7 @@ function bpbtb_handle_review_sources_actions() {
 
 	$platforms = BPBTB_Review_Sources::platforms();
 	$existing  = BPBTB_Review_Sources::get_settings();
-	// No longer on the screen. A value saved before 1.0.8 is kept as it is.
+	// No longer on the screen. A value saved before 1.0.7 is kept as it is.
 	$saved     = [ 'cache_hours' => $existing['cache_hours'] ];
 
 	foreach ( $platforms as $slug => $platform ) {

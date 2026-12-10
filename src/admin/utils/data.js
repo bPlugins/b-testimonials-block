@@ -661,9 +661,10 @@ export const welcomeInfo = (adminUrl) => ({
   },
   changelogs: [
     {
-      version: "1.0.8 - 10 December 2026",
+      version: "1.0.7 - 10 December 2026",
       type: "fix",
       list: [
+        "<strong>Security</strong> Sanitized testimonial text, icons and poster image URLs.",
         "<strong>Fix</strong> All review platforms work. Trustpilot, G2 and Capterra are no longer hidden, including ratings you enter by hand.",
         "<strong>Fix</strong> Dashboard fonts are bundled with the plugin. On new installs Google Fonts are off until you turn them on in the dashboard Settings page. Sites that used the plugin before keep their fonts.",
         "<strong>Fix</strong> Opening the dashboard after activation loads nothing from other sites.",
@@ -678,13 +679,6 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fix</strong> The readme lists every outside service with its Terms and Privacy links.",
         "<strong>Fix</strong> Demos in the dashboard now open in a new browser tab.",
         "<strong>Fix</strong> The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.",
-      ],
-    },
-    {
-      version: "1.0.7 - 25 October 2026",
-      type: "fix",
-      list: [
-        "<strong>Security</strong> Sanitized testimonial text, icons and poster image URLs.",
       ],
     },
     {

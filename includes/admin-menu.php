@@ -454,7 +454,7 @@ class BPBTB_Admin_Menu {
 	}
 
 	/**
-	 * Whether Google Fonts may load. Sites that had the plugin before 1.0.8 never
+	 * Whether Google Fonts may load. Sites that had the plugin before 1.0.7 never
 	 * saved a choice and keep the fonts they picked. New installs save off on
 	 * activation, see bpbtb_new_install_defaults().
 	 *

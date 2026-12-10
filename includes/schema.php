@@ -29,7 +29,7 @@ const BPBTB_SCHEMA_OPTION = 'bpbtb_review_schema';
 /**
  * The saved "Review schema" choice.
  *
- * Sites that had the plugin before 1.0.8 never saved one and keep the schema
+ * Sites that had the plugin before 1.0.7 never saved one and keep the schema
  * they always had. New installs save off on activation, see
  * bpbtb_new_install_defaults().
  *

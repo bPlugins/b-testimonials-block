@@ -3,7 +3,7 @@
  * Plugin Name: Testimonials Block
  * Plugin URI: https://wordpress.org/plugins/b-testimonials-block/
  * Description: Boost your website's credibility with Testimonials Block, effortlessly showcasing customer ratings and reviews.
- * Version: 1.0.8
+ * Version: 1.0.7
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -74,7 +74,7 @@ class BPBTB_Testimonials_Block{
     private function define_constants() {
         // Asset version stays fixed between loads, so browsers can cache the files.
         if ( ! defined( 'BPBTB_PLUGIN_VERSION' ) ) {
-            define( 'BPBTB_PLUGIN_VERSION', '1.0.8' );
+            define( 'BPBTB_PLUGIN_VERSION', '1.0.7' );
         }
         if ( ! defined( 'BPBTB_ASSETS_DIR' ) ) {
             define( 'BPBTB_ASSETS_DIR', plugin_dir_url( __FILE__ ) . 'assets/' );

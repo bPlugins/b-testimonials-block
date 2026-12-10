@@ -509,7 +509,7 @@ function bpbtb_get_testimonial_items( $q = [] ) {
 
 /**
  * `[bpbtb_testimonial id=N]` -- embed one testimonial anywhere a shortcode runs.
- * The old `[testimonial id=N]` name keeps working for content saved before 1.0.8.
+ * The old `[testimonial id=N]` name keeps working for content saved before 1.0.7.
  *
  * Reuses the `bptmb/b-testimonials` block's own "Content Source: Testimonials"
  * path (`dataSource: 'cpt'`) rather than hand-rolling a second markup and

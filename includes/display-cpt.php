@@ -88,7 +88,7 @@ require_once __DIR__ . '/display-block-editor.php';
 /**
  * `[bpbtb_testimonials_block id=N]` -- render one Testimonials Block post's
  * content. The old `[testimonials_block id=N]` name keeps working for content
- * saved before 1.0.8.
+ * saved before 1.0.7.
  *
  * @param array $atts Shortcode attributes.
  * @return string

@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: testimonials, reviews, rating, social proof, video testimonials
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.0.8
+Stable tag: 1.0.7
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -53,7 +53,7 @@ Yes. Go to **Testimonials > Import / Export**. Strong Testimonials, Real Testimo
 
 = Do my testimonials show as stars in Google? =
 
-Turn on **Review schema** on the dashboard Settings page and the plugin adds Review and AggregateRating JSON-LD, which Google reads. Google decides whether to show stars. It is off on new installs, and stays on for sites that used the plugin before 1.0.8. If another plugin already adds review markup, leave it off.
+Turn on **Review schema** on the dashboard Settings page and the plugin adds Review and AggregateRating JSON-LD, which Google reads. Google decides whether to show stars. It is off on new installs, and stays on for sites that used the plugin before 1.0.7. If another plugin already adds review markup, leave it off.
 
 = How do I show one category in a block? =
 
@@ -139,7 +139,7 @@ Once a review platform below is connected, your site also asks it again in these
 * **Trustpilot TrustBox** (`widget.trustpilot.com`): used only if you paste a TrustBox embed code on the Review Sources screen and a block is set to show it. The visitor's browser then loads Trustpilot's widget script. [Terms](https://legal.trustpilot.com/for-businesses/business-terms-of-use) | [Privacy Policy](https://legal.trustpilot.com/for-reviewers/end-user-privacy-terms)
 * **G2 API** (`data.g2.com`): used only if you enter a G2 API token and product slug on the Review Sources screen. Your site sends them and gets back your rating, review count and product link. This happens when a G2 badge loads its figures and when you press Refresh. [Terms](https://legal.g2.com/terms-of-use) | [Privacy Policy](https://legal.g2.com/privacy-policy)
 * **G2 Badge**: used only if you paste a G2 badge embed code on the Review Sources screen and a block is set to show it. The visitor's browser then loads the badge image from G2 (`www.g2.com` or `images.g2crowd.com`, whichever the embed code points to). [Terms](https://legal.g2.com/terms-of-use) | [Privacy Policy](https://legal.g2.com/privacy-policy)
-* **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`): off on new installs until an administrator turns on "Google Fonts" on the dashboard Settings page. Sites that used the plugin before 1.0.8 keep it on, so the fonts they picked still load. While it is on, a Google font picked in a block's Typography settings is loaded from Google in the visitor's browser and in the editor. Google then receives the visitor's IP address and browser details. While it is off, system fonts are used. The plugin's admin screens never use Google Fonts. [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
+* **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`): off on new installs until an administrator turns on "Google Fonts" on the dashboard Settings page. Sites that used the plugin before 1.0.7 keep it on, so the fonts they picked still load. While it is on, a Google font picked in a block's Typography settings is loaded from Google in the visitor's browser and in the editor. Google then receives the visitor's IP address and browser details. While it is off, system fonts are used. The plugin's admin screens never use Google Fonts. [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
 * **Live demos** (`bblockswp.com`): when an administrator clicks a Live Demo card on the **Demo & Help** page, or a user who can edit posts clicks a demo link in a block's layout picker in the editor, the demo opens in a new tab on bPlugins' demo site. The browser sends its IP address and browser details to that site. No data about your site is sent. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/)
 * **YouTube and Vimeo**: the **Video Testimonials** block embeds a YouTube or Vimeo video only for a card where you added such a link, and only after a visitor clicks play. MP4 videos and the sample video, which ships with the plugin, make no outside request. [YouTube Terms](https://www.youtube.com/t/terms) | [YouTube Privacy Policy](https://policies.google.com/privacy) | [Vimeo Terms](https://vimeo.com/terms) | [Vimeo Privacy Policy](https://vimeo.com/privacy)
 
@@ -155,7 +155,7 @@ The **Testimonial Form** stores what a visitor enters on your own site: name, em
 
 The non-minified source code is public on GitHub:
 
-* **Plugin source:** [github.com/bPlugins/b-testimonials-block](https://github.com/bPlugins/b-testimonials-block), version [1.0.8](https://github.com/bPlugins/b-testimonials-block/tree/v1.0.8). Each release has a tag, except 1.0.1, which was made outside this repository.
+* **Plugin source:** [github.com/bPlugins/b-testimonials-block](https://github.com/bPlugins/b-testimonials-block), version [1.0.7](https://github.com/bPlugins/b-testimonials-block/tree/v1.0.7). Each release has a tag, except 1.0.1, which was made outside this repository.
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.2](https://github.com/bPlugins/bpl-tools/tree/v2.0.2)
 
 To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder. Run `npm install` in the `bpl-tools` folder, then run `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
@@ -185,7 +185,8 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 
 == Changelog ==
 
-= 1.0.8 - 10 December 2026 =
+= 1.0.7 - 10 December 2026 =
+* Testimonial text, icons and poster image URLs are sanitized.
 * All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again.
 * Nothing is loaded from other sites on activation or in the dashboard. On new installs Google Fonts stay off until you turn them on in Settings. Sites that used the plugin before keep their fonts.
 * The plugin loads its files only on its own admin pages and in the block editor, and its notices show only there and on the Plugins page.

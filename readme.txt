@@ -194,6 +194,7 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 * Review quote cards show the reviewer initial when a Google or Facebook photo can no longer be loaded.
 * Connect with Facebook saves the Page again, and the review source warning shows again when a connected platform stops answering.
 * Disconnecting or reconnecting Facebook, saving Review Sources or deleting the plugin removes the cached Facebook Page token.
+* Removed the old local demo preview page and its sample audio files. Every demo link opens the block's page on bblockswp.com.
 * All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again, with their API key, typed rating and embed code fields.
 * Nothing is loaded from other sites on activation or in the dashboard. The admin fonts ship with the plugin, and Google Fonts stay off until you turn them on in Settings.
 * The plugin's styles and scripts load only on its own admin pages and in the block editor.

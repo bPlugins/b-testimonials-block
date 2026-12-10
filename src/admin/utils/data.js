@@ -299,17 +299,10 @@ export const dashboardInfo = (info) => {
  * Every block the plugin registers is listed here -- the page previously showed
  * 9 hand-picked demos out of 40, so most blocks had no entry at all.
  *
- * The previews are rendered by this install, not fetched from a demo site:
- * `includes/demo-preview.php` answers `?bpbtb_demo=<slug>` with the real block.
- * The external host these used to point at (b-testimonials.bplugins.com) has no
- * DNS record, so every one of them opened an unreachable page -- and a working
- * external site would still drift out of step with the blocks over time. Local
- * previews are live, interactive, and cannot go stale.
- *
- * Each slug is the block name after the `bptmb/` prefix, which is what
- * demo-preview.php looks up in the block registry. That is usually the
- * directory name under src/blocks/, but not always: `src/blocks/testimonials`
- * registers `bptmb/b-testimonials`.
+ * Each slug is the block name after the `bptmb/` prefix, which is how
+ * includes/demo-links.php keys the demo pages. That is usually the directory
+ * name under src/blocks/, but not always: `src/blocks/testimonials` registers
+ * `bptmb/b-testimonials`.
  */
 const demoGroups = [
   {
@@ -420,20 +413,14 @@ const demoGroups = [
 /**
  * Where one block's demo lives.
  *
- * The map comes from PHP's bpbtb_demo_url(), which is the single place that
- * decides that -- this install's preview page today, a hosted demo site once one
- * exists. The old `demoBase + "?bpbtb_demo=" + slug` is kept only as the answer
- * for a block the map does not carry, which is any block switched off on the All
- * Blocks screen. Those previews 404, and always did; the card is what should
- * stop being offered, not the URL that should be invented.
+ * The map comes from PHP's bpbtb_demo_url(). A block switched off on the All
+ * Blocks screen is not in it, so it gets '' and no demo link is shown.
  *
- * @param {Object} demoUrls Preview slug => URL.
- * @param {string} demoBase Site home URL, the fallback's base.
- * @param {string} slug     Preview slug.
- * @return {string} Absolute URL.
+ * @param {Object} demoUrls Block slug => URL.
+ * @param {string} slug     Block slug.
+ * @return {string} Absolute URL, or ''.
  */
-const blockDemoUrl = (demoUrls, demoBase, slug) =>
-  demoUrls?.[slug] || `${demoBase}?bpbtb_demo=${slug}`;
+const blockDemoUrl = (demoUrls, slug) => demoUrls?.[slug] || "";
 
 /**
  * @param {string} demoBase Site home URL, passed through from home_url( '/' ).
@@ -513,7 +500,7 @@ export const demoInfo = (demoBase = "/", demoUrls = {}) => ({
       blocks.map(([slug, label]) => ({
         title: label,
         type: "iframe",
-        url: blockDemoUrl(demoUrls, demoBase, slug),
+        url: blockDemoUrl(demoUrls, slug),
         // The block's own icon rather than this group's -- see demoBlockIcon().
         icon: demoBlockIcon(slug),
       })),
@@ -532,26 +519,25 @@ export const demoInfo = (demoBase = "/", demoUrls = {}) => ({
  * but the parent, whose directory and registered name differ, which is why the
  * list stores the slug and the name is derived here in one place.
  *
- * `demo` is the live preview this install serves; the component renders it as
- * the card's demo button and opens it in a new tab.
+ * `demo` is the block's demo page; the component renders it as the card's demo
+ * button and opens it in a new tab.
  *
  * The parent block is marked `required`: every other block is its child, so
  * switching it off would take all forty with it and leave this page unable to
  * switch any of them back on. The component locks a required block's toggle on
  * and badges it, and Deactivate All skips it.
  *
- * @param {string} demoBase Site home URL, for the live preview links.
- * @param {Object} demoUrls Preview slug => URL, resolved in PHP.
+ * @param {Object} demoUrls Block slug => URL, resolved in PHP.
  * @return {Array} Groups with `title` and `children`.
  */
-export const allBlocksInfo = (demoBase = "/", demoUrls = {}) =>
+export const allBlocksInfo = (demoUrls = {}) =>
   demoGroups.map(({ title, blocks }) => ({
     title,
     children: blocks.map(([slug, label]) => ({
       name: `bptmb/${slug}`,
       title: label,
       icon: demoBlockIcon(slug),
-      demo: blockDemoUrl(demoUrls, demoBase, slug),
+      demo: blockDemoUrl(demoUrls, slug),
       required: "b-testimonials" === slug,
     })),
   }));

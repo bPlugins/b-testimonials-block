@@ -104,7 +104,7 @@ class BPBTB_Testimonials_Block{
         require_once __DIR__ . '/includes/admin-source-health.php';
         require_once __DIR__ . '/includes/admin-facebook-connect.php';
         require_once __DIR__ . '/includes/review-import.php';
-        require_once __DIR__ . '/includes/demo-preview.php';
+        require_once __DIR__ . '/includes/demo-links.php';
     }
 
     public function onInit(){

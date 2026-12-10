@@ -383,7 +383,7 @@ class BPBTB_Review_Sources {
 		/**
 		 * Hours a fetched rating is reused before it is fetched again.
 		 *
-		 * @param int $hours 12 by default, or the value a site saved before 1.0.8.
+		 * @param int $hours 12 by default, or the value a site saved before 1.0.7.
 		 */
 		$hours = (int) apply_filters( 'bpbtb_review_sources_cache_hours', $settings['cache_hours'] );
 

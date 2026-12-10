@@ -1,13 +1,10 @@
 import { useState, cloneElement, isValidElement, Children } from "react";
 import { __ } from "@wordpress/i18n";
-import Button from "../../../../bpl-tools/Components/Button/Button";
-import { ourPluginsIcon } from "../../../../bpl-tools/Admin/utils/icons";
 import "../../../../bpl-tools/Admin/Header/style.scss";
 
-// bpl-tools' Header without its upgrade button. There is no Pro version of
-// this plugin. Our Plugins is always the Button, the same as the Submissions and
-// Poll page headers that BPBTB_Admin_Menu::render_header() prints.
-const Header = ({ name, media, version, displayOurPlugins, children }) => {
+// bpl-tools' Header without its upgrade and Our Plugins buttons. There is no
+// Pro version of this plugin.
+const Header = ({ name, media, version, children }) => {
 	const { logo } = media || {};
 	const [isNavOpen, setIsNavOpen] = useState(false);
 
@@ -45,15 +42,6 @@ const Header = ({ name, media, version, displayOurPlugins, children }) => {
 			</button>
 
 			{navChildren}
-
-			<div className="navButtons">
-				{displayOurPlugins && (
-					<Button href="#our-plugins">
-						{ourPluginsIcon}
-						{__("Our Plugins", "b-testimonials-block")}
-					</Button>
-				)}
-			</div>
 		</div>
 	);
 };

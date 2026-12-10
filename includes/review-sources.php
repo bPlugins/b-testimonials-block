@@ -1,32 +1,5 @@
 <?php
-/**
- * Live review scores from Google, Capterra, Facebook, Trustpilot and G2.
- *
- * The five platform badges used to show a number that was typed into the
- * sidebar, or -- failing that -- averaged from the local testimonials, or --
- * failing that -- a literal in Layout.js ("4.9", "(128+ Reviews)"). None of the
- * three is the score the platform actually publishes, which is the only number a
- * visitor has any reason to believe.
- *
- * This file fetches the real one. Credentials live on one screen
- * (admin-review-sources.php) rather than in each block's attributes, so a key is
- * never written into post content and a site with twenty badges answers for its
- * Google listing once.
- *
- * Google and Facebook are read from their official APIs:
- *
- *   Google      Places API (New) -- rating, userRatingCount
- *   Facebook    Graph API page fields -- overall_star_rating, rating_count
- *
- * Trustpilot and G2 can be read from their own APIs when the site has a key.
- * All three of Trustpilot, G2 and Capterra also take a rating typed once on
- * that screen, and Trustpilot and G2 take the platform's own embed widget.
- *
- * A failed fetch anywhere here keeps the last good score rather than blanking
- * the badge, and reports the reason on the settings screen.
- *
- * @package b-testimonials-block
- */
+
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -38,16 +11,6 @@ class BPBTB_Review_Sources {
 	 * Option holding the per-platform credentials and the cache window.
 	 */
 	const OPTION = 'bpbtb_review_sources';
-
-	/**
-	 * Option holding what was last fetched, per platform.
-	 *
-	 * An option and not a transient. A transient is allowed to vanish -- object
-	 * caches drop them, and some hosts flush them wholesale -- and the moment
-	 * this one vanished every badge on the site would either blank out or block
-	 * the request on a live API call. The freshness clock lives inside the
-	 * stored value instead, so losing nothing means losing nothing.
-	 */
 	const CACHE = 'bpbtb_review_sources_cache';
 
 	/**
@@ -1229,6 +1192,18 @@ class BPBTB_Review_Sources {
 		$body  = self::decode_json( $response, $label );
 
 		if ( is_wp_error( $body ) ) {
+			// A bare "HTTP 401" tells a site owner nothing, so name the fix.
+			$status = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
+			$hints  = [
+				401 => __( 'Trustpilot did not accept the API key. Copy it again from your Trustpilot Business account.', 'b-testimonials-block' ),
+				403 => __( 'Trustpilot refused the request. It often blocks requests from web hosts, so a typed TrustScore or the TrustBox embed code is the safer choice.', 'b-testimonials-block' ),
+				404 => __( 'Trustpilot found no business for this domain. Use the domain your Trustpilot page is listed under, e.g. example.com.', 'b-testimonials-block' ),
+			];
+
+			if ( isset( $hints[ $status ] ) ) {
+				$body = new WP_Error( 'bpbtb_api_error', $hints[ $status ] );
+			}
+
 			return self::api_fallback( $config, $body, $label );
 		}
 

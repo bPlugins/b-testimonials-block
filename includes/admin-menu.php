@@ -394,11 +394,6 @@ class BPBTB_Admin_Menu {
 				'version'               => BPBTB_PLUGIN_VERSION,
 				'logo'                  => BPBTB_DIR . 'assets/icon.svg',
 				'adminUrl'              => admin_url(),
-				// Base for the dashboard's own links back into wp-admin.
-				// Taken from home_url() rather than assembled in JS so it
-				// follows the site's real address -- subdirectory installs, a
-				// custom domain or a changed scheme included.
-				'demoBase'              => home_url( '/' ),
 				// The demo links themselves, resolved rather than assembled
 				// here: bpbtb_demo_url() is the one place that decides where a
 				// demo lives, so pointing the plugin at a hosted demo site is a

@@ -326,7 +326,9 @@ class BPBTB_Facebook_Connect {
 	 * @param string $token   Page access token.
 	 */
 	private static function store( $page_id, $token ) {
+		if ( ! class_exists( 'BPBTB_Review_Sources' ) ) {
 			return;
+		}
 
 		$stored = get_option( BPBTB_Review_Sources::OPTION, [] );
 		$stored = is_array( $stored ) ? $stored : [];

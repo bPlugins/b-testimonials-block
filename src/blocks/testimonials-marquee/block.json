@@ -483,7 +483,6 @@
 	],
 	"render": "file:./render.php",
 	"viewScript": [
-		"bpbtb-blocks-view",
-		"jquery"
+		"bpbtb-blocks-view"
 	]
 }

@@ -1,102 +1,20 @@
 <?php
-/**
- * Live review scores from Google, Capterra, Facebook, Trustpilot and G2.
- *
- * The five platform badges used to show a number that was typed into the
- * sidebar, or -- failing that -- averaged from the local testimonials, or --
- * failing that -- a literal in Layout.js ("4.9", "(128+ Reviews)"). None of the
- * three is the score the platform actually publishes, which is the only number a
- * visitor has any reason to believe.
- *
- * This file fetches the real one. Credentials live on one screen
- * (admin-review-sources.php) rather than in each block's attributes, so a key is
- * never written into post content and a site with twenty badges answers for its
- * Google listing once.
- *
- * Google and Facebook are read from their official APIs:
- *
- *   Google      Places API (New) -- rating, userRatingCount
- *   Facebook    Graph API page fields -- overall_star_rating, rating_count
- *
- * Trustpilot and G2 can be read from their own APIs when the site has a key.
- * All three of Trustpilot, G2 and Capterra also take a rating typed once on
- * that screen, and Trustpilot and G2 take the platform's own embed widget.
- *
- * A failed fetch anywhere here keeps the last good score rather than blanking
- * the badge, and reports the reason on the settings screen.
- *
- * @package b-testimonials-block
- */
+
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 class BPBTB_Review_Sources {
-
-	/**
-	 * Option holding the per-platform credentials and the cache window.
-	 */
 	const OPTION = 'bpbtb_review_sources';
-
-	/**
-	 * Option holding what was last fetched, per platform.
-	 *
-	 * An option and not a transient. A transient is allowed to vanish -- object
-	 * caches drop them, and some hosts flush them wholesale -- and the moment
-	 * this one vanished every badge on the site would either blank out or block
-	 * the request on a live API call. The freshness clock lives inside the
-	 * stored value instead, so losing nothing means losing nothing.
-	 */
 	const CACHE = 'bpbtb_review_sources_cache';
-
-	/**
-	 * Cron hook that refreshes stale platforms in the background.
-	 */
 	const CRON_HOOK = 'bpbtb_refresh_review_sources';
-
-	/**
-	 * Option holding when each platform was last shown in a badge.
-	 */
 	const SEEN = 'bpbtb_review_sources_seen';
-
-	/**
-	 * How long after a platform was last shown the cron keeps it fresh.
-	 */
 	const SEEN_WINDOW = WEEK_IN_SECONDS;
-
-	/**
-	 * Transient holding the Facebook Page token traded from a user token.
-	 */
 	const FB_PAGE_TOKEN = 'bpbtb_fb_page_token';
-
-	/**
-	 * Transient prefix for the per-platform "a fetch is already running" lock.
-	 */
 	const LOCK_PREFIX = 'bpbtb_review_lock_';
-
-	/**
-	 * Default hours a fetched score is treated as fresh.
-	 */
 	const DEFAULT_CACHE_HOURS = 12;
-
-	/**
-	 * How long a failed fetch is held before it is retried.
-	 *
-	 * Short enough that fixing a key shows up quickly, long enough that a
-	 * revoked token does not mean an outbound HTTP request per page view.
-	 */
 	const ERROR_TTL = 900;
-
-	/**
-	 * The layout key each platform badge registers, mapped to its platform.
-	 *
-	 * Read off `layout` rather than the block name: `bpbtb_prepare_block_items()`
-	 * is handed attributes alone, and every badge's block.json defaults `layout`
-	 * to its own slug. The mirror of BADGE_PLATFORMS in
-	 * src/shared/utils/reviewSources.js -- the two must agree, since one decides
-	 * what is fetched and the other what is drawn.
-	 */
 	const LAYOUT_PLATFORMS = [
 		'google-review-badge'     => 'google',
 		'capterra-review-badge'   => 'capterra',
@@ -105,71 +23,19 @@ class BPBTB_Review_Sources {
 		'g2-review-badge'         => 'g2',
 	];
 
-	/**
-	 * The generic badge, which is bound to no platform by its own identity.
-	 *
-	 * It picks one in the inspector instead, so its platform comes from the
-	 * `ratingPlatform` attribute.
-	 */
 	const GENERIC_LAYOUT = 'review-badge-widget';
 
-	/**
-	 * Platforms whose fetch also returns individual review text.
-	 *
-	 * Google's Places API (New) hands over up to 5 reviews per place on the
-	 * same call that gets the score -- no extra request, just a wider field
-	 * mask. Facebook can too, via the `/ratings` edge, with one extra call to
-	 * turn whatever token was stored into a Page token (see
-	 * facebook_page_token()). Trustpilot and G2's badge scope don't expose
-	 * individual review bodies at all, and Capterra is typed in by hand --
-	 * those three fall back to Manual Quotes instead; see
-	 * RatingSourcePanel.js's isManualQuotesCapable.
-	 */
 	const PLATFORMS_WITH_REVIEWS = [ 'google', 'facebook' ];
 
-	/**
-	 * Does this platform's fetch also return individual review text?
-	 *
-	 * @param string $platform Platform slug.
-	 * @return bool
-	 */
 	public static function supports_reviews( $platform ) {
 		return in_array( $platform, self::PLATFORMS_WITH_REVIEWS, true );
 	}
 
-	/**
-	 * Platforms that publish their own official embeddable widget as an
-	 * alternative to reading a score through an API.
-	 *
-	 * G2's Badge and Trustpilot's TrustBox are both a self-contained snippet a
-	 * site pastes in once, needing no credentials at all. See the `embed_code`
-	 * field on each in platforms().
-	 *
-	 * Mirror of PLATFORMS_WITH_EMBED in src/shared/utils/reviewSources.js.
-	 */
 	const PLATFORMS_WITH_EMBED = [ 'g2', 'trustpilot' ];
-
-	/**
-	 * Does this platform offer an official embed widget?
-	 *
-	 * @param string $platform Platform slug.
-	 * @return bool
-	 */
 	public static function supports_embed( $platform ) {
 		return in_array( $platform, self::PLATFORMS_WITH_EMBED, true );
 	}
 
-	/**
-	 * The embed snippet entered for a platform that supports one.
-	 *
-	 * Independent of is_connected()/is_live_source() on purpose: the whole
-	 * point of this mode is that it needs no API credentials, so a site using
-	 * only the embed code should never be told the platform is "not
-	 * connected".
-	 *
-	 * @param string $platform Platform slug.
-	 * @return string
-	 */
 	public static function get_embed_code( $platform ) {
 		if ( ! self::supports_embed( $platform ) ) {
 			return '';
@@ -179,15 +45,6 @@ class BPBTB_Review_Sources {
 
 		return trim( (string) ( $settings['embed_code'] ?? '' ) );
 	}
-
-	/**
-	 * Every platform, its credential fields and where to get them.
-	 *
-	 * `secret` fields are never sent back out of this class -- not to the
-	 * settings screen, which renders a masked placeholder, and not over REST.
-	 *
-	 * @return array
-	 */
 	public static function platforms() {
 		return [
 			'google'     => [
@@ -337,21 +194,10 @@ class BPBTB_Review_Sources {
 		];
 	}
 
-	/**
-	 * Is this a platform we know about?
-	 *
-	 * @param string $platform Platform slug.
-	 * @return bool
-	 */
 	public static function is_platform( $platform ) {
 		return is_string( $platform ) && isset( self::platforms()[ $platform ] );
 	}
 
-	/**
-	 * The stored settings, with every platform's fields present.
-	 *
-	 * @return array
-	 */
 	public static function get_settings() {
 		$stored = get_option( self::OPTION, [] );
 		$stored = is_array( $stored ) ? $stored : [];
@@ -372,30 +218,12 @@ class BPBTB_Review_Sources {
 		return $settings;
 	}
 
-	/**
-	 * How long a fetched score stays fresh, in seconds.
-	 *
-	 * @return int
-	 */
 	public static function cache_ttl() {
 		$settings = self::get_settings();
-
-		/**
-		 * Hours a fetched rating is reused before it is fetched again.
-		 *
-		 * @param int $hours 12 by default, or the value a site saved before 1.0.7.
-		 */
 		$hours = (int) apply_filters( 'bpbtb_review_sources_cache_hours', $settings['cache_hours'] );
 
 		return max( 1, min( 168, $hours ) ) * HOUR_IN_SECONDS;
 	}
-
-	/**
-	 * Are all of a platform's required fields filled in?
-	 *
-	 * @param string $platform Platform slug.
-	 * @return bool
-	 */
 	public static function is_connected( $platform ) {
 		if ( ! self::is_platform( $platform ) ) {
 			return false;
@@ -425,16 +253,6 @@ class BPBTB_Review_Sources {
 		return false;
 	}
 
-	/**
-	 * Is this platform reading a real live source, as opposed to only a figure
-	 * typed in?
-	 *
-	 * Google and Facebook always are. A `manual` platform is only when every
-	 * one of its saved API fields is filled in.
-	 *
-	 * @param string $platform Platform slug.
-	 * @return bool
-	 */
 	public static function is_live_source( $platform ) {
 		if ( ! self::is_platform( $platform ) ) {
 			return false;
@@ -461,12 +279,6 @@ class BPBTB_Review_Sources {
 		return true;
 	}
 
-	/**
-	 * Which platform a set of block attributes is asking for, if any.
-	 *
-	 * @param array $attributes Block attributes.
-	 * @return string Platform slug, or '' when the block is not a review badge.
-	 */
 	public static function platform_for_attributes( $attributes ) {
 		$layout = isset( $attributes['layout'] ) ? (string) $attributes['layout'] : '';
 
@@ -483,12 +295,6 @@ class BPBTB_Review_Sources {
 		return '';
 	}
 
-	/**
-	 * An empty result, so every caller gets the same shape.
-	 *
-	 * @param string $error Error message, if any.
-	 * @return array
-	 */
 	private static function blank( $error = '' ) {
 		return [
 			'score'   => null,
@@ -497,50 +303,21 @@ class BPBTB_Review_Sources {
 			'url'     => '',
 			'fetched' => 0,
 			'error'   => (string) $error,
-			// Distinct from `error`, and the distinction matters: an error means
-			// the figure could not be got and the badge is falling back. A note
-			// means the figure is right and there is something worth saying
-			// about where it came from -- which is the normal state of affairs
-			// for G2 and Capterra, and not a fault to be reported in red.
 			'note'    => '',
-			// The long-form reason behind a note, for the settings screen only.
-			// The inspector is a 280px column and a paragraph of diagnosis is
-			// unreadable in it; the screen that owns the fields has room to
-			// explain, and the inspector links to it.
 			'detail'  => '',
-			// Did the figure being returned actually come from a live read?
-			//
-			// Separate from `connected`, which only says the fields are filled
-			// in, and that gap is what made the UI lie: a G2 badge with a token
-			// and a slug reported "Connected" and "fetched just now" while
-			// quietly serving the typed fallback. Whether something was fetched
-			// is not the same question as whether it could have been.
 			'live'    => false,
 			'stale'   => false,
-			// Individual review text, where the platform hands it over (Google
-			// only for now -- see PLATFORMS_WITH_REVIEWS). Each entry:
-			// { id, author, rating, text, time, avatarUrl }.
 			'reviews' => [],
 		];
 	}
 
-	/**
-	 * Everything currently cached, keyed by platform.
-	 *
-	 * @return array
-	 */
+
 	private static function read_cache() {
 		$cache = get_option( self::CACHE, [] );
 
 		return is_array( $cache ) ? $cache : [];
 	}
 
-	/**
-	 * Store one platform's result.
-	 *
-	 * @param string $platform Platform slug.
-	 * @param array  $data     Result to store.
-	 */
 	private static function write_cache( $platform, $data ) {
 		$cache              = self::read_cache();
 		$cache[ $platform ] = $data;
@@ -548,26 +325,6 @@ class BPBTB_Review_Sources {
 		update_option( self::CACHE, $cache, false );
 	}
 
-	/**
-	 * The published score for one platform.
-	 *
-	 * Never blocks a front-end page view on an HTTP request it can avoid. A
-	 * stale-but-present score is served immediately and refreshed in the
-	 * background; only a platform that has never been fetched at all waits for
-	 * the network, because there is nothing else to show.
-	 *
-	 * @param string $platform Platform slug.
-	 * @param bool   $force    Fetch now, ignoring the freshness window.
-	 * @return array {
-	 *     @type float|null $score   Published rating, null when unknown.
-	 *     @type int|null   $count   Published review count, null when unknown.
-	 *     @type string     $title   Business or product name as the platform has it.
-	 *     @type string     $url     Public profile URL.
-	 *     @type int        $fetched Unix time of the last successful attempt.
-	 *     @type string     $error   Message from the last failed attempt.
-	 *     @type bool       $stale   Whether $score is older than the cache window.
-	 * }
-	 */
 	public static function get_data( $platform, $force = false ) {
 		if ( ! self::is_platform( $platform ) ) {
 			return self::blank();
@@ -608,39 +365,16 @@ class BPBTB_Review_Sources {
 		}
 
 		$lock = self::LOCK_PREFIX . $platform;
-
-		// Another request is already fetching this platform. With something to
-		// show, show it; with nothing, fall through and fetch -- a lock left
-		// behind by a request that died must not leave the badge permanently
-		// empty.
 		if ( get_transient( $lock ) && $stored && ! $force ) {
 			$stored['stale'] = true;
 
 			return $stored;
 		}
 
-		// On the front end, refresh out of band unless there is nothing at all
-		// to render. Admin, REST and cron are already off the visitor's critical
-		// path, so those fetch inline and report the outcome.
 		$defer = $stored && ! $force && ! is_admin() && ! wp_doing_cron()
 			&& ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
 
 		if ( $defer ) {
-			/*
-			 * Nothing is scheduled from here.
-			 *
-			 * maybe_schedule() keeps an hourly event booked for as long as any
-			 * platform is connected, and refresh_stale() re-asks get_data() for
-			 * each of them -- from inside cron, where $defer is false and the
-			 * fetch happens for real. So the refresh this branch is deferring
-			 * is already booked, and a single event added here would only
-			 * duplicate it.
-			 *
-			 * The cost is that a figure can be up to an hour past its window
-			 * rather than seconds. That is the right trade for the thing being
-			 * traded against: the alternative is a visitor's page render
-			 * blocking on somebody else's API.
-			 */
 			$stored['stale'] = true;
 
 			return $stored;
@@ -653,9 +387,6 @@ class BPBTB_Review_Sources {
 		delete_transient( $lock );
 
 		if ( is_wp_error( $result ) ) {
-			// The last good numbers are kept alongside the error: a badge that
-			// blanks out on a rate limit is worse than one showing yesterday's
-			// score, and the error still surfaces on the settings screen.
 			$data            = $stored ? $stored : self::blank();
 			$data['error']   = $result->get_error_message();
 			// The note and its detail described where the kept figure came from
@@ -686,12 +417,6 @@ class BPBTB_Review_Sources {
 		return $data;
 	}
 
-	/**
-	 * Perform one platform's HTTP request.
-	 *
-	 * @param string $platform Platform slug.
-	 * @return array|WP_Error Score/count/title/url, or the reason it failed.
-	 */
 	private static function fetch( $platform ) {
 		$config = self::get_settings()[ $platform ];
 
@@ -714,16 +439,8 @@ class BPBTB_Review_Sources {
 		return new WP_Error( 'bpbtb_unknown_platform', __( 'Unknown review platform.', 'b-testimonials-block' ) );
 	}
 
-	/**
-	 * Decode a JSON response, turning transport and HTTP errors into WP_Error.
-	 *
-	 * @param array|WP_Error $response Result of wp_remote_get().
-	 * @param string         $label    Platform name, for the message.
-	 * @return array|WP_Error
-	 */
 	private static function decode_json( $response, $label ) {
 		if ( is_wp_error( $response ) ) {
-			/* translators: 1: platform name, 2: transport error */
 			// translators: 1: service name, 2: error message.
 			return new WP_Error( 'bpbtb_http', sprintf( __( 'Could not reach %1$s: %2$s', 'b-testimonials-block' ), $label, $response->get_error_message() ) );
 		}
@@ -735,9 +452,6 @@ class BPBTB_Review_Sources {
 			return new WP_Error( 'bpbtb_bad_json', sprintf( __( '%1$s returned an unreadable response (HTTP %2$d).', 'b-testimonials-block' ), $label, (int) wp_remote_retrieve_response_code( $response ) ) );
 		}
 
-		// Both Google and Facebook report failure in an `error` object rather
-		// than only in the status line, and their message is far more useful
-		// than the code -- "API key not valid", "Page not found".
 		if ( isset( $body['error'] ) ) {
 			$message = '';
 			if ( is_array( $body['error'] ) && ! empty( $body['error']['message'] ) ) {
@@ -759,18 +473,7 @@ class BPBTB_Review_Sources {
 		return $body;
 	}
 
-	/**
-	 * Is any published Google badge actually set to "Review quotes"?
-	 *
-	 * Checked with a direct LIKE scan of post content rather than a WP_Query +
-	 * has_block() loop, which would mean loading and parsing every post that
-	 * merely contains the block, quotes mode or not. Runs at most once per
-	 * fetch_google() call, which is itself already throttled to the cache
-	 * window (get_data()), so an occasional table scan costs far less than
-	 * the Places API tier it decides between.
-	 *
-	 * @return bool
-	 */
+
 	private static function site_wants_google_reviews() {
 		global $wpdb;
 
@@ -791,20 +494,6 @@ class BPBTB_Review_Sources {
 
 		return (bool) $found;
 	}
-
-	/**
-	 * Google Business Profile rating, via the Places API (New).
-	 *
-	 * The field mask is required by that API. Asking for `reviews` alongside
-	 * the score moves this from the Essentials tier to the Enterprise +
-	 * Atmosphere tier -- a real cost difference per Google's price sheet, so
-	 * it is only added when `site_wants_google_reviews()` finds a published
-	 * "Review quotes" badge that would actually use it. Every other site pays
-	 * the cheaper tier for the same rating and count.
-	 *
-	 * @param array $config Platform settings.
-	 * @return array|WP_Error
-	 */
 	private static function fetch_google( $config ) {
 		$place = trim( $config['place_id'] );
 
@@ -849,16 +538,6 @@ class BPBTB_Review_Sources {
 		];
 	}
 
-	/**
-	 * Normalise the Places API (New) `reviews` array for the editor and front end.
-	 *
-	 * `name` (e.g. "places/ChIJ.../reviews/xyz") is Google's own opaque id for
-	 * the review, kept as-is so a curated pick (`quoteReviewIds`) still matches
-	 * after a refetch that returns the same review in a different position.
-	 *
-	 * @param array $body Decoded Place Details response.
-	 * @return array
-	 */
 	private static function parse_google_reviews( $body ) {
 		if ( empty( $body['reviews'] ) || ! is_array( $body['reviews'] ) ) {
 			return [];
@@ -892,31 +571,7 @@ class BPBTB_Review_Sources {
 		return $reviews;
 	}
 
-	/**
-	 * Facebook Page star rating and reviews, via the Graph API.
-	 *
-	 * Two sources, and which of them a token can read depends on the Facebook
-	 * app behind it -- measured, not guessed:
-	 *
-	 *   - The Page's own fields (overall_star_rating, rating_count, name,
-	 *     link). A token from a personal app with pages_read_engagement reads
-	 *     them. A token from the bPlugins app behind "Connect with Facebook"
-	 *     is refused every one of them, even `id`, with `(#100) ... requires
-	 *     the 'pages_read_engagement' permission or the 'Page Public Content
-	 *     Access' feature`.
-	 *   - The `/ratings` edge -- the recommendations themselves. The bPlugins
-	 *     token reads it, reviewer names and all; this is the only call
-	 *     Business Reviews makes, which is why it works there.
-	 *
-	 * So neither is allowed to sink the other. Whichever answers is used; the
-	 * Page fields win for the score when both do, and when only `/ratings`
-	 * answers, the score and count are worked out from the recommendations.
-	 * Only when both fail is there an error, and it is the Page-fields one,
-	 * since that is the more specific of the two.
-	 *
-	 * @param array $config Platform settings.
-	 * @return array|WP_Error
-	 */
+
 	private static function fetch_facebook( $config ) {
 		$token   = self::facebook_page_token( $config );
 		$page_id = trim( (string) $config['page_id'] );
@@ -951,11 +606,6 @@ class BPBTB_Review_Sources {
 		if ( null === $score ) {
 			return new WP_Error( 'bpbtb_no_rating', __( 'Facebook returned no star rating. The Page needs recommendations switched on, and at least one recommendation.', 'b-testimonials-block' ) );
 		}
-
-		// `rating_count` only counts the old 1-5 star ratings. A Page that
-		// has only had thumbs-up Recommendations since 2018 reports 0 there
-		// while /ratings lists them all -- which read as "0 reviews" under
-		// five stars. The recommendations are the real count on such a Page.
 		$count = isset( $page['rating_count'] ) ? (int) $page['rating_count'] : null;
 
 		if ( ! $count && $entries ) {
@@ -972,18 +622,6 @@ class BPBTB_Review_Sources {
 		];
 	}
 
-	/**
-	 * The star figure a set of recommendations works out to.
-	 *
-	 * Used only when the Page's own overall_star_rating cannot be read. Each
-	 * entry counts as its `rating` if it has one (the pre-2018 stars), else 5
-	 * for a recommendation and 1 for a "does not recommend" -- the same
-	 * mapping parse_facebook_reviews() puts on the cards, so the score and
-	 * the quotes under it agree.
-	 *
-	 * @param array[] $entries Raw entries from fetch_facebook_ratings().
-	 * @return float|null Null when no entry carries a rating either way.
-	 */
 	private static function facebook_average( $entries ) {
 		$sum = 0;
 		$n   = 0;
@@ -1000,13 +638,6 @@ class BPBTB_Review_Sources {
 		return $n ? round( $sum / $n, 1 ) : null;
 	}
 
-	/**
-	 * One recommendation's stars: its `rating`, else 5 / 1 for positive /
-	 * negative, else 0.
-	 *
-	 * @param array $entry Raw /ratings entry.
-	 * @return int
-	 */
 	private static function facebook_entry_rating( $entry ) {
 		if ( isset( $entry['rating'] ) ) {
 			return (int) $entry['rating'];
@@ -1023,26 +654,6 @@ class BPBTB_Review_Sources {
 		return 0;
 	}
 
-	/**
-	 * The Page access token for the configured Page, whatever was stored.
-	 *
-	 * `/ratings` answers `(#210) A page access token is required` to anything
-	 * else -- and what gets stored is often a USER token: Graph API Explorer
-	 * hands one out by default, and it looks exactly like a Page token when
-	 * pasted into the field. Business Reviews gets around this the same way:
-	 * it trades the token at `/me/accounts` for the token of the Page with
-	 * the matching id. A token that is already a Page token has no accounts
-	 * edge, Facebook says so, and it is used as it is.
-	 *
-	 * Remembered for twelve hours under one key, tagged with the stored token,
-	 * so the exchange is not repeated on every refresh, reconnecting starts
-	 * afresh, and flush_cache() and uninstall can delete it. A
-	 * transport failure is not remembered -- that would pin the wrong token
-	 * for half a day over one dropped request.
-	 *
-	 * @param array $config Facebook settings: page_id, access_token.
-	 * @return string
-	 */
 	public static function facebook_page_token( $config ) {
 		$page_id = trim( (string) ( $config['page_id'] ?? '' ) );
 		$token   = trim( (string) ( $config['access_token'] ?? '' ) );
@@ -1094,19 +705,6 @@ class BPBTB_Review_Sources {
 		return $resolved;
 	}
 
-	/**
-	 * Raw entries from a Page's `/ratings` edge -- its recommendations.
-	 *
-	 * Needs a Page access token; see facebook_page_token(). `reviewer` (name
-	 * and photo) is only included when the Facebook app behind the token is
-	 * allowed to show it: the bPlugins app behind "Connect with Facebook" is,
-	 * a personal app in development mode is not, and its entries arrive with
-	 * the text and date but no reviewer.
-	 *
-	 * @param string $page_id Page id.
-	 * @param string $token   Page access token.
-	 * @return array[]|WP_Error Empty array for a Page with no recommendations.
-	 */
 	private static function fetch_facebook_ratings( $page_id, $token ) {
 		$response = wp_remote_get(
 			add_query_arg(
@@ -1129,25 +727,6 @@ class BPBTB_Review_Sources {
 		return isset( $body['data'] ) && is_array( $body['data'] ) ? $body['data'] : [];
 	}
 
-	/**
-	 * Individual Facebook reviews, for "Review quotes".
-	 *
-	 * `recommendation_type` ("positive"/"negative") is what a Page using
-	 * Facebook's newer thumbs-up Recommendations feature returns instead of a
-	 * numeric `rating`. That mapping (5 / 1) still rides along as `rating` for
-	 * anything that needs a plain number -- quoteMinRating's filter, sorting --
-	 * but a recommendation was never actually a star count, and Facebook's own
-	 * Page no longer shows one either: since the 2018 change it reports a
-	 * percentage ("100% based on the opinion of 2 people"), not stars. So each
-	 * such entry also carries `recommendationType`, and Layout.js's quote card
-	 * shows Facebook's own words -- Recommended / Not Recommended -- instead of
-	 * a star row it never gave, for exactly these entries. An entry with a real
-	 * numeric `rating` (a Page still using the old star system) has no
-	 * `recommendationType` and keeps its actual stars.
-	 *
-	 * @param array[] $entries Raw entries from fetch_facebook_ratings().
-	 * @return array Review objects: { id, author, rating, recommendationType, text, time, avatarUrl, authorUrl }.
-	 */
 	private static function parse_facebook_reviews( $entries ) {
 		$reviews = [];
 
@@ -1165,12 +744,6 @@ class BPBTB_Review_Sources {
 
 			$reviews[] = [
 				'id'                 => 'fb-' . $index . '-' . substr( md5( $text ), 0, 8 ),
-				// No reviewer at all when the token's app may not show one --
-				// see fetch_facebook_ratings(). A named placeholder reads better
-				// on the card than a blank line and a "?" avatar.
-				// Private-use code points are stripped: Facebook lets people put
-				// its own glyphs in a name (seen here as U+F188F), and no font on
-				// a visitor's machine has them, so they only ever draw as a box.
 				'author'             => trim( (string) preg_replace( '/[\x{E000}-\x{F8FF}\x{F0000}-\x{FFFFD}\x{100000}-\x{10FFFD}]/u', '', (string) ( $entry['reviewer']['name'] ?? __( 'Facebook user', 'b-testimonials-block' ) ) ) ),
 				'rating'             => $rating,
 				// '' for a Page still on the old star system -- isset( $entry['rating'] )
@@ -1185,28 +758,12 @@ class BPBTB_Review_Sources {
 					)
 					: '',
 				'avatarUrl'          => (string) ( $entry['reviewer']['picture']['data']['url'] ?? '' ),
-				// No profile link, unlike Google's parse_google_reviews() -- tried
-				// once, reverted. The `id` this edge hands back is app-scoped: Meta
-				// assigns each person a different, meaningless-outside-this-app id
-				// per Facebook App specifically so the app that received it can't
-				// use it to find or link to their real profile without their
-				// consent. facebook.com/{that id} is not a working profile URL --
-				// verified against a real one, which loads Facebook's own "This
-				// content isn't available right now" -- so the name and avatar stay
-				// plain text/an image rather than a link nothing can follow.
 				'authorUrl'          => '',
 			];
 		}
 
 		return $reviews;
 	}
-
-	/**
-	 * Trustpilot TrustScore, via the Business Units API.
-	 *
-	 * @param array $config Platform settings.
-	 * @return array|WP_Error
-	 */
 	private static function fetch_trustpilot( $config ) {
 		// Accepts a pasted URL as well as a bare domain, because the field is
 		// the one place a user is likely to paste their profile address.
@@ -1281,28 +838,7 @@ class BPBTB_Review_Sources {
 		];
 	}
 
-	/**
-	 * G2, from the official G2 API.
-	 *
-	 * The API is real and public at `data.g2.com/api/v2` -- JSON:API, a bearer
-	 * token, and `filter[slug][]` to look a product up by the slug in its own
-	 * G2 URL. `star_rating` and `review_count` are exactly the two numbers the
-	 * badge draws, so this is a genuine live source, the same as Google's or
-	 * Trustpilot's.
-	 *
-	 * What it is *not* is guaranteed: the endpoint returns 403 with "Your
-	 * current plan does not provide access to this resource" on a G2 plan that
-	 * does not include API access. That is a licensing answer, not a bug, and
-	 * it is why the typed rating stays as the fallback rather than being
-	 * replaced -- a site whose plan lapses keeps showing a figure instead of
-	 * going blank.
-	 *
-	 * `fields[products]` is deliberately not sent. Restricting it would trim
-	 * `g2_url` out of the response, which is the link the badge title uses.
-	 *
-	 * @param array $config Platform settings.
-	 * @return array|WP_Error
-	 */
+	
 	private static function fetch_g2( $config ) {
 		$token = trim( (string) $config['api_token'] );
 		$slug  = trim( (string) $config['product_slug'] );
@@ -1317,16 +853,6 @@ class BPBTB_Review_Sources {
 			}
 		}
 
-		/*
-		 * The query string is built by hand, not with add_query_arg().
-		 *
-		 * G2 requires `filter[slug][]=<slug>` -- an unindexed array bracket.
-		 * add_query_arg() runs nested arrays through http_build_query(), which
-		 * numbers them: `filter[slug][0]=<slug>`. G2 rejects that outright with
-		 * "filter > slug: must be an array", which is the sort of thing only a
-		 * real token finds, since an unauthenticated call fails on credentials
-		 * first and never reaches the filter.
-		 */
 		$response = wp_remote_get(
 			'https://data.g2.com/api/v2/products?filter%5Bslug%5D%5B%5D=' . rawurlencode( $slug ),
 			[
@@ -1346,11 +872,6 @@ class BPBTB_Review_Sources {
 
 		$product = isset( $body['data'][0] ) ? $body['data'][0] : null;
 
-		// A 200 with an empty `data` array. Two very different causes, and the
-		// message has to cover both because the response cannot tell them apart:
-		// a mistyped slug, or a token whose account is entitled to no products
-		// at all -- which is what an account with no claimed G2 listing returns,
-		// for every slug, including ones that plainly exist.
 		if ( ! $product || ! isset( $product['attributes'] ) ) {
 			return self::api_fallback(
 				$config,
@@ -1388,26 +909,6 @@ class BPBTB_Review_Sources {
 		];
 	}
 
-	/**
-	 * When a saved Trustpilot or G2 API cannot answer, fall back to the rating
-	 * typed in beside it.
-	 *
-	 * Every failure in the API path comes through here, which is the point. The
-	 * first version only did this for a rejected request, so a mistyped slug --
-	 * a 200 with an empty result -- blanked the badge while a perfectly good
-	 * typed figure sat in the next field. The reason for a failure has no
-	 * bearing on whether the fallback is still valid.
-	 *
-	 * The reason travels as a `note` rather than an `error`, because nothing on
-	 * the page is broken: the badge is showing the number it was told to. The
-	 * error is only returned when there is no fallback, since then it is the
-	 * only thing left to say.
-	 *
-	 * @param array    $config Platform settings.
-	 * @param WP_Error $why    What went wrong with the API call.
-	 * @param string   $label  Platform name.
-	 * @return array|WP_Error
-	 */
 	private static function api_fallback( $config, $why, $label ) {
 		$entered = self::resolve_entered( $config, $label );
 
@@ -1415,11 +916,6 @@ class BPBTB_Review_Sources {
 			return $why;
 		}
 
-		// Short line for the inspector, full reason for the settings screen.
-		// The reason is a paragraph and the inspector is a narrow column, so
-		// putting the whole thing in both places made the panel unreadable
-		// without making the diagnosis any easier to act on.
-		/* translators: %s: platform name */
 		// translators: %s: service name.
 		$entered['note']   = sprintf( __( 'Showing the fallback rating: the %s API could not be read.', 'b-testimonials-block' ), $label );
 		$entered['detail'] = $why->get_error_message();
@@ -1427,19 +923,6 @@ class BPBTB_Review_Sources {
 		return $entered;
 	}
 
-	/**
-	 * Decode a G2 API response.
-	 *
-	 * Its own method rather than decode_json(), because G2 reports failure as
-	 * JSON:API's `errors` array -- a list of `{status, title}` objects -- and
-	 * decode_json() looks for a single `error` object the way Google and
-	 * Facebook send one. The titles are worth surfacing verbatim: "Bad
-	 * Credentials" and "Your current plan does not provide access to this
-	 * resource" are different problems with different fixes.
-	 *
-	 * @param array|WP_Error $response Result of wp_remote_get().
-	 * @return array|WP_Error
-	 */
 	private static function decode_g2( $response ) {
 		if ( is_wp_error( $response ) ) {
 			/* translators: %s: transport error */
@@ -1479,20 +962,6 @@ class BPBTB_Review_Sources {
 
 		return $body;
 	}
-
-	/**
-	 * The figure typed in on the settings screen, for Trustpilot, G2 and
-	 * Capterra.
-	 *
-	 * Typed once rather than in every block, so a site with the badge in three
-	 * places has one number to keep up to date. The page URL is only the badge
-	 * title's link. It is never fetched: G2 and Capterra answer every
-	 * server-side request with HTTP 403.
-	 *
-	 * @param array  $config Platform settings.
-	 * @param string $label  Platform name, for the note.
-	 * @return array|WP_Error
-	 */
 	private static function resolve_entered( $config, $label ) {
 		if ( '' === trim( (string) $config['score'] ) ) {
 			/* translators: %s: platform name */
@@ -1508,14 +977,6 @@ class BPBTB_Review_Sources {
 			'live'  => false,
 		];
 	}
-
-	/**
-	 * Note that a badge on the front end or in the editor asked for a platform.
-	 *
-	 * Written at most once a day per platform, so a busy page adds no writes.
-	 *
-	 * @param string $platform Platform slug.
-	 */
 	private static function mark_seen( $platform ) {
 		$seen = get_option( self::SEEN, [] );
 		$seen = is_array( $seen ) ? $seen : [];
@@ -1525,16 +986,6 @@ class BPBTB_Review_Sources {
 			update_option( self::SEEN, $seen );
 		}
 	}
-
-	/**
-	 * Refresh every connected platform whose score has gone stale.
-	 *
-	 * The cron hook runs hourly and almost always does nothing: each platform is
-	 * only re-fetched once its own window has passed, so the schedule is a
-	 * heartbeat rather than a fetch rate. A platform no badge has shown for a
-	 * week is skipped, so an unused connection spends no API quota. When a badge
-	 * shows it again, the kept figure is served and the next run refreshes it.
-	 */
 	public static function refresh_stale() {
 		$seen = get_option( self::SEEN, [] );
 		$seen = is_array( $seen ) ? $seen : [];
@@ -1583,28 +1034,8 @@ class BPBTB_Review_Sources {
 		}
 	}
 
-	/**
-	 * One platform's public state, safe to hand to the editor.
-	 *
-	 * Credentials are not in it -- neither the values nor their length. The
-	 * editor needs to know whether a source is connected and what it last
-	 * returned, and nothing more.
-	 *
-	 * @param string $platform Platform slug.
-	 * @param bool   $force    Fetch now.
-	 * @return array
-	 */
 	public static function get_public_state( $platform, $force = false ) {
 		$data = self::get_data( $platform, $force );
-
-		// `error`/`detail` can contain a platform's own diagnostic text --
-		// "G2: Bad Credentials", a Facebook token failure, and similar --
-		// which says something about a *site owner's* account, not the post
-		// being edited. `edit_posts` is deliberately as low as Contributor,
-		// so anyone who can open the block editor could otherwise read it.
-		// Only the capability that owns the settings screen sees the detail;
-		// everyone else gets a generic line, still enough to know the badge
-		// is showing a fallback figure.
 		$can_manage = current_user_can( 'manage_options' );
 		$error      = (string) $data['error'];
 		$detail     = (string) $data['detail'];
@@ -1628,23 +1059,10 @@ class BPBTB_Review_Sources {
 			'detail'    => $detail,
 			// Whether the figure on show was actually fetched.
 			'live'      => (bool) $data['live'],
-			// Whether this platform is set up to use an API at all, which is a
-			// different question: it is what decides whether retrying is even
-			// meaningful, so it gates the Refresh button rather than the wording.
 			'api'       => self::is_live_source( $platform ),
 			'stale'     => (bool) $data['stale'],
-			// Whether this platform's figure is entered rather than fetched, so
-			// the editor can say "entered" instead of implying a live read that
-			// never happens. Computed rather than read off the definition: G2 is
-			// a real live source once an API token and slug are set, and a typed
-			// figure only until then. See is_live_source().
 			'manual'    => ! self::is_live_source( $platform ),
-			// Individual review text, for the "Review quotes" display mode's
-			// picker. Always '' for a platform outside PLATFORMS_WITH_REVIEWS,
-			// same as every other field here when there is nothing to report.
 			'reviews'   => is_array( $data['reviews'] ?? null ) ? $data['reviews'] : [],
-			// The pasted embed snippet, for the "Official embed widget" display
-			// mode. Deliberately not gated on `connected` -- see get_embed_code().
 			'embedCode' => self::supports_embed( $platform ) ? self::get_embed_code( $platform ) : '',
 		];
 	}
@@ -1653,17 +1071,6 @@ class BPBTB_Review_Sources {
 add_action( BPBTB_Review_Sources::CRON_HOOK, [ 'BPBTB_Review_Sources', 'refresh_stale' ] );
 add_action( 'init', [ 'BPBTB_Review_Sources', 'maybe_schedule' ] );
 
-/**
- * Tell the editor where the Review Sources screen is.
- *
- * The inspector panel links to it, and there is no admin_url() on the client.
- * Attached to `wp-blocks` for the same reason the disabled-blocks list is: every
- * editor screen loads it, and the blocks bundle depends on it, so this is on the
- * page before anything reads it.
- *
- * The URL only, and only for a user who could act on it. Nothing about the
- * credentials themselves crosses this line.
- */
 function bpbtb_editor_review_sources_url() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -1681,38 +1088,11 @@ function bpbtb_editor_review_sources_url() {
 }
 add_action( 'enqueue_block_editor_assets', 'bpbtb_editor_review_sources_url' );
 
-/**
- * Resolve a badge block's live score into its attributes before it renders.
- *
- * Written into `liveScore` / `liveCount` / `liveTitle` / `liveUrl` rather than
- * over `badgeScore` / `badgeCount`, so the values the author typed survive
- * untouched and are still there to fall back on. Layout.js decides between them;
- * see resolveBadge() in src/shared/utils/reviewSources.js.
- *
- * None of these four is a registered attribute, and that is on purpose: these
- * blocks save their attributes into post content, so a registered `liveScore`
- * would freeze one afternoon's rating into the page and go stale there. They are
- * added to the payload on the way out and nowhere else.
- *
- * @param array $attributes Block attributes.
- * @return array
- */
 function bpbtb_apply_live_review_data( $attributes ) {
 	if ( ! class_exists( 'BPBTB_Review_Sources' ) || ! is_array( $attributes ) ) {
 		return $attributes;
 	}
 
-	// None of the six `live*` keys this function writes is a registered block
-	// attribute (deliberately -- see the docblock below), and WordPress only
-	// validates an attribute found in a block's own comment JSON against a
-	// registered schema; an unregistered one is passed to render_callback()
-	// untouched. `liveEmbedCode` is the one of the six actually rendered as
-	// raw HTML (EmbedWidget's dangerouslySetInnerHTML in Layout.js), so a
-	// hand-crafted `{"liveEmbedCode":"<img src=x onerror=...>"}` in a block's
-	// markup would otherwise reach the page verbatim. Clearing all six before
-	// any early return below means every path out of this function either
-	// re-populates one from data this site's own admin actually saved, or
-	// leaves it absent -- never carries through whatever the caller handed in.
 	foreach ( [ 'liveScore', 'liveCount', 'liveTitle', 'liveUrl', 'liveReviews', 'liveEmbedCode' ] as $live_key ) {
 		unset( $attributes[ $live_key ] );
 	}
@@ -1729,9 +1109,6 @@ function bpbtb_apply_live_review_data( $attributes ) {
 		return $attributes;
 	}
 
-	// Independent of is_connected() below: the embed code needs no API
-	// credentials at all, so a site using only that mode must not be treated
-	// as "not connected" just because it never set up an API token.
 	if ( BPBTB_Review_Sources::supports_embed( $platform ) ) {
 		$embed_code = BPBTB_Review_Sources::get_embed_code( $platform );
 
@@ -1806,11 +1183,6 @@ function bpbtb_register_review_source_routes() {
 }
 add_action( 'rest_api_init', 'bpbtb_register_review_source_routes' );
 
-/**
- * Every platform's public state at once.
- *
- * @return WP_REST_Response
- */
 function bpbtb_rest_review_sources() {
 	$out = [];
 
@@ -1821,15 +1193,6 @@ function bpbtb_rest_review_sources() {
 	return rest_ensure_response( $out );
 }
 
-/**
- * One platform's public state.
- *
- * `?refresh=1` spends an API call, so it needs the capability that owns the
- * settings screen rather than the one that owns a post.
- *
- * @param WP_REST_Request $request Request.
- * @return WP_REST_Response|WP_Error
- */
 function bpbtb_rest_review_source( $request ) {
 	$platform = sanitize_key( $request['platform'] );
 

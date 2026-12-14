@@ -724,6 +724,7 @@ class BPBTB_Review_Sources {
 	private static function decode_json( $response, $label ) {
 		if ( is_wp_error( $response ) ) {
 			/* translators: 1: platform name, 2: transport error */
+			// translators: 1: service name, 2: error message.
 			return new WP_Error( 'bpbtb_http', sprintf( __( 'Could not reach %1$s: %2$s', 'b-testimonials-block' ), $label, $response->get_error_message() ) );
 		}
 
@@ -1419,6 +1420,7 @@ class BPBTB_Review_Sources {
 		// putting the whole thing in both places made the panel unreadable
 		// without making the diagnosis any easier to act on.
 		/* translators: %s: platform name */
+		// translators: %s: service name.
 		$entered['note']   = sprintf( __( 'Showing the fallback rating: the %s API could not be read.', 'b-testimonials-block' ), $label );
 		$entered['detail'] = $why->get_error_message();
 

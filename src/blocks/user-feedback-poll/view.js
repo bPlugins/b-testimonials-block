@@ -1,6 +1,7 @@
 import '../../shared/styles/frontend.scss';
 import '../../shared/view';
 import { __ } from '@wordpress/i18n';
+import { fetchFreshNonces, isNonceError } from '../../shared/freshNonces';
 
 // Message text from the server goes in as text, never as markup.
 const showMessage = (el, text, type) => {
@@ -71,22 +72,30 @@ document.addEventListener('click', (e) => {
 		pollWrapper.dataset.restNonce ||
 		(window.wpApiSettings && window.wpApiSettings.nonce) ||
 		'';
-	const headers = { 'Content-Type': 'application/json' };
-	if (restNonce) {
-		headers['X-WP-Nonce'] = restNonce;
-	}
+	const send = (rest) => {
+		const headers = { 'Content-Type': 'application/json' };
+		if (rest) {
+			headers['X-WP-Nonce'] = rest;
+		}
+		return fetch(restUrl, {
+			method: 'POST',
+			headers,
+			credentials: 'same-origin',
+			body: JSON.stringify({
+				mark: parseInt(mark, 10),
+				page_url: window.location.href,
+				page_title: document.title
+			})
+		}).then((res) => res.json());
+	};
 
-	fetch(restUrl, {
-		method: 'POST',
-		headers,
-		credentials: 'same-origin',
-		body: JSON.stringify({
-			mark: parseInt(mark, 10),
-			page_url: window.location.href,
-			page_title: document.title
-		})
-	})
-		.then((res) => res.json())
+	// A cached page can hold an expired nonce: get a new one and retry once.
+	send(restNonce)
+		.then((data) =>
+			isNonceError(data && data.code)
+				? fetchFreshNonces(restUrl).then((fresh) => (fresh ? send(fresh.rest) : data))
+				: data
+		)
 		.then((data) => {
 			if (data && data.success) {
 				if (msgEl) {

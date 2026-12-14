@@ -30,6 +30,44 @@ function bpbtb_register_form_route() {
 add_action( 'rest_api_init', 'bpbtb_register_form_route' );
 
 /**
+ * Hand out fresh nonces for the public form and poll.
+ *
+ * A page kept in a cache can outlive the nonces printed in it, so the view
+ * scripts fetch new ones when a submit is rejected and try again once. The
+ * nonces are for logged-out visitors and open nothing on their own; the
+ * submit routes still run every other check.
+ */
+function bpbtb_register_nonce_route() {
+	register_rest_route(
+		'bptmb/v1',
+		'/nonces',
+		[
+			'methods'             => 'GET',
+			'callback'            => 'bpbtb_get_fresh_nonces',
+			'permission_callback' => '__return_true',
+		]
+	);
+}
+add_action( 'rest_api_init', 'bpbtb_register_nonce_route' );
+
+/**
+ * Callback for the nonce route.
+ *
+ * @return WP_REST_Response
+ */
+function bpbtb_get_fresh_nonces() {
+	$response = new WP_REST_Response(
+		[
+			'form' => wp_create_nonce( bpbtb_form_nonce_action() ),
+			'rest' => wp_create_nonce( 'wp_rest' ),
+		]
+	);
+	$response->header( 'Cache-Control', 'no-store, max-age=0' );
+
+	return $response;
+}
+
+/**
  * Nonce action string used to protect the public form.
  *
  * @return string

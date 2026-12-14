@@ -2,6 +2,7 @@ import '../../shared/styles/frontend.scss';
 import '../../shared/view';
 import '../../shared/styles/form.scss';
 import { __ } from '@wordpress/i18n';
+import { fetchFreshNonces, isNonceError } from '../../shared/freshNonces';
 
 const setMessage = ( form, text, type ) => {
 	const msg = form.querySelector( '.btb-tform-msg' );
@@ -24,9 +25,7 @@ const submitForm = async ( form ) => {
 	}
 
 	const data = new FormData( form );
-	if ( ! data.has( 'nonce' ) ) {
-		data.append( 'nonce', form.dataset.nonce || '' );
-	}
+	const formNonce = data.get( 'nonce' ) || form.dataset.nonce || '';
 
 	// Cookie-authenticated REST requests must carry the REST nonce, or
 	// WordPress drops the current user to 0 for the duration of the
@@ -36,7 +35,17 @@ const submitForm = async ( form ) => {
 		form.dataset.restNonce ||
 		( window.wpApiSettings && window.wpApiSettings.nonce ) ||
 		'';
-	const headers = restNonce ? { 'X-WP-Nonce': restNonce } : {};
+
+	const send = async ( nonce, rest ) => {
+		data.set( 'nonce', nonce );
+		const res = await fetch( endpoint, {
+			method: 'POST',
+			body: data,
+			headers: rest ? { 'X-WP-Nonce': rest } : {},
+			credentials: 'same-origin',
+		} );
+		return { res, json: await res.json() };
+	};
 
 	if ( submitBtn ) {
 		submitBtn.disabled = true;
@@ -44,13 +53,15 @@ const submitForm = async ( form ) => {
 	setMessage( form, '', '' );
 
 	try {
-		const res = await fetch( endpoint, {
-			method: 'POST',
-			body: data,
-			headers,
-			credentials: 'same-origin',
-		} );
-		const json = await res.json();
+		let { res, json } = await send( formNonce, restNonce );
+
+		// A cached page can hold expired nonces: get new ones and retry once.
+		if ( isNonceError( json.code ) ) {
+			const fresh = await fetchFreshNonces( endpoint );
+			if ( fresh ) {
+				( { res, json } = await send( fresh.form, fresh.rest ) );
+			}
+		}
 
 		if ( res.ok && json.success ) {
 			setMessage( form, form.dataset.success || json.message, 'success' );

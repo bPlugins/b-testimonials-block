@@ -1,52 +1,9 @@
 <?php
-/**
- * Testimonials → Review Sources: where the badges get their real numbers.
- *
- * One screen for all five platforms rather than credential fields in each
- * block's inspector. Two reasons, and the second is the important one:
- *
- *   A site has one Google listing and one Trustpilot profile. Asking for them
- *   again in every badge is asking the same question twenty times.
- *
- *   Block attributes are saved into post content. An API key typed into an
- *   inspector is stored in `wp_posts`, served in the REST response for that
- *   post, and kept in every revision. A key belongs in an option that only
- *   `manage_options` can read.
- *
- * Secrets are write-only here. A stored key is never printed back into the
- * form -- the field renders empty with a masked hint, an empty submission keeps
- * what is stored, and there is a checkbox to remove one deliberately.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Tags and attributes allowed in a platform's embed-code field.
- *
- * The one field on this screen not run through sanitize_text_field(). G2's
- * Badge and Trustpilot's TrustBox are official third-party snippets that need
- * a live `<script>` tag to render -- wp_kses_post() strips that outright
- * (it is meant for post content, not a site owner's own trusted markup), and
- * sanitize_text_field() would strip every tag, mangling the snippet into
- * plain text. This is therefore a deliberate, capability-gated exception --
- * see the `unfiltered_html` check around its one call site, in
- * bpbtb_handle_review_sources_actions() -- and what it saves is later echoed
- * to every visitor of every page carrying that badge, the same trust level as
- * a "Custom HTML" block or a header/footer-scripts field, not a lower one.
- *
- * @param bool $scripts Whether to allow `<script>`/`<iframe>`. False for a
- *                       saving user who lacks `unfiltered_html` -- manage_options
- *                       alone is not that capability (e.g. a Multisite site
- *                       admin can have one without the other), and the badge
- *                       still renders without them: only the "own script tag
- *                       loads a widget's live data" half of the snippet is
- *                       lost, not the whole field.
- * @return array
- */
 function bpbtb_embed_code_allowed_html( $scripts = true ) {
 	$common = [
 		'class' => true,

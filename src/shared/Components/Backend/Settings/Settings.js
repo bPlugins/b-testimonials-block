@@ -677,7 +677,7 @@ const Settings = ({
     <>
       <InspectorControls>
         <TabPanel
-          className="bPlTabPanel"
+          className="bPlTabPanel btbInspector"
           activeClass="activeTab"
           tabs={generalStyleTabs}
           onSelect={tabController}>

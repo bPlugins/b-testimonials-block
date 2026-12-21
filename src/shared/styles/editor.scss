@@ -1722,3 +1722,20 @@ svg.btb-inserter-icon[fill="none"] * {
 .btbLiveStatus .components-button {
 	margin-top: 8px;
 }
+
+// Sidebar tabs. Newer WordPress turns the tab text near black and draws a small
+// round grey box on hover. Keep the brand blue and tint the whole tab instead.
+.btbInspector.bPlTabPanel > .components-tab-panel__tabs .components-tab-panel__tabs-item {
+  &:not(:disabled) {
+    color: $brandColor;
+  }
+
+  &::before {
+    inset: 0;
+    border-radius: 0;
+  }
+
+  &:hover:not(.activeTab)::before {
+    background-color: rgba($brandColor, 0.08);
+  }
+}

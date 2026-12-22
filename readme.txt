@@ -186,6 +186,7 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 == Changelog ==
 
 = 1.0.7 - 10 December 2026 =
+* The copy shortcode button in the editor works on sites without https.
 * Testimonial text, icons and poster image URLs are sanitized.
 * All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again.
 * Nothing is loaded from other sites on activation or in the dashboard. On new installs Google Fonts stay off until you turn them on in Settings. Sites that used the plugin before keep their fonts.

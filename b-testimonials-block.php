@@ -1,7 +1,6 @@
 <?php
 /**
  * Plugin Name: Testimonials Block
- * Plugin URI: https://wordpress.org/plugins/b-testimonials-block/
  * Description: Boost your website's credibility with Testimonials Block, effortlessly showcasing customer ratings and reviews.
  * Version: 1.0.7
  * Requires at least: 6.5

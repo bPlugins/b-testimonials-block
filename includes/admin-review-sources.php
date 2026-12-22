@@ -342,12 +342,12 @@ function bpbtb_render_review_sources_page() {
 											<?php
 											$type = isset( $field['type'] ) ? $field['type'] : 'text';
 											$attr = [
-												'url'     => [ 'url', '' ],
-												'number'  => [ 'number', 'min="0" max="5" step="0.01"' ],
-												'integer' => [ 'number', 'min="0" step="1"' ],
+												'url'     => [ 'url', [] ],
+												'number'  => [ 'number', [ 'min' => '0', 'max' => '5', 'step' => '0.01' ] ],
+												'integer' => [ 'number', [ 'min' => '0', 'step' => '1' ] ],
 											];
 											$html_type  = isset( $attr[ $type ] ) ? $attr[ $type ][0] : 'text';
-											$html_range = isset( $attr[ $type ] ) ? $attr[ $type ][1] : '';
+											$html_range = isset( $attr[ $type ] ) ? $attr[ $type ][1] : [];
 											?>
 											<input
 												type="<?php echo esc_attr( $html_type ); ?>"
@@ -355,7 +355,9 @@ function bpbtb_render_review_sources_page() {
 												value="<?php echo esc_attr( $stored ); ?>"
 												autocomplete="off"
 												spellcheck="false"
-												<?php echo $html_range; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attribute strings from the table above. ?>
+												<?php foreach ( $html_range as $range_name => $range_value ) : ?>
+													<?php echo esc_attr( $range_name ); ?>="<?php echo esc_attr( $range_value ); ?>"
+												<?php endforeach; ?>
 											/>
 										<?php endif; ?>
 

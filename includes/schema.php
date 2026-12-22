@@ -483,12 +483,12 @@ function bpbtb_schema_print() {
 	 * markup; `<\/script>` inside JSON is both safe and read identically by
 	 * every parser.
 	 */
-	$json = wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG );
+	$json = wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP );
 
 	if ( ! $json ) {
 		return;
 	}
 
-	echo '<script type="application/ld+json">' . $json . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode output, slashes escaped above.
+	wp_print_inline_script_tag( $json, array( 'type' => 'application/ld+json' ) );
 }
 add_action( 'wp_footer', 'bpbtb_schema_print', 20 );

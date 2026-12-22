@@ -5,20 +5,27 @@ const FrontShortCode = ({ shortCode }) => {
   const inputRef = useRef(null);
   const tooltip = useRef(null);
 
+  const showCopied = () => {
+    if (tooltip.current) {
+      tooltip.current.innerHTML = __("Copied Successfully!", "b-testimonials-block");
+      setTimeout(() => {
+        if (tooltip.current) {
+          tooltip.current.innerHTML = __("Copy To Clipboard", "b-testimonials-block");
+        }
+      }, 1500);
+    }
+  };
+
   const handleCopyShortCode = () => {
     const input = inputRef.current;
     if (input) {
       input.select();
-      navigator.clipboard.writeText(shortCode).then(() => {
-        if (tooltip.current) {
-          tooltip.current.innerHTML = __("Copied Successfully!", "b-testimonials-block");
-          setTimeout(() => {
-            if (tooltip.current) {
-              tooltip.current.innerHTML = __("Copy To Clipboard", "b-testimonials-block");
-            }
-          }, 1500);
-        }
-      });
+      // navigator.clipboard only exists on https sites.
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(shortCode).then(showCopied);
+      } else if (input.ownerDocument.execCommand("copy")) {
+        showCopied();
+      }
     }
   };
 

@@ -209,7 +209,7 @@ function bpbtb_display_admin_enqueue( $hook ) {
 		return;
 	}
 
-	$asset_file = __DIR__ . '/../build/admin/post.asset.php';
+	$asset_file = plugin_dir_path( __DIR__ ) . 'build/admin/post.asset.php';
 	$asset      = file_exists( $asset_file ) ? require $asset_file : [ 'dependencies' => [ 'wp-i18n' ], 'version' => BPBTB_PLUGIN_VERSION ];
 
 	wp_enqueue_script(

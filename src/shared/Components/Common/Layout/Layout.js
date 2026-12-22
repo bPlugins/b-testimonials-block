@@ -664,9 +664,18 @@ const Layout = ({
     return quotes.length ? quoteCardsEl(quotes) : null;
   })();
 
+  // On the page only the code PHP printed is used. The attribute comes from the
+  // editor preview, which never runs it.
+  const printed = window.bpbtbEmbeds?.[attributes.liveEmbedKey];
+  const embedCode = isBackend
+    ? attributes.liveEmbedCode
+    : "string" === typeof printed
+      ? printed
+      : "";
+
   const embedEl =
-    "embed" === attributes.displayMode && attributes.liveEmbedCode ? (
-      <EmbedWidget html={attributes.liveEmbedCode} isBackend={isBackend} />
+    "embed" === attributes.displayMode && embedCode ? (
+      <EmbedWidget html={embedCode} isBackend={isBackend} />
     ) : null;
 
 

@@ -1088,12 +1088,36 @@ function bpbtb_editor_review_sources_url() {
 }
 add_action( 'enqueue_block_editor_assets', 'bpbtb_editor_review_sources_url' );
 
+/**
+ * A widget's code runs as script, so it is never read from the block markup,
+ * which authors can type by hand. It is printed here and the block only holds
+ * the key to it.
+ */
+function bpbtb_add_embed_code( $code ) {
+	static $codes = [];
+
+	if ( ! $codes ) {
+		add_action(
+			'wp_footer',
+			static function () use ( &$codes ) {
+				wp_print_inline_script_tag( 'window.bpbtbEmbeds = ' . wp_json_encode( $codes, JSON_HEX_TAG ) . ';' );
+			},
+			100
+		);
+	}
+
+	$key           = md5( $code );
+	$codes[ $key ] = $code;
+
+	return $key;
+}
+
 function bpbtb_apply_live_review_data( $attributes ) {
 	if ( ! class_exists( 'BPBTB_Review_Sources' ) || ! is_array( $attributes ) ) {
 		return $attributes;
 	}
 
-	foreach ( [ 'liveScore', 'liveCount', 'liveTitle', 'liveUrl', 'liveReviews', 'liveEmbedCode' ] as $live_key ) {
+	foreach ( [ 'liveScore', 'liveCount', 'liveTitle', 'liveUrl', 'liveReviews', 'liveEmbedCode', 'liveEmbedKey' ] as $live_key ) {
 		unset( $attributes[ $live_key ] );
 	}
 
@@ -1113,7 +1137,7 @@ function bpbtb_apply_live_review_data( $attributes ) {
 		$embed_code = BPBTB_Review_Sources::get_embed_code( $platform );
 
 		if ( '' !== $embed_code ) {
-			$attributes['liveEmbedCode'] = $embed_code;
+			$attributes['liveEmbedKey'] = bpbtb_add_embed_code( $embed_code );
 		}
 	}
 

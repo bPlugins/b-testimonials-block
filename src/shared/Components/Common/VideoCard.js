@@ -99,7 +99,6 @@ const VideoCard = ({
             ? { backgroundImage: safeCssUrl(item.poster.url) }
             : undefined
         }
-        data-embed={embedHtml}
         onClick={play}
         tabIndex={0}
         role="button"

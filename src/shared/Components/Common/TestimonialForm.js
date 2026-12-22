@@ -84,6 +84,14 @@ const TestimonialForm = ( { attributes = {}, isBackend = false } ) => {
 	// The two required fields carry a marker after whatever they are called.
 	const required = ( label ) => `${ label } *`;
 
+	// Visitors' details only go to this site, or to the address PHP printed.
+	const trustedEndpoint = () => {
+		const url = attributes.formEndpoint || '';
+		const own = url === window.bpbtbFormEndpoint || new URL( url, window.location.href ).origin === window.location.origin;
+		return own ? url : '';
+	};
+	const endpoint = isBackend ? '' : trustedEndpoint();
+
 	return (
 		<div className="bTestimonialForm">
 			<form
@@ -92,8 +100,8 @@ const TestimonialForm = ( { attributes = {}, isBackend = false } ) => {
 				// Posting to the endpoint rather than to the page is the safe
 				// default if a submit ever escapes the view script: the page URL
 				// would hand WordPress the fields as query vars.
-				action={ isBackend ? undefined : attributes.formEndpoint || '' }
-				data-endpoint={ attributes.formEndpoint || '' }
+				action={ isBackend ? undefined : endpoint }
+				data-endpoint={ endpoint }
 				data-nonce={ attributes.formNonce || '' }
 				data-rest-nonce={ attributes.formRestNonce || '' }
 				data-success={ successMessage || '' }

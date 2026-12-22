@@ -186,6 +186,7 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 == Changelog ==
 
 = 1.0.7 - 10 December 2026 =
+* Security: A testimonial form typed into block markup can no longer send visitors' details to another site.
 * The copy shortcode button in the editor works on sites without https.
 * Testimonial text, icons and poster image URLs are sanitized.
 * Security: Embed widget code and video testimonial players can no longer be used to run scripts from typed block markup. Clear your page cache after updating if you use an embed widget.

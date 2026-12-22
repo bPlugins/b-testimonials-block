@@ -263,3 +263,7 @@ function bpbtb_handle_form_submit( $request ) {
 		200
 	);
 }
+
+function bpbtb_print_form_endpoint() {
+	wp_print_inline_script_tag( 'window.bpbtbFormEndpoint = ' . wp_json_encode( rest_url( 'bptmb/v1/submit' ), JSON_HEX_TAG ) . ';' );
+}

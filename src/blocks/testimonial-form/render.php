@@ -22,6 +22,9 @@ if ( function_exists( 'bpbtb_form_nonce_action' ) ) {
 	$attributes['formEndpoint']  = rest_url( 'bptmb/v1/submit' );
 	$attributes['formNonce']     = wp_create_nonce( bpbtb_form_nonce_action() );
 	$attributes['formRestNonce'] = wp_create_nonce( 'wp_rest' );
+
+	// Printed outside the block markup, so the script can tell it from a typed one.
+	add_action( 'wp_footer', 'bpbtb_print_form_endpoint', 100 );
 }
 
 /*

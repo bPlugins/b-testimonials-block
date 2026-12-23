@@ -65,7 +65,7 @@ function bpbtb_handle_review_sources_actions() {
 
 			if ( isset( $_POST[ $input_name ] ) && is_scalar( $_POST[ $input_name ] ) ) {
 				$raw = 'url' === $type
-					? esc_url_raw( trim( wp_unslash( $_POST[ $input_name ] ) ) )
+					? esc_url_raw( trim( wp_unslash( $_POST[ $input_name ] ) ) ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- esc_url_raw() sanitizes it.
 					: sanitize_text_field( wp_unslash( $_POST[ $input_name ] ) );
 			}
 

@@ -65,7 +65,7 @@ Yes, with the Testimonial Form block. Nothing is published until you approve it.
 
 = Where do the review badges get their score? =
 
-Google and Facebook read their official APIs. Trustpilot and G2 can too with your own API key. For any badge you can type the score and count on the Review Sources screen or in the block. Trustpilot and G2 badges can also show the platform's own embed widget. A badge with no real score shows a sample in the editor only. These badges are not made or endorsed by Google, Facebook, Trustpilot, G2 or Capterra.
+Google and Facebook read their official APIs. Trustpilot and G2 can too with your own API key. For any badge you can type the score and count on the Review Sources screen or in the block. A badge with no real score shows a sample in the editor only. These badges are not made or endorsed by Google, Facebook, Trustpilot, G2 or Capterra.
 
 = Where can I get support? =
 
@@ -136,10 +136,8 @@ Once a review platform below is connected, your site also asks it again in these
 * **Facebook Graph API** (`graph.facebook.com`): used only after you connect a Facebook Page on the Review Sources screen. Your site sends the Page access token and Page ID and gets back the Page rating and recommendations. This happens when a Facebook badge loads its figures, when you press Refresh and when you import. When a block shows Facebook recommendations, the visitor's browser loads each reviewer's profile photo from Facebook (`fbcdn.net`, `fbsbx.com`), so Facebook receives the visitor's IP address and browser details. [Terms](https://developers.facebook.com/terms/) | [Privacy Policy](https://www.facebook.com/privacy/policy/)
 * **bPlugins authorisation service** (`api.bplugins.com`): used only when you press "Connect with Facebook" on the Review Sources screen. It does the Facebook login for you and returns your Page access token to your site. Your site sends a random single-use key. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/)
 * **Trustpilot Business API** (`api.trustpilot.com`): used only if you enter a Trustpilot API key and business domain on the Review Sources screen. Your site sends them and gets back your TrustScore, review count and profile link. This happens when a Trustpilot badge loads its figures and when you press Refresh. [Terms](https://legal.trustpilot.com/for-businesses/business-terms-of-use) | [Privacy Policy](https://legal.trustpilot.com/for-reviewers/end-user-privacy-terms)
-* **Trustpilot TrustBox** (`widget.trustpilot.com`): used only if you paste a TrustBox embed code on the Review Sources screen and a block is set to show it. The visitor's browser then loads Trustpilot's widget script. [Terms](https://legal.trustpilot.com/for-businesses/business-terms-of-use) | [Privacy Policy](https://legal.trustpilot.com/for-reviewers/end-user-privacy-terms)
 * **G2 API** (`data.g2.com`): used only if you enter a G2 API token and product slug on the Review Sources screen. Your site sends them and gets back your rating, review count and product link. This happens when a G2 badge loads its figures and when you press Refresh. [Terms](https://legal.g2.com/terms-of-use) | [Privacy Policy](https://legal.g2.com/privacy-policy)
-* **G2 Badge**: used only if you paste a G2 badge embed code on the Review Sources screen and a block is set to show it. The visitor's browser then loads the badge image from G2 (`www.g2.com` or `images.g2crowd.com`, whichever the embed code points to). [Terms](https://legal.g2.com/terms-of-use) | [Privacy Policy](https://legal.g2.com/privacy-policy)
-* **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`): off on new installs until an administrator turns on "Google Fonts" on the dashboard Settings page. Sites that used the plugin before 1.0.7 keep it on, so the fonts they picked still load. While it is on, a Google font picked in a block's Typography settings is loaded from Google in the visitor's browser and in the editor. Google then receives the visitor's IP address and browser details. While it is off, system fonts are used. The plugin's admin screens never use Google Fonts. [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
+* **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`): off until an administrator turns on "Google Fonts" on the dashboard Settings page. While it is on, a Google font picked in a block's Typography settings is loaded from Google in the visitor's browser and in the editor. Google then receives the visitor's IP address and browser details. While it is off, system fonts are used. The plugin's admin screens never use Google Fonts. [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
 * **Live demos** (`bblockswp.com`): when an administrator clicks a Live Demo card on the **Demo & Help** page, or a user who can edit posts clicks a demo link in a block's layout picker in the editor, the demo opens in a new tab on bPlugins' demo site. The browser sends its IP address and browser details to that site. No data about your site is sent. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/)
 * **YouTube and Vimeo**: the **Video Testimonials** block embeds a YouTube or Vimeo video only for a card where you added such a link, and only after a visitor clicks play. MP4 videos and the sample video, which ships with the plugin, make no outside request. [YouTube Terms](https://www.youtube.com/t/terms) | [YouTube Privacy Policy](https://policies.google.com/privacy) | [Vimeo Terms](https://vimeo.com/terms) | [Vimeo Privacy Policy](https://vimeo.com/privacy)
 
@@ -189,15 +187,17 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 * Security: A testimonial form typed into block markup can no longer send visitors' details to another site.
 * The copy shortcode button in the editor works on sites without https.
 * Testimonial text, icons and poster image URLs are sanitized.
-* Security: Embed widget code and video testimonial players can no longer be used to run scripts from typed block markup. Clear your page cache after updating if you use an embed widget.
+* Security: Video testimonial players can no longer be used to run scripts from typed block markup.
+* Removed the TrustBox and G2 Badge embed code fields. Badges that used a widget show your typed or API rating, so check that a score is set on the Review Sources screen.
+* Data received from review platforms is sanitized before it is saved.
 * All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again.
-* Nothing is loaded from other sites on activation or in the dashboard. On new installs Google Fonts stay off until you turn them on in Settings. Sites that used the plugin before keep their fonts.
+* Nothing is loaded from other sites on activation or in the dashboard. Google Fonts stay off until you turn them on in Settings, also on sites that used the plugin before.
 * The plugin loads its files only on its own admin pages and in the block editor, and its notices show only there and on the Plugins page.
 * New: Review schema switch on the Settings page. It is off on new installs. Sites that used the plugin before keep their schema on.
 * New: `[bpbtb_testimonial]` and `[bpbtb_testimonials_block]` shortcodes. The old `[testimonial]` and `[testimonials_block]` keep working.
 * Removed the Our Plugins tab and the local demo preview. Demos open on bblockswp.com in a new tab.
 * Review badges no longer show a sample score on the live page, and the Review Badge Widget no longer shows your testimonial count as a platform count.
-* Connect with Facebook saves the Page again, and a TrustBox code without the loader script now shows the widget.
+* Connect with Facebook saves the Page again.
 * Testimonials sent through the form are part of the WordPress privacy export and erase tools.
 * Every text in the plugin can be translated.
 * The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.

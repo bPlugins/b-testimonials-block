@@ -426,11 +426,11 @@ class BPBTB_Review_Import {
 			return new WP_Error( 'bpbtb_bad_json', __( 'Google returned something that was not JSON.', 'b-testimonials-block' ) );
 		}
 
-		$status = isset( $body['status'] ) ? (string) $body['status'] : '';
+		$status = sanitize_text_field( $body['status'] ?? '' );
 
 		if ( 'OK' !== $status ) {
 			$message = isset( $body['error_message'] ) && '' !== $body['error_message']
-				? (string) $body['error_message']
+				? sanitize_text_field( $body['error_message'] )
 				: $status;
 
 			/*
@@ -529,7 +529,7 @@ class BPBTB_Review_Import {
 		}
 
 		if ( isset( $body['error']['message'] ) ) {
-			return new WP_Error( 'bpbtb_google_error', (string) $body['error']['message'] );
+			return new WP_Error( 'bpbtb_google_error', sanitize_text_field( $body['error']['message'] ) );
 		}
 
 		$reviews = isset( $body['reviews'] ) && is_array( $body['reviews'] ) ? $body['reviews'] : [];
@@ -657,7 +657,7 @@ class BPBTB_Review_Import {
 		}
 
 		if ( isset( $body['error']['message'] ) ) {
-			return new WP_Error( 'bpbtb_facebook_error', (string) $body['error']['message'] );
+			return new WP_Error( 'bpbtb_facebook_error', sanitize_text_field( $body['error']['message'] ) );
 		}
 
 		$entries = isset( $body['data'] ) && is_array( $body['data'] ) ? $body['data'] : [];
@@ -699,7 +699,7 @@ class BPBTB_Review_Import {
 			$reviewer = $entry['reviewer'] ?? [];
 
 			$rows[] = [
-				'source_id' => (string) ( $entry['open_graph_story']['id'] ?? md5( $text . ( $reviewer['name'] ?? '' ) ) ),
+				'source_id' => sanitize_text_field( $entry['open_graph_story']['id'] ?? md5( $text . ( $reviewer['name'] ?? '' ) ) ),
 				'name'      => sanitize_text_field( (string) ( $reviewer['name'] ?? __( 'Facebook user', 'b-testimonials-block' ) ) ),
 				'content'   => self::plain_text( $text ),
 				'job'       => '',

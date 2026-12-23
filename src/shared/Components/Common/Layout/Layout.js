@@ -198,68 +198,6 @@ const SocialProofToast = ({
   );
 };
 
-const TRUSTBOX_LOADER =
-  "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
-
-
-const EmbedWidget = ({ html, isBackend }) => {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    if (isBackend || !ref.current) {
-      return;
-    }
-
-    ref.current.querySelectorAll("script").forEach((old) => {
-      const fresh = document.createElement("script");
-
-      Array.from(old.attributes).forEach((attr) =>
-        fresh.setAttribute(attr.name, attr.value),
-      );
-      fresh.text = old.text;
-
-      old.replaceWith(fresh);
-    });
-
-    const boxes = ref.current.querySelectorAll(".trustpilot-widget");
-
-    if (!boxes.length) {
-      return;
-    }
-
-    if (window.Trustpilot) {
-      boxes.forEach((box) => window.Trustpilot.loadFromElement(box, true));
-    } else if (!document.querySelector('script[src*="tp.widget.bootstrap"]')) {
-      const loader = document.createElement("script");
-
-      loader.src = TRUSTBOX_LOADER;
-      loader.async = true;
-      document.body.appendChild(loader);
-    }
-  }, [html, isBackend]);
-
-  if (isBackend) {
-    return (
-      <div className="btb-embed-widget btb-embed-widget-preview">
-        <p>
-          {__(
-            "Official embed widget: shown on the published page.",
-            "b-testimonials-block",
-          )}
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      ref={ref}
-      className="btb-embed-widget"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
-};
-
 const Layout = ({
   itemsEls = [],
   ToolbarButton,
@@ -664,22 +602,7 @@ const Layout = ({
     return quotes.length ? quoteCardsEl(quotes) : null;
   })();
 
-  // On the page only the code PHP printed is used. The attribute comes from the
-  // editor preview, which never runs it.
-  const printed = window.bpbtbEmbeds?.[attributes.liveEmbedKey];
-  const embedCode = isBackend
-    ? attributes.liveEmbedCode
-    : "string" === typeof printed
-      ? printed
-      : "";
-
-  const embedEl =
-    "embed" === attributes.displayMode && embedCode ? (
-      <EmbedWidget html={embedCode} isBackend={isBackend} />
-    ) : null;
-
-
-  if (!isBackend && badge?.isDemo && badge.thirdParty && !quotesEl && !embedEl) {
+  if (!isBackend && badge?.isDemo && badge.thirdParty && !quotesEl) {
     return null;
   }
 
@@ -793,10 +716,6 @@ const Layout = ({
       return quotesEl;
     }
 
-    if (embedEl) {
-      return embedEl;
-    }
-
     return (
       <div className="btb-badge-card btb-trustpilot-badge">
         <div className="btb-badge-header">
@@ -826,10 +745,6 @@ const Layout = ({
   if (layout === "g2-review-badge") {
     if (quotesEl) {
       return quotesEl;
-    }
-
-    if (embedEl) {
-      return embedEl;
     }
 
     return (
@@ -899,10 +814,6 @@ const Layout = ({
   if (layout === "review-badge-widget") {
     if (quotesEl) {
       return quotesEl;
-    }
-
-    if (embedEl) {
-      return embedEl;
     }
 
     return (

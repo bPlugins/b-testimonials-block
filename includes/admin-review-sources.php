@@ -4,41 +4,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function bpbtb_embed_code_allowed_html( $scripts = true ) {
-	$common = [
-		'class' => true,
-		'id'    => true,
-		'style' => true,
-		'title' => true,
-		'data-*' => true,
-	];
-
-	$allowed = [
-		'div'      => $common,
-		'span'     => $common,
-		'p'        => $common,
-		'a'        => array_merge( $common, [ 'href' => true, 'target' => true, 'rel' => true ] ),
-		'img'      => array_merge( $common, [ 'src' => true, 'alt' => true, 'width' => true, 'height' => true, 'loading' => true ] ),
-	];
-
-	if ( ! $scripts ) {
-		return $allowed;
-	}
-
-	$allowed['iframe']   = array_merge( $common, [ 'src' => true, 'width' => true, 'height' => true, 'frameborder' => true, 'scrolling' => true, 'allow' => true, 'allowtransparency' => true ] );
-	$allowed['noscript'] = [];
-	$allowed['script']   = [
-		'src'   => true,
-		'async' => true,
-		'defer' => true,
-		'type'  => true,
-		'id'    => true,
-		'class' => true,
-	];
-
-	return $allowed;
-}
-
 /**
  * Register the submenu page.
  */
@@ -113,15 +78,7 @@ function bpbtb_handle_review_sources_actions() {
 
 			$type = isset( $field['type'] ) ? $field['type'] : 'text';
 
-			if ( 'textarea' === $type ) {
-				// The one field on this screen not run through
-				// sanitize_text_field() -- see bpbtb_embed_code_allowed_html().
-				// manage_options (this whole screen's gate) is not the same
-				// capability as unfiltered_html -- a Multisite site admin can
-				// have the first without the second -- so a script/iframe tag
-				// only survives for a saving user who actually holds it.
-				$saved[ $slug ][ $key ] = wp_kses( $raw, bpbtb_embed_code_allowed_html( current_user_can( 'unfiltered_html' ) ) );
-			} elseif ( 'url' === $type ) {
+			if ( 'url' === $type ) {
 				$saved[ $slug ][ $key ] = esc_url_raw( $raw );
 			} elseif ( 'number' === $type ) {
 				// Empty stays empty -- that is how "no rating entered" is
@@ -263,7 +220,6 @@ function bpbtb_render_review_sources_page() {
 						// in green while quietly serving the typed fallback.
 						$uses_api = ! empty( $state['api'] );
 						$is_live  = ! empty( $state['live'] );
-						$has_embed = BPBTB_Review_Sources::supports_embed( $slug ) && '' !== BPBTB_Review_Sources::get_embed_code( $slug );
 
 						/*
 						 * Three states worth telling apart, so the pill never
@@ -289,19 +245,13 @@ function bpbtb_render_review_sources_page() {
 							$pill_cls = 'is-warn';
 						}
 
-						// A pasted embed is in use on its own, with no figure here.
-						if ( ! $connected && $has_embed ) {
-							$pill_on  = __( 'In use', 'b-testimonials-block' );
-							$pill_cls = 'is-on';
-						}
-						$active = $connected || $has_embed;
 						?>
-						<div class="bpbtb-card bpbtb-source-card<?php echo $active ? ( 'is-warn' === $pill_cls ? ' is-fallback' : ' is-connected' ) : ''; ?>">
+						<div class="bpbtb-card bpbtb-source-card<?php echo $connected ? ( 'is-warn' === $pill_cls ? ' is-fallback' : ' is-connected' ) : ''; ?>">
 							<div class="bpbtb-section-head">
 								<h3>
 									<?php echo esc_html( $platform['label'] ); ?>
-									<span class="bpbtb-source-pill<?php echo $active ? ' ' . esc_attr( $pill_cls ) : ''; ?>">
-										<?php echo esc_html( $active ? $pill_on : $pill_off ); ?>
+									<span class="bpbtb-source-pill<?php echo $connected ? ' ' . esc_attr( $pill_cls ) : ''; ?>">
+										<?php echo esc_html( $connected ? $pill_on : $pill_off ); ?>
 									</span>
 								</h3>
 								<p><?php echo esc_html( $platform['note'] ); ?></p>
@@ -314,9 +264,8 @@ function bpbtb_render_review_sources_page() {
 									$is_secret   = ! empty( $field['secret'] );
 									$stored      = (string) $settings[ $slug ][ $key ];
 									$has_stored  = '' !== $stored;
-									$is_textarea = 'textarea' === ( isset( $field['type'] ) ? $field['type'] : 'text' );
 									?>
-									<label class="bpbtb-source-field<?php echo $is_textarea ? ' bpbtb-source-field-wide' : ''; ?>">
+									<label class="bpbtb-source-field">
 										<span class="bpbtb-source-label"><?php echo esc_html( $field['label'] ); ?></span>
 
 										<?php if ( $is_secret ) : ?>
@@ -330,14 +279,6 @@ function bpbtb_render_review_sources_page() {
 													? esc_attr__( 'Saved. Leave blank to keep it.', 'b-testimonials-block' )
 													: esc_attr__( 'Paste the key here', 'b-testimonials-block' ); ?>"
 											/>
-										<?php elseif ( $is_textarea ) : ?>
-											<textarea
-												name="<?php echo esc_attr( $input_name ); ?>"
-												rows="5"
-												spellcheck="false"
-												class="bpbtb-source-embed-code"
-												placeholder="<?php esc_attr_e( 'Paste the widget snippet here', 'b-testimonials-block' ); ?>"
-											><?php echo esc_textarea( $stored ); ?></textarea>
 										<?php else : ?>
 											<?php
 											$type = isset( $field['type'] ) ? $field['type'] : 'text';

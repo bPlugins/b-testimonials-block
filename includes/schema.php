@@ -42,20 +42,14 @@ function bpbtb_schema_setting() {
 }
 
 /**
- * On activation, save the schema and Google Fonts switches as off unless the
- * site already has testimonials or our blocks, so a site that deleted and
- * re-uploaded the plugin to update keeps its schema and fonts.
+ * On activation, save the schema switch as off unless the site already has
+ * testimonials or our blocks, so a site that deleted and re-uploaded the plugin
+ * to update keeps its schema.
  */
 function bpbtb_new_install_defaults() {
 	global $wpdb;
 
-	$unset = array_filter(
-		[ BPBTB_SCHEMA_OPTION, BPBTB_Admin_Menu::GOOGLE_FONTS_OPTION ],
-		function ( $option ) {
-			return null === get_option( $option, null );
-		}
-	);
-	if ( ! $unset ) {
+	if ( null !== get_option( BPBTB_SCHEMA_OPTION, null ) ) {
 		return;
 	}
 
@@ -63,9 +57,7 @@ function bpbtb_new_install_defaults() {
 	$has_blocks       = $has_testimonials || (bool) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s LIMIT 1", '%' . $wpdb->esc_like( '<!-- wp:bptmb/' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 	if ( ! $has_blocks ) {
-		foreach ( $unset as $option ) {
-			add_option( $option, '0' );
-		}
+		add_option( BPBTB_SCHEMA_OPTION, '0' );
 	}
 }
 

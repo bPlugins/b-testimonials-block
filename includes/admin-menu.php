@@ -454,16 +454,12 @@ class BPBTB_Admin_Menu {
 	}
 
 	/**
-	 * Whether Google Fonts may load. Sites that had the plugin before 1.0.7 never
-	 * saved a choice and keep the fonts they picked. New installs save off on
-	 * activation, see bpbtb_new_install_defaults().
+	 * Whether Google Fonts may load. Off until an administrator turns it on.
 	 *
 	 * @return bool
 	 */
 	public static function google_fonts_on() {
-		$value = get_option( self::GOOGLE_FONTS_OPTION, null );
-
-		return null === $value ? true : (bool) $value;
+		return (bool) get_option( self::GOOGLE_FONTS_OPTION );
 	}
 
 	/**

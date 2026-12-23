@@ -30,21 +30,6 @@ class BPBTB_Review_Sources {
 	public static function supports_reviews( $platform ) {
 		return in_array( $platform, self::PLATFORMS_WITH_REVIEWS, true );
 	}
-
-	const PLATFORMS_WITH_EMBED = [ 'g2', 'trustpilot' ];
-	public static function supports_embed( $platform ) {
-		return in_array( $platform, self::PLATFORMS_WITH_EMBED, true );
-	}
-
-	public static function get_embed_code( $platform ) {
-		if ( ! self::supports_embed( $platform ) ) {
-			return '';
-		}
-
-		$settings = self::get_settings()[ $platform ];
-
-		return trim( (string) ( $settings['embed_code'] ?? '' ) );
-	}
 	public static function platforms() {
 		return [
 			'google'     => [
@@ -83,12 +68,11 @@ class BPBTB_Review_Sources {
 			],
 			'trustpilot' => [
 				'label'  => __( 'Trustpilot', 'b-testimonials-block' ),
-				'note'   => __( 'Add a Trustpilot Business API key to read your TrustScore and review count, or type them below. You can also paste a TrustBox embed code.', 'b-testimonials-block' ),
+				'note'   => __( 'Add a Trustpilot Business API key to read your TrustScore and review count, or type them below.', 'b-testimonials-block' ),
 				'doc'    => 'https://developers.trustpilot.com/business-units-api',
 				'manual'   => true,
 				'api'      => [ 'domain', 'api_key' ],
 				'typed'    => [ 'score', 'count', 'profile_url' ],
-				'embed'    => [ 'embed_code' ],
 				'requires' => [ [ 'domain', 'api_key' ], [ 'score' ] ],
 				'fields'   => [
 					'domain'  => [
@@ -115,16 +99,11 @@ class BPBTB_Review_Sources {
 						'help'  => __( 'Optional. The badge title links here so a visitor can check the rating.', 'b-testimonials-block' ),
 						'type'  => 'url',
 					],
-					'embed_code' => [
-						'label' => __( 'TrustBox embed code', 'b-testimonials-block' ),
-						'help'  => __( 'In your Trustpilot Business account: Share and promote, then All Widgets, then Get Code. Paste the code as it is.', 'b-testimonials-block' ),
-						'type'  => 'textarea',
-					],
 				],
 			],
 			'g2'         => [
 				'label'  => __( 'G2', 'b-testimonials-block' ),
-				'note'   => __( 'Add a G2 API token and product slug to read your rating and review count, if your G2 plan includes the API, or type them below. You can also paste a G2 Badge embed code.', 'b-testimonials-block' ),
+				'note'   => __( 'Add a G2 API token and product slug to read your rating and review count, if your G2 plan includes the API, or type them below.', 'b-testimonials-block' ),
 				'doc'    => 'https://documentation.g2.com/docs/developer-portal',
 				// Either group is enough on its own. A saved API token and slug
 				// win, and the typed figure is the fallback for when the API
@@ -132,7 +111,6 @@ class BPBTB_Review_Sources {
 				'manual'   => true,
 				'api'      => [ 'api_token', 'product_slug' ],
 				'typed'    => [ 'score', 'count', 'profile_url' ],
-				'embed'    => [ 'embed_code' ],
 				'requires' => [ [ 'api_token', 'product_slug' ], [ 'score' ] ],
 				'fields'   => [
 					'api_token'    => [
@@ -158,11 +136,6 @@ class BPBTB_Review_Sources {
 						'label' => __( 'G2 product page URL', 'b-testimonials-block' ),
 						'help'  => __( 'Optional. The badge title links here so a visitor can check the rating.', 'b-testimonials-block' ),
 						'type'  => 'url',
-					],
-					'embed_code' => [
-						'label' => __( 'G2 Badge embed code', 'b-testimonials-block' ),
-						'help'  => __( 'In my.G2: Marketing Content, then G2 Badges. Paste the code as it is.', 'b-testimonials-block' ),
-						'type'  => 'textarea',
 					],
 				],
 			],
@@ -455,9 +428,9 @@ class BPBTB_Review_Sources {
 		if ( isset( $body['error'] ) ) {
 			$message = '';
 			if ( is_array( $body['error'] ) && ! empty( $body['error']['message'] ) ) {
-				$message = (string) $body['error']['message'];
+				$message = sanitize_text_field( $body['error']['message'] );
 			} elseif ( is_string( $body['error'] ) ) {
-				$message = $body['error'];
+				$message = sanitize_text_field( $body['error'] );
 			}
 
 			/* translators: 1: platform name, 2: error message from the platform */
@@ -532,8 +505,8 @@ class BPBTB_Review_Sources {
 			'score'   => (float) $body['rating'],
 			'count'   => isset( $body['userRatingCount'] ) ? (int) $body['userRatingCount'] : null,
 			'reviews' => self::parse_google_reviews( $body ),
-			'title'   => isset( $body['displayName']['text'] ) ? (string) $body['displayName']['text'] : '',
-			'url'     => isset( $body['googleMapsUri'] ) ? (string) $body['googleMapsUri'] : '',
+			'title'   => sanitize_text_field( $body['displayName']['text'] ?? '' ),
+			'url'     => esc_url_raw( $body['googleMapsUri'] ?? '' ),
 			'live'    => true,
 		];
 	}
@@ -546,7 +519,7 @@ class BPBTB_Review_Sources {
 		$reviews = [];
 
 		foreach ( $body['reviews'] as $review ) {
-			$text = isset( $review['text']['text'] ) ? (string) $review['text']['text'] : '';
+			$text = sanitize_textarea_field( $review['text']['text'] ?? '' );
 
 			// A rating with no text is nothing a "Review quotes" card can show,
 			// and the badge above already has the score this review fed into.
@@ -555,16 +528,16 @@ class BPBTB_Review_Sources {
 			}
 
 			$reviews[] = [
-				'id'         => isset( $review['name'] ) ? (string) $review['name'] : '',
-				'author'     => isset( $review['authorAttribution']['displayName'] ) ? (string) $review['authorAttribution']['displayName'] : '',
+				'id'         => sanitize_text_field( $review['name'] ?? '' ),
+				'author'     => sanitize_text_field( $review['authorAttribution']['displayName'] ?? '' ),
 				'rating'     => isset( $review['rating'] ) ? (float) $review['rating'] : null,
 				'text'       => $text,
-				'time'       => isset( $review['relativePublishTimeDescription'] ) ? (string) $review['relativePublishTimeDescription'] : '',
-				'avatarUrl'  => isset( $review['authorAttribution']['photoUri'] ) ? (string) $review['authorAttribution']['photoUri'] : '',
+				'time'       => sanitize_text_field( $review['relativePublishTimeDescription'] ?? '' ),
+				'avatarUrl'  => esc_url_raw( $review['authorAttribution']['photoUri'] ?? '' ),
 				// The reviewer's own Google Maps contributor profile -- Google
 				// doesn't hand out a URL to the individual review itself, only
 				// to the person who wrote it (which does list it).
-				'authorUrl'  => isset( $review['authorAttribution']['uri'] ) ? (string) $review['authorAttribution']['uri'] : '',
+				'authorUrl'  => esc_url_raw( $review['authorAttribution']['uri'] ?? '' ),
 			];
 		}
 
@@ -615,8 +588,8 @@ class BPBTB_Review_Sources {
 		return [
 			'score'   => $score,
 			'count'   => $count,
-			'title'   => isset( $page['name'] ) ? (string) $page['name'] : '',
-			'url'     => isset( $page['link'] ) ? (string) $page['link'] : 'https://www.facebook.com/' . rawurlencode( $page_id ) . '/reviews',
+			'title'   => sanitize_text_field( $page['name'] ?? '' ),
+			'url'     => esc_url_raw( $page['link'] ?? 'https://www.facebook.com/' . rawurlencode( $page_id ) . '/reviews' ),
 			'live'    => true,
 			'reviews' => self::parse_facebook_reviews( $entries ),
 		];
@@ -695,7 +668,7 @@ class BPBTB_Review_Sources {
 
 		foreach ( ( isset( $body['data'] ) && is_array( $body['data'] ) ) ? $body['data'] : [] as $account ) {
 			if ( $page_id === (string) ( $account['id'] ?? '' ) && ! empty( $account['access_token'] ) ) {
-				$resolved = (string) $account['access_token'];
+				$resolved = sanitize_text_field( $account['access_token'] );
 				break;
 			}
 		}
@@ -731,7 +704,7 @@ class BPBTB_Review_Sources {
 		$reviews = [];
 
 		foreach ( $entries as $index => $entry ) {
-			$text = trim( (string) ( $entry['review_text'] ?? '' ) );
+			$text = sanitize_textarea_field( $entry['review_text'] ?? '' );
 
 			// Same rule as Google's parse_google_reviews(): a rating with no
 			// written words is not a quote, so it is left out rather than
@@ -744,11 +717,11 @@ class BPBTB_Review_Sources {
 
 			$reviews[] = [
 				'id'                 => 'fb-' . $index . '-' . substr( md5( $text ), 0, 8 ),
-				'author'             => trim( (string) preg_replace( '/[\x{E000}-\x{F8FF}\x{F0000}-\x{FFFFD}\x{100000}-\x{10FFFD}]/u', '', (string) ( $entry['reviewer']['name'] ?? __( 'Facebook user', 'b-testimonials-block' ) ) ) ),
+				'author'             => sanitize_text_field( preg_replace( '/[\x{E000}-\x{F8FF}\x{F0000}-\x{FFFFD}\x{100000}-\x{10FFFD}]/u', '', (string) ( $entry['reviewer']['name'] ?? __( 'Facebook user', 'b-testimonials-block' ) ) ) ),
 				'rating'             => $rating,
 				// '' for a Page still on the old star system -- isset( $entry['rating'] )
 				// there, so this stays empty and the card falls back to real stars.
-				'recommendationType' => isset( $entry['rating'] ) ? '' : (string) ( $entry['recommendation_type'] ?? '' ),
+				'recommendationType' => isset( $entry['rating'] ) ? '' : sanitize_key( $entry['recommendation_type'] ?? '' ),
 				'text'               => $text,
 				'time'               => isset( $entry['created_time'] )
 					? sprintf(
@@ -757,7 +730,7 @@ class BPBTB_Review_Sources {
 						human_time_diff( strtotime( $entry['created_time'] ) )
 					)
 					: '',
-				'avatarUrl'          => (string) ( $entry['reviewer']['picture']['data']['url'] ?? '' ),
+				'avatarUrl'          => esc_url_raw( $entry['reviewer']['picture']['data']['url'] ?? '' ),
 				'authorUrl'          => '',
 			];
 		}
@@ -791,7 +764,7 @@ class BPBTB_Review_Sources {
 			$status = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
 			$hints  = [
 				401 => __( 'Trustpilot did not accept the API key. Copy it again from your Trustpilot Business account.', 'b-testimonials-block' ),
-				403 => __( 'Trustpilot refused the request. It often blocks requests from web hosts, so a typed TrustScore or the TrustBox embed code is the safer choice.', 'b-testimonials-block' ),
+				403 => __( 'Trustpilot refused the request. It often blocks requests from web hosts, so a typed TrustScore is the safer choice.', 'b-testimonials-block' ),
 				404 => __( 'Trustpilot found no business for this domain. Use the domain your Trustpilot page is listed under, e.g. example.com.', 'b-testimonials-block' ),
 			];
 
@@ -821,7 +794,7 @@ class BPBTB_Review_Sources {
 			$count = (int) $body['numberOfReviews'];
 		}
 
-		$url = isset( $body['profileUrl'] ) ? (string) $body['profileUrl'] : '';
+		$url = esc_url_raw( $body['profileUrl'] ?? '' );
 		if ( '' === $url ) {
 			$url = (string) $config['profile_url'];
 		}
@@ -832,7 +805,7 @@ class BPBTB_Review_Sources {
 		return [
 			'score' => $score,
 			'count' => $count,
-			'title' => isset( $body['displayName'] ) ? (string) $body['displayName'] : '',
+			'title' => sanitize_text_field( $body['displayName'] ?? '' ),
 			'url'   => $url,
 			'live'  => true,
 		];
@@ -900,9 +873,9 @@ class BPBTB_Review_Sources {
 		return [
 			'score' => (float) $attributes['star_rating'],
 			'count' => isset( $attributes['review_count'] ) ? (int) $attributes['review_count'] : null,
-			'title' => isset( $attributes['name'] ) ? (string) $attributes['name'] : '',
+			'title' => sanitize_text_field( $attributes['name'] ?? '' ),
 			'url'   => ! empty( $attributes['g2_url'] )
-				? (string) $attributes['g2_url']
+				? esc_url_raw( $attributes['g2_url'] )
 				: ( ! empty( $config['profile_url'] ) ? (string) $config['profile_url'] : '' ),
 			'live'  => true,
 			'note'  => __( 'Read live from the G2 API.', 'b-testimonials-block' ),
@@ -941,7 +914,7 @@ class BPBTB_Review_Sources {
 			$titles = [];
 			foreach ( $body['errors'] as $error ) {
 				if ( is_array( $error ) && ! empty( $error['title'] ) ) {
-					$titles[] = (string) $error['title'];
+					$titles[] = sanitize_text_field( $error['title'] );
 				}
 			}
 
@@ -1063,7 +1036,6 @@ class BPBTB_Review_Sources {
 			'stale'     => (bool) $data['stale'],
 			'manual'    => ! self::is_live_source( $platform ),
 			'reviews'   => is_array( $data['reviews'] ?? null ) ? $data['reviews'] : [],
-			'embedCode' => self::supports_embed( $platform ) ? self::get_embed_code( $platform ) : '',
 		];
 	}
 }
@@ -1088,36 +1060,12 @@ function bpbtb_editor_review_sources_url() {
 }
 add_action( 'enqueue_block_editor_assets', 'bpbtb_editor_review_sources_url' );
 
-/**
- * A widget's code runs as script, so it is never read from the block markup,
- * which authors can type by hand. It is printed here and the block only holds
- * the key to it.
- */
-function bpbtb_add_embed_code( $code ) {
-	static $codes = [];
-
-	if ( ! $codes ) {
-		add_action(
-			'wp_footer',
-			static function () use ( &$codes ) {
-				wp_print_inline_script_tag( 'window.bpbtbEmbeds = ' . wp_json_encode( $codes, JSON_HEX_TAG ) . ';' );
-			},
-			100
-		);
-	}
-
-	$key           = md5( $code );
-	$codes[ $key ] = $code;
-
-	return $key;
-}
-
 function bpbtb_apply_live_review_data( $attributes ) {
 	if ( ! class_exists( 'BPBTB_Review_Sources' ) || ! is_array( $attributes ) ) {
 		return $attributes;
 	}
 
-	foreach ( [ 'liveScore', 'liveCount', 'liveTitle', 'liveUrl', 'liveReviews', 'liveEmbedCode', 'liveEmbedKey' ] as $live_key ) {
+	foreach ( [ 'liveScore', 'liveCount', 'liveTitle', 'liveUrl', 'liveReviews' ] as $live_key ) {
 		unset( $attributes[ $live_key ] );
 	}
 
@@ -1131,14 +1079,6 @@ function bpbtb_apply_live_review_data( $attributes ) {
 
 	if ( ! $platform ) {
 		return $attributes;
-	}
-
-	if ( BPBTB_Review_Sources::supports_embed( $platform ) ) {
-		$embed_code = BPBTB_Review_Sources::get_embed_code( $platform );
-
-		if ( '' !== $embed_code ) {
-			$attributes['liveEmbedKey'] = bpbtb_add_embed_code( $embed_code );
-		}
 	}
 
 	if ( ! BPBTB_Review_Sources::is_connected( $platform ) ) {

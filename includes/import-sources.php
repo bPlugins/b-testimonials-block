@@ -450,6 +450,8 @@ class BPBTB_Import_Sources {
 			return false;
 		}
 
+		$time = ! empty( $row['date'] ) && is_string( $row['date'] ) ? strtotime( $row['date'] ) : false;
+
 		// Slashed, because wp_insert_post() unslashes and would drop backslashes.
 		$post_id = wp_insert_post(
 			wp_slash(
@@ -463,7 +465,7 @@ class BPBTB_Import_Sources {
 					// before. Rows from another plugin keep theirs: a review still
 					// waiting for approval there must not go live here.
 					'post_status'  => in_array( $row['status'] ?? '', [ 'pending', 'private' ], true ) ? $row['status'] : 'publish',
-					'post_date'    => ! empty( $row['date'] ) ? (string) $row['date'] : '',
+					'post_date'    => $time ? gmdate( 'Y-m-d H:i:s', $time ) : '',
 				]
 			),
 			true

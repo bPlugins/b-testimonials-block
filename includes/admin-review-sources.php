@@ -103,7 +103,7 @@ function bpbtb_handle_review_sources_actions() {
 		}
 	}
 
-	update_option( BPBTB_Review_Sources::OPTION, $saved );
+	update_option( BPBTB_Review_Sources::OPTION, $saved, false );
 
 	// Credentials that changed invalidate what was fetched with the old ones,
 	// so the next read is a real fetch rather than yesterday's answer for a

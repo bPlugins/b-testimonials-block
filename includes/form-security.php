@@ -182,8 +182,15 @@ class BPBTB_Form_Security {
 
 		// 3. Link spam.
 		$review = isset( $params['review'] ) ? (string) $params['review'] : '';
+		$text   = $review;
 
-		if ( self::count_links( $review ) > self::MAX_LINKS ) {
+		foreach ( array( 'btb_name', 'name', 'designation', 'company' ) as $field ) {
+			if ( isset( $params[ $field ] ) && is_string( $params[ $field ] ) ) {
+				$text .= ' ' . $params[ $field ];
+			}
+		}
+
+		if ( self::count_links( $text ) > self::MAX_LINKS ) {
 			return new WP_Error(
 				'bpbtb_links',
 				__( 'Please remove the links from your review.', 'b-testimonials-block' )

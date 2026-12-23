@@ -45,17 +45,21 @@ import {
 import { DEFAULT_AVATAR } from "../../../utils/defaultAvatar";
 
 
+// Whole stars from 0 to 5, whatever the saved value is.
+const starCountOf = (rating) =>
+  Math.min(5, Math.max(0, Math.round(Number(rating)) || 0));
+
 const FeedbackPoll = ({ attributes = {}, isBackend, bt, bd }) => {
   const [picked, setPicked] = useState(null);
 
   const minVal =
-    attributes.minScore !== undefined ? Number(attributes.minScore) : 0;
+    Math.max(0, Number(attributes.minScore ?? 0) || 0);
   const maxVal =
-    attributes.maxScore !== undefined ? Number(attributes.maxScore) : 10;
+    Math.min(10, Number(attributes.maxScore ?? 10));
   const lowLbl =
-    attributes.lowLabel !== undefined ? attributes.lowLabel : "Not likely";
+    attributes.lowLabel !== undefined ? attributes.lowLabel : __("Not likely", "b-testimonials-block");
   const highLbl =
-    attributes.highLabel !== undefined ? attributes.highLabel : "Very likely";
+    attributes.highLabel !== undefined ? attributes.highLabel : __("Very likely", "b-testimonials-block");
 
   const pollNumbers = [];
   for (let i = minVal; i <= maxVal; i++) {
@@ -70,9 +74,9 @@ const FeedbackPoll = ({ attributes = {}, isBackend, bt, bd }) => {
       data-endpoint={attributes.pollEndpoint || ""}
       data-rest-nonce={attributes.pollRestNonce || ""}>
       <h4 className="btb-poll-title">
-        {bt || "How likely are you to recommend us?"}
+        {bt || __("How likely are you to recommend us?", "b-testimonials-block")}
       </h4>
-      <p className="btb-poll-desc">{bd || "Net Promoter Score Survey"}</p>
+      <p className="btb-poll-desc">{bd || __("Net Promoter Score Survey", "b-testimonials-block")}</p>
       <div className="btb-poll-scale">
         {lowLbl && <span className="btb-poll-label-low">{lowLbl}</span>}
         <div
@@ -110,7 +114,7 @@ const FeedbackPoll = ({ attributes = {}, isBackend, bt, bd }) => {
         className="btb-poll-response-msg"
         style={{ display: previewing ? "block" : "none" }}>
         {previewing
-          ? "Preview only: votes are recorded on the published page."
+          ? __("Preview only: votes are recorded on the published page.", "b-testimonials-block")
           : ""}
       </div>
     </div>
@@ -187,10 +191,10 @@ const SocialProofToast = ({
           <p className="btb-toast-text">
             {currentItem.reviewText ||
               bt ||
-              "Someone just left a 5-star review!"}
+              __("Someone just left a 5-star review!", "b-testimonials-block")}
           </p>
           <span className="btb-toast-meta">
-            {currentItem.name || "John Doe"}, {bd || "Just now"}
+            {currentItem.name || "John Doe"}, {bd || __("Just now", "b-testimonials-block")}
           </span>
         </div>
       </div>
@@ -399,7 +403,8 @@ const Layout = ({
     return {
       total,
       avg,
-      countText: `Based on ${total} reviews`,
+      /* translators: %d: number of reviews */
+      countText: sprintf(__("Based on %d reviews", "b-testimonials-block"), total),
       counts,
     };
   })();
@@ -451,12 +456,12 @@ const Layout = ({
    * @return {JSX.Element}
    */
   const badgeStarsEl = () => {
-    const filled = Math.round(badge?.ratingValue ?? 5);
+    const filled = starCountOf(badge?.ratingValue ?? 5);
 
     return (
       <span className="stars">
         {"★".repeat(filled)}
-        {"☆".repeat(Math.max(0, 5 - filled))}
+        {"☆".repeat(5 - filled)}
       </span>
     );
   };
@@ -544,8 +549,8 @@ const Layout = ({
                 ) : (
                   !!review.rating && (
                     <span className="btb-quote-stars" aria-hidden="true">
-                      {"★".repeat(Math.round(review.rating))}
-                      {"☆".repeat(Math.max(0, 5 - Math.round(review.rating)))}
+                      {"★".repeat(starCountOf(review.rating))}
+                      {"☆".repeat(5 - starCountOf(review.rating))}
                     </span>
                   )
                 )}
@@ -801,9 +806,9 @@ const Layout = ({
             )}
           />
           <div className="btb-badge-info">
-            <h4 className="btb-badge-title">{bt || "100% Verified Reviews"}</h4>
+            <h4 className="btb-badge-title">{bt || __("100% Verified Reviews", "b-testimonials-block")}</h4>
             <p className="btb-badge-desc">
-              {bd || "All customer testimonials are authenticated & verified."}
+              {bd || __("All customer testimonials are authenticated & verified.", "b-testimonials-block")}
             </p>
           </div>
         </div>
@@ -851,10 +856,10 @@ const Layout = ({
 
   if (layout === "trust-badges") {
     const TRUST_LABELS = [
-      bt || "Secure & Verified",
-      bd || "Money-Back Guarantee",
-      bs || "5-Star Support",
-      bc || "Trusted by 10K+ Users",
+      bt || __("Secure & Verified", "b-testimonials-block"),
+      bd || __("Money-Back Guarantee", "b-testimonials-block"),
+      bs || __("5-Star Support", "b-testimonials-block"),
+      bc || __("Trusted by 10K+ Users", "b-testimonials-block"),
     ];
     const trustItems = TRUST_BADGE_ART.map((art, index) => ({
       ...art,
@@ -1002,8 +1007,9 @@ const Layout = ({
     const displayCountText =
       bc ||
       (useComputed
-        ? `Based on ${computedStats.total} reviews`
-        : manualCountText || "Based on 256 reviews");
+        ? /* translators: %d: number of reviews */
+          sprintf(__("Based on %d reviews", "b-testimonials-block"), computedStats.total)
+        : manualCountText || __("Based on 256 reviews", "b-testimonials-block"));
 
 
     const starCount = Math.max(1, Math.min(10, Number(outOf) || 5));
@@ -1085,11 +1091,11 @@ const Layout = ({
 
     return (
       <div className="btb-star-rating-bars">
-        <h4 className="btb-srb-title">{bt || "Rating Breakdown"}</h4>
+        <h4 className="btb-srb-title">{bt || __("Rating Breakdown", "b-testimonials-block")}</h4>
         {rowsWithPct.map((r) => (
           <div key={r.star} className="btb-srb-row">
             <span className="btb-srb-label">
-              {r.star} {r.star === 1 ? "Star" : "Stars"}
+              {r.star} {r.star === 1 ? __("Star", "b-testimonials-block") : __("Stars", "b-testimonials-block")}
             </span>
 
             <div className="btb-srb-track" aria-hidden="true">
@@ -1177,16 +1183,16 @@ const Layout = ({
     const legacyStats = [
       [
         bs || (computedStats.total > 0 ? `${computedStats.total}+` : "10K+"),
-        bt || "Happy Customers",
+        bt || __("Happy Customers", "b-testimonials-block"),
       ],
-      [bc || "98%", bd || "Satisfaction Rate"],
+      [bc || "98%", bd || __("Satisfaction Rate", "b-testimonials-block")],
       [
         attributes.stat3Number || calcAvg,
-        attributes.stat3Label || "Average Rating",
+        attributes.stat3Label || __("Average Rating", "b-testimonials-block"),
       ],
       [
         attributes.stat4Number || calc5Star,
-        attributes.stat4Label || "5-Star Reviews",
+        attributes.stat4Label || __("5-Star Reviews", "b-testimonials-block"),
       ],
     ];
 
@@ -1217,10 +1223,10 @@ const Layout = ({
   }
 
   if (layout === "comparison-testimonial-table") {
-    const title = bt || attributes.badgeTitle || "Customer Comparison";
-    const col1 = attributes.col1Header || "Customer";
-    const col2 = attributes.col2Header || "Rating";
-    const col3 = attributes.col3Header || "Review";
+    const title = bt || attributes.badgeTitle || __("Customer Comparison", "b-testimonials-block");
+    const col1 = attributes.col1Header || __("Customer", "b-testimonials-block");
+    const col2 = attributes.col2Header || __("Rating", "b-testimonials-block");
+    const col3 = attributes.col3Header || __("Review", "b-testimonials-block");
 
     return (
       <div className="btb-comparison-table">
@@ -1238,7 +1244,7 @@ const Layout = ({
               <tr key={i}>
                 <td className="btb-ct-name">{item.name || ""}</td>
                 <td className="btb-ct-rating">
-                  {"★".repeat(item.rating || 5)}
+                  {"★".repeat(starCountOf(item.rating || 5))}
                 </td>
                 <td className="btb-ct-text">{itemsEls?.[i]?.reviewText}</td>
               </tr>
@@ -1257,7 +1263,7 @@ const Layout = ({
 
     return (
       <div className="btb-faq-accordion">
-        <h4 className="btb-faq-title">{bt || "Frequently Asked Questions"}</h4>
+        <h4 className="btb-faq-title">{bt || __("Frequently Asked Questions", "b-testimonials-block")}</h4>
         {items.map((item, i) => (
           <details
             key={i}
@@ -1265,11 +1271,13 @@ const Layout = ({
             name={groupName}
             open={faqFirstOpen && 0 === i ? true : undefined}>
             <summary className="btb-faq-question">
-              {item.name || `Question ${i + 1}`}
+              {item.name ||
+                /* translators: %d: question number */
+                sprintf(__("Question %d", "b-testimonials-block"), i + 1)}
             </summary>
             <div className="btb-faq-answer">
               {itemsEls?.[i]?.reviewText}
-              <span className="btb-faq-author">- {item.deg || "Customer"}</span>
+              <span className="btb-faq-author">- {item.deg || __("Customer", "b-testimonials-block")}</span>
             </div>
           </details>
         ))}
@@ -1461,23 +1469,23 @@ const Layout = ({
         {items.map((item, index) => {
           const sections = item.sections || [
             {
-              title: item.challengeTitle ?? item.challengeLabel ?? "Challenge",
+              title: item.challengeTitle ?? item.challengeLabel ?? __("Challenge", "b-testimonials-block"),
               content:
                 item.challenge ??
-                "The customer needed a reliable solution to improve their workflow.",
+                __("The customer needed a reliable solution to improve their workflow.", "b-testimonials-block"),
             },
             {
-              title: item.solutionTitle ?? item.solutionLabel ?? "Solution",
+              title: item.solutionTitle ?? item.solutionLabel ?? __("Solution", "b-testimonials-block"),
               content:
                 item.solution ??
                 item.reviewText ??
-                "It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout",
+                __("It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout", "b-testimonials-block"),
             },
             {
-              title: item.resultTitle ?? item.resultLabel ?? "Result",
+              title: item.resultTitle ?? item.resultLabel ?? __("Result", "b-testimonials-block"),
               content:
                 item.result ??
-                "95% improvement in efficiency and customer satisfaction.",
+                __("95% improvement in efficiency and customer satisfaction.", "b-testimonials-block"),
             },
           ];
 
@@ -1656,7 +1664,7 @@ const Layout = ({
                       String(activeModalItem.rating || 5),
                     )}>
                     <span aria-hidden="true">
-                      {"★".repeat(activeModalItem.rating || 5)}
+                      {"★".repeat(starCountOf(activeModalItem.rating || 5))}
                     </span>
                   </div>
                 </div>

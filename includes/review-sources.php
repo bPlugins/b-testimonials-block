@@ -799,7 +799,7 @@ class BPBTB_Review_Sources {
 			$url = (string) $config['profile_url'];
 		}
 		if ( '' === $url && $domain ) {
-			$url = 'https://www.trustpilot.com/review/' . $domain;
+			$url = esc_url_raw( 'https://www.trustpilot.com/review/' . rawurlencode( $domain ) );
 		}
 
 		return [

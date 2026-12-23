@@ -7,10 +7,10 @@ const FrontShortCode = ({ shortCode }) => {
 
   const showCopied = () => {
     if (tooltip.current) {
-      tooltip.current.innerHTML = __("Copied Successfully!", "b-testimonials-block");
+      tooltip.current.textContent = __("Copied Successfully!", "b-testimonials-block");
       setTimeout(() => {
         if (tooltip.current) {
-          tooltip.current.innerHTML = __("Copy To Clipboard", "b-testimonials-block");
+          tooltip.current.textContent = __("Copy To Clipboard", "b-testimonials-block");
         }
       }, 1500);
     }

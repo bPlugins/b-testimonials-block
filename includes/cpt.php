@@ -306,7 +306,7 @@ function bpbtb_testimonial_column_content( $col, $post_id ) {
 				type="text"
 				readonly="readonly"
 				value="<?php echo esc_attr( $shortcode ); ?>"
-				onclick="copyBPlAdminShortcode(<?php echo (int) $post_id; ?>)"
+				onclick="bpbtbCopyShortcode(<?php echo (int) $post_id; ?>)"
 			/>
 			<span class="tooltip"><?php esc_html_e( 'Copy To Clipboard', 'b-testimonials-block' ); ?></span>
 		</div>
@@ -581,6 +581,24 @@ function bpbtb_testimonial_shortcode( $atts ) {
 }
 add_shortcode( 'bpbtb_testimonial', 'bpbtb_testimonial_shortcode' );
 add_shortcode( 'testimonial', 'bpbtb_testimonial_shortcode' );
+
+/**
+ * The block data a render.php puts in data-attributes. It carries visitor text,
+ * so none of their entities may decode there and no [shortcode] may be left for
+ * do_shortcode(). The JSON escapes read back as the same characters.
+ *
+ * @param array $attributes Block attributes.
+ * @return string JSON, still to be passed through esc_attr().
+ */
+function bpbtb_block_json( $attributes ) {
+	return (string) preg_replace_callback(
+		'/"[^"\\\\]*+(?:\\\\.[^"\\\\]*+)*+"/',
+		static function ( $text ) {
+			return str_replace( array( '[', ']' ), array( '\u005b', '\u005d' ), $text[0] );
+		},
+		(string) wp_json_encode( $attributes, JSON_HEX_TAG | JSON_HEX_AMP )
+	);
+}
 
 /**
  * Resolve a block's data before it is handed to the front-end renderer.

@@ -356,6 +356,19 @@ function bpbtb_handle_nps_poll_submit( $request ) {
 		$page_title = mb_substr( sanitize_text_field( (string) $params['page_title'] ), 0, 200 );
 	}
 
+	// Everyone together, so many addresses cannot push real votes off the list.
+	$site_count = (int) get_transient( 'bpbtb_nps_site_rate' );
+	if ( $site_count >= (int) apply_filters( 'bpbtb_nps_site_hourly_limit', 300 ) ) {
+		return new WP_REST_Response(
+			[
+				'success' => false,
+				'message' => __( 'We are getting a lot of votes right now. Please try again later.', 'b-testimonials-block' ),
+			],
+			429
+		);
+	}
+	set_transient( 'bpbtb_nps_site_rate', $site_count + 1, HOUR_IN_SECONDS );
+
 	$votes = bpbtb_get_nps_poll_votes();
 
 	$new_vote = [
@@ -798,4 +811,8 @@ function bpbtb_render_nps_poll_admin_page() {
 		</div>
 	</div>
 	<?php
+}
+
+function bpbtb_print_poll_endpoint() {
+	wp_print_inline_script_tag( 'window.bpbtbPollEndpoint = ' . wp_json_encode( rest_url( 'bptmb/v1/submit-nps' ), JSON_HEX_TAG ) . ';' );
 }

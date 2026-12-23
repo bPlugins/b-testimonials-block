@@ -155,7 +155,7 @@ class BPBTB_Import_Export_Page {
 			exit;
 		}
 
-		while ( false !== ( $cells = fgetcsv( $handle, 0, ',' ) ) ) {
+		while ( false !== ( $cells = fgetcsv( $handle, 0, ',', '"', '' ) ) ) {
 			// fgetcsv gives [ null ] for a blank line.
 			if ( [ null ] === $cells ) {
 				continue;
@@ -227,7 +227,7 @@ class BPBTB_Import_Export_Page {
 		echo "\xEF\xBB\xBF";
 
 		foreach ( $rows as $row ) {
-			fputcsv( $out, $row );
+			fputcsv( $out, $row, ',', '"', '' );
 		}
 
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose

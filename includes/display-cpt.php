@@ -189,7 +189,7 @@ function bpbtb_display_column_content( $col, $post_id ) {
 			type="text"
 			readonly="readonly"
 			value="<?php echo esc_attr( $shortcode ); ?>"
-			onclick="copyBPlAdminShortcode(<?php echo (int) $post_id; ?>)"
+			onclick="bpbtbCopyShortcode(<?php echo (int) $post_id; ?>)"
 		/>
 		<span class="tooltip"><?php esc_html_e( 'Copy To Clipboard', 'b-testimonials-block' ); ?></span>
 	</div>

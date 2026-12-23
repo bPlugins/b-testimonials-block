@@ -1,12 +1,13 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { __ } from "@wordpress/i18n";
 import { DEFAULT_AVATAR } from "../../utils/defaultAvatar";
 
 const BeforeAfterSlider = ({ attributes = {} }) => {
   const {
     beforeImg = {},
     afterImg = {},
-    beforeLabel = "Before",
-    afterLabel = "After",
+    beforeLabel = __("Before", "b-testimonials-block"),
+    afterLabel = __("After", "b-testimonials-block"),
     startPosition = 50,
     accentColor = "#ffffff",
     orientation = "horizontal",
@@ -143,14 +144,14 @@ const BeforeAfterSlider = ({ attributes = {} }) => {
         <div className="ba-before">
           <img
             src={beforeUrl}
-            alt={beforeImg?.alt || beforeLabel || "Before"}
+            alt={beforeImg?.alt || beforeLabel || __("Before", "b-testimonials-block")}
           />
           {showLabels && beforeLabel && (
             <span className="ba-label ba-label-before">{beforeLabel}</span>
           )}
         </div>
         <div className="ba-after">
-          <img src={afterUrl} alt={afterImg?.alt || afterLabel || "After"} />
+          <img src={afterUrl} alt={afterImg?.alt || afterLabel || __("After", "b-testimonials-block")} />
           {showLabels && afterLabel && (
             <span className="ba-label ba-label-after">{afterLabel}</span>
           )}
@@ -164,7 +165,7 @@ const BeforeAfterSlider = ({ attributes = {} }) => {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-orientation={isVertical ? "vertical" : "horizontal"}
-          aria-label="Before after slider handle"
+          aria-label={__("Before after slider handle", "b-testimonials-block")}
           onKeyDown={handleKeyDown}>
           <span
             className="ba-handle-line"

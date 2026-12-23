@@ -144,9 +144,12 @@ class BPBTB_Privacy {
 					[
 						'ID'         => $id,
 						'post_title' => __( 'Anonymous', 'b-testimonials-block' ),
+						'post_name'  => 'testimonial-' . $id,
 					]
 				)
 			);
+			// WordPress keeps the old slug for redirects.
+			delete_post_meta( $id, '_wp_old_slug' );
 
 			$removed = true;
 		}

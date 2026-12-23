@@ -290,7 +290,7 @@ class BPBTB_Facebook_Connect {
 		// an `error` object. Either is more useful than a status code.
 		if ( isset( $body['error'] ) ) {
 			$message = is_array( $body['error'] ) && ! empty( $body['error']['message'] )
-				? (string) $body['error']['message']
+				? sanitize_text_field( (string) $body['error']['message'] )
 				: __( 'Facebook rejected the request.', 'b-testimonials-block' );
 
 			wp_send_json_error( [ 'message' => $message ], 400 );

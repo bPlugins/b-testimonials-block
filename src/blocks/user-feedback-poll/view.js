@@ -11,6 +11,11 @@ const showMessage = (el, text, type) => {
 	el.replaceChildren(span);
 };
 
+// Votes only go to this site, or to the address PHP printed.
+const isOwnUrl = (url) =>
+	url === window.bpbtbPollEndpoint ||
+	new URL(url, window.location.href).origin === window.location.origin;
+
 // On `document` and outside DOMContentLoaded: a script that runs after that
 // event has already fired would never have bound at all, and delegation from the
 // document works whenever React mounts the poll.
@@ -57,8 +62,9 @@ document.addEventListener('click', (e) => {
 		btn.classList.remove('is-selected');
 	};
 
+	const { endpoint } = pollWrapper.dataset;
 	const restUrl =
-		pollWrapper.dataset.endpoint ||
+		(endpoint && isOwnUrl(endpoint) && endpoint) ||
 		(window.wpApiSettings && window.wpApiSettings.root
 			? window.wpApiSettings.root + 'bptmb/v1/submit-nps'
 			: '/wp-json/bptmb/v1/submit-nps');

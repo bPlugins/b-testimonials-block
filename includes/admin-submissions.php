@@ -100,7 +100,7 @@ function bpbtb_pending_submissions_notice() {
 	<div id="bpbtb-pending-submissions-notice" class="notice notice-warning is-dismissible" data-nonce="<?php echo esc_attr( $nonce ); ?>" data-count="<?php echo esc_attr( $pending_count ); ?>" style="border-left-color: #0b81ee; padding: 12px 16px;">
 		<p style="margin: 0; font-size: 14px; display: flex; align-items: center; justify-content: space-between;">
 			<span>
-				<strong style="color: #0f57c4;"><?php esc_html_e( 'B Testimonials Block:', 'b-testimonials-block' ); ?></strong>
+				<strong style="color: #0f57c4;"><?php esc_html_e( 'Testimonials Block:', 'b-testimonials-block' ); ?></strong>
 				<?php
 				printf(
 					/* translators: %d: number of pending submissions */
@@ -413,7 +413,7 @@ function bpbtb_render_admin_submissions_page() {
 													<img src="<?php echo esc_url( $thumb_url ); ?>" class="bpbtb-avatar-box" alt="">
 												<?php else : ?>
 													<div class="bpbtb-avatar-placeholder">
-														<?php echo esc_html( strtoupper( substr( get_the_title(), 0, 1 ) ) ); ?>
+														<?php echo esc_html( mb_strtoupper( mb_substr( get_the_title(), 0, 1 ) ) ); ?>
 													</div>
 												<?php endif; ?>
 											</td>

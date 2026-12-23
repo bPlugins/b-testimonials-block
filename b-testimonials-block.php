@@ -8,7 +8,7 @@
  * Author: bPlugins
  * Author URI: https://bplugins.com/
  * License: GPLv3 or later
- * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
+ * License URI: http://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: b-testimonials-block
  */
 

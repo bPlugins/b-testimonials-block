@@ -6,6 +6,13 @@ The readme shows only the latest release. This file has every release.
 **Security**
 * Sanitized testimonial text, icons and poster image URLs.
 * Data received from review platforms is sanitized before it is saved.
+* Review text and other visitor input can no longer run shortcodes or change block settings.
+* Feedback and NPS Poll votes are sent only to your own site, with a site-wide hourly limit.
+* CSV export and import keep a cell with a backslash in one piece, so it cannot turn into a spreadsheet formula.
+* Erasing personal data also removes the name from the testimonial address.
+* The form link limit also covers name, job title and company.
+* Front end labels such as the star rows, audio player and before and after slider can be translated.
+* Review platform warnings now say the badge is hidden instead of mentioning sample figures.
 * Removed the TrustBox and G2 Badge embed code fields. Badges that used a widget show your typed or API rating, so check that a score is set on the Review Sources screen.
 
 **Fix**

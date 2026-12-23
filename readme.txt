@@ -43,7 +43,7 @@ If the plugin helps you, a [review on WordPress.org](https://wordpress.org/suppo
 == Installation ==
 
 1. Go to **Plugins > Add New**, search for **Testimonials Block**, then click **Install Now** and **Activate**.
-2. Or upload `testimonials.zip` under **Plugins > Add New > Upload Plugin**, then activate it.
+2. Or upload `b-testimonials-block.zip` under **Plugins > Add New > Upload Plugin**, then activate it.
 
 == Frequently Asked Questions ==
 
@@ -65,7 +65,7 @@ Yes, with the Testimonial Form block. Nothing is published until you approve it.
 
 = Where do the review badges get their score? =
 
-Google and Facebook read their official APIs. Trustpilot and G2 can too with your own API key. For any badge you can type the score and count on the Review Sources screen or in the block. A badge with no real score shows a sample in the editor only. These badges are not made or endorsed by Google, Facebook, Trustpilot, G2 or Capterra.
+Google and Facebook read their official APIs. Trustpilot and G2 can too with your own API key. For any badge you can type the score and count on the Review Sources screen or in the block. A platform badge with no real score shows a sample in the editor only. These badges are not made or endorsed by Google, Facebook, Trustpilot, G2 or Capterra.
 
 = Where can I get support? =
 
@@ -154,21 +154,21 @@ The **Testimonial Form** stores what a visitor enters on your own site: name, em
 The non-minified source code is public on GitHub:
 
 * **Plugin source:** [github.com/bPlugins/b-testimonials-block](https://github.com/bPlugins/b-testimonials-block), version [1.0.7](https://github.com/bPlugins/b-testimonials-block/tree/v1.0.7). Each release has a tag, except 1.0.1, which was made outside this repository.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.2](https://github.com/bPlugins/bpl-tools/tree/v2.0.2)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
 
 To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder. Run `npm install` in the `bpl-tools` folder, then run `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
 
 == Third-Party Libraries ==
 
 * [Swiper](https://github.com/nolimits4web/Swiper) 14.5.0 - MIT License (slider and carousel layouts).
-* [react-responsive-masonry](https://github.com/cedricdelpoux/react-responsive-masonry) 2.9.0 - MIT License (Masonry layout).
-* [immer](https://github.com/immerjs/immer) 11.2.14 - MIT License (settings state in the editor and dashboard).
-* [react-router-dom](https://github.com/remix-run/react-router) 7.18.7 - MIT License (dashboard screens).
+* [react-responsive-masonry](https://github.com/cedricdelpoux/react-responsive-masonry) 2.9.1 - MIT License (Masonry layout).
+* [immer](https://github.com/immerjs/immer) 11.2.26 - MIT License (settings state in the editor and dashboard).
+* [react-router-dom](https://github.com/remix-run/react-router) 7.18.8 - MIT License (dashboard screens).
 * [Font Awesome Free](https://github.com/FortAwesome/Font-Awesome) icons - CC BY 4.0 License, by Fonticons, Inc. (block Icon picker).
 * [Bootstrap Icons](https://github.com/twbs/icons) - MIT License (block Icon picker).
 * [Lucide](https://github.com/lucide-icons/lucide) icons - ISC License (block Icon picker).
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) 3.015 and [Lato](https://www.latofonts.com/) 1.104 fonts - SIL Open Font License 1.1 (bundled in assets/fonts for the admin screens, licence in assets/fonts/OFL.txt).
-* [bpl-tools](https://github.com/bPlugins/bpl-tools) 2.0.2 - GPL-2.0-or-later (bPlugins' shared dashboard and editor components).
+* [bpl-tools](https://github.com/bPlugins/bpl-tools) 3.1.2 - GPL-2.0-or-later (bPlugins' shared dashboard and editor components).
 
 == Developers ==
 
@@ -190,6 +190,8 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 * Security: Video testimonial players can no longer be used to run scripts from typed block markup.
 * Removed the TrustBox and G2 Badge embed code fields. Badges that used a widget show your typed or API rating, so check that a score is set on the Review Sources screen.
 * Data received from review platforms is sanitized before it is saved.
+* Security: visitor text can no longer run shortcodes, and poll votes, CSV files and data erasure are hardened.
+* More front end labels can be translated.
 * All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again.
 * Nothing is loaded from other sites on activation or in the dashboard. Google Fonts stay off until you turn them on in Settings, also on sites that used the plugin before.
 * The plugin loads its files only on its own admin pages and in the block editor, and its notices show only there and on the Plugins page.

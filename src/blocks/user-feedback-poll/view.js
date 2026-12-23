@@ -2,6 +2,7 @@ import '../../shared/styles/frontend.scss';
 import '../../shared/view';
 import { __ } from '@wordpress/i18n';
 import { fetchFreshNonces, isNonceError } from '../../shared/freshNonces';
+import isOwnUrl from '../../shared/utils/isOwnUrl';
 
 // Message text from the server goes in as text, never as markup.
 const showMessage = (el, text, type) => {
@@ -10,11 +11,6 @@ const showMessage = (el, text, type) => {
 	span.textContent = text;
 	el.replaceChildren(span);
 };
-
-// Votes only go to this site, or to the address PHP printed.
-const isOwnUrl = (url) =>
-	url === window.bpbtbPollEndpoint ||
-	new URL(url, window.location.href).origin === window.location.origin;
 
 // On `document` and outside DOMContentLoaded: a script that runs after that
 // event has already fired would never have bound at all, and delegation from the
@@ -64,7 +60,7 @@ document.addEventListener('click', (e) => {
 
 	const { endpoint } = pollWrapper.dataset;
 	const restUrl =
-		(endpoint && isOwnUrl(endpoint) && endpoint) ||
+		(endpoint && isOwnUrl(endpoint, window.bpbtbPollEndpoint) && endpoint) ||
 		(window.wpApiSettings && window.wpApiSettings.root
 			? window.wpApiSettings.root + 'bptmb/v1/submit-nps'
 			: '/wp-json/bptmb/v1/submit-nps');

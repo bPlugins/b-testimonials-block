@@ -3,6 +3,7 @@ import '../../shared/view';
 import '../../shared/styles/form.scss';
 import { __ } from '@wordpress/i18n';
 import { fetchFreshNonces, isNonceError } from '../../shared/freshNonces';
+import isOwnUrl from '../../shared/utils/isOwnUrl';
 
 const setMessage = ( form, text, type ) => {
 	const msg = form.querySelector( '.btb-tform-msg' );
@@ -19,7 +20,7 @@ const submitForm = async ( form ) => {
 
 	// Nothing to post to: render.php fills this in, so an empty value means
 	// stale cached markup rather than a visitor mistake.
-	if ( ! endpoint ) {
+	if ( ! endpoint || ! isOwnUrl( endpoint, window.bpbtbFormEndpoint ) ) {
 		setMessage( form, __( 'This form is not available right now. Please reload the page.', 'b-testimonials-block' ), 'error' );
 		return;
 	}

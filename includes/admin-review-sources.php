@@ -60,7 +60,14 @@ function bpbtb_handle_review_sources_actions() {
 
 		foreach ( $platform['fields'] as $key => $field ) {
 			$input_name = $slug . '_' . $key;
-			$raw        = isset( $_POST[ $input_name ] ) && is_scalar( $_POST[ $input_name ] ) ? trim( (string) wp_unslash( $_POST[ $input_name ] ) ) : '';
+			$type       = isset( $field['type'] ) ? $field['type'] : 'text';
+			$raw        = '';
+
+			if ( isset( $_POST[ $input_name ] ) && is_scalar( $_POST[ $input_name ] ) ) {
+				$raw = 'url' === $type
+					? esc_url_raw( trim( wp_unslash( $_POST[ $input_name ] ) ) )
+					: sanitize_text_field( wp_unslash( $_POST[ $input_name ] ) );
+			}
 
 			if ( ! empty( $field['secret'] ) ) {
 				// Write-only. An explicit Remove wins; an empty box means "leave
@@ -70,17 +77,13 @@ function bpbtb_handle_review_sources_actions() {
 				} elseif ( '' === $raw ) {
 					$saved[ $slug ][ $key ] = $existing[ $slug ][ $key ];
 				} else {
-					$saved[ $slug ][ $key ] = sanitize_text_field( $raw );
+					$saved[ $slug ][ $key ] = $raw;
 				}
 
 				continue;
 			}
 
-			$type = isset( $field['type'] ) ? $field['type'] : 'text';
-
-			if ( 'url' === $type ) {
-				$saved[ $slug ][ $key ] = esc_url_raw( $raw );
-			} elseif ( 'number' === $type ) {
+			if ( 'number' === $type ) {
 				// Empty stays empty -- that is how "no rating entered" is
 				// stored, and (float) '' would turn it into a real 0.0 and make
 				// the platform look connected with a zero-star rating.
@@ -90,7 +93,7 @@ function bpbtb_handle_review_sources_actions() {
 			} elseif ( 'integer' === $type ) {
 				$saved[ $slug ][ $key ] = '' === $raw ? '' : (string) absint( $raw );
 			} else {
-				$saved[ $slug ][ $key ] = sanitize_text_field( $raw );
+				$saved[ $slug ][ $key ] = $raw;
 			}
 		}
 	}

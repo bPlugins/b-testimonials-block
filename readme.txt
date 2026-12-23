@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: testimonials, reviews, rating, social proof, video testimonials
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 1.0.7
+Stable tag: 1.0.8
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -153,7 +153,7 @@ The **Testimonial Form** stores what a visitor enters on your own site: name, em
 
 The non-minified source code is public on GitHub:
 
-* **Plugin source:** [github.com/bPlugins/b-testimonials-block](https://github.com/bPlugins/b-testimonials-block), version [1.0.7](https://github.com/bPlugins/b-testimonials-block/tree/v1.0.7). Each release has a tag, except 1.0.1, which was made outside this repository.
+* **Plugin source:** [github.com/bPlugins/b-testimonials-block](https://github.com/bPlugins/b-testimonials-block), version [1.0.8](https://github.com/bPlugins/b-testimonials-block/tree/v1.0.8). Each release has a tag, except 1.0.1, which was made outside this repository.
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
 
 To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder. Run `npm install` in the `bpl-tools` folder, then run `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
@@ -184,7 +184,7 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 
 == Changelog ==
 
-= 1.0.7 - 10 December 2026 =
+= 1.0.8 - 23 December 2026 =
 * Security: A testimonial form typed into block markup can no longer send visitors' details to another site.
 * The copy shortcode button in the editor works on sites without https.
 * Testimonial text, icons and poster image URLs are sanitized.

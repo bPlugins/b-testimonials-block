@@ -2,10 +2,11 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { __, sprintf } from '@wordpress/i18n';
 import { dispatch, useSelect } from '@wordpress/data';
-import { createBlock, getBlockType } from '@wordpress/blocks';
+import { getBlockType } from '@wordpress/blocks';
 import { getLayoutSvgIcon } from '../../utils/icons';
 import { clickable } from '../../utils/a11y';
 import DemoLink from './DemoLink';
+import { createLayoutBlock } from '../../utils/createLayoutBlock';
 
 // Moved to utils/childBlocks so it can be shared with the inserter icons.
 import { CHILD_BLOCKS_LIST, CHILD_BLOCK_CATEGORIES } from '../../utils/childBlocks';
@@ -72,7 +73,7 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 		if (!clientId) return;
 
 		try {
-			const newChildBlock = createBlock(targetBlockName);
+			const newChildBlock = createLayoutBlock(targetBlockName);
 
 			if (currentBlock && currentBlock.name === 'bptmb/b-testimonials') {
 				dispatch('core/block-editor').updateBlockAttributes(clientId, {

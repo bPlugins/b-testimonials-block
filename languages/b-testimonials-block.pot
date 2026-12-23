@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T09:24:37+00:00\n"
+"POT-Creation-Date: 2026-12-23T10:27:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -615,119 +615,119 @@ msgstr ""
 
 #: includes/admin-review-sources.php:13
 #: includes/admin-review-sources.php:14
-#: includes/admin-review-sources.php:202
+#: includes/admin-review-sources.php:205
 msgid "Review Sources"
 msgstr ""
 
-#: includes/admin-review-sources.php:160
+#: includes/admin-review-sources.php:163
 #: build/blocks/index.js
 msgid "never"
 msgstr ""
 
 #. translators: %s: human-readable time difference, e.g. "20 mins"
 #. translators: %s: time since the review, e.g. "3 days"
-#: includes/admin-review-sources.php:164
+#: includes/admin-review-sources.php:167
 #: includes/review-sources.php:729
 msgid "%s ago"
 msgstr ""
 
-#: includes/admin-review-sources.php:191
+#: includes/admin-review-sources.php:194
 msgid "Review sources saved."
 msgstr ""
 
-#: includes/admin-review-sources.php:193
+#: includes/admin-review-sources.php:196
 msgid "Connected. The figures on the card below were just fetched."
 msgstr ""
 
-#: includes/admin-review-sources.php:195
+#: includes/admin-review-sources.php:198
 msgid "Saved, but nothing was fetched: the badge is showing the fallback rating. The reason is on the card below."
 msgstr ""
 
-#: includes/admin-review-sources.php:197
+#: includes/admin-review-sources.php:200
 msgid "That source could not be read. The reason is on its card below."
 msgstr ""
 
-#: includes/admin-review-sources.php:201
+#: includes/admin-review-sources.php:204
 msgid "Ratings"
 msgstr ""
 
-#: includes/admin-review-sources.php:204
+#: includes/admin-review-sources.php:207
 msgid "Set up each platform once here and every badge for it shows the same rating. Google and Facebook are read from their official APIs, and Trustpilot and G2 can be too with a key. For any platform you can also type the rating here, or in the block itself."
 msgstr ""
 
-#: includes/admin-review-sources.php:235
+#: includes/admin-review-sources.php:238
 msgid "In use"
 msgstr ""
 
-#: includes/admin-review-sources.php:236
+#: includes/admin-review-sources.php:239
 msgid "Not set"
 msgstr ""
 
-#: includes/admin-review-sources.php:239
+#: includes/admin-review-sources.php:242
 msgid "Connected"
 msgstr ""
 
-#: includes/admin-review-sources.php:240
-#: includes/admin-review-sources.php:244
+#: includes/admin-review-sources.php:243
+#: includes/admin-review-sources.php:247
 msgid "Not connected"
 msgstr ""
 
-#: includes/admin-review-sources.php:243
+#: includes/admin-review-sources.php:246
 msgid "Fallback"
 msgstr ""
 
-#: includes/admin-review-sources.php:279
+#: includes/admin-review-sources.php:282
 msgid "Saved. Leave blank to keep it."
 msgstr ""
 
-#: includes/admin-review-sources.php:280
+#: includes/admin-review-sources.php:283
 msgid "Paste the key here"
 msgstr ""
 
-#: includes/admin-review-sources.php:312
+#: includes/admin-review-sources.php:315
 msgid "Remove the saved key"
 msgstr ""
 
 #. translators: %s: review count
-#: includes/admin-review-sources.php:330
+#: includes/admin-review-sources.php:333
 msgid "%s review"
 msgid_plural "%s reviews"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: how long ago, e.g. "20 mins ago"
-#: includes/admin-review-sources.php:347
+#: includes/admin-review-sources.php:350
 #: build/blocks/index.js
 msgid "fetched %s"
 msgstr ""
 
 #. translators: %s: how long ago, e.g. "20 mins ago"
-#: includes/admin-review-sources.php:349
+#: includes/admin-review-sources.php:352
 #: build/blocks/index.js
 msgid "last checked %s"
 msgstr ""
 
-#: includes/admin-review-sources.php:354
+#: includes/admin-review-sources.php:357
 msgid "view profile"
 msgstr ""
 
-#: includes/admin-review-sources.php:359
+#: includes/admin-review-sources.php:362
 msgid "Set up, but nothing has been read yet. Use the button below."
 msgstr ""
 
-#: includes/admin-review-sources.php:377
+#: includes/admin-review-sources.php:380
 msgid "Test succeeded."
 msgstr ""
 
-#: includes/admin-review-sources.php:389
+#: includes/admin-review-sources.php:392
 msgid "Save"
 msgstr ""
 
-#: includes/admin-review-sources.php:394
+#: includes/admin-review-sources.php:397
 msgid "Test & fetch now"
 msgstr ""
 
-#: includes/admin-review-sources.php:399
+#: includes/admin-review-sources.php:402
 msgid "How to get these details"
 msgstr ""
 
@@ -1160,6 +1160,7 @@ msgid "Could not save your testimonial. Please try again later."
 msgstr ""
 
 #: includes/form.php:261
+#: build/blocks/index.js
 msgid "Thank you! Your testimonial has been submitted and is awaiting review."
 msgstr ""
 
@@ -5242,6 +5243,27 @@ msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
 msgid "Forms & Polls"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Share your experience"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Submit testimonial"
+msgstr ""
+
+#. translators: keep {count} as it is, it is replaced with the number of reviews.
+#: build/blocks/index.js
+msgid "Based on {count} reviews"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Expand"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Less"
 msgstr ""
 
 #: build/blocks/index.js

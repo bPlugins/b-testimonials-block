@@ -169,6 +169,7 @@ To build it, clone both repositories into the same parent folder, so `bpl-tools`
 * [Lucide](https://github.com/lucide-icons/lucide) icons - ISC License (block Icon picker).
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) 3.015 and [Lato](https://www.latofonts.com/) 1.104 fonts - SIL Open Font License 1.1 (bundled in assets/fonts for the admin screens, licence in assets/fonts/OFL.txt).
 * [bpl-tools](https://github.com/bPlugins/bpl-tools) 3.1.2 - GPL-2.0-or-later (bPlugins' shared dashboard and editor components).
+* The sample video and poster in the Video Testimonials block were made for this plugin and share its license.
 
 == Developers ==
 

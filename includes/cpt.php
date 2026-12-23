@@ -583,6 +583,37 @@ add_shortcode( 'bpbtb_testimonial', 'bpbtb_testimonial_shortcode' );
 add_shortcode( 'testimonial', 'bpbtb_testimonial_shortcode' );
 
 /**
+ * Turn entities in the block's text back into characters, as the browser did
+ * before the data was encoded. Real tags are left as they are, and a decoded
+ * "<" stays an entity wherever it would open a tag.
+ *
+ * @param mixed $value Attribute value.
+ * @return mixed
+ */
+function bpbtb_decode_entities( $value ) {
+	if ( is_array( $value ) ) {
+		return array_map( 'bpbtb_decode_entities', $value );
+	}
+	if ( ! is_string( $value ) || false === strpos( $value, '&' ) ) {
+		return $value;
+	}
+
+	$parts = preg_split( '/(<[A-Za-z!\/?](?:[^<>"\']|"[^"]*"|\'[^\']*\')*>)/', $value, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( false === $parts ) {
+		return $value;
+	}
+
+	// Even entries are the text between tags.
+	for ( $i = 0, $count = count( $parts ); $i < $count; $i += 2 ) {
+		$text      = str_replace( '<', "\0", str_replace( "\0", '', $parts[ $i ] ) );
+		$text      = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$parts[ $i ] = str_replace( "\0", '<', preg_replace( '/<(?=[A-Za-z!\/?])/', '&lt;', $text ) );
+	}
+
+	return implode( '', $parts );
+}
+
+/**
  * The block data a render.php puts in data-attributes. It carries visitor text,
  * so none of their entities may decode there and no [shortcode] may be left for
  * do_shortcode(). The JSON escapes read back as the same characters.
@@ -596,7 +627,7 @@ function bpbtb_block_json( $attributes ) {
 		static function ( $text ) {
 			return str_replace( array( '[', ']' ), array( '\u005b', '\u005d' ), $text[0] );
 		},
-		(string) wp_json_encode( $attributes, JSON_HEX_TAG | JSON_HEX_AMP )
+		(string) wp_json_encode( bpbtb_decode_entities( $attributes ), JSON_HEX_TAG | JSON_HEX_AMP )
 	);
 }
 

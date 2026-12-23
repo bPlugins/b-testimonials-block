@@ -357,7 +357,8 @@ function bpbtb_handle_nps_poll_submit( $request ) {
 	}
 
 	// Everyone together, so many addresses cannot push real votes off the list.
-	$site_count = (int) get_transient( 'bpbtb_nps_site_rate' );
+	$site_key   = 'bpbtb_nps_site_rate_' . gmdate( 'YmdH' );
+	$site_count = (int) get_transient( $site_key );
 	if ( $site_count >= (int) apply_filters( 'bpbtb_nps_site_hourly_limit', 300 ) ) {
 		return new WP_REST_Response(
 			[
@@ -367,7 +368,7 @@ function bpbtb_handle_nps_poll_submit( $request ) {
 			429
 		);
 	}
-	set_transient( 'bpbtb_nps_site_rate', $site_count + 1, HOUR_IN_SECONDS );
+	set_transient( $site_key, $site_count + 1, HOUR_IN_SECONDS );
 
 	$votes = bpbtb_get_nps_poll_votes();
 

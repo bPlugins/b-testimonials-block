@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T08:52:04+00:00\n"
+"POT-Creation-Date: 2026-12-23T09:24:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -66,60 +66,64 @@ msgstr ""
 msgid "or disconnect"
 msgstr ""
 
-#: includes/admin-facebook-connect.php:207
-msgid "Opening Facebook..."
+#: includes/admin-facebook-connect.php:161
+msgid "Sign-in goes through api.bplugins.com."
 msgstr ""
 
 #: includes/admin-facebook-connect.php:208
-msgid "Waiting for Facebook..."
+msgid "Opening Facebook..."
 msgstr ""
 
 #: includes/admin-facebook-connect.php:209
-msgid "Finishing up..."
+msgid "Waiting for Facebook..."
 msgstr ""
 
 #: includes/admin-facebook-connect.php:210
-msgid "The popup was blocked. Allow popups for this site and try again."
+msgid "Finishing up..."
 msgstr ""
 
 #: includes/admin-facebook-connect.php:211
-msgid "Could not connect."
+msgid "The popup was blocked. Allow popups for this site and try again."
 msgstr ""
 
 #: includes/admin-facebook-connect.php:212
+msgid "Could not connect."
+msgstr ""
+
+#: includes/admin-facebook-connect.php:213
 msgid "Connected. Reloading..."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:254
+#: includes/admin-facebook-connect.php:255
 msgid "That login attempt has expired. Press Connect and try again."
 msgstr ""
 
 #. translators: %s: transport error
-#: includes/admin-facebook-connect.php:272
+#: includes/admin-facebook-connect.php:273
 msgid "Could not reach the authorisation service: %s"
 msgstr ""
 
-#: includes/admin-facebook-connect.php:284
+#: includes/admin-facebook-connect.php:285
 msgid "The authorisation service returned something unreadable."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:294
+#: includes/admin-facebook-connect.php:295
 msgid "Facebook rejected the request."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:305
+#: includes/admin-facebook-connect.php:306
 msgid "Facebook did not return a Page. The account you logged in with needs to administer at least one Page, and the Page needs recommendations switched on."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:361
-#: includes/admin-facebook-connect.php:394
+#: includes/admin-facebook-connect.php:362
+#: includes/admin-facebook-connect.php:395
 #: includes/admin-source-health.php:329
 #: includes/review-import.php:811
 #: includes/review-import.php:848
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:400
+#: includes/admin-facebook-connect.php:401
 msgid "This page has been open too long. Reload it and try again."
 msgstr ""
 
@@ -389,199 +393,199 @@ msgstr ""
 msgid "This poll could not be found on the page. Please reload and vote again."
 msgstr ""
 
-#: includes/admin-nps-poll.php:365
+#: includes/admin-nps-poll.php:366
 msgid "We are getting a lot of votes right now. Please try again later."
 msgstr ""
 
 #. translators: %d: rating score selected by user
-#: includes/admin-nps-poll.php:399
+#: includes/admin-nps-poll.php:400
 msgid "Thank you for your feedback! You selected mark %d."
 msgstr ""
 
-#: includes/admin-nps-poll.php:422
 #: includes/admin-nps-poll.php:423
-#: includes/admin-nps-poll.php:551
+#: includes/admin-nps-poll.php:424
+#: includes/admin-nps-poll.php:552
 #: build/admin-dashboard.js build/blocks/index.js
 msgid "Feedback & NPS Poll"
 msgstr ""
 
-#: includes/admin-nps-poll.php:540
+#: includes/admin-nps-poll.php:541
 msgid "Poll response entry deleted."
 msgstr ""
 
-#: includes/admin-nps-poll.php:542
+#: includes/admin-nps-poll.php:543
 msgid "All poll response entries cleared."
 msgstr ""
 
-#: includes/admin-nps-poll.php:544
+#: includes/admin-nps-poll.php:545
 msgid "Category settings saved. Existing responses were re-sorted into the new bands."
 msgstr ""
 
-#: includes/admin-nps-poll.php:546
+#: includes/admin-nps-poll.php:547
 msgid "Category settings restored to the NPS defaults."
 msgstr ""
 
-#: includes/admin-nps-poll.php:550
+#: includes/admin-nps-poll.php:551
 msgid "Feedback Poll"
 msgstr ""
 
-#: includes/admin-nps-poll.php:552
+#: includes/admin-nps-poll.php:553
 msgid "Track and analyze all visitor Net Promoter Score (NPS) marks submitted on your site."
 msgstr ""
 
-#: includes/admin-nps-poll.php:558
+#: includes/admin-nps-poll.php:559
 msgid "Net Promoter Score"
 msgstr ""
 
-#: includes/admin-nps-poll.php:562
+#: includes/admin-nps-poll.php:563
 msgid "Total Marks Selected"
 msgstr ""
 
-#: includes/admin-nps-poll.php:566
+#: includes/admin-nps-poll.php:567
 msgid "Average Selected Mark"
 msgstr ""
 
 #. translators: 1: promoter label, 2: lowest promoter mark, 3: highest mark on the scale
-#: includes/admin-nps-poll.php:575
+#: includes/admin-nps-poll.php:576
 msgid "%1$s (Marks %2$d-%3$d)"
 msgstr ""
 
 #. translators: %s: number of poll responses recorded.
-#: includes/admin-nps-poll.php:591
+#: includes/admin-nps-poll.php:592
 msgid "%s response recorded"
 msgid_plural "%s responses recorded"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-nps-poll.php:602
+#: includes/admin-nps-poll.php:603
 msgid "Are you sure you want to clear all poll responses?"
 msgstr ""
 
-#: includes/admin-nps-poll.php:604
+#: includes/admin-nps-poll.php:605
 msgid "Clear All Responses"
 msgstr ""
 
-#: includes/admin-nps-poll.php:612
+#: includes/admin-nps-poll.php:613
 msgid "Selected Marks Breakdown"
 msgstr ""
 
-#: includes/admin-nps-poll.php:613
+#: includes/admin-nps-poll.php:614
 msgid "Number of times each specific mark score was selected by visitors."
 msgstr ""
 
 #. translators: 1: vote count, 2: share of all votes as a percentage.
-#: includes/admin-nps-poll.php:645
+#: includes/admin-nps-poll.php:646
 msgid "%1$s vote (%2$s%%)"
 msgid_plural "%1$s votes (%2$s%%)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-nps-poll.php:658
+#: includes/admin-nps-poll.php:659
 msgid "Category Settings"
 msgstr ""
 
-#: includes/admin-nps-poll.php:659
+#: includes/admin-nps-poll.php:660
 msgid "A response is sorted into a category by the mark the visitor picked. The category is not stored on the response, so changing these re-sorts every existing entry as well as new ones."
 msgstr ""
 
 #. translators: %d: lowest mark in the band
-#: includes/admin-nps-poll.php:670
+#: includes/admin-nps-poll.php:671
 msgid "Marks %1$d and above"
 msgstr ""
 
 #. translators: 1: lowest mark in the band, 2: highest mark in the band
-#: includes/admin-nps-poll.php:675
+#: includes/admin-nps-poll.php:676
 msgid "Marks %1$d to %2$d"
 msgstr ""
 
 #. translators: %d: highest mark in the band
-#: includes/admin-nps-poll.php:680
+#: includes/admin-nps-poll.php:681
 msgid "Marks 0 to %d"
 msgstr ""
 
-#: includes/admin-nps-poll.php:691
+#: includes/admin-nps-poll.php:692
 #: build/blocks/index.js
 msgid "Label"
 msgstr ""
 
-#: includes/admin-nps-poll.php:696
+#: includes/admin-nps-poll.php:697
 #: build/blocks/index.js
 msgid "Color"
 msgstr ""
 
-#: includes/admin-nps-poll.php:701
+#: includes/admin-nps-poll.php:702
 msgid "Starts at mark"
 msgstr ""
 
-#: includes/admin-nps-poll.php:705
+#: includes/admin-nps-poll.php:706
 msgid "everything below"
 msgstr ""
 
-#: includes/admin-nps-poll.php:716
+#: includes/admin-nps-poll.php:717
 msgid "Save Categories"
 msgstr ""
 
-#: includes/admin-nps-poll.php:719
+#: includes/admin-nps-poll.php:720
 msgid "Reset to NPS defaults"
 msgstr ""
 
-#: includes/admin-nps-poll.php:722
+#: includes/admin-nps-poll.php:723
 msgid "Defaults (9 and 7) are the standard NPS bands. Change them only if this poll is not a Net Promoter Score, or the number stops being comparable to anyone else's."
 msgstr ""
 
-#: includes/admin-nps-poll.php:730
+#: includes/admin-nps-poll.php:731
 msgid "Individual Submissions Log"
 msgstr ""
 
-#: includes/admin-nps-poll.php:731
+#: includes/admin-nps-poll.php:732
 msgid "The 50 most recent marks, newest first."
 msgstr ""
 
-#: includes/admin-nps-poll.php:745
-#: includes/admin-nps-poll.php:771
+#: includes/admin-nps-poll.php:746
+#: includes/admin-nps-poll.php:772
 msgid "Mark"
 msgstr ""
 
-#: includes/admin-nps-poll.php:746
-#: includes/admin-nps-poll.php:776
+#: includes/admin-nps-poll.php:747
+#: includes/admin-nps-poll.php:777
 #: build/blocks/index.js
 msgid "Category"
 msgstr ""
 
-#: includes/admin-nps-poll.php:747
-#: includes/admin-nps-poll.php:781
+#: includes/admin-nps-poll.php:748
+#: includes/admin-nps-poll.php:782
 msgid "Page / Source"
 msgstr ""
 
-#: includes/admin-nps-poll.php:748
-#: includes/admin-nps-poll.php:790
+#: includes/admin-nps-poll.php:749
+#: includes/admin-nps-poll.php:791
 msgid "Submitted Date"
 msgstr ""
 
-#: includes/admin-nps-poll.php:749
-#: includes/admin-nps-poll.php:793
+#: includes/admin-nps-poll.php:750
+#: includes/admin-nps-poll.php:794
 #: includes/admin-submissions.php:390
 #: includes/admin-submissions.php:457
 msgid "Actions"
 msgstr ""
 
-#: includes/admin-nps-poll.php:758
+#: includes/admin-nps-poll.php:759
 msgid "No poll marks submitted yet."
 msgstr ""
 
-#: includes/admin-nps-poll.php:759
+#: includes/admin-nps-poll.php:760
 msgid "Marks visitors pick in the Feedback & NPS Poll block will show up here."
 msgstr ""
 
-#: includes/admin-nps-poll.php:787
+#: includes/admin-nps-poll.php:788
 msgid "N/A"
 msgstr ""
 
-#: includes/admin-nps-poll.php:798
+#: includes/admin-nps-poll.php:799
 msgid "Delete this vote entry?"
 msgstr ""
 
-#: includes/admin-nps-poll.php:800
+#: includes/admin-nps-poll.php:801
 msgid "Delete"
 msgstr ""
 

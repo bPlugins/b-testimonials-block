@@ -135,7 +135,7 @@ class BPBTB_Import_Export_Page {
 		 */
 		$check = wp_check_filetype_and_ext(
 			$file['tmp_name'],
-			(string) ( $file['name'] ?? '' ),
+			sanitize_file_name( (string) ( $file['name'] ?? '' ) ),
 			[
 				'csv' => 'text/csv',
 				'txt' => 'text/plain',

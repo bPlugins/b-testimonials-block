@@ -158,6 +158,7 @@ class BPBTB_Facebook_Connect {
 				<?php esc_html_e( 'or disconnect', 'b-testimonials-block' ); ?>
 			</a>
 		<?php endif; ?>
+		<p class="bpbtb-cat-note"><?php esc_html_e( 'Sign-in goes through api.bplugins.com.', 'b-testimonials-block' ); ?></p>
 		<span class="bpbtb-cat-note" id="bpbtb-fb-status" role="status" aria-live="polite"></span>
 		<?php
 	}
@@ -296,8 +297,8 @@ class BPBTB_Facebook_Connect {
 			wp_send_json_error( [ 'message' => $message ], 400 );
 		}
 
-		$token = trim( (string) ( $body['page_access_token'] ?? '' ) );
-		$page  = trim( (string) ( $body['page_id'] ?? '' ) );
+		$token = sanitize_text_field( (string) ( $body['page_access_token'] ?? '' ) );
+		$page  = sanitize_text_field( (string) ( $body['page_id'] ?? '' ) );
 
 		if ( '' === $token || '' === $page ) {
 			wp_send_json_error(

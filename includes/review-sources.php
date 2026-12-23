@@ -415,7 +415,7 @@ class BPBTB_Review_Sources {
 	private static function decode_json( $response, $label ) {
 		if ( is_wp_error( $response ) ) {
 			// translators: 1: service name, 2: error message.
-			return new WP_Error( 'bpbtb_http', sprintf( __( 'Could not reach %1$s: %2$s', 'b-testimonials-block' ), $label, $response->get_error_message() ) );
+			return new WP_Error( 'bpbtb_http', sprintf( __( 'Could not reach %1$s: %2$s', 'b-testimonials-block' ), $label, sanitize_text_field( $response->get_error_message() ) ) );
 		}
 
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
@@ -703,7 +703,7 @@ class BPBTB_Review_Sources {
 	private static function parse_facebook_reviews( $entries ) {
 		$reviews = [];
 
-		foreach ( $entries as $index => $entry ) {
+		foreach ( array_values( $entries ) as $index => $entry ) {
 			$text = sanitize_textarea_field( $entry['review_text'] ?? '' );
 
 			// Same rule as Google's parse_google_reviews(): a rating with no
@@ -899,7 +899,7 @@ class BPBTB_Review_Sources {
 	private static function decode_g2( $response ) {
 		if ( is_wp_error( $response ) ) {
 			/* translators: %s: transport error */
-			return new WP_Error( 'bpbtb_http', sprintf( __( 'Could not reach the G2 API: %s', 'b-testimonials-block' ), $response->get_error_message() ) );
+			return new WP_Error( 'bpbtb_http', sprintf( __( 'Could not reach the G2 API: %s', 'b-testimonials-block' ), sanitize_text_field( $response->get_error_message() ) ) );
 		}
 
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );

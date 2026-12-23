@@ -246,7 +246,7 @@ class BPBTB_Review_Import {
 		if ( '' === $set ) {
 			unset( $errors[ $platform ] );
 		} else {
-			$errors[ $platform ] = $set;
+			$errors[ $platform ] = sanitize_text_field( $set );
 		}
 
 		update_option( 'bpbtb_review_import_errors', $errors, false );
@@ -311,7 +311,7 @@ class BPBTB_Review_Import {
 
 		$state = [
 			'used' => (string) $used,
-			'note' => (string) $note,
+			'note' => sanitize_text_field( (string) $note ),
 			'time' => time(),
 		];
 

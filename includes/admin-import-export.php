@@ -166,6 +166,7 @@ class BPBTB_Import_Export_Page {
 	}
 
 	public static function handle_export() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Checked in require_permission().
 		if ( ! isset( $_GET['bpbtb_export'] ) || 'csv' !== sanitize_key( wp_unslash( $_GET['bpbtb_export'] ) ) ) {
 			return;
 		}

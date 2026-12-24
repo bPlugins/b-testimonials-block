@@ -56,6 +56,7 @@ class BPBTB_Testimonials_Block{
 
         delete_option( 'bpbtb_activation_redirect' );
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Core flag for bulk activation, only read.
         $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
         if ( wp_doing_ajax() || ! empty( $activate_multi ) ) {
             return;

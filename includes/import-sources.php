@@ -183,6 +183,7 @@ class BPBTB_Import_Sources {
 
 		global $wpdb;
 
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- see count_posts().
 		$posts = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT ID, post_title, post_content, post_excerpt, post_date, post_status FROM {$wpdb->posts}

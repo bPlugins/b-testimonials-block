@@ -124,6 +124,7 @@ function bpbtb_review_source_age( $timestamp ) {
 	if ( ! $timestamp ) {
 		return __( 'never', 'b-testimonials-block' );
 	}
+	/* translators: %s: human-readable time difference, e.g. "20 mins" */
 	return sprintf( __( '%s ago', 'b-testimonials-block' ), human_time_diff( $timestamp, time() ) );
 }
 
@@ -271,6 +272,7 @@ function bpbtb_render_review_sources_page() {
 												<?php
 												echo esc_html(
 													sprintf(
+														/* translators: %s: review count */
 														_n( '%s review', '%s reviews', (int) $state['count'], 'b-testimonials-block' ),
 														number_format_i18n( (int) $state['count'] )
 													)
@@ -287,7 +289,9 @@ function bpbtb_render_review_sources_page() {
 										<?php
 										printf(
 											$is_live
+												/* translators: %s: how long ago, e.g. "20 mins ago" */
 												? esc_html__( 'fetched %s', 'b-testimonials-block' )
+												/* translators: %s: how long ago, e.g. "20 mins ago" */
 												: esc_html__( 'last checked %s', 'b-testimonials-block' ),
 											esc_html( bpbtb_review_source_age( $state['fetched'] ) )
 										);

@@ -212,12 +212,14 @@ class BPBTB_Import_Export_Page {
 			$skipped  = isset( $_GET['bpbtb_skipped'] ) ? absint( $_GET['bpbtb_skipped'] ) : 0;
 
 			$message = sprintf(
+				/* translators: %s: number of testimonials imported. */
 				_n( '%s testimonial imported.', '%s testimonials imported.', $imported, 'b-testimonials-block' ),
 				number_format_i18n( $imported )
 			);
 
 			if ( $skipped ) {
 				$message .= ' ' . sprintf(
+					/* translators: %s: number of rows skipped. */
 					_n( '%s was already here and was left alone.', '%s were already here and were left alone.', $skipped, 'b-testimonials-block' ),
 					number_format_i18n( $skipped )
 				);
@@ -384,6 +386,7 @@ class BPBTB_Import_Export_Page {
 			<p class="description">
 				<?php
 				printf(
+					/* translators: %s: comma-separated list of column names. */
 					esc_html__( 'Recognised columns: %s', 'b-testimonials-block' ),
 					esc_html( implode( ', ', BPBTB_Import_Sources::csv_columns() ) )
 				);

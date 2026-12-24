@@ -327,6 +327,7 @@ function bpbtb_render_admin_submissions_page() {
 					<p class="bpbtb-count">
 						<?php
 						printf(
+							/* translators: 1: number of submissions on this page, 2: name of the active filter. */
 							esc_html( _n( '%1$s submission in %2$s', '%1$s submissions in %2$s', $btb_shown, 'b-testimonials-block' ) ),
 							'<strong>' . esc_html( number_format_i18n( $btb_shown ) ) . '</strong>',
 							esc_html( $btb_tabs[ $status_filter ]['label'] )

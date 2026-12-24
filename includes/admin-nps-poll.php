@@ -452,6 +452,7 @@ function bpbtb_render_nps_poll_admin_page() {
 						<div class="bpbtb-stat-label">
 							<?php
 							printf(
+								/* translators: 1: promoter label, 2: lowest promoter mark, 3: highest mark on the scale */
 								esc_html__( '%1$s (Marks %2$d-%3$d)', 'b-testimonials-block' ),
 								esc_html( $cats['labels']['promoter'] ),
 								(int) $cats['promoter_min'],
@@ -513,6 +514,7 @@ function bpbtb_render_nps_poll_admin_page() {
 								<div class="bpbtb-mark-count">
 									<?php
 									printf(
+										/* translators: 1: vote count, 2: share of all votes as a percentage. */
 										esc_html( _n( '%1$s vote (%2$s%%)', '%1$s votes (%2$s%%)', $count, 'b-testimonials-block' ) ),
 										'<strong>' . esc_html( number_format_i18n( $count ) ) . '</strong>',
 										esc_html( number_format_i18n( $pct ) )
@@ -538,14 +540,17 @@ function bpbtb_render_nps_poll_admin_page() {
 							$rows = [
 								'promoter'  => [
 
+									/* translators: %d: lowest mark in the band */
 									'range' => sprintf( __( 'Marks %1$d and above', 'b-testimonials-block' ), $cats['promoter_min'] ),
 									'field' => 'promoter_min',
 								],
 								'passive'   => [
+									/* translators: 1: lowest mark in the band, 2: highest mark in the band */
 									'range' => sprintf( __( 'Marks %1$d to %2$d', 'b-testimonials-block' ), $cats['passive_min'], $cats['promoter_min'] - 1 ),
 									'field' => 'passive_min',
 								],
 								'detractor' => [
+									/* translators: %d: highest mark in the band */
 									'range' => sprintf( __( 'Marks 0 to %d', 'b-testimonials-block' ), max( 0, $cats['passive_min'] - 1 ) ),
 									'field' => '',
 								],

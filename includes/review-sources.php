@@ -506,12 +506,14 @@ class BPBTB_Review_Sources {
 
 	private static function decode_json( $response, $label ) {
 		if ( is_wp_error( $response ) ) {
+			// translators: 1: service name, 2: error message.
 			return new WP_Error( 'bpbtb_http', sprintf( __( 'Could not reach %1$s: %2$s', 'b-testimonials-block' ), $label, sanitize_text_field( $response->get_error_message() ) ) );
 		}
 
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 
 		if ( ! is_array( $body ) ) {
+			/* translators: 1: platform name, 2: HTTP status code */
 			return new WP_Error( 'bpbtb_bad_json', sprintf( __( '%1$s returned an unreadable response (HTTP %2$d).', 'b-testimonials-block' ), $label, (int) wp_remote_retrieve_response_code( $response ) ) );
 		}
 
@@ -522,11 +524,13 @@ class BPBTB_Review_Sources {
 			} elseif ( is_string( $body['error'] ) ) {
 				$message = sanitize_text_field( $body['error'] );
 			}
+			/* translators: 1: platform name, 2: error message from the platform */
 			return new WP_Error( 'bpbtb_api_error', sprintf( __( '%1$s: %2$s', 'b-testimonials-block' ), $label, $message ? $message : __( 'request rejected', 'b-testimonials-block' ) ) );
 		}
 
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( $code < 200 || $code > 299 ) {
+			/* translators: 1: platform name, 2: HTTP status code */
 			return new WP_Error( 'bpbtb_http_status', sprintf( __( '%1$s returned HTTP %2$d.', 'b-testimonials-block' ), $label, $code ) );
 		}
 
@@ -952,6 +956,7 @@ class BPBTB_Review_Sources {
 			return $why;
 		}
 
+		// translators: %s: service name.
 		$entered['note']   = sprintf( __( 'Showing the fallback rating: the %s API could not be read.', 'b-testimonials-block' ), $label );
 		$entered['detail'] = $why->get_error_message();
 
@@ -960,6 +965,7 @@ class BPBTB_Review_Sources {
 
 	private static function decode_g2( $response ) {
 		if ( is_wp_error( $response ) ) {
+			/* translators: %s: transport error */
 			return new WP_Error( 'bpbtb_http', sprintf( __( 'Could not reach the G2 API: %s', 'b-testimonials-block' ), sanitize_text_field( $response->get_error_message() ) ) );
 		}
 
@@ -967,6 +973,7 @@ class BPBTB_Review_Sources {
 		$code = (int) wp_remote_retrieve_response_code( $response );
 
 		if ( ! is_array( $body ) ) {
+			/* translators: %d: HTTP status code */
 			return new WP_Error( 'bpbtb_bad_json', sprintf( __( 'The G2 API returned an unreadable response (HTTP %d).', 'b-testimonials-block' ), $code ) );
 		}
 
@@ -981,12 +988,15 @@ class BPBTB_Review_Sources {
 			return new WP_Error(
 				'bpbtb_api_error',
 				$titles
+					/* translators: %s: error message from G2 */
 					? sprintf( __( 'G2: %s', 'b-testimonials-block' ), implode( '; ', $titles ) )
+					/* translators: %d: HTTP status code */
 					: sprintf( __( 'The G2 API returned HTTP %d.', 'b-testimonials-block' ), $code )
 			);
 		}
 
 		if ( $code < 200 || $code > 299 ) {
+			/* translators: %d: HTTP status code */
 			return new WP_Error( 'bpbtb_http_status', sprintf( __( 'The G2 API returned HTTP %d.', 'b-testimonials-block' ), $code ) );
 		}
 
@@ -994,6 +1004,7 @@ class BPBTB_Review_Sources {
 	}
 	private static function resolve_entered( $config, $label ) {
 		if ( '' === trim( (string) $config['score'] ) ) {
+			/* translators: %s: platform name */
 			return new WP_Error( 'bpbtb_no_rating', sprintf( __( 'No %s rating has been entered yet.', 'b-testimonials-block' ), $label ) );
 		}
 

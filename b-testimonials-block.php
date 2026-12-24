@@ -38,7 +38,10 @@ class BPBTB_Testimonials_Block{
      * Set a flag so we know a redirect is needed on the next admin page load.
      */
     public function on_activation() {
-        update_option( 'bpbtb_activation_redirect', true );
+        // No screen to redirect when activated from WP-CLI.
+        if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
+            update_option( 'bpbtb_activation_redirect', true );
+        }
         bpbtb_new_install_defaults();
     }
 
@@ -54,7 +57,7 @@ class BPBTB_Testimonials_Block{
         delete_option( 'bpbtb_activation_redirect' );
 
         $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
-        if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
+        if ( wp_doing_ajax() || ! empty( $activate_multi ) ) {
             return;
         }
 

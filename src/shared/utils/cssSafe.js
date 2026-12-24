@@ -6,17 +6,26 @@
  * `red;} body{display:none} .x{` would close its rule and restyle the whole
  * page. Without `{`, `}` and `;` a value cannot leave its own declaration, and
  * without comment markers it cannot hide the rules after it. No real colour,
- * size, font or gradient needs any of them.
+ * size, font or gradient needs any of them. `url(` and `image-set(` go too, so a
+ * value cannot make a visitor's browser call another site, and so does the
+ * backslash that could spell them with escapes. Background images are stored
+ * as plain addresses and get their `url()` in Style.
  *
  * Only the copy handed to Style is cleaned. Everything else still reads the
  * saved attributes as they are.
  */
 
-const UNSAFE = /[{};<>]|\/\*|\*\//g;
+const UNSAFE = /[{};<>\\]|\/\*|\*\/|(url|image-set|image)\s*\(/gi;
+
+// Repeated, because removing one match can join the text around it into another.
+const strip = (value) => {
+  const next = value.replace(UNSAFE, "");
+  return next === value ? value : strip(next);
+};
 
 const clean = (value) => {
   if ("string" === typeof value) {
-    return value.replace(UNSAFE, "");
+    return strip(value);
   }
 
   if (Array.isArray(value)) {

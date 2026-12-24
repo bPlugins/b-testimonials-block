@@ -61,9 +61,7 @@ document.addEventListener('click', (e) => {
 	const { endpoint } = pollWrapper.dataset;
 	const restUrl =
 		(endpoint && isOwnUrl(endpoint, window.bpbtbPollEndpoint) && endpoint) ||
-		(window.wpApiSettings && window.wpApiSettings.root
-			? window.wpApiSettings.root + 'bptmb/v1/submit-nps'
-			: '/wp-json/bptmb/v1/submit-nps');
+		window.bpbtbPollEndpoint;
 
 	// Only send the nonce header when there is a nonce. An empty `X-WP-Nonce` is
 	// not the same as none: rest_cookie_check_errors() takes the header being

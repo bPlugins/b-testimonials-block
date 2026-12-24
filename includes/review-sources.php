@@ -184,11 +184,28 @@ class BPBTB_Review_Sources {
 
 			$settings[ $slug ] = [];
 			foreach ( $platform['fields'] as $key => $field ) {
-				$settings[ $slug ][ $key ] = isset( $saved[ $key ] ) ? (string) $saved[ $key ] : '';
+				$settings[ $slug ][ $key ] = isset( $saved[ $key ] ) ? self::clean_value( $key, $saved[ $key ] ) : '';
 			}
 		}
 
 		return $settings;
+	}
+
+	/**
+	 * Facebook Page IDs, usernames and tokens use a known set of characters.
+	 */
+	public static function clean_value( $key, $value ) {
+		$value = (string) $value;
+
+		if ( 'page_id' === $key ) {
+			return preg_replace( '/[^A-Za-z0-9._-]/', '', $value );
+		}
+
+		if ( 'access_token' === $key ) {
+			return preg_replace( '/[^A-Za-z0-9._|-]/', '', $value );
+		}
+
+		return $value;
 	}
 
 	public static function cache_ttl() {
@@ -358,6 +375,10 @@ class BPBTB_Review_Sources {
 		$result = self::fetch( $platform );
 
 		delete_transient( $lock );
+
+		if ( ! is_wp_error( $result ) && null !== $result['score'] ) {
+			$result['score'] = max( 0, min( 5, (float) $result['score'] ) );
+		}
 
 		if ( is_wp_error( $result ) ) {
 			$data            = $stored ? $stored : self::blank();
@@ -668,7 +689,7 @@ class BPBTB_Review_Sources {
 
 		foreach ( ( isset( $body['data'] ) && is_array( $body['data'] ) ) ? $body['data'] : [] as $account ) {
 			if ( $page_id === (string) ( $account['id'] ?? '' ) && ! empty( $account['access_token'] ) ) {
-				$resolved = sanitize_text_field( $account['access_token'] );
+				$resolved = self::clean_value( 'access_token', $account['access_token'] );
 				break;
 			}
 		}

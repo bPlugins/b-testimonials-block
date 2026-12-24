@@ -69,6 +69,8 @@ function bpbtb_handle_review_sources_actions() {
 					: sanitize_text_field( wp_unslash( $_POST[ $input_name ] ) );
 			}
 
+			$raw = BPBTB_Review_Sources::clean_value( $key, $raw );
+
 			if ( ! empty( $field['secret'] ) ) {
 				// Write-only. An explicit Remove wins; an empty box means "leave
 				// it alone", because that is what the form shows a stored key as.

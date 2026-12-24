@@ -130,7 +130,7 @@ In the WordPress.org support forum or at [bPlugins Support](https://bplugins.com
 
 Nothing is sent anywhere when you install or activate the plugin. Each service below is used only after you set it up or click something that needs it.
 
-Once a review platform below is connected, your site also asks it again in these cases: an hourly WP-Cron check fetches figures that are older than the cache time (12 hours by default) for platforms a badge has shown in the last 7 days, opening the Review Sources screen, the Import / Export screen (Google and Facebook only) or a block that uses the platform in the editor fetches figures that are out of date, and the "Test & fetch now" button fetches them at once. The cron check stops when no platform is connected.
+Once a review platform below is connected, your site also asks it again in these cases: an hourly WP-Cron check fetches figures that are older than the cache time (12 hours by default) for platforms a badge has shown in the last 7 days, opening the Review Sources screen, the Import / Export screen (Google and Facebook only) or a block that uses the platform in the editor fetches figures that are out of date, a visitor's page view fetches them when none are saved yet, and the "Test & fetch now" button fetches them at once. The cron check stops when no platform is connected.
 
 * **Google Places API** (`places.googleapis.com`, `maps.googleapis.com`): used only if you enter a Google API key and Place ID on the Review Sources screen. Your site sends the key and Place ID and gets back your public rating and reviews. This happens when a Google badge loads its figures, when you press Refresh and when you import reviews. When a block shows Google reviews, the visitor's browser loads each reviewer's profile photo from Google (`googleusercontent.com`). [Terms](https://cloud.google.com/maps-platform/terms) | [Privacy Policy](https://policies.google.com/privacy)
 * **Facebook Graph API** (`graph.facebook.com`): used only after you connect a Facebook Page on the Review Sources screen. Your site sends the Page access token and Page ID and gets back the Page rating and recommendations. This happens when a Facebook badge loads its figures, when you press Refresh and when you import. When a block shows Facebook recommendations, the visitor's browser loads each reviewer's profile photo from Facebook (`fbcdn.net`, `fbsbx.com`), so Facebook receives the visitor's IP address and browser details. [Terms](https://developers.facebook.com/terms/) | [Privacy Policy](https://www.facebook.com/privacy/policy/)
@@ -188,6 +188,7 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 * Security: A testimonial form typed into block markup can no longer send visitors' details to another site.
 * The copy shortcode button in the editor works on sites without https.
 * Testimonial text, icons and poster image URLs are sanitized.
+* Security: style settings can no longer load files from other sites.
 * Security: Video testimonial players can no longer be used to run scripts from typed block markup.
 * Removed the TrustBox and G2 Badge embed code fields. Badges that used a widget show your typed or API rating, so check that a score is set on the Review Sources screen.
 * Data received from review platforms is sanitized before it is saved.

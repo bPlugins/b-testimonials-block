@@ -295,12 +295,6 @@ class BPBTB_Admin_Menu {
 			// Main admin-dashboard styles
 			wp_enqueue_style( 'bpbtb-admin-dashboard', plugin_dir_url( __DIR__ ) . 'build/admin-dashboard.css', [ 'bpbtb-admin-fonts' ], $asset['version'] );
 
-			// bpl-tools extracted component styles (style-admin-dashboard.css)
-			$style_css = plugin_dir_path( __DIR__ ) . 'build/style-admin-dashboard.css';
-			if ( file_exists( $style_css ) ) {
-				wp_enqueue_style( 'bpbtb-admin-dashboard-style', plugin_dir_url( __DIR__ ) . 'build/style-admin-dashboard.css', [], $asset['version'] );
-			}
-
 			// `wp-util` is not detected from the imports -- the Settings page
 			// reaches `wp.ajax` through bpl-tools' useWPAjax hook rather than
 			// importing it -- so without this the hook logs "Please use wp-util

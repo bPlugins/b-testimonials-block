@@ -337,8 +337,8 @@ class BPBTB_Facebook_Connect {
 
 		$facebook = isset( $stored['facebook'] ) && is_array( $stored['facebook'] ) ? $stored['facebook'] : [];
 
-		$facebook['page_id']      = sanitize_text_field( $page_id );
-		$facebook['access_token'] = sanitize_text_field( $token );
+		$facebook['page_id']      = BPBTB_Review_Sources::clean_value( 'page_id', $page_id );
+		$facebook['access_token'] = BPBTB_Review_Sources::clean_value( 'access_token', $token );
 
 		$stored['facebook'] = $facebook;
 

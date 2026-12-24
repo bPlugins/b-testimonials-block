@@ -27,9 +27,9 @@ const dropGoogleFontImports = {
   },
 };
 
-// bpl-tools' shared styles carry rules for its Pro labels, plan badge and
-// upgrade button. Free renders none of them, so those selectors are dropped.
-const proLabel = /\.(labelPro|bplProIdentifier|planBadge|upgrade)\b/;
+// bpl-tools' shared styles carry rules for its Pro labels, plan badge,
+// upgrade button and sale tag. Free renders none of them, so those selectors are dropped.
+const proLabel = /\.(labelPro|bplProIdentifier|planBadge|upgrade|onSale|bPlNowEditing)\b/;
 const dropProLabelRules = {
   postcssPlugin: "drop-pro-label-rules",
   Rule: (rule) => {
@@ -116,7 +116,15 @@ const withLoaderTweaks = (loader) => {
   return loader;
 };
 
+// The crown and lock icons belong to Pro screens this plugin never shows.
+const dropProIcons = {
+  test: /bpl-tools[\\/](Admin[\\/])?utils[\\/]icons\.js$/,
+  enforce: "pre",
+  loader: path.resolve(__dirname, "scripts/drop-pro-icons.js"),
+};
+
 const rules = [
+  dropProIcons,
   ...defaultConfig.module.rules.map((rule) =>
     Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withLoaderTweaks) } : rule,
   ),

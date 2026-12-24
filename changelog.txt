@@ -5,6 +5,8 @@ The readme shows only the latest release. This file has every release.
 = 1.0.8 - 23 December 2026 =
 **Security**
 * Sanitized testimonial text, icons and poster image URLs.
+* Block colours and other style settings can no longer load files from other sites.
+* Facebook Page IDs and tokens are checked for allowed characters, and ratings from review platforms are kept between 0 and 5.
 * Data received from review platforms is sanitized before it is saved.
 * Review text and other visitor input can no longer run shortcodes or change block settings.
 * Feedback and NPS Poll votes are sent only to your own site, with a site-wide hourly limit.
@@ -16,6 +18,7 @@ The readme shows only the latest release. This file has every release.
 * Removed the TrustBox and G2 Badge embed code fields. Badges that used a widget show your typed or API rating, so check that a score is set on the Review Sources screen.
 
 **Fix**
+* Activating the plugin from WP-CLI no longer redirects the next admin screen to the dashboard.
 * The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video. A YouTube link you added yourself keeps working.
 * Notices from WordPress and other plugins are no longer hidden on the plugin's admin pages.
 * The Testimonial Form and Feedback & NPS Poll messages can now be translated.

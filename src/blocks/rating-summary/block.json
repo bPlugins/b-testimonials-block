@@ -22,11 +22,10 @@
 	},
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
-		"file:./view.css"
+		"bpbtb-blocks-view"
 	],
 	"viewScript": [
-		"file:./view.js"
+		"bpbtb-blocks-view"
 	],
 	"render": "file:./render.php",
 	"name": "bptmb/rating-summary",
@@ -38,7 +37,20 @@
 		"summary",
 		"aggregate"
 	],
+	"variations": [
+		{
+			"name": "sample",
+			"isDefault": true,
+			"scope": [ "inserter" ],
+			"attributes": {
+				"sample": true
+			}
+		}
+	],
 	"attributes": {
+		"sample": {
+			"type": "boolean"
+		},
 		"borderWidth": {
 			"type": "number"
 		},

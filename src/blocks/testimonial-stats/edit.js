@@ -12,6 +12,8 @@ import { emUnit, perUnit, pxUnit } from '../../../../bpl-tools/utils/options';
 import ColorsPanel from '../../shared/Components/Backend/Settings/ColorsPanel';
 import SizeSpacingPanel from '../../shared/Components/Backend/Settings/SizeSpacingPanel';
 import Style from '../../shared/Components/Common/Style';
+import SampleNote from '../../shared/Components/Backend/SampleNote';
+import { useOwnNumbers } from '../../shared/utils/sampleData';
 import { ColorControl } from '../../../../bpl-tools/Components/ColorControl/ColorControl';
 
 import './edit.scss';
@@ -28,7 +30,8 @@ const gridVars = ( { columns, columnGap, rowGap, accentColor } ) => ( {
 	'--accent': accentColor,
 } );
 
-const Edit = ( { attributes, setAttributes, clientId } ) => {
+const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
+	const setAttributes = useOwnNumbers( attributes.sample, saveAttributes );
 	const { items = [], columns, columnGap, rowGap, accentColor, animate } = attributes;
 
 	// The device switch below is the editor's own preview device, so picking a
@@ -63,8 +66,8 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 								<Device className="" />
 							</PanelRow>
 							<RangeControl label={ __( 'Columns:', 'b-testimonials-block' ) } value={ columns?.[ device ] } onChange={ ( v ) => setColumn( device, v ) } min={ 1 } max={ COLUMN_MAX[ device ] } step={ 1 } beforeIcon="grid-view" />
-							<UnitControl className="mt20" label={ __( 'Column Gap:', 'b-testimonials-block' ) } labelPosition="left" value={ columnGap } onChange={ ( v ) => setAttributes( { columnGap: v } ) } units={ [ pxUnit( 30 ), perUnit( 3 ), emUnit( 2 ) ] } isResetValueOnUnitChange={ true } />
-							<UnitControl className="mt20" label={ __( 'Row Gap:', 'b-testimonials-block' ) } labelPosition="left" value={ rowGap } onChange={ ( v ) => setAttributes( { rowGap: v } ) } units={ [ pxUnit( 40 ), perUnit( 3 ), emUnit( 2.5 ) ] } isResetValueOnUnitChange={ true } />
+							<UnitControl className="bPlMT20" label={ __( 'Column Gap:', 'b-testimonials-block' ) } labelPosition="left" value={ columnGap } onChange={ ( v ) => setAttributes( { columnGap: v } ) } units={ [ pxUnit( 30 ), perUnit( 3 ), emUnit( 2 ) ] } isResetValueOnUnitChange={ true } />
+							<UnitControl className="bPlMT20" label={ __( 'Row Gap:', 'b-testimonials-block' ) } labelPosition="left" value={ rowGap } onChange={ ( v ) => setAttributes( { rowGap: v } ) } units={ [ pxUnit( 40 ), perUnit( 3 ), emUnit( 2.5 ) ] } isResetValueOnUnitChange={ true } />
 							<ToggleControl label={ __( 'Animate count', 'b-testimonials-block' ) } checked={ animate } onChange={ ( v ) => setAttributes( { animate: v } ) } />
 						</PanelBody>
 
@@ -106,6 +109,7 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 
 			<div { ...useBlockProps( { className: 'bTestimonialStats' } ) } id={ `btbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
+				<SampleNote attributes={ attributes } setAttributes={ setAttributes } />
 				<div className={ `stats-grid btb-ts-grid ${ attributes.surfaceColor || attributes.borderColor ? 'has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 3 ) } }>
 					{ items.map( ( item, i ) => (
 						<div className="stat-item btb-ts-item" key={ i }>

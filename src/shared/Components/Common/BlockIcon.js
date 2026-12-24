@@ -1,3 +1,4 @@
+import { safeColor } from "../../utils/cssSafe";
 import { BRAND_COLOR } from "../../utils/icons";
 import { sanitizeSvgIcon } from "../../utils/sanitizeSvgIcon";
 
@@ -11,7 +12,7 @@ import { sanitizeSvgIcon } from "../../utils/sanitizeSvgIcon";
 export const resolveIconColor = (icon = {}, fallback = BRAND_COLOR) => {
   const { color } = icon || {};
 
-  return color && "inherit" !== color ? color : fallback;
+  return color && "inherit" !== color ? safeColor(color) : fallback;
 };
 
 /**
@@ -59,7 +60,7 @@ const BlockIcon = ({
   const svg = icon?.svg;
   const strokeColor = icon?.strokeColor;
   const strokeClass = strokeColor ? " btb-icon-stroke" : "";
-  const strokeVar = strokeColor ? { "--btb-icon-stroke": strokeColor } : {};
+  const strokeVar = strokeColor ? { "--btb-icon-stroke": safeColor(strokeColor) } : {};
 
   // The slot's own size wins, since it is the more specific of the two -- but
   // `lockSize` turns that off for a block whose icon box is a block-level

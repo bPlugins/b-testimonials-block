@@ -17,4 +17,4 @@ $btb_extra_cls = $attributes['className'] ?? '';
 $btb_classes   = trim( 'bTestimonials wp-block-bptmb-before-after ' . $btb_extra_cls . ' align' . $btb_align );
 ?>
 
-<div class="<?php echo esc_attr( $btb_classes ); ?>" id="btbTestimonialsDir-<?php echo esc_attr( $btb_c_id ); ?>" data-attributes="<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>"></div>
+<div class="<?php echo esc_attr( $btb_classes ); ?>" id="btbTestimonialsDir-<?php echo esc_attr( $btb_c_id ); ?>" data-attributes="<?php echo esc_attr( bpbtb_block_json( $attributes ) ); ?>"></div>

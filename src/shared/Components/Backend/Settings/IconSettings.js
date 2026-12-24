@@ -170,7 +170,7 @@ const IconSettings = ({
       title={__("Icon", "b-testimonials-block")}
       initialOpen={initialOpen}>
       {1 < slots.length && (
-        <div className="btb-card-selector-list mb15">
+        <div className="btb-card-selector-list bPlMB15">
           {slots.map((it, i) => (
             <Button
               key={it.key}

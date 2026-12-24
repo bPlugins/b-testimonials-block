@@ -28,7 +28,7 @@ const SettingsTabs = ({ general, style }) => {
   syncGoogleFonts();
   return (
     <TabPanel
-      className="bPlTabPanel"
+      className="bPlTabPanel btbInspector"
       activeClass="activeTab"
       tabs={generalStyleTabs}
       onSelect={tabController}>

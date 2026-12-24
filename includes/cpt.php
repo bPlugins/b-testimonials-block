@@ -1,23 +1,9 @@
 <?php
-/**
- * Testimonial Custom Post Type + query helpers.
- *
- * Provides a central place to manage testimonials once and reuse them across
- * every block via each block's "Content Source" (Manual / Testimonials) option.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Clamp a rating to the 0-5 scale, keeping half stars.
- *
- * @param mixed $value Raw meta value.
- * @return float
- */
 function bpbtb_sanitize_rating( $value ) {
 	if ( ! is_numeric( $value ) ) {
 		return 0.0;
@@ -26,9 +12,6 @@ function bpbtb_sanitize_rating( $value ) {
 	return round( min( 5, max( 0, (float) $value ) ), 1 );
 }
 
-/**
- * Register the `testimonial` post type and its meta fields.
- */
 function bpbtb_register_testimonial_cpt() {
 	$labels = [
 		'name'               => __( 'Testimonials', 'b-testimonials-block' ),
@@ -45,34 +28,22 @@ function bpbtb_register_testimonial_cpt() {
 		'menu_name'          => __( 'Testimonials', 'b-testimonials-block' ),
 	];
 
+	// Old names without the prefix. Saved testimonials and categories use them, so they cannot be renamed.
 	register_post_type(
 		'testimonial',
 		[
 			'labels'       => $labels,
 			'public'       => false,
 			'show_ui'      => true,
-			'show_in_rest' => true, // Needed so blocks can fetch testimonials in the editor.
+			'show_in_rest' => true,
 			'menu_icon'    => 'dashicons-format-quote',
 			'has_archive'  => false,
 			'rewrite'      => false,
-			// custom-fields is what puts the registered meta below into the REST
-			// response. Without it `show_in_rest` on the meta did nothing, so the
-			// editor preview got no rating and drew five stars on every card.
-			// Its raw Custom Fields box is removed again further down.
 			'supports'     => [ 'title', 'editor', 'thumbnail', 'custom-fields' ],
 			'taxonomies'   => [ 'testimonial_category' ],
 		]
 	);
 
-	/*
-	 * Categories, so one block can show one group of testimonials -- and so the
-	 * front-end filter bar has something to filter by.
-	 *
-	 * Not hierarchical: testimonial groups are tags in practice ("Enterprise",
-	 * "Agency", "Support"), and a parent/child tree only adds a column to the
-	 * admin screen that nobody fills in. show_in_rest so the editor can read
-	 * them alongside the testimonials themselves.
-	 */
 	register_taxonomy(
 		'testimonial_category',
 		'testimonial',
@@ -100,14 +71,6 @@ function bpbtb_register_testimonial_cpt() {
 		return current_user_can( 'edit_posts' );
 	};
 
-	/*
-	 * A number, not an integer, and clamped rather than absint()ed.
-	 *
-	 * The meta box below offers step="0.1" and the importer reads 4.5 out of
-	 * other plugins, but a registered sanitize_callback runs on every
-	 * update_post_meta() -- so absint() was quietly rounding every half star
-	 * down to a whole one, whichever path did the writing.
-	 */
 	register_post_meta(
 		'testimonial',
 		'bpbtb_rating',
@@ -149,22 +112,11 @@ function bpbtb_register_testimonial_cpt() {
 }
 add_action( 'init', 'bpbtb_register_testimonial_cpt' );
 
-/**
- * Use the classic editor for testimonials so the meta box below is easy to fill.
- * (REST access for blocks is unaffected.)
- *
- * @param bool   $use  Whether to use the block editor.
- * @param string $type Post type being edited.
- * @return bool
- */
 function bpbtb_testimonial_classic_editor( $use, $type ) {
 	return 'testimonial' === $type ? false : $use;
 }
 add_filter( 'use_block_editor_for_post_type', 'bpbtb_testimonial_classic_editor', 10, 2 );
 
-/**
- * Register the details meta box.
- */
 function bpbtb_testimonial_meta_box() {
 	add_meta_box(
 		'bpbtb_testimonial_details',
@@ -177,29 +129,12 @@ function bpbtb_testimonial_meta_box() {
 }
 add_action( 'add_meta_boxes', 'bpbtb_testimonial_meta_box' );
 
-/**
- * Drop the Slug and Custom Fields boxes from the testimonial screen.
- *
- * The post type is not public and has no rewrite rules, so a testimonial never
- * has an address for the slug to appear in, and nothing in the plugin reads it.
- * WordPress still fills it in from the title on publish, so removing the box
- * loses nothing -- it only takes away a field users cannot make sense of.
- *
- * Custom Fields comes with the custom-fields support the REST response needs.
- * It would list rating, designation and company a second time as raw keys,
- * next to the Testimonial Details box that already edits them properly.
- */
 function bpbtb_testimonial_remove_slug_box() {
 	remove_meta_box( 'slugdiv', 'testimonial', 'normal' );
 	remove_meta_box( 'postcustom', 'testimonial', 'normal' );
 }
 add_action( 'add_meta_boxes_testimonial', 'bpbtb_testimonial_remove_slug_box' );
 
-/**
- * Render the details meta box.
- *
- * @param WP_Post $post Current post.
- */
 function bpbtb_testimonial_meta_box_cb( $post ) {
 	wp_nonce_field( 'bpbtb_save_testimonial', 'bpbtb_testimonial_nonce' );
 
@@ -224,11 +159,6 @@ function bpbtb_testimonial_meta_box_cb( $post ) {
 	<?php
 }
 
-/**
- * Save the details meta box.
- *
- * @param int $post_id Post ID.
- */
 function bpbtb_save_testimonial_meta( $post_id ) {
 	if ( ! isset( $_POST['bpbtb_testimonial_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['bpbtb_testimonial_nonce'] ) ), 'bpbtb_save_testimonial' ) ) {
 		return;
@@ -256,23 +186,10 @@ function bpbtb_save_testimonial_meta( $post_id ) {
 }
 add_action( 'save_post_testimonial', 'bpbtb_save_testimonial_meta' );
 
-/**
- * Add admin list columns for quick scanning.
- *
- * @param array $cols Columns.
- * @return array
- */
 function bpbtb_testimonial_columns( $cols ) {
 	$new = [];
 	foreach ( $cols as $key => $label ) {
 		if ( 'date' === $key ) {
-			// "Classic", not the generic "Shortcode": this list and Testimonials
-			// -> Shortcode both have a Shortcode column, for two different
-			// things -- named after the editor each screen actually uses
-			// (bpbtb_testimonial_classic_editor() forces classic here; the
-			// other list's post type forces the block editor), since that is
-			// the one thing a user has just experienced firsthand on either
-			// screen, unlike "review" vs "layout" which they have to be told.
 			$new['bpbtb_shortcode'] = __( 'Classic Shortcode', 'b-testimonials-block' );
 		}
 
@@ -286,12 +203,6 @@ function bpbtb_testimonial_columns( $cols ) {
 }
 add_filter( 'manage_testimonial_posts_columns', 'bpbtb_testimonial_columns' );
 
-/**
- * Render admin column values.
- *
- * @param string $col     Column key.
- * @param int    $post_id Post ID.
- */
 function bpbtb_testimonial_column_content( $col, $post_id ) {
 	if ( 'bpbtb_rating' === $col ) {
 		$rating = (float) get_post_meta( $post_id, 'bpbtb_rating', true );
@@ -306,20 +217,15 @@ function bpbtb_testimonial_column_content( $col, $post_id ) {
 				type="text"
 				readonly="readonly"
 				value="<?php echo esc_attr( $shortcode ); ?>"
-				onclick="copyBPlAdminShortcode(<?php echo (int) $post_id; ?>)"
+				onclick="bpbtbCopyShortcode(<?php echo (int) $post_id; ?>)"
 			/>
-			<span class="tooltip"><?php esc_html_e( 'Copy To Clipboard', 'b-testimonials-block' ); ?></span>
+			<span class="bpbtb-tooltip"><?php esc_html_e( 'Copy To Clipboard', 'b-testimonials-block' ); ?></span>
 		</div>
 		<?php
 	}
 }
 add_action( 'manage_testimonial_posts_custom_column', 'bpbtb_testimonial_column_content', 10, 2 );
 
-/**
- * Enqueue the Shortcode column's click-to-copy script/styles.
- *
- * @param string $hook Current admin page hook suffix.
- */
 function bpbtb_testimonial_admin_enqueue( $hook ) {
 	global $typenow;
 
@@ -327,7 +233,7 @@ function bpbtb_testimonial_admin_enqueue( $hook ) {
 		return;
 	}
 
-	$asset_file = __DIR__ . '/../build/admin/post.asset.php';
+	$asset_file = plugin_dir_path( __DIR__ ) . 'build/admin/post.asset.php';
 	$asset      = file_exists( $asset_file ) ? require $asset_file : [ 'dependencies' => [ 'wp-i18n' ], 'version' => BPBTB_PLUGIN_VERSION ];
 
 	wp_enqueue_script(
@@ -348,15 +254,6 @@ function bpbtb_testimonial_admin_enqueue( $hook ) {
 }
 add_action( 'admin_enqueue_scripts', 'bpbtb_testimonial_admin_enqueue' );
 
-/**
- * Testimonial IDs the `[testimonial]` shortcode has cleared for the current
- * viewer, for the length of its render. Only these may be shown in a status
- * other than published (see the `include` handling below).
- *
- * @param int|null $add    ID to add.
- * @param int|null $remove ID to remove.
- * @return int[]
- */
 function bpbtb_trusted_testimonial_ids( $add = null, $remove = null ) {
 	static $ids = [];
 
@@ -375,14 +272,6 @@ function bpbtb_trusted_testimonial_ids( $add = null, $remove = null ) {
 	return $ids;
 }
 
-/**
- * Card fields that hold a URL, cleaned before a block is handed to the front
- * end. Block attributes skip kses inside values, so `javascript:` or a quote
- * breaking out of a video tag would otherwise survive.
- *
- * @param array $attributes Block attributes.
- * @return array
- */
 function bpbtb_clean_item_urls( $attributes ) {
 	if ( empty( $attributes['items'] ) || ! is_array( $attributes['items'] ) ) {
 		return $attributes;
@@ -403,14 +292,7 @@ function bpbtb_clean_item_urls( $attributes ) {
 	return $attributes;
 }
 
-/**
- * Query testimonials and map them to the block item shape used by the front end.
- *
- * @param array $q Query options: number, orderBy, order.
- * @return array
- */
 function bpbtb_get_testimonial_items( $q = [] ) {
-	// Capped at the editor's own maximum: the value comes from block markup.
 	$number   = isset( $q['number'] ) ? min( absint( $q['number'] ), 100 ) : 6;
 	$order_by = isset( $q['orderBy'] ) && is_string( $q['orderBy'] ) ? sanitize_key( $q['orderBy'] ) : 'date';
 	$order    = isset( $q['order'] ) && is_string( $q['order'] ) && 'asc' === strtolower( $q['order'] ) ? 'ASC' : 'DESC';
@@ -426,45 +308,20 @@ function bpbtb_get_testimonial_items( $q = [] ) {
 		'posts_per_page'   => $number ? $number : 6,
 		'orderby'          => $order_by,
 		'order'            => $order,
-		// A password protected testimonial is not public, so a block never
-		// shows it. The shortcode, which asks for the password, lifts this.
 		'has_password'     => false,
 		'suppress_filters' => false,
 	];
 
-	/*
-	 * A specific testimonial or set of them, by ID -- used by the `[testimonial
-	 * id=N]` shortcode (see bpbtb_testimonial_shortcode()) to pull exactly one
-	 * review rather than the latest few. `post_status` is widened to 'any'
-	 * because the shortcode has already checked the caller can see that post
-	 * (published, or private/pending/draft with the right capability) before
-	 * it ever gets here -- the default 'publish' above would otherwise hide a
-	 * pending testimonial from someone who was just cleared to preview it.
-	 */
 	if ( ! empty( $q['include'] ) && is_array( $q['include'] ) ) {
 		$ids = array_slice( array_values( array_filter( array_map( 'absint', $q['include'] ) ) ), 0, 100 );
-
 		$args['post__in'] = $ids ? $ids : [ 0 ];
 		$args['orderby']  = 'post__in';
-
-		/*
-		 * `include` also arrives through any block's attributes, which a
-		 * contributor controls (and can send to the block renderer endpoint
-		 * without saving anything). Only IDs the shortcode has cleared for the
-		 * current viewer widen the status; anything else stays published only.
-		 */
 		if ( $ids && ! array_diff( $ids, bpbtb_trusted_testimonial_ids() ) ) {
 			$args['post_status'] = 'any';
 			unset( $args['has_password'] );
 		}
 	}
 
-	/*
-	 * Narrowing by category here rather than in the browser, when the block is
-	 * set to one group: the front-end filter bar hides what it does not want,
-	 * but a block pinned to "Enterprise" should never send the others down the
-	 * wire in the first place.
-	 */
 	$category = isset( $q['category'] ) ? sanitize_title( (string) $q['category'] ) : '';
 
 	if ( '' !== $category ) {
@@ -490,8 +347,6 @@ function bpbtb_get_testimonial_items( $q = [] ) {
 			'company'    => (string) get_post_meta( $post->ID, 'bpbtb_company', true ),
 			'reviewText' => wp_kses_post( $post->post_content ),
 			'rating'     => (float) get_post_meta( $post->ID, 'bpbtb_rating', true ) ?: 5,
-			// Slug and name both: the filter bar matches on the slug and labels
-			// itself with the name.
 			'categories' => is_array( $terms ) ? array_map(
 				static function ( $term ) {
 					return [
@@ -507,20 +362,6 @@ function bpbtb_get_testimonial_items( $q = [] ) {
 	return $items;
 }
 
-/**
- * `[bpbtb_testimonial id=N]` -- embed one testimonial anywhere a shortcode runs.
- * The old `[testimonial id=N]` name keeps working for content saved before 1.0.8.
- *
- * Reuses the `bptmb/b-testimonials` block's own "Content Source: Testimonials"
- * path (`dataSource: 'cpt'`) rather than hand-rolling a second markup and
- * stylesheet for a single review: `render.php` already calls
- * bpbtb_prepare_block_items() for that data source, which calls
- * bpbtb_get_testimonial_items() with this shortcode's `query.include` -- the
- * same themeing, layout and CSS every other testimonial on the site gets.
- *
- * @param array $atts Shortcode attributes.
- * @return string
- */
 function bpbtb_testimonial_shortcode( $atts ) {
 	$atts = shortcode_atts( [ 'id' => 0 ], $atts, 'testimonial' );
 
@@ -572,7 +413,7 @@ function bpbtb_testimonial_shortcode( $atts ) {
 		'innerContent' => [],
 	];
 
-	// The checks above cleared this ID for this viewer, for this render only.
+	
 	bpbtb_trusted_testimonial_ids( $post_id );
 	$html = render_block( $block );
 	bpbtb_trusted_testimonial_ids( null, $post_id );
@@ -580,24 +421,42 @@ function bpbtb_testimonial_shortcode( $atts ) {
 	return $html;
 }
 add_shortcode( 'bpbtb_testimonial', 'bpbtb_testimonial_shortcode' );
+// Kept for posts made before 1.0.7. New content uses [bpbtb_testimonial].
 add_shortcode( 'testimonial', 'bpbtb_testimonial_shortcode' );
 
-/**
- * Resolve a block's data before it is handed to the front-end renderer.
- *
- * Two independent jobs, both of which every block's render.php wants and none
- * of which it can do itself:
- *
- *   - Swap in testimonials from the CPT when the data source is set to "cpt".
- *   - Fill in the platform's published rating on a review badge whose Rating
- *     Source is Live (see includes/review-sources.php).
- *
- * All forty render.php files already called this one function, which is why the
- * live-rating step is bolted on here rather than repeated in six of them.
- *
- * @param array $attributes Block attributes.
- * @return array
- */
+function bpbtb_decode_entities( $value ) {
+	if ( is_array( $value ) ) {
+		return array_map( 'bpbtb_decode_entities', $value );
+	}
+	if ( ! is_string( $value ) || false === strpos( $value, '&' ) ) {
+		return $value;
+	}
+
+	$parts = preg_split( '/(<[A-Za-z!\/?](?:[^<>"\']|"[^"]*"|\'[^\']*\')*>)/', $value, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( false === $parts ) {
+		return $value;
+	}
+
+	for ( $i = 0, $count = count( $parts ); $i < $count; $i += 2 ) {
+		$text      = str_replace( '<', "\0", str_replace( "\0", '', $parts[ $i ] ) );
+		$text      = html_entity_decode( $text, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+		$parts[ $i ] = str_replace( "\0", '<', preg_replace( '/<(?=[A-Za-z!\/?])/', '&lt;', $text ) );
+	}
+
+	return implode( '', $parts );
+}
+
+
+function bpbtb_block_json( $attributes ) {
+	return (string) preg_replace_callback(
+		'/"[^"\\\\]*+(?:\\\\.[^"\\\\]*+)*+"/',
+		static function ( $text ) {
+			return str_replace( array( '[', ']' ), array( '\u005b', '\u005d' ), $text[0] );
+		},
+		(string) wp_json_encode( bpbtb_decode_entities( $attributes ), JSON_HEX_TAG | JSON_HEX_AMP )
+	);
+}
+
 function bpbtb_prepare_block_items( $attributes ) {
 	$source = isset( $attributes['dataSource'] ) ? $attributes['dataSource'] : 'manual';
 

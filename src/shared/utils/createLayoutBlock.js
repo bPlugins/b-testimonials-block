@@ -1,0 +1,60 @@
+import { createBlock, getBlockType } from '@wordpress/blocks';
+import { __ } from '@wordpress/i18n';
+
+/**
+ * Create a layout block with its labels in the site's language.
+ *
+ * block.json defaults cannot be translated, and changing them would change the
+ * wording on blocks that are already published, so only new blocks get these.
+ */
+export const createLayoutBlock = ( name ) => {
+	const labels = {
+		lowLabel: __( 'Not likely', 'b-testimonials-block' ),
+		highLabel: __( 'Very likely', 'b-testimonials-block' ),
+		col1Header: __( 'Customer', 'b-testimonials-block' ),
+		col2Header: __( 'Rating', 'b-testimonials-block' ),
+		col3Header: __( 'Review', 'b-testimonials-block' ),
+		beforeLabel: __( 'Before', 'b-testimonials-block' ),
+		afterLabel: __( 'After', 'b-testimonials-block' ),
+		formTitle: __( 'Share your experience', 'b-testimonials-block' ),
+		buttonText: __( 'Submit testimonial', 'b-testimonials-block' ),
+		successMessage: __( 'Thank you! Your testimonial has been submitted and is awaiting review.', 'b-testimonials-block' ),
+		/* translators: keep {count} as it is, it is replaced with the number of reviews. */
+		countText: __( 'Based on {count} reviews', 'b-testimonials-block' ),
+	};
+	// Headings differ from block to block, so they are matched by their English text.
+	const headings = {
+		'Customer Comparison': __( 'Customer Comparison', 'b-testimonials-block' ),
+		'Rating Summary': __( 'Rating Summary', 'b-testimonials-block' ),
+		'Rating Breakdown': __( 'Rating Breakdown', 'b-testimonials-block' ),
+	};
+
+	const defaults = getBlockType( name )?.attributes || {};
+	const attributes = {};
+
+	Object.entries( labels ).forEach( ( [ key, text ] ) => {
+		if ( defaults[ key ]?.default ) {
+			attributes[ key ] = text;
+		}
+	} );
+
+	const heading = headings[ defaults.badgeTitle?.default ];
+	if ( heading ) {
+		attributes.badgeTitle = heading;
+	}
+
+	if ( defaults.sample ) {
+		attributes.sample = true;
+	}
+
+	const elements = defaults.elements?.default;
+	if ( elements?.expandText ) {
+		attributes.elements = {
+			...elements,
+			expandText: __( 'Expand', 'b-testimonials-block' ),
+			collapseText: __( 'Less', 'b-testimonials-block' ),
+		};
+	}
+
+	return createBlock( name, attributes );
+};

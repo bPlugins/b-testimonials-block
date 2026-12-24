@@ -193,30 +193,12 @@ import { blockIcon, getLayoutSvgIcon } from "../../shared/utils/icons";
 
 const slug = "b-testimonials-block";
 
-/**
- * The icon for one demo card, by preview slug.
- *
- * Each card used to draw its category's icon, so all seven Grids & Lists demos
- * carried the same four-square glyph and the tile told you nothing the category
- * chip underneath it did not already say. These come from CHILD_BLOCKS_LIST --
- * the same list the block inserter and the canvas picker draw from -- so a block
- * looks like itself everywhere it appears.
- *
- * `b-testimonials` is the parent container and has no entry in that list, so it
- * takes the icon the block API already gives it in the inserter. Left to the
- * component's fallback it drew its category's four-square glyph -- the same icon
- * as the Minimalist Reviews Grid card two along from it.
- *
- * @param {string} demoSlug Preview slug, i.e. the block name after `bptmb/`.
- * @return {JSX.Element} Icon element.
- */
+
 const demoBlockIcon = (demoSlug) => {
   const child = CHILD_BLOCKS_LIST.find(
     (block) => block.name === `bptmb/${demoSlug}`,
   );
 
-  // 20px to match the category icons this replaces, which the card's own CSS
-  // then sizes to 22px alongside them.
   return child ? getLayoutSvgIcon(child.icon, 20) : blockIcon.src;
 };
 
@@ -237,17 +219,6 @@ export const dashboardInfo = (info) => {
   } = info;
 
   return {
-    /*
-     * "Testimonials", not the plugin's registered "B Testimonials Block".
-     *
-     * This is the name the dashboard prints in three places -- the header
-     * wordmark, "Welcome to {name}" on the Welcome page, and "See the {name} in
-     * action" on Demos -- and next to the bPlugins mark in every one of them the
-     * "B" and the "Block" are saying what the surrounding chrome already says.
-     * The plugin's real name is untouched everywhere it identifies the plugin
-     * rather than decorates a heading: the Plugin Name header, the readme title,
-     * the block titles and `slug` below.
-     */
     name: "Testimonials",
     displayName: "B Testimonials Block - Show Customer Reviews, Ratings, Badges & Video Testimonials",
     description:
@@ -255,25 +226,16 @@ export const dashboardInfo = (info) => {
     slug,
     version,
     media: {
-      // Shipped in assets/, so the dashboard makes no request to wordpress.org.
       logo,
-      // The Welcome hero's artwork. Vector and bundled -- see the module
-      // for why it is a string rather than an imported .svg.
       thumbnail: welcomeBanner,
       // video: 'https://www.youtube.com/watch?v=DOvUG5ArWHE&t=3s',
       isYoutube: true,
     },
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
-      docs: `https://bplugins.com/docs/${slug}/`,
+      docs: "https://wordpress.org/plugins/b-testimonials-block/#faq",
     },
     adminUrl,
-    // Reach App, which hands them to demoInfo() and allBlocksInfo().
-    // Resolved in PHP by bpbtb_demo_url() rather than assembled here: that is
-    // the one place that decides where a demo lives, so pointing the plugin at
-    // a hosted demo site later is a filter rather than an edit in every screen
-    // that links to one -- and a filter may change the shape of the URL, not
-    // only its host, which a base plus a pattern in JS could not follow.
     demoUrls,
     demoIndex,
     deleteDataOnUninstall,
@@ -282,7 +244,6 @@ export const dashboardInfo = (info) => {
     googleFontsNonce,
     reviewSchema,
     reviewSchemaNonce,
-    // The All Blocks page's starting state, straight from the option.
     disabledBlocks,
     startButton: {
       label: "Add Testimonial Block",
@@ -291,31 +252,12 @@ export const dashboardInfo = (info) => {
   };
 };
 
-/**
- * Live demos, one per block.
- *
- * Every block the plugin registers is listed here -- the page previously showed
- * 9 hand-picked demos out of 40, so most blocks had no entry at all.
- *
- * Each slug is the block name after the `bptmb/` prefix, which is how
- * includes/demo-links.php keys the demo pages. That is usually the directory
- * name under src/blocks/, but not always: `src/blocks/testimonials` registers
- * `bptmb/b-testimonials`.
- */
+
 const demoGroups = [
   {
     icon: gridIcon,
     title: "Grids & Lists",
     blocks: [
-      // `bptmb/b-testimonials`, not `bptmb/testimonials` -- the one block
-      // whose registered name differs from its directory.
-      //
-      // "Testimonials" rather than the registered "B Testimonials Block", for
-      // the reason the dashboard's own `name` gives: beside the plugin's
-      // wordmark and inside a page listing this plugin's blocks, the "B" and the
-      // "Block" repeat what the surrounding chrome already says. The block's
-      // registered title is untouched -- this is the label these two screens
-      // print, not the name it identifies itself by.
       ["b-testimonials", "Testimonials"],
       ["testimonials-grid-2", "Centered Cards Grid"],
       ["testimonials-grid-3", "Gradient Border Grid"],
@@ -408,55 +350,8 @@ const demoGroups = [
   },
 ];
 
-/**
- * Where one block's demo lives.
- *
- * The map comes from PHP's bpbtb_demo_url(). A block switched off on the All
- * Blocks screen is not in it, so it gets '' and no demo link is shown.
- *
- * @param {Object} demoUrls Block slug => URL.
- * @param {string} slug     Block slug.
- * @return {string} Absolute URL, or ''.
- */
-const blockDemoUrl = (demoUrls, slug) => demoUrls?.[slug] || "";
 
-/**
- * A demo group whose `icon` answers with the icon of the child being read.
- *
- * The Demos screen draws one glyph per card, and it takes it from the group
- * rather than the card: `processCard` sets `categoryIcon: demo.icon` for every
- * child, and the card renders `categoryIcon`. The child's own `icon` -- the one
- * `demoInfo` sets below, the one the block shows in the inserter -- is spread
- * onto the card and then never read. So all seven Grids & Lists cards drew the
- * same four-square glyph, and the tile said nothing the category chip under it
- * did not already say.
- *
- * The fix belongs in that component (`categoryIcon: cardData.icon || demo.icon`,
- * one line, and every bPlugins dashboard gets it at once). Until that lands this
- * does it from our side, without touching bpl-tools.
- *
- * `children` is a Proxy: reading an index records which child it handed over,
- * and `icon` is a getter that answers with that child's icon. The screen reads
- * them in exactly that order --
- *
- *     demo.children.forEach( child => cards.push( processCard( child ) ) )
- *
- * -- so `children[i]` is always read immediately before the `demo.icon` that
- * describes it. The answer is keyed to the child that was handed over, not to a
- * running count, so a second read of `icon` for the same card repeats that
- * card's icon instead of shuffling the group out of step. Anything reading
- * `icon` before touching a child at all gets the group icon, which is what the
- * screen drew before this existed.
- *
- * The group is built here and returned whole rather than spread into a literal
- * at the call site: spreading an object reads its getters, which would freeze
- * `icon` at the fallback before the screen ever saw a card.
- *
- * @param {string}      title     The category name, printed on the card's chip.
- * @param {JSX.Element} groupIcon The group's own glyph, and the fallback.
- * @param {Array}       children  Demo cards, each carrying its own `icon`.
- * @return {Object} One entry for `demoInfo().demos`.
- */
+const blockDemoUrl = (demoUrls, slug) => demoUrls?.[slug] || "";
 const perCardIcons = (title, groupIcon, children) => {
   let current = null;
 
@@ -465,8 +360,6 @@ const perCardIcons = (title, groupIcon, children) => {
     children: new Proxy(children, {
       get(target, prop, receiver) {
         const value = Reflect.get(target, prop, receiver);
-        // Array indices arrive as strings; `length`, `forEach` and the iterator
-        // symbol must not count as handing over a card.
         if ("string" === typeof prop && String(Number(prop)) === prop) {
           current = value;
         }
@@ -483,8 +376,7 @@ const perCardIcons = (title, groupIcon, children) => {
   return group;
 };
 
-// Each card is a plain link that opens the demo in a new tab. A block that is
-// switched off has no URL, so it gets no card.
+
 export const demoInfo = (demoUrls = {}) => ({
   demos: demoGroups.map(({ icon, title, blocks }) =>
     perCardIcons(
@@ -493,35 +385,13 @@ export const demoInfo = (demoUrls = {}) => ({
       blocks.filter(([slug]) => blockDemoUrl(demoUrls, slug)).map(([slug, label]) => ({
         title: label,
         url: blockDemoUrl(demoUrls, slug),
-        // The block's own icon rather than this group's -- see demoBlockIcon().
         icon: demoBlockIcon(slug),
       })),
     ),
   ),
 });
 
-/**
- * Every block, grouped, in the shape bpl-tools' Admin/Blocks expects.
- *
- * Built from the same `demoGroups` the Demos route uses, so the two screens
- * cannot disagree about what exists or what it is called, and each block carries
- * the icon it shows in the inserter rather than its category's.
- *
- * `name` is the registered block name -- `bptmb/` plus the preview slug for all
- * but the parent, whose directory and registered name differ, which is why the
- * list stores the slug and the name is derived here in one place.
- *
- * `demo` is the block's demo page; the component renders it as the card's demo
- * button and opens it in a new tab.
- *
- * The parent block is marked `required`: every other block is its child, so
- * switching it off would take all forty with it and leave this page unable to
- * switch any of them back on. The component locks a required block's toggle on
- * and badges it, and Deactivate All skips it.
- *
- * @param {Object} demoUrls Block slug => URL, resolved in PHP.
- * @return {Array} Groups with `title` and `children`.
- */
+
 export const allBlocksInfo = (demoUrls = {}) =>
   demoGroups.map(({ title, blocks }) => ({
     title,
@@ -661,11 +531,14 @@ export const welcomeInfo = (adminUrl) => ({
   },
   changelogs: [
     {
-      version: "1.0.8 - 10 December 2026",
+      version: "1.0.8 - 23 December 2026",
       type: "fix",
       list: [
+        "<strong>Security</strong> Sanitized testimonial text, icons, poster image URLs and data from review platforms.",
+        "<strong>Security</strong> Visitor input can no longer run shortcodes or change block settings.",
+        "<strong>Security</strong> Removed the TrustBox and G2 Badge embed code fields. Set a typed or API score for those badges.",
         "<strong>Fix</strong> All review platforms work. Trustpilot, G2 and Capterra are no longer hidden, including ratings you enter by hand.",
-        "<strong>Fix</strong> Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page.",
+        "<strong>Fix</strong> Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page, also on sites that used the plugin before.",
         "<strong>Fix</strong> Opening the dashboard after activation loads nothing from other sites.",
         "<strong>Fix</strong> The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.",
         "<strong>Fix</strong> The plugin's files keep the same version on every page load, so browsers can cache them.",
@@ -678,13 +551,7 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fix</strong> The readme lists every outside service with its Terms and Privacy links.",
         "<strong>Fix</strong> Demos in the dashboard now open in a new browser tab.",
         "<strong>Fix</strong> The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.",
-      ],
-    },
-    {
-      version: "1.0.7 - 25 October 2026",
-      type: "fix",
-      list: [
-        "<strong>Security</strong> Sanitized testimonial text, icons and poster image URLs.",
+        "<strong>Tweak</strong> The help buttons on this page open the FAQ of the plugin.",
       ],
     },
     {

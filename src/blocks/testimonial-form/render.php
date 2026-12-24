@@ -22,6 +22,9 @@ if ( function_exists( 'bpbtb_form_nonce_action' ) ) {
 	$attributes['formEndpoint']  = rest_url( 'bptmb/v1/submit' );
 	$attributes['formNonce']     = wp_create_nonce( bpbtb_form_nonce_action() );
 	$attributes['formRestNonce'] = wp_create_nonce( 'wp_rest' );
+
+	// Printed outside the block markup, so the script can tell it from a typed one.
+	add_action( 'wp_footer', 'bpbtb_print_form_endpoint', 100 );
 }
 
 /*
@@ -42,4 +45,4 @@ $btb_extra_cls = $attributes['className'] ?? '';
 $btb_classes   = trim( 'bTestimonials wp-block-bptmb-testimonial-form ' . $btb_extra_cls . ' align' . $btb_align );
 ?>
 
-<div class="<?php echo esc_attr( $btb_classes ); ?>" id="btbTestimonialsDir-<?php echo esc_attr( $btb_c_id ); ?>" data-attributes="<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>"></div>
+<div class="<?php echo esc_attr( $btb_classes ); ?>" id="btbTestimonialsDir-<?php echo esc_attr( $btb_c_id ); ?>" data-attributes="<?php echo esc_attr( bpbtb_block_json( $attributes ) ); ?>"></div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { __, sprintf } from "@wordpress/i18n";
 import BlockIcon from "./BlockIcon";
 import { getVideoEmbed } from "../../utils/functions";
 import { safeCssUrl } from "../../utils/safeCssUrl";
@@ -99,7 +100,6 @@ const VideoCard = ({
             ? { backgroundImage: safeCssUrl(item.poster.url) }
             : undefined
         }
-        data-embed={embedHtml}
         onClick={play}
         tabIndex={0}
         role="button"
@@ -148,7 +148,12 @@ const VideoCard = ({
                 html={embedHtml}
                 allowSameOrigin
                 type="wp-has-aspect-ratio"
-                title={item?.name ? `${item.name} video` : "Video testimonial"}
+                title={
+                item?.name
+                  ? /* translators: %s: reviewer name */
+                    sprintf(__("%s video", "b-testimonials-block"), item.name)
+                  : __("Video testimonial", "b-testimonials-block")
+              }
               />
             </div>
           ) : (

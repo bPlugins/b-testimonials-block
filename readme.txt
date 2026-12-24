@@ -1,4 +1,4 @@
-=== Testimonials Block ===
+=== Testimonials Block – Customer Reviews, Ratings, Badges & Video Testimonials ===
 Contributors: bplugins, abuhayat, himur98
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: testimonials, reviews, rating, social proof, video testimonials
@@ -22,14 +22,14 @@ Build testimonial, review, rating and social proof sections in the block editor.
 * **40+ layouts**: grids, sliders, carousels, masonry, card stacks, speech bubbles, timelines, marquees, quote boxes, rating summaries, NPS polls, comparison tables and more.
 * **Reviews and ratings**: name, photo, job title, review text and star rating.
 * **Video and audio testimonials**: YouTube, Vimeo or MP4 videos, and audio reviews with a waveform player.
-* **Review badges**: Google, Facebook, Trustpilot, G2, Capterra and verified buyer badges. Google and Facebook read their official APIs, and Trustpilot and G2 can too with your own API key. For any badge you can also type the score once on the Review Sources screen, or in the block.
+* **Review badges**: Google, Facebook, Trustpilot, G2, Capterra and verified buyer badges. Google and Facebook read their official APIs, and Trustpilot and G2 can too with your own API key. Google ratings are never saved; they are read when a badge is shown, up to 30 times a day. For any badge you can also type the score once on the Review Sources screen, or in the block.
 * **Testimonial Form**: visitors send a testimonial and you approve it before it shows. A honeypot, a timing check, a link limit, a rate limit and a duplicate check stop spam, with no CAPTCHA.
 * **One place to manage**: the Testimonials post type keeps every testimonial, with categories, ready for any layout.
 * **Filter, search and Show More**: visitors filter by category, search by keyword and load more without reloading the page.
 * **Responsive and easy to style**: columns and gaps per device, plus colors, typography, spacing, borders, shadows, avatars and stars. Long reviews get a Read More link.
 * **Rich results**: turn on **Review schema** in Settings to add Schema.org Review and AggregateRating JSON-LD. Google decides whether to show stars.
 * **Patterns**: seven ready sections, such as Wall of Love and Ask for a Review.
-* **Import**: bring testimonials from Strong Testimonials, Real Testimonials, Site Reviews or WooCommerce reviews, import Google reviews and Facebook recommendations, or use CSV. The other plugin is not changed.
+* **Import**: bring testimonials from Strong Testimonials, Real Testimonials, Site Reviews or WooCommerce reviews, import Facebook recommendations, or use CSV. The other plugin is not changed.
 * **Accessible**: ratings, filters, toggles and dialogs work with the keyboard and screen readers.
 
 = Quick start =
@@ -43,7 +43,7 @@ If the plugin helps you, a [review on WordPress.org](https://wordpress.org/suppo
 == Installation ==
 
 1. Go to **Plugins > Add New**, search for **Testimonials Block**, then click **Install Now** and **Activate**.
-2. Or upload `testimonials.zip` under **Plugins > Add New > Upload Plugin**, then activate it.
+2. Or upload `b-testimonials-block.zip` under **Plugins > Add New > Upload Plugin**, then activate it.
 
 == Frequently Asked Questions ==
 
@@ -53,7 +53,7 @@ Yes. Go to **Testimonials > Import / Export**. Strong Testimonials, Real Testimo
 
 = Do my testimonials show as stars in Google? =
 
-Turn on **Review schema** on the dashboard Settings page and the plugin adds Review and AggregateRating JSON-LD, which Google reads. Google decides whether to show stars. It is off on new installs, and stays on for sites that used the plugin before 1.0.8. If another plugin already adds review markup, leave it off.
+Turn on **Review schema** on the dashboard Settings page and the plugin adds Review and AggregateRating JSON-LD, which Google reads. Google decides whether to show stars. It is off on new installs, and stays on for sites that used the plugin before 1.0.7. If another plugin already adds review markup, leave it off.
 
 = How do I show one category in a block? =
 
@@ -65,7 +65,7 @@ Yes, with the Testimonial Form block. Nothing is published until you approve it.
 
 = Where do the review badges get their score? =
 
-Google and Facebook read their official APIs. Trustpilot and G2 can too with your own API key. For any badge you can type the score and count on the Review Sources screen or in the block. Trustpilot and G2 badges can also show the platform's own embed widget. A badge with no real score shows a sample in the editor only. These badges are not made or endorsed by Google, Facebook, Trustpilot, G2 or Capterra.
+Google and Facebook read their official APIs. Trustpilot and G2 can too with your own API key. For any badge you can type the score and count on the Review Sources screen or in the block. A platform badge with no real score shows a sample in the editor only. These badges are not made or endorsed by Google, Facebook, Trustpilot, G2 or Capterra.
 
 = Where can I get support? =
 
@@ -130,16 +130,14 @@ In the WordPress.org support forum or at [bPlugins Support](https://bplugins.com
 
 Nothing is sent anywhere when you install or activate the plugin. Each service below is used only after you set it up or click something that needs it.
 
-Once a review platform below is connected, your site also asks it again in these cases: an hourly WP-Cron check fetches figures that are older than the cache time (12 hours by default) for platforms a badge has shown in the last 7 days, opening the Review Sources screen, the Import / Export screen (Google and Facebook only) or a block that uses the platform in the editor fetches figures that are out of date, and the "Test & fetch now" button fetches them at once. The cron check stops when no platform is connected.
+Once a review platform below other than Google is connected, your site also asks it again in these cases: an hourly WP-Cron check fetches figures that are older than the cache time (12 hours by default) for platforms a badge has shown in the last 7 days, opening the Review Sources screen, the Import / Export screen (Facebook only) or a block that uses the platform in the editor fetches figures that are out of date, a visitor's page view fetches them when none are saved yet, and the "Test & fetch now" button fetches them at once. The cron check stops when no platform is connected.
 
-* **Google Places API** (`places.googleapis.com`, `maps.googleapis.com`): used only if you enter a Google API key and Place ID on the Review Sources screen. Your site sends the key and Place ID and gets back your public rating and reviews. This happens when a Google badge loads its figures, when you press Refresh and when you import reviews. When a block shows Google reviews, the visitor's browser loads each reviewer's profile photo from Google (`googleusercontent.com`). [Terms](https://cloud.google.com/maps-platform/terms) | [Privacy Policy](https://policies.google.com/privacy)
+* **Google Places API** (`places.googleapis.com`): used only if you enter a Google API key and Place ID on the Review Sources screen. Your site sends the key and Place ID and gets back your public rating and reviews. Google does not allow its ratings and reviews to be saved, so nothing is kept: your site asks again each time a visitor's page shows a Google badge, when you open the Review Sources screen or a Google block in the editor, and when you press "Test & fetch now". It stops at 30 requests a day, and at 10 a day for one visitor, which keeps a site inside Google's free allowance, and then shows the rating you typed on the Review Sources screen, if any. Google may bill your Google Cloud account if you raise the limit. When a block shows Google reviews, the visitor's browser loads each reviewer's profile photo from Google (`googleusercontent.com`). [Terms](https://cloud.google.com/maps-platform/terms) | [Privacy Policy](https://policies.google.com/privacy)
 * **Facebook Graph API** (`graph.facebook.com`): used only after you connect a Facebook Page on the Review Sources screen. Your site sends the Page access token and Page ID and gets back the Page rating and recommendations. This happens when a Facebook badge loads its figures, when you press Refresh and when you import. When a block shows Facebook recommendations, the visitor's browser loads each reviewer's profile photo from Facebook (`fbcdn.net`, `fbsbx.com`), so Facebook receives the visitor's IP address and browser details. [Terms](https://developers.facebook.com/terms/) | [Privacy Policy](https://www.facebook.com/privacy/policy/)
 * **bPlugins authorisation service** (`api.bplugins.com`): used only when you press "Connect with Facebook" on the Review Sources screen. It does the Facebook login for you and returns your Page access token to your site. Your site sends a random single-use key. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/)
-* **Trustpilot Business API** (`api.trustpilot.com`): used only if you enter a Trustpilot API key and business domain on the Review Sources screen. Your site sends them and gets back your TrustScore, review count and profile link. This happens when a Trustpilot badge loads its figures and when you press Refresh. [Terms](https://legal.trustpilot.com/for-businesses/business-terms-of-use) | [Privacy Policy](https://legal.trustpilot.com/for-reviewers/end-user-privacy-terms)
-* **Trustpilot TrustBox** (`widget.trustpilot.com`): used only if you paste a TrustBox embed code on the Review Sources screen and a block is set to show it. The visitor's browser then loads Trustpilot's widget script. [Terms](https://legal.trustpilot.com/for-businesses/business-terms-of-use) | [Privacy Policy](https://legal.trustpilot.com/for-reviewers/end-user-privacy-terms)
+* **Trustpilot Business API** (`api.trustpilot.com`): used only if you enter a Trustpilot API key and business domain on the Review Sources screen. Your site sends them and gets back your TrustScore, review count and profile link. This happens when a Trustpilot badge loads its figures and when you press Refresh. [Terms](https://corporate.trustpilot.com/legal/for-businesses/terms-of-use-and-sale-for-businesses) | [Privacy Policy](https://legal.trustpilot.com/for-reviewers/end-user-privacy-terms)
 * **G2 API** (`data.g2.com`): used only if you enter a G2 API token and product slug on the Review Sources screen. Your site sends them and gets back your rating, review count and product link. This happens when a G2 badge loads its figures and when you press Refresh. [Terms](https://legal.g2.com/terms-of-use) | [Privacy Policy](https://legal.g2.com/privacy-policy)
-* **G2 Badge**: used only if you paste a G2 badge embed code on the Review Sources screen and a block is set to show it. The visitor's browser then loads the badge image from G2 (`www.g2.com` or `images.g2crowd.com`, whichever the embed code points to). [Terms](https://legal.g2.com/terms-of-use) | [Privacy Policy](https://legal.g2.com/privacy-policy)
-* **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`): off by default. Only after an administrator turns on "Google Fonts" on the dashboard Settings page, a Google font picked in a block's Typography settings is loaded from Google in the visitor's browser and in the editor. Google then receives the visitor's IP address and browser details. While it is off, system fonts are used. The plugin's admin screens never use Google Fonts. [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
+* **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`): off until an administrator turns on "Google Fonts" on the dashboard Settings page. While it is on, a Google font picked in a block's Typography settings is loaded from Google in the visitor's browser and in the editor. Google then receives the visitor's IP address and browser details. While it is off, system fonts are used. The plugin's admin screens never use Google Fonts. [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
 * **Live demos** (`bblockswp.com`): when an administrator clicks a Live Demo card on the **Demo & Help** page, or a user who can edit posts clicks a demo link in a block's layout picker in the editor, the demo opens in a new tab on bPlugins' demo site. The browser sends its IP address and browser details to that site. No data about your site is sent. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/)
 * **YouTube and Vimeo**: the **Video Testimonials** block embeds a YouTube or Vimeo video only for a card where you added such a link, and only after a visitor clicks play. MP4 videos and the sample video, which ships with the plugin, make no outside request. [YouTube Terms](https://www.youtube.com/t/terms) | [YouTube Privacy Policy](https://policies.google.com/privacy) | [Vimeo Terms](https://vimeo.com/terms) | [Vimeo Privacy Policy](https://vimeo.com/privacy)
 
@@ -147,7 +145,7 @@ Once a review platform below is connected, your site also asks it again in these
 
 Apart from the services above, the plugin sends nothing to other sites and does not track visitors.
 
-The **Testimonial Form** stores what a visitor enters on your own site: name, email address, job title, company, rating, review text and an optional photo. The email address is never shown, nothing is published until you approve it, and the IP address is not stored. To stop spam, the form and the **Feedback & NPS Poll** count submissions per visitor for one hour under a salted hash of the visitor's network, never the IP address itself.
+The **Testimonial Form** stores what a visitor enters on your own site: name, email address, job title, company, rating, review text and an optional photo. The email address is never shown, nothing is published until you approve it, and the IP address is not stored. To stop spam, the form and the **Feedback & NPS Poll** count submissions per visitor for one hour under a salted hash of the visitor's network, never the IP address itself. A Google badge counts its requests the same way for one day.
 
 **Tools > Export Personal Data** and **Tools > Erase Personal Data** cover this data. Erasing keeps the review text without a name. Suggested privacy policy text is under **Settings > Privacy > Policy Guide**.
 
@@ -156,21 +154,22 @@ The **Testimonial Form** stores what a visitor enters on your own site: name, em
 The non-minified source code is public on GitHub:
 
 * **Plugin source:** [github.com/bPlugins/b-testimonials-block](https://github.com/bPlugins/b-testimonials-block), version [1.0.8](https://github.com/bPlugins/b-testimonials-block/tree/v1.0.8). Each release has a tag, except 1.0.1, which was made outside this repository.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.0.2](https://github.com/bPlugins/bpl-tools/tree/v2.0.2)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
 
-To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder. Run `npm install` in the `bpl-tools` folder, then run `npm install` and `npm run build` in the plugin folder. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
+To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder. Then run `npm ci` and `npm run build` in the plugin folder. The packages that `bpl-tools` code needs come from the plugin's `package-lock.json`, so `bpl-tools` needs no install of its own. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
 
 == Third-Party Libraries ==
 
 * [Swiper](https://github.com/nolimits4web/Swiper) 14.5.0 - MIT License (slider and carousel layouts).
-* [react-responsive-masonry](https://github.com/cedricdelpoux/react-responsive-masonry) 2.9.0 - MIT License (Masonry layout).
-* [immer](https://github.com/immerjs/immer) 11.2.14 - MIT License (settings state in the editor and dashboard).
-* [react-router-dom](https://github.com/remix-run/react-router) 7.18.7 - MIT License (dashboard screens).
+* [react-responsive-masonry](https://github.com/cedricdelpoux/react-responsive-masonry) 2.9.1 - MIT License (Masonry layout).
+* [immer](https://github.com/immerjs/immer) 11.2.26 - MIT License (settings state in the editor and dashboard).
+* [react-router-dom](https://github.com/remix-run/react-router) 7.18.8 - MIT License (dashboard screens).
 * [Font Awesome Free](https://github.com/FortAwesome/Font-Awesome) icons - CC BY 4.0 License, by Fonticons, Inc. (block Icon picker).
 * [Bootstrap Icons](https://github.com/twbs/icons) - MIT License (block Icon picker).
 * [Lucide](https://github.com/lucide-icons/lucide) icons - ISC License (block Icon picker).
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) 3.015 and [Lato](https://www.latofonts.com/) 1.104 fonts - SIL Open Font License 1.1 (bundled in assets/fonts for the admin screens, licence in assets/fonts/OFL.txt).
-* [bpl-tools](https://github.com/bPlugins/bpl-tools) 2.0.2 - GPL-2.0-or-later (bPlugins' shared dashboard and editor components).
+* [bpl-tools](https://github.com/bPlugins/bpl-tools) 3.2.0 - GPL-2.0-or-later (bPlugins' shared dashboard and editor components).
+* The sample video and poster in the Video Testimonials block were made for this plugin and share its license.
 
 == Developers ==
 
@@ -183,20 +182,37 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 * `bpbtb_schema_data`: the finished document, with `$data` and `$reviews`.
 * `bpbtb_schema_excluded_blocks`: block names that add no reviews.
 
+The most Google Places requests in a day is 30. Change it with the `bpbtb_google_daily_limit` filter.
+
 == Changelog ==
 
-= 1.0.8 - 10 December 2026 =
+= 1.0.8 - 23 December 2026 =
+* Security: A testimonial form typed into block markup can no longer send visitors' details to another site.
+* The copy shortcode button in the editor works on sites without https.
+* Testimonial text, icons and poster image URLs are sanitized.
+* Security: style settings can no longer load files from other sites.
+* Security: Video testimonial players can no longer be used to run scripts from typed block markup.
+* Removed the TrustBox and G2 Badge embed code fields. Badges that used a widget show your typed or API rating, so check that a score is set on the Review Sources screen.
+* Data received from review platforms is sanitized before it is saved.
+* Security: visitor text can no longer run shortcodes, and poll votes, CSV files and data erasure are hardened.
+* Styles and scripts shared by the blocks load once per page.
+* More front end labels can be translated.
+* Google ratings and reviews are no longer saved, as Google's terms require. Badges read them when shown, up to 30 times a day, and Google reviews can no longer be imported. Testimonials already imported stay.
 * All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again.
-* Nothing is loaded from other sites on activation or in the dashboard. Google Fonts stay off until you turn them on in Settings.
+* Nothing is loaded from other sites on activation or in the dashboard. Google Fonts stay off until you turn them on in Settings, also on sites that used the plugin before.
 * The plugin loads its files only on its own admin pages and in the block editor, and its notices show only there and on the Plugins page.
 * New: Review schema switch on the Settings page. It is off on new installs. Sites that used the plugin before keep their schema on.
 * New: `[bpbtb_testimonial]` and `[bpbtb_testimonials_block]` shortcodes. The old `[testimonial]` and `[testimonials_block]` keep working.
 * Removed the Our Plugins tab and the local demo preview. Demos open on bblockswp.com in a new tab.
 * Review badges no longer show a sample score on the live page, and the Review Badge Widget no longer shows your testimonial count as a platform count.
-* Connect with Facebook saves the Page again, and a TrustBox code without the loader script now shows the widget.
+* New Rating Summary, Testimonial Stats, Star Rating Bars and Social Proof Toast blocks keep their sample content off the live page until you edit it. Blocks you already use do not change.
+* The Review Platform Trust Bar and SaaS Hero patterns no longer come with sample scores.
+* Deleting the plugin with its data leaves testimonials made by other plugins alone.
+* Connect with Facebook saves the Page again.
 * Testimonials sent through the form are part of the WordPress privacy export and erase tools.
 * Every text in the plugin can be translated.
 * The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.
+* The help buttons on the Welcome page open the FAQ of this plugin.
 * Swiper and Immer are updated, and several small fixes.
 
 The full list for this release and every earlier release is in changelog.txt in the plugin folder.

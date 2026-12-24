@@ -91,15 +91,14 @@ const useReviewSource = (platform, enabled = true) => {
  */
 /**
  * The `live*` keys this function (and render.php's PHP counterpart,
- * bpbtb_apply_live_review_data()) is the only writer of. None of the six is a
+ * bpbtb_apply_live_review_data()) is the only writer of. None of the five is a
  * registered block attribute (see the docblock above), which is also why
  * neither writer can trust one already present on the `attributes` handed in:
  * an unregistered key in a block's own saved markup reaches here completely
- * unvalidated. `liveEmbedCode` is the one actually rendered as raw HTML
- * (EmbedWidget's dangerouslySetInnerHTML in Layout.js), so LIVE_KEYS is
- * stripped from `attributes` before anything is spread from it below --
- * every return path either re-populates a key from this REST response or
- * leaves it absent, never carries one through from the caller.
+ * unvalidated. So LIVE_KEYS is
+ * stripped from `attributes` before anything is spread from it below: every
+ * return path either re-populates a key from this REST response or leaves it
+ * absent, never carries one through from the caller.
  */
 const LIVE_KEYS = [
   "liveScore",
@@ -107,7 +106,6 @@ const LIVE_KEYS = [
   "liveTitle",
   "liveUrl",
   "liveReviews",
-  "liveEmbedCode",
 ];
 
 export const withLiveReview = (attributes, state) => {
@@ -120,10 +118,6 @@ export const withLiveReview = (attributes, state) => {
 
   const hasScore =
     state.connected && state.score !== null && state.score !== undefined;
-  // An embed widget (G2 Badge, Trustpilot TrustBox) needs no score at all --
-  // it is a self-contained snippet pasted under Review Sources, so it can be
-  // shown whether or not that platform's API is also connected.
-  const hasEmbed = !!state.embedCode;
 
   return {
     ...clean,
@@ -139,7 +133,6 @@ export const withLiveReview = (attributes, state) => {
           liveReviews: Array.isArray(state.reviews) ? state.reviews : [],
         }
       : {}),
-    ...(hasEmbed ? { liveEmbedCode: state.embedCode } : {}),
   };
 };
 

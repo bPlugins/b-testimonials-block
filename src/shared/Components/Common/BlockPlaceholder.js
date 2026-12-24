@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { Button } from '@wordpress/components';
 import { dispatch } from '@wordpress/data';
-import { createBlock } from '@wordpress/blocks';
+import { createLayoutBlock } from '../../utils/createLayoutBlock';
 import { getLayoutSvgIcon } from '../../utils/icons';
 import { clickable } from '../../utils/a11y';
 import { getChildBlockCategoryLabel } from '../../utils/childBlocks';
@@ -16,7 +16,7 @@ const BlockPlaceholder = ({ clientId, currentBlockName, setAttributes }) => {
 	const handleInsertBlock = (blockName) => {
 		if (!clientId) return;
 		try {
-			const newChildBlock = createBlock(blockName);
+			const newChildBlock = createLayoutBlock(blockName);
 			dispatch('core/block-editor').insertBlock(newChildBlock, 0, clientId);
 		} catch (err) {
 			console.error('Failed to insert child block:', err);

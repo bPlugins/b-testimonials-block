@@ -485,10 +485,12 @@
 		"viewportWidth": 640
 	},
 	"render": "file:./render.php",
-	"viewScript": "file:./view.js",
+	"viewScript": [
+		"bpbtb-blocks-view",
+		"file:./view.js"
+	],
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
-		"file:./view.css"
+		"bpbtb-blocks-view"
 	]
 }

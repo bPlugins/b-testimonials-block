@@ -1,5 +1,19 @@
 import { createRoot } from "@wordpress/element";
 import TestimonialsView from "./Components/Common/TestimonialsView";
+import { withoutStyleRequests } from "./utils/cssSafe";
+
+let googleRating;
+
+// One request, however many Google badges the page has.
+const loadGoogleRating = () => {
+  googleRating =
+    googleRating ||
+    fetch(window.bpbtbGoogleRating)
+      .then((response) => (response.ok ? response.json() : {}))
+      .catch(() => ({}));
+
+  return googleRating;
+};
 
 /**
  * Shared frontend renderer for every testimonials block.
@@ -15,11 +29,25 @@ export const initTestimonials = (selector = ".bTestimonials") => {
       return;
     }
 
-    const attributes = JSON.parse(el.dataset.attributes);
+    let attributes;
+    try {
+      attributes = withoutStyleRequests(JSON.parse(el.dataset.attributes));
+    } catch (err) {
+      // One damaged block must not stop the others on the page.
+      return;
+    }
 
-    createRoot(el).render(<TestimonialsView attributes={attributes} />);
+    const root = createRoot(el);
+    root.render(<TestimonialsView attributes={attributes} />);
 
     el.removeAttribute("data-attributes");
+
+    // A string only when PHP printed it, never an element with that id.
+    if (attributes.liveFetch && "string" === typeof window.bpbtbGoogleRating) {
+      loadGoogleRating().then((live) =>
+        root.render(<TestimonialsView attributes={{ ...attributes, ...live }} />),
+      );
+    }
   });
 };
 

@@ -4,6 +4,16 @@
 // stay `currentColor` so the hover/active states can still flip them to white.
 $brandColor: #146ef5;
 
+// A full-width block fills the editor canvas.
+.wp-block[data-type^="bptmb/"][data-align="full"] {
+  max-width: 100% !important;
+}
+
+// WordPress puts a margin on dashicons inside icon buttons.
+:is(.btbInspector, .components-popover[class*="bPl"], .components-modal__frame[class*="bPl"]) .components-button.has-icon .dashicon {
+  margin: 0;
+}
+
 // Custom
 .btbNowEditing {
   outline: 2px solid $brandColor;
@@ -248,15 +258,8 @@ $brandColor: #146ef5;
 // layouts that wrap their cards in that element. Hero, timeline and card-stack
 // build their own wrapper, which left their overlay unpositioned -- and once
 // `.img` started clipping its overflow, invisible. Anchoring is per-avatar
-// below; the overlay rule itself is layout-agnostic.
+// in frontend.scss; the overlay rule itself is layout-agnostic.
 .bTestimonials {
-  .authorImg .img,
-  .btb-avatar-thumb,
-  .btb-bubble-avatar,
-  .btb-cs-avatar-wrap {
-    position: relative;
-  }
-
   .upload {
     position: absolute;
     top: 0;
@@ -364,7 +367,7 @@ $brandColor: #146ef5;
 /*
  * The card editors' vertical rhythm.
  *
- * Every field in these panels carried its own margin utility -- mt5 here, mt10
+ * Every field in these panels carried its own margin utility -- bPlMT5 here, bPlMT10
  * there, none on the media picker -- and the result was measurably backwards.
  * Measured in the Testimonial Cards panel before this rule:
  *
@@ -401,7 +404,7 @@ $brandColor: #146ef5;
 	/*
 	 * A section label and the control under it are one unit: more air above the
 	 * pair than inside it, which is the whole point of the label. The 5px comes
-	 * from the Label component's own mb5; all this has to do is stop the 16px
+	 * from the Label component's own bPlMB5; all this has to do is stop the 16px
 	 * rhythm from being added on top of it.
 	 */
 	> .bPlLabel + * {
@@ -1721,4 +1724,21 @@ svg.btb-inserter-icon[fill="none"] * {
 
 .btbLiveStatus .components-button {
 	margin-top: 8px;
+}
+
+// Sidebar tabs. Newer WordPress turns the tab text near black and draws a small
+// round grey box on hover. Keep the brand blue and tint the whole tab instead.
+.btbInspector.bPlTabPanel > .components-tab-panel__tabs .components-tab-panel__tabs-item {
+  &:not(:disabled) {
+    color: $brandColor;
+  }
+
+  &::before {
+    inset: 0;
+    border-radius: 0;
+  }
+
+  &:hover:not(.activeTab)::before {
+    background-color: rgba($brandColor, 0.08);
+  }
 }

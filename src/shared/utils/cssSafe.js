@@ -6,17 +6,26 @@
  * `red;} body{display:none} .x{` would close its rule and restyle the whole
  * page. Without `{`, `}` and `;` a value cannot leave its own declaration, and
  * without comment markers it cannot hide the rules after it. No real colour,
- * size, font or gradient needs any of them.
+ * size, font or gradient needs any of them. `url(` and `image-set(` go too, so a
+ * value cannot make a visitor's browser call another site, and so does the
+ * backslash that could spell them with escapes. Background images are stored
+ * as plain addresses and get their `url()` in Style.
  *
  * Only the copy handed to Style is cleaned. Everything else still reads the
  * saved attributes as they are.
  */
 
-const UNSAFE = /[{};<>]|\/\*|\*\//g;
+const UNSAFE = /[{};<>\\]|\/\*|\*\/|(url|image-set|image)\s*\(/gi;
+
+// Repeated, because removing one match can join the text around it into another.
+const strip = (value) => {
+  const next = value.replace(UNSAFE, "");
+  return next === value ? value : strip(next);
+};
 
 const clean = (value) => {
   if ("string" === typeof value) {
-    return value.replace(UNSAFE, "");
+    return strip(value);
   }
 
   if (Array.isArray(value)) {
@@ -41,6 +50,42 @@ const clean = (value) => {
  * @return {Object} A cleaned copy.
  */
 export const cssSafeAttributes = (attributes) => clean(attributes || {});
+
+// Attribute names whose values can end up in an inline `style`.
+const STYLE_KEY = /color|bg|accent|track|surface|radius|gap|width|height|size|columns|align|speed|style|shadow/i;
+export const CAN_LOAD = /(url|image-set|image)\s*\(|\\/i;
+
+/**
+ * For the front end, where some values also go straight into inline styles:
+ * style settings lose anything that could load a file. Text and addresses are
+ * left as saved.
+ */
+export const withoutStyleRequests = (value, isStyle = false) => {
+  if ("string" === typeof value) {
+    return isStyle && CAN_LOAD.test(value) ? strip(value) : value;
+  }
+
+  if (Array.isArray(value)) {
+    return value.map((item) => withoutStyleRequests(item, isStyle));
+  }
+
+  if (value && "object" === typeof value) {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [key, withoutStyleRequests(item, isStyle || STYLE_KEY.test(key))]),
+    );
+  }
+
+  return value;
+};
+
+/**
+ * A colour for an SVG `fill` or an inline background, which do not go through
+ * Style.
+ *
+ * @param {string} color
+ * @return {string}
+ */
+export const safeColor = (color) => withoutStyleRequests(color, true);
 
 /**
  * An id for use in a selector: letters, digits, _ and - only. Anything else

@@ -90,7 +90,7 @@ const SpeechBubblePanel = ({ attributes = {}, setAttributes }) => {
               take the left. Said in the help text rather than hiding the option,
               since the arrangement is one click away on the General tab. */}
           <SelectControl
-            className="mt20"
+            className="bPlMT20"
             label={__("Tail Position", "b-testimonials-block")}
             value={bubbleTailAlign}
             onChange={set("bubbleTailAlign")}
@@ -124,7 +124,7 @@ const SpeechBubblePanel = ({ attributes = {}, setAttributes }) => {
 
           {/* Half the triangle's base, so the tail is twice this wide. */}
           <RangeControl
-            className="mt20 mb10"
+            className="bPlMT20 bPlMB10"
             label={__("Tail Size (px)", "b-testimonials-block")}
             value={bubbleTailSize}
             onChange={set("bubbleTailSize")}
@@ -141,7 +141,7 @@ const SpeechBubblePanel = ({ attributes = {}, setAttributes }) => {
 
           {hasOffset && (
             <RangeControl
-              className="mb10"
+              className="bPlMB10"
               label={__("Tail Offset (px)", "b-testimonials-block")}
               value={bubbleTailOffset}
               onChange={set("bubbleTailOffset")}
@@ -165,14 +165,14 @@ const SpeechBubblePanel = ({ attributes = {}, setAttributes }) => {
               stops following from that point on, and Follow the card below puts
               it back. */}
           <ColorControl
-            className="mt20 mb10"
+            className="bPlMT20 bPlMB10"
             label={__("Tail Color", "b-testimonials-block")}
             value={bubbleTailFill || effectiveFill}
             onChange={set("bubbleTailFill")}
           />
 
           <ColorControl
-            className="mb10"
+            className="bPlMB10"
             label={__("Tail Outline", "b-testimonials-block")}
             value={bubbleTailLine || effectiveLine}
             onChange={set("bubbleTailLine")}

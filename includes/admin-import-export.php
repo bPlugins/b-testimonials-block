@@ -1,33 +1,13 @@
 <?php
-/**
- * The Import / Export screen.
- *
- * Under Testimonials, because that is where someone stands when they realise
- * their testimonials are still in another plugin.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 class BPBTB_Import_Export_Page {
-
 	const PAGE_SLUG = 'bpbtb-import-export';
 	const NONCE     = 'bpbtb_import_export';
-
-	/**
-	 * Largest CSV accepted, in bytes.
-	 *
-	 * A testimonial export is measured in kilobytes. Anything past this is not
-	 * a testimonial file, and parsing it would only tie up the request.
-	 */
 	const MAX_CSV_BYTES = 5242880; // 5 MB.
-
-	/**
-	 * Hook up.
-	 */
 	public static function init() {
 		add_action( 'admin_menu', [ __CLASS__, 'add_page' ] );
 		add_action( 'admin_init', [ __CLASS__, 'handle_export' ] );
@@ -49,12 +29,6 @@ class BPBTB_Import_Export_Page {
 		);
 	}
 
-	/**
-	 * This screen's URL, optionally carrying a result to report.
-	 *
-	 * @param array $args Query args.
-	 * @return string
-	 */
 	private static function url( $args = [] ) {
 		return add_query_arg(
 			array_merge(
@@ -118,7 +92,7 @@ class BPBTB_Import_Export_Page {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- $_FILES, validated below; nonce checked in require_permission().
 		$file = isset( $_FILES['bpbtb_csv'] ) ? $_FILES['bpbtb_csv'] : null;
 
-		if ( ! $file || ! isset( $file['tmp_name'] ) || ! is_uploaded_file( $file['tmp_name'] ) ) {
+		if ( ! $file || ! is_string( $file['tmp_name'] ?? null ) || ! is_uploaded_file( $file['tmp_name'] ) ) {
 			wp_safe_redirect( self::url( [ 'bpbtb_error' => 'no-file' ] ) );
 			exit;
 		}
@@ -127,15 +101,9 @@ class BPBTB_Import_Export_Page {
 			wp_safe_redirect( self::url( [ 'bpbtb_error' => 'too-big' ] ) );
 			exit;
 		}
-
-		/*
-		 * The extension and the sniffed type must both agree this is text. An
-		 * upload named .csv is not evidence of anything on its own, and this
-		 * file is about to be parsed and turned into published posts.
-		 */
 		$check = wp_check_filetype_and_ext(
 			$file['tmp_name'],
-			(string) ( $file['name'] ?? '' ),
+			sanitize_file_name( (string) ( $file['name'] ?? '' ) ),
 			[
 				'csv' => 'text/csv',
 				'txt' => 'text/plain',
@@ -155,14 +123,11 @@ class BPBTB_Import_Export_Page {
 			exit;
 		}
 
-		while ( false !== ( $cells = fgetcsv( $handle, 0, ',' ) ) ) {
-			// fgetcsv gives [ null ] for a blank line.
+		while ( false !== ( $cells = fgetcsv( $handle, 0, ',', '"', '' ) ) ) {
 			if ( [ null ] === $cells ) {
 				continue;
 			}
 
-			// Undo the quote the export puts in front of formula-like cells, so
-			// an exported file imports back exactly as it was.
 			foreach ( $cells as $c => $cell ) {
 				if ( is_string( $cell ) && strlen( $cell ) > 1 && "'" === $cell[0] && false !== strpos( "=+-@\t\r", $cell[1] ) ) {
 					$cells[ $c ] = substr( $cell, 1 );
@@ -180,8 +145,7 @@ class BPBTB_Import_Export_Page {
 			wp_safe_redirect(
 				self::url(
 					[
-						'bpbtb_error'   => 'csv',
-						'bpbtb_message' => rawurlencode( $result['error'] ),
+						'bpbtb_error' => $result['error'],
 					]
 				)
 			);
@@ -200,14 +164,8 @@ class BPBTB_Import_Export_Page {
 		exit;
 	}
 
-	/**
-	 * Stream every testimonial out as a CSV download.
-	 *
-	 * On admin_init rather than admin_post so that the nonce and the screen are
-	 * the same ones the rest of this page uses, and so nothing has been printed
-	 * before the headers go out.
-	 */
 	public static function handle_export() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Checked in require_permission().
 		if ( ! isset( $_GET['bpbtb_export'] ) || 'csv' !== sanitize_key( wp_unslash( $_GET['bpbtb_export'] ) ) ) {
 			return;
 		}
@@ -222,12 +180,10 @@ class BPBTB_Import_Export_Page {
 
 		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streaming a download.
 
-		// A BOM, so Excel opens accented names and non-Latin scripts correctly
-		// instead of as mojibake. Every other reader ignores it.
 		echo "\xEF\xBB\xBF";
 
 		foreach ( $rows as $row ) {
-			fputcsv( $out, $row );
+			fputcsv( $out, $row, ',', '"', '' );
 		}
 
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
@@ -241,13 +197,6 @@ class BPBTB_Import_Export_Page {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only display of our own redirect args.
 		$done  = isset( $_GET['bpbtb_done'] ) ? sanitize_key( wp_unslash( $_GET['bpbtb_done'] ) ) : '';
 		$error = isset( $_GET['bpbtb_error'] ) ? sanitize_key( wp_unslash( $_GET['bpbtb_error'] ) ) : '';
-
-		if ( 'endpoint' === $done ) {
-			printf(
-				'<div class="notice notice-success is-dismissible"><p>%s</p></div>',
-				esc_html__( 'Endpoint saved, and Google was read again with it.', 'b-testimonials-block' )
-			);
-		}
 
 		if ( 'refreshed' === $done ) {
 			printf(
@@ -293,11 +242,11 @@ class BPBTB_Import_Export_Page {
 				'too-big'        => __( 'That file is larger than 5 MB. Split it and try again.', 'b-testimonials-block' ),
 				'not-csv'        => __( 'That does not look like a CSV file.', 'b-testimonials-block' ),
 				'unreadable'     => __( 'That file could not be read.', 'b-testimonials-block' ),
+				'no-rows'        => __( 'That file has no rows under its header.', 'b-testimonials-block' ),
+				'no-columns'     => __( 'No column in that file looks like a name or a review. Expected a header row with columns such as Name, Review and Rating.', 'b-testimonials-block' ),
 			];
 
-			$message = isset( $messages[ $error ] )
-				? $messages[ $error ]
-				: ( isset( $_GET['bpbtb_message'] ) ? sanitize_text_field( wp_unslash( $_GET['bpbtb_message'] ) ) : __( 'Something went wrong.', 'b-testimonials-block' ) );
+			$message = $messages[ $error ] ?? __( 'Something went wrong.', 'b-testimonials-block' );
 
 			printf(
 				'<div class="notice notice-error is-dismissible"><p>%s</p></div>',
@@ -325,11 +274,6 @@ class BPBTB_Import_Export_Page {
 				<div class="bpbtb-admin-wrap">
 
 					<?php
-					/*
-					 * Inside the wrapper, like the other styled pages: the
-					 * stylesheet hides the notices core prints above the canvas,
-					 * so a notice left outside would not show at all.
-					 */
 					self::render_notices();
 					?>
 
@@ -396,7 +340,7 @@ class BPBTB_Import_Export_Page {
 			<?php endif; ?>
 
 			<?php if ( class_exists( 'BPBTB_Review_Import' ) ) : ?>
-				<h2><?php esc_html_e( 'Import from Google and Facebook', 'b-testimonials-block' ); ?></h2>
+				<h2><?php esc_html_e( 'Import from Facebook', 'b-testimonials-block' ); ?></h2>
 				<table class="widefat striped" style="max-width:820px;">
 					<tbody>
 					<?php foreach ( BPBTB_Review_Import::platforms() as $bpbtb_slug => $bpbtb_label ) : ?>
@@ -423,45 +367,10 @@ class BPBTB_Import_Export_Page {
 					<?php endforeach; ?>
 					</tbody>
 				</table>
-				<?php
-				$bpbtb_mode   = BPBTB_Review_Import::endpoint_mode();
-				$bpbtb_report = BPBTB_Review_Import::endpoint_report();
-				$bpbtb_tone   = [ 'good' => '#1e7e34', 'warn' => '#8a6d3b', 'bad' => '#b32d2e' ];
-				?>
-				<h3 style="margin-top:1.5em;"><?php esc_html_e( 'Which Google endpoint to read', 'b-testimonials-block' ); ?></h3>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="max-width:820px;">
-					<?php wp_nonce_field( 'bpbtb_import_export' ); ?>
-					<input type="hidden" name="action" value="bpbtb_google_endpoint" />
-					<p>
-						<select name="endpoint" style="max-width:100%;">
-							<?php foreach ( BPBTB_Review_Import::endpoint_modes() as $bpbtb_value => $bpbtb_label ) : ?>
-								<option value="<?php echo esc_attr( $bpbtb_value ); ?>" <?php selected( $bpbtb_mode, $bpbtb_value ); ?>>
-									<?php echo esc_html( $bpbtb_label ); ?>
-								</option>
-							<?php endforeach; ?>
-						</select>
-						<button type="submit" class="button"><?php esc_html_e( 'Save and read again', 'b-testimonials-block' ); ?></button>
-					</p>
-				</form>
-				<?php if ( '' !== $bpbtb_report['text'] ) : ?>
-					<p style="max-width:820px;color:<?php echo esc_attr( $bpbtb_tone[ $bpbtb_report['tone'] ] ); ?>;">
-						<strong><?php esc_html_e( 'Last read:', 'b-testimonials-block' ); ?></strong>
-						<?php echo esc_html( $bpbtb_report['text'] ); ?>
-					</p>
-				<?php endif; ?>
 				<p class="description" style="max-width:820px;">
 					<?php
 					esc_html_e(
-						'Google has two Place Details endpoints. The legacy one still works for Cloud projects that already had it switched on, but it was frozen on 1 March 2025 and cannot be enabled on a project created since, so a key made today only gets Places API (New). Automatic tries the old one first and falls back, which is the safe setting for a site being handed to someone else. Either way the imported reviews are identical, and switching between them re-imports nothing.',
-						'b-testimonials-block'
-					);
-					?>
-				</p>
-
-				<p class="description" style="max-width:820px;">
-					<?php
-					esc_html_e(
-						'Google returns at most five reviews per listing. That is a Google limit rather than a plugin one: Place Details has no pagination, and no API key raises it. Facebook returns recommendations for a Page you administer; those with no written text are skipped, because a bare thumbs-up is not a testimonial.',
+						'Facebook returns recommendations for a Page you administer; those with no written text are skipped, because a bare thumbs-up is not a testimonial.',
 						'b-testimonials-block'
 					);
 					?>

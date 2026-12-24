@@ -6,6 +6,8 @@
  * case-sensitive attributes like `viewBox` survive; event handlers, `style`,
  * `href`/`xlink:href`, <script>, <foreignObject>, <use> etc. are dropped.
  */
+import { CAN_LOAD } from "./cssSafe";
+
 const ALLOWED_TAGS = new Set([
   "svg", "path", "g", "circle", "rect", "line", "polyline", "polygon", "ellipse",
 ]);
@@ -18,9 +20,13 @@ const ALLOWED_ATTRS = new Set([
   "d", "points", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2",
 ]);
 
+// A gradient in the same page is the only address a colour may point to.
+const LOCAL_REF = /^\s*url\(\s*["']?#[\w-]+["']?\s*\)\s*$/i;
+
 const copyAllowedAttrs = (source, target) => {
   Array.from(source.attributes).forEach((attr) => {
-    if (ALLOWED_ATTRS.has(attr.name.toLowerCase())) {
+    if (!ALLOWED_ATTRS.has(attr.name.toLowerCase())) return;
+    if (!CAN_LOAD.test(attr.value) || LOCAL_REF.test(attr.value)) {
       target.setAttribute(attr.name, attr.value);
     }
   });

@@ -1291,29 +1291,6 @@ $brandColor: #146ef5;
 .btb-verified-badge { border-left: 4px solid var(--btb-accent, #{$brandColor}); }
 .btb-review-widget { border-left: 4px solid var(--btb-accent, #6366f1); }
 
-/* --- Review Widget: embed display mode ---
-   Deliberately not .btb-badge-card: that rule's own padding, border and
-   background would sit around a widget (a TrustBox iframe, a G2 badge image)
-   that already draws its own box, giving every embed a card-inside-a-card
-   look. This wrapper only sizes and centres it. */
-.btb-embed-widget {
-	display: inline-flex;
-	max-width: 100%;
-	margin: 10px 0;
-}
-
-.btb-embed-widget-preview {
-	padding: 16px 20px;
-	border-radius: 14px;
-	border: 1px dashed var(--btb-border, #e2e8f0);
-
-	p {
-		margin: 0;
-		font-size: 13px;
-		color: var(--btb-muted, #64748b);
-	}
-}
-
 /* --- Review Widget: quotes display mode --- */
 .btb-quote-grid {
 	display: grid;
@@ -2623,4 +2600,14 @@ $brandColor: #146ef5;
 	width: 1px;
 	height: 1px;
 	overflow: hidden;
+}
+
+// Avatars anchor what is laid over them, such as the upload button in the editor.
+.bTestimonials {
+	.authorImg .img,
+	.btb-avatar-thumb,
+	.btb-bubble-avatar,
+	.btb-cs-avatar-wrap {
+		position: relative;
+	}
 }

@@ -66,7 +66,7 @@ const FaqStylePanel = ({ attributes = {}, setAttributes }) => {
 
       {/* 0 is a real choice -- it butts the rows together into one block. */}
       <RangeControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Row Gap (px)", "b-testimonials-block")}
         value={faqRowGap}
         onChange={set("faqRowGap")}
@@ -80,7 +80,7 @@ const FaqStylePanel = ({ attributes = {}, setAttributes }) => {
       {/* The row ships transparent, so this adds a fill rather than replacing
           one and an untouched accordion is unchanged. */}
       <ColorControl
-        className="mt10 mb10"
+        className="bPlMT10 bPlMB10"
         label={__("Row Background", "b-testimonials-block")}
         value={faqBg}
         onChange={set("faqBg")}
@@ -94,7 +94,7 @@ const FaqStylePanel = ({ attributes = {}, setAttributes }) => {
       />
 
       <BoxControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Question Padding", "b-testimonials-block")}
         values={faqQuestionPadding}
         onChange={set("faqQuestionPadding")}
@@ -106,7 +106,7 @@ const FaqStylePanel = ({ attributes = {}, setAttributes }) => {
           with no top padding, so that it sits against the question it belongs
           to rather than floating in the middle of the row. */}
       <BoxControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Answer Padding", "b-testimonials-block")}
         values={faqAnswerPadding}
         onChange={set("faqAnswerPadding")}

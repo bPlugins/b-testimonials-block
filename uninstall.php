@@ -14,12 +14,23 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 /**
- * Delete every post of one type, trash included.
+ * Whether a testimonial has this plugin's own fields. Other plugins use the
+ * same post type name, and theirs must stay.
  *
- * @param string $post_type   Post type.
- * @param bool   $attachments Also delete images attached to each post.
+ * @param int $post_id Post ID.
+ * @return bool
  */
-function bpbtb_uninstall_posts( $post_type, $attachments ) {
+function bpbtb_uninstall_is_own_testimonial( $post_id ) {
+	return (bool) preg_grep( '/^_?bpbtb_/', (array) get_post_custom_keys( $post_id ) );
+}
+
+/**
+ * Delete this plugin's posts of one type, trash included.
+ *
+ * @param string $post_type    Post type.
+ * @param bool   $testimonials Testimonials: only our own, with their attached images.
+ */
+function bpbtb_uninstall_posts( $post_type, $testimonials ) {
 	$ids = get_posts(
 		[
 			'post_type'        => $post_type,
@@ -31,7 +42,11 @@ function bpbtb_uninstall_posts( $post_type, $attachments ) {
 	);
 
 	foreach ( $ids as $post_id ) {
-		if ( $attachments ) {
+		if ( $testimonials ) {
+			if ( ! bpbtb_uninstall_is_own_testimonial( $post_id ) ) {
+				continue;
+			}
+
 			$attached = get_posts(
 				[
 					'post_type'   => 'attachment',
@@ -92,6 +107,7 @@ function bpbtb_uninstall_credentials() {
 	}
 
 	delete_option( 'bpbtb_review_import_errors' );
+	delete_option( 'bpbtb_google_calls' );
 	delete_option( 'bpbtb_google_endpoint' );
 	delete_option( 'bpbtb_google_endpoint_state' );
 

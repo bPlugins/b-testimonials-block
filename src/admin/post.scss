@@ -16,7 +16,7 @@ $primaryColor: #146ef5;
 		border-radius: 3px;
 	}
 
-	.tooltip {
+	.bpbtb-tooltip {
 		visibility: hidden;
 		width: 140px;
 		background-color: #555;
@@ -44,7 +44,7 @@ $primaryColor: #146ef5;
 		}
 	}
 
-	&:hover .tooltip {
+	&:hover .bpbtb-tooltip {
 		visibility: visible;
 		opacity: 1;
 	}

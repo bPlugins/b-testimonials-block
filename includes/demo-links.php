@@ -1,20 +1,9 @@
 <?php
-/**
- * Demo links for the Demos screen, the All Blocks screen and the editor's
- * layout pickers. Every block has a page on bblockswp.com.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Demo page per block, keyed by the block name without the `bptmb/` prefix.
- *
- * @return array<string, string> slug => demo URL.
- */
 function bpbtb_hosted_demo_urls() {
 	return [
 		'b-testimonials'               => 'https://bblockswp.com/demo/testimonials-default/',
@@ -60,44 +49,15 @@ function bpbtb_hosted_demo_urls() {
 	];
 }
 
-/**
- * One block's demo URL, or '' when it has none.
- *
- * @param string $slug Block name without the `bptmb/` prefix.
- * @return string
- */
 function bpbtb_demo_url( $slug ) {
 	$hosted = bpbtb_hosted_demo_urls();
-
-	/**
-	 * Filters one block's demo URL.
-	 *
-	 * @param string $url  The demo URL, or '' when the block has none.
-	 * @param string $slug Block name without the `bptmb/` prefix.
-	 */
 	return (string) apply_filters( 'bpbtb_demo_url', $hosted[ $slug ] ?? '', $slug );
 }
 
-/**
- * The page that lists every demo.
- *
- * @return string
- */
 function bpbtb_demo_index_url() {
-	/**
-	 * Filters the URL of the demo index.
-	 *
-	 * @param string $url The demo index URL.
-	 */
 	return (string) apply_filters( 'bpbtb_demo_index_url', 'https://bblockswp.com/demo/testimonials-all-demos/' );
 }
 
-/**
- * Demo URLs for the blocks that are registered, so a block switched off on the
- * All Blocks screen gets no link.
- *
- * @return array<string, string> slug => demo URL.
- */
 function bpbtb_demo_urls() {
 	$urls = [];
 
@@ -121,10 +81,6 @@ function bpbtb_demo_urls() {
 	return $urls;
 }
 
-/**
- * Hand the editor the demo URLs. `wp-blocks` loads with every block, so one
- * inline script reaches all of them.
- */
 function bpbtb_demo_editor_data() {
 	wp_add_inline_script(
 		'wp-blocks',

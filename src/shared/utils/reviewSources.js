@@ -56,7 +56,8 @@ export const PLATFORMS_WITH_QUOTES = ["google", "facebook"];
  * Platforms whose site-wide figure comes from their API. The others use the
  * figure typed into the block.
  *
- * Mirror of the platforms without 'manual' in BPBTB_Review_Sources::platforms().
+ * The platforms in BPBTB_Review_Sources::platforms() that are read from an API
+ * without a separate developer plan.
  */
 export const LIVE_API_PLATFORMS = ["google", "facebook"];
 
@@ -68,27 +69,6 @@ export const LIVE_API_PLATFORMS = ["google", "facebook"];
  */
 export const platformSupportsQuotes = (platform) =>
   PLATFORMS_WITH_QUOTES.includes(platform);
-
-/**
- * Platforms that publish their own official embeddable widget (a badge or
- * TrustBox-style script, pasted once under Testimonials → Review Sources) as
- * an alternative to a typed score.
- *
- * G2's badge and Trustpilot's TrustBox are both documented, self-contained
- * widgets that need no credentials.
- *
- * Mirror of BPBTB_Review_Sources::PLATFORMS_WITH_EMBED.
- */
-export const PLATFORMS_WITH_EMBED = ["g2", "trustpilot"];
-
-/**
- * Does this platform offer an official embed widget as an alternative to Live?
- *
- * @param {string} platform Platform slug.
- * @return {boolean}
- */
-export const platformSupportsEmbed = (platform) =>
-  PLATFORMS_WITH_EMBED.includes(platform);
 
 /**
  * The five platforms, for the inspector's select.

@@ -1,85 +1,7 @@
 <?php
-/**
- * Testimonials → Review Sources: where the badges get their real numbers.
- *
- * One screen for all five platforms rather than credential fields in each
- * block's inspector. Two reasons, and the second is the important one:
- *
- *   A site has one Google listing and one Trustpilot profile. Asking for them
- *   again in every badge is asking the same question twenty times.
- *
- *   Block attributes are saved into post content. An API key typed into an
- *   inspector is stored in `wp_posts`, served in the REST response for that
- *   post, and kept in every revision. A key belongs in an option that only
- *   `manage_options` can read.
- *
- * Secrets are write-only here. A stored key is never printed back into the
- * form -- the field renders empty with a masked hint, an empty submission keeps
- * what is stored, and there is a checkbox to remove one deliberately.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
-}
-
-/**
- * Tags and attributes allowed in a platform's embed-code field.
- *
- * The one field on this screen not run through sanitize_text_field(). G2's
- * Badge and Trustpilot's TrustBox are official third-party snippets that need
- * a live `<script>` tag to render -- wp_kses_post() strips that outright
- * (it is meant for post content, not a site owner's own trusted markup), and
- * sanitize_text_field() would strip every tag, mangling the snippet into
- * plain text. This is therefore a deliberate, capability-gated exception --
- * see the `unfiltered_html` check around its one call site, in
- * bpbtb_handle_review_sources_actions() -- and what it saves is later echoed
- * to every visitor of every page carrying that badge, the same trust level as
- * a "Custom HTML" block or a header/footer-scripts field, not a lower one.
- *
- * @param bool $scripts Whether to allow `<script>`/`<iframe>`. False for a
- *                       saving user who lacks `unfiltered_html` -- manage_options
- *                       alone is not that capability (e.g. a Multisite site
- *                       admin can have one without the other), and the badge
- *                       still renders without them: only the "own script tag
- *                       loads a widget's live data" half of the snippet is
- *                       lost, not the whole field.
- * @return array
- */
-function bpbtb_embed_code_allowed_html( $scripts = true ) {
-	$common = [
-		'class' => true,
-		'id'    => true,
-		'style' => true,
-		'title' => true,
-		'data-*' => true,
-	];
-
-	$allowed = [
-		'div'      => $common,
-		'span'     => $common,
-		'p'        => $common,
-		'a'        => array_merge( $common, [ 'href' => true, 'target' => true, 'rel' => true ] ),
-		'img'      => array_merge( $common, [ 'src' => true, 'alt' => true, 'width' => true, 'height' => true, 'loading' => true ] ),
-	];
-
-	if ( ! $scripts ) {
-		return $allowed;
-	}
-
-	$allowed['iframe']   = array_merge( $common, [ 'src' => true, 'width' => true, 'height' => true, 'frameborder' => true, 'scrolling' => true, 'allow' => true, 'allowtransparency' => true ] );
-	$allowed['noscript'] = [];
-	$allowed['script']   = [
-		'src'   => true,
-		'async' => true,
-		'defer' => true,
-		'type'  => true,
-		'id'    => true,
-		'class' => true,
-	];
-
-	return $allowed;
 }
 
 /**
@@ -97,21 +19,12 @@ function bpbtb_register_review_sources_menu() {
 }
 add_action( 'admin_menu', 'bpbtb_register_review_sources_menu' );
 
-/**
- * The screen's own URL, with an optional message key.
- *
- * @param string $msg Message key to append.
- * @return string
- */
 function bpbtb_review_sources_url( $msg = '' ) {
 	$url = admin_url( 'edit.php?post_type=testimonial&page=bpbtb-review-sources' );
 
 	return $msg ? add_query_arg( 'msg', $msg, $url ) : $url;
 }
 
-/**
- * Handle the screen's three form actions before anything renders.
- */
 function bpbtb_handle_review_sources_actions() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
@@ -120,8 +33,6 @@ function bpbtb_handle_review_sources_actions() {
 		return;
 	}
 
-	// Both buttons submit the whole form, so both paths save first; Test only
-	// adds a fetch on top of that.
 	if ( ! isset( $_POST['bpbtb_save_review_sources'] ) && ! isset( $_POST['bpbtb_test_review_source'] ) ) {
 		return;
 	}
@@ -130,7 +41,6 @@ function bpbtb_handle_review_sources_actions() {
 
 	$platforms = BPBTB_Review_Sources::platforms();
 	$existing  = BPBTB_Review_Sources::get_settings();
-	// No longer on the screen. A value saved before 1.0.8 is kept as it is.
 	$saved     = [ 'cache_hours' => $existing['cache_hours'] ];
 
 	foreach ( $platforms as $slug => $platform ) {
@@ -138,45 +48,37 @@ function bpbtb_handle_review_sources_actions() {
 
 		foreach ( $platform['fields'] as $key => $field ) {
 			$input_name = $slug . '_' . $key;
-			$raw        = isset( $_POST[ $input_name ] ) && is_scalar( $_POST[ $input_name ] ) ? trim( (string) wp_unslash( $_POST[ $input_name ] ) ) : '';
+			$type       = isset( $field['type'] ) ? $field['type'] : 'text';
+			$raw        = '';
+
+			if ( isset( $_POST[ $input_name ] ) && is_scalar( $_POST[ $input_name ] ) ) {
+				$raw = 'url' === $type
+					? esc_url_raw( trim( wp_unslash( $_POST[ $input_name ] ) ) ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- esc_url_raw() sanitizes it.
+					: sanitize_text_field( wp_unslash( $_POST[ $input_name ] ) );
+			}
+
+			$raw = BPBTB_Review_Sources::clean_value( $key, $raw );
 
 			if ( ! empty( $field['secret'] ) ) {
-				// Write-only. An explicit Remove wins; an empty box means "leave
-				// it alone", because that is what the form shows a stored key as.
 				if ( ! empty( $_POST[ $input_name . '_clear' ] ) ) {
 					$saved[ $slug ][ $key ] = '';
 				} elseif ( '' === $raw ) {
 					$saved[ $slug ][ $key ] = $existing[ $slug ][ $key ];
 				} else {
-					$saved[ $slug ][ $key ] = sanitize_text_field( $raw );
+					$saved[ $slug ][ $key ] = $raw;
 				}
 
 				continue;
 			}
 
-			$type = isset( $field['type'] ) ? $field['type'] : 'text';
-
-			if ( 'textarea' === $type ) {
-				// The one field on this screen not run through
-				// sanitize_text_field() -- see bpbtb_embed_code_allowed_html().
-				// manage_options (this whole screen's gate) is not the same
-				// capability as unfiltered_html -- a Multisite site admin can
-				// have the first without the second -- so a script/iframe tag
-				// only survives for a saving user who actually holds it.
-				$saved[ $slug ][ $key ] = wp_kses( $raw, bpbtb_embed_code_allowed_html( current_user_can( 'unfiltered_html' ) ) );
-			} elseif ( 'url' === $type ) {
-				$saved[ $slug ][ $key ] = esc_url_raw( $raw );
-			} elseif ( 'number' === $type ) {
-				// Empty stays empty -- that is how "no rating entered" is
-				// stored, and (float) '' would turn it into a real 0.0 and make
-				// the platform look connected with a zero-star rating.
+			if ( 'number' === $type ) {
 				$saved[ $slug ][ $key ] = '' === $raw
 					? ''
 					: (string) max( 0, min( 5, round( (float) $raw, 2 ) ) );
 			} elseif ( 'integer' === $type ) {
 				$saved[ $slug ][ $key ] = '' === $raw ? '' : (string) absint( $raw );
 			} else {
-				$saved[ $slug ][ $key ] = sanitize_text_field( $raw );
+				$saved[ $slug ][ $key ] = $raw;
 			}
 		}
 	}
@@ -189,34 +91,17 @@ function bpbtb_handle_review_sources_actions() {
 		}
 	}
 
-	update_option( BPBTB_Review_Sources::OPTION, $saved );
-
-	// Credentials that changed invalidate what was fetched with the old ones,
-	// so the next read is a real fetch rather than yesterday's answer for a
-	// different account.
+	update_option( BPBTB_Review_Sources::OPTION, $saved, false );
 	if ( $changed ) {
 		BPBTB_Review_Sources::flush_cache();
 	}
-
 	BPBTB_Review_Sources::maybe_schedule();
 
-	// "Test & fetch now" for one platform: saving first is deliberate, so the
-	// key just typed is the one being tested.
 	if ( isset( $_POST['bpbtb_test_review_source'] ) ) {
 		$platform = sanitize_key( wp_unslash( $_POST['bpbtb_test_review_source'] ) );
 
 		if ( BPBTB_Review_Sources::is_platform( $platform ) ) {
 			$result = BPBTB_Review_Sources::get_data( $platform, true );
-
-			/*
-			 * Three outcomes, not two.
-			 *
-			 * A fallback is neither a success nor a failure: nothing is broken,
-			 * the badge has a figure -- but nothing was fetched either, and
-			 * saying "Connected" over the top of that was the same overclaim the
-			 * pill used to make. An empty `error` is not enough to earn it;
-			 * `live` is.
-			 */
 			if ( '' !== $result['error'] ) {
 				$msg = 'test_failed';
 			} elseif ( empty( $result['live'] ) ) {
@@ -235,24 +120,14 @@ function bpbtb_handle_review_sources_actions() {
 }
 add_action( 'admin_init', 'bpbtb_handle_review_sources_actions' );
 
-/**
- * A short, human answer to "when was this fetched?".
- *
- * @param int $timestamp Unix time, 0 when never.
- * @return string
- */
 function bpbtb_review_source_age( $timestamp ) {
 	if ( ! $timestamp ) {
 		return __( 'never', 'b-testimonials-block' );
 	}
-
 	/* translators: %s: human-readable time difference, e.g. "20 mins" */
 	return sprintf( __( '%s ago', 'b-testimonials-block' ), human_time_diff( $timestamp, time() ) );
 }
 
-/**
- * Render the Review Sources screen.
- */
 function bpbtb_render_review_sources_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -300,24 +175,8 @@ function bpbtb_render_review_sources_page() {
 						$connected = $state['connected'];
 						$has_data  = null !== $state['score'];
 						$is_tested = ( $tested === $slug );
-						// Whether this platform uses an API at all, and whether the
-						// figure on show actually came from one. Two questions, and
-						// conflating them is what made this card claim "Connected"
-						// in green while quietly serving the typed fallback.
 						$uses_api = ! empty( $state['api'] );
 						$is_live  = ! empty( $state['live'] );
-						$has_embed = BPBTB_Review_Sources::supports_embed( $slug ) && '' !== BPBTB_Review_Sources::get_embed_code( $slug );
-
-						/*
-						 * Three states worth telling apart, so the pill never
-						 * says more than is true:
-						 *
-						 *   Connected  the figure below was fetched just now
-						 *   Fallback   an API is set up but could not be read,
-						 *              so the typed rating is on show
-						 *   In use     no API involved; the typed rating is the
-						 *              intended source
-						 */
 						if ( ! $uses_api ) {
 							$pill_on  = __( 'In use', 'b-testimonials-block' );
 							$pill_off = __( 'Not set', 'b-testimonials-block' );
@@ -332,19 +191,13 @@ function bpbtb_render_review_sources_page() {
 							$pill_cls = 'is-warn';
 						}
 
-						// A pasted embed is in use on its own, with no figure here.
-						if ( ! $connected && $has_embed ) {
-							$pill_on  = __( 'In use', 'b-testimonials-block' );
-							$pill_cls = 'is-on';
-						}
-						$active = $connected || $has_embed;
 						?>
-						<div class="bpbtb-card bpbtb-source-card<?php echo $active ? ( 'is-warn' === $pill_cls ? ' is-fallback' : ' is-connected' ) : ''; ?>">
+						<div class="bpbtb-card bpbtb-source-card<?php echo $connected ? ( 'is-warn' === $pill_cls ? ' is-fallback' : ' is-connected' ) : ''; ?>">
 							<div class="bpbtb-section-head">
 								<h3>
 									<?php echo esc_html( $platform['label'] ); ?>
-									<span class="bpbtb-source-pill<?php echo $active ? ' ' . esc_attr( $pill_cls ) : ''; ?>">
-										<?php echo esc_html( $active ? $pill_on : $pill_off ); ?>
+									<span class="bpbtb-source-pill<?php echo $connected ? ' ' . esc_attr( $pill_cls ) : ''; ?>">
+										<?php echo esc_html( $connected ? $pill_on : $pill_off ); ?>
 									</span>
 								</h3>
 								<p><?php echo esc_html( $platform['note'] ); ?></p>
@@ -357,9 +210,8 @@ function bpbtb_render_review_sources_page() {
 									$is_secret   = ! empty( $field['secret'] );
 									$stored      = (string) $settings[ $slug ][ $key ];
 									$has_stored  = '' !== $stored;
-									$is_textarea = 'textarea' === ( isset( $field['type'] ) ? $field['type'] : 'text' );
 									?>
-									<label class="bpbtb-source-field<?php echo $is_textarea ? ' bpbtb-source-field-wide' : ''; ?>">
+									<label class="bpbtb-source-field">
 										<span class="bpbtb-source-label"><?php echo esc_html( $field['label'] ); ?></span>
 
 										<?php if ( $is_secret ) : ?>
@@ -373,24 +225,16 @@ function bpbtb_render_review_sources_page() {
 													? esc_attr__( 'Saved. Leave blank to keep it.', 'b-testimonials-block' )
 													: esc_attr__( 'Paste the key here', 'b-testimonials-block' ); ?>"
 											/>
-										<?php elseif ( $is_textarea ) : ?>
-											<textarea
-												name="<?php echo esc_attr( $input_name ); ?>"
-												rows="5"
-												spellcheck="false"
-												class="bpbtb-source-embed-code"
-												placeholder="<?php esc_attr_e( 'Paste the widget snippet here', 'b-testimonials-block' ); ?>"
-											><?php echo esc_textarea( $stored ); ?></textarea>
 										<?php else : ?>
 											<?php
 											$type = isset( $field['type'] ) ? $field['type'] : 'text';
 											$attr = [
-												'url'     => [ 'url', '' ],
-												'number'  => [ 'number', 'min="0" max="5" step="0.01"' ],
-												'integer' => [ 'number', 'min="0" step="1"' ],
+												'url'     => [ 'url', [] ],
+												'number'  => [ 'number', [ 'min' => '0', 'max' => '5', 'step' => '0.01' ] ],
+												'integer' => [ 'number', [ 'min' => '0', 'step' => '1' ] ],
 											];
 											$html_type  = isset( $attr[ $type ] ) ? $attr[ $type ][0] : 'text';
-											$html_range = isset( $attr[ $type ] ) ? $attr[ $type ][1] : '';
+											$html_range = isset( $attr[ $type ] ) ? $attr[ $type ][1] : [];
 											?>
 											<input
 												type="<?php echo esc_attr( $html_type ); ?>"
@@ -398,7 +242,9 @@ function bpbtb_render_review_sources_page() {
 												value="<?php echo esc_attr( $stored ); ?>"
 												autocomplete="off"
 												spellcheck="false"
-												<?php echo $html_range; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed attribute strings from the table above. ?>
+												<?php foreach ( $html_range as $range_name => $range_value ) : ?>
+													<?php echo esc_attr( $range_name ); ?>="<?php echo esc_attr( $range_value ); ?>"
+												<?php endforeach; ?>
 											/>
 										<?php endif; ?>
 
@@ -477,7 +323,6 @@ function bpbtb_render_review_sources_page() {
 									<p class="bpbtb-source-ok"><?php esc_html_e( 'Test succeeded.', 'b-testimonials-block' ); ?></p>
 								<?php endif; ?>
 							<?php
-							// No empty grey box when there is nothing to report.
 							$state_html = trim( ob_get_clean() );
 							if ( '' !== $state_html ) {
 								echo '<div class="bpbtb-source-state">' . wp_kses_post( $state_html ) . '</div>';
@@ -488,28 +333,18 @@ function bpbtb_render_review_sources_page() {
 								<button type="submit" name="bpbtb_save_review_sources" value="1" class="bpbtb-btn">
 									<?php esc_html_e( 'Save', 'b-testimonials-block' ); ?>
 								</button>
-								<button type="submit" name="bpbtb_test_review_source" value="<?php echo esc_attr( $slug ); ?>" class="bpbtb-btn is-ghost">
-									<?php echo esc_html( $uses_api
-										? __( 'Test & fetch now', 'b-testimonials-block' )
-										: __( 'Save & re-check', 'b-testimonials-block' ) ); ?>
-								</button>
+								<?php // A typed rating has nothing to fetch, so no test button. ?>
+								<?php if ( $uses_api ) : ?>
+									<button type="submit" name="bpbtb_test_review_source" value="<?php echo esc_attr( $slug ); ?>" class="bpbtb-btn is-ghost">
+										<?php esc_html_e( 'Test & fetch now', 'b-testimonials-block' ); ?>
+									</button>
+								<?php endif; ?>
 								<?php if ( ! empty( $platform['doc'] ) ) : ?>
 									<a class="bpbtb-cat-note" href="<?php echo esc_url( $platform['doc'] ); ?>" target="_blank" rel="noopener noreferrer">
 										<?php esc_html_e( 'How to get these details', 'b-testimonials-block' ); ?>
 									</a>
 								<?php endif; ?>
 								<?php
-								/**
-								 * Extra actions for one platform's card.
-								 *
-								 * A platform whose credentials can be obtained by
-								 * something better than copy-and-paste hangs its
-								 * button here. Facebook does; see
-								 * includes/admin-facebook-connect.php.
-								 *
-								 * @param string $slug     Platform slug.
-								 * @param array  $platform Platform definition.
-								 */
 								do_action( 'bpbtb_review_source_actions', $slug, $platform );
 								?>
 							</p>

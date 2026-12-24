@@ -236,11 +236,11 @@
 	},
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
-		"file:./view.css"
+		"bpbtb-blocks-view"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
+		"bpbtb-blocks-view",
 		"file:./view.js"
 	]
 }

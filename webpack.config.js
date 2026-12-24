@@ -13,9 +13,7 @@ const plugins = defaultConfig.plugins.filter((p) => {
   return true;
 });
 
-// bpl-tools' admin stylesheet @imports Roboto and Lato from Google Fonts. The
-// plugin bundles both fonts (assets/admin-fonts.css), so the remote import is
-// dropped and the dashboard makes no request to Google.
+
 const dropGoogleFontImports = {
   postcssPlugin: "drop-google-font-imports",
   AtRule: {
@@ -27,16 +25,17 @@ const dropGoogleFontImports = {
   },
 };
 
-// bpl-tools' shared styles carry rules for its Pro labels, plan badge and
-// upgrade button. Free renders none of them, so those selectors are dropped.
-const proLabel = /\.(labelPro|bplProIdentifier|planBadge|upgrade)\b/;
-const dropProLabelRules = {
-  postcssPlugin: "drop-pro-label-rules",
+// bpl-tools' shared styles carry rules for parts this plugin never renders: plan badge,
+// upgrade button, demo gallery, calendar and icon colour.
+const unusedPart =
+  /\.(planBadge|upgrade|bPlNowEditing|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon)\b/;
+const dropUnusedRules = {
+  postcssPlugin: "drop-unused-rules",
   Rule: (rule) => {
-    if (!proLabel.test(rule.selector)) {
+    if (!unusedPart.test(rule.selector)) {
       return;
     }
-    const kept = rule.selectors.filter((selector) => !proLabel.test(selector));
+    const kept = rule.selectors.filter((selector) => !unusedPart.test(selector));
     if (kept.length) {
       rule.selectors = kept;
     } else {
@@ -66,7 +65,7 @@ const withLoaderTweaks = (loader) => {
             postcssNesting(),
             ...(postcssOptions.plugins || []),
             dropGoogleFontImports,
-            dropProLabelRules,
+            dropUnusedRules,
           ],
         },
       },
@@ -75,7 +74,23 @@ const withLoaderTweaks = (loader) => {
   return loader;
 };
 
+// The crown, lock and upgrade icons belong to Pro screens this plugin never shows.
+const dropProIcons = {
+  test: /bpl-tools[\\/](Admin[\\/])?utils[\\/]icons\.js$/,
+  enforce: "pre",
+  loader: path.resolve(__dirname, "scripts/drop-pro-icons.js"),
+};
+
+// There is no docs page for this plugin yet, so the guide links open its FAQ.
+const faqWording = {
+  test: /bpl-tools[\\/]Admin[\\/]Welcome[\\/]GettingStarted[\\/]index\.js$/,
+  enforce: "pre",
+  loader: path.resolve(__dirname, "scripts/faq-wording.js"),
+};
+
 const rules = [
+  dropProIcons,
+  faqWording,
   ...defaultConfig.module.rules.map((rule) =>
     Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withLoaderTweaks) } : rule,
   ),
@@ -125,6 +140,12 @@ class AssetPhpGuard {
 module.exports = {
   ...defaultConfig,
   module: { ...defaultConfig.module, rules },
+  // bpl-tools sources sit outside this folder. Their packages come from this
+  // plugin's node_modules, so package-lock.json pins every version.
+  resolve: {
+    ...defaultConfig.resolve,
+    modules: [path.resolve(__dirname, "node_modules"), "node_modules"],
+  },
   entry: {
     ...defaultConfig.entry(),
     "admin-dashboard": "./src/admin/dashboard.js",

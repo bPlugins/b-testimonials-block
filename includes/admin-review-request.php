@@ -1,23 +1,4 @@
 <?php
-/**
- * The one-time "how are we doing?" notice.
- *
- * The plugin has no ratings on WordPress.org, and the directory's search ranking
- * leans on them heavily -- an unrated plugin is close to invisible next to a
- * competitor with six hundred reviews. Asking is the only way that changes.
- *
- * Asking badly, though, is worse than not asking. The rules this notice keeps
- * to, which are also the directory's guidelines:
- *
- *   - Ask once the plugin has actually been used, not on activation.
- *   - Ask on our own screens, never across the whole admin.
- *   - Ask the person who can act on it, not every subscriber.
- *   - Take no for an answer, permanently.
- *   - Offer a way to reach support instead, because someone about to leave two
- *     stars would rather be helped than published.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -33,47 +14,18 @@ class BPBTB_Review_Request {
 	const NONCE            = 'bpbtb_review_notice';
 	const REVIEW_URL       = 'https://wordpress.org/support/plugin/b-testimonials-block/reviews/#new-post';
 	const SUPPORT_URL      = 'https://bplugins.com/support/';
-
-	/**
-	 * Days of use before the question is asked at all.
-	 */
 	const DAYS_BEFORE_ASKING = 7;
-
-	/**
-	 * Days added by "maybe later".
-	 */
 	const SNOOZE_DAYS = 14;
-
-	/**
-	 * Hook up.
-	 */
 	public static function init() {
 		add_action( 'admin_init', [ __CLASS__, 'remember_first_seen' ] );
 		add_action( 'admin_notices', [ __CLASS__, 'maybe_render' ] );
 		add_action( 'wp_ajax_bpbtb_review_respond', [ __CLASS__, 'handle_response' ] );
 	}
-
-	/**
-	 * Record when this site first saw the plugin.
-	 *
-	 * Done lazily here rather than on activation so that sites which already had
-	 * the plugin before this release get a clock too -- starting now, which errs
-	 * towards asking later rather than ambushing someone on upgrade day.
-	 */
 	public static function remember_first_seen() {
 		if ( ! get_option( self::INSTALLED_OPTION ) ) {
 			update_option( self::INSTALLED_OPTION, time(), false );
 		}
 	}
-
-	/**
-	 * Screens the notice is allowed to appear on.
-	 *
-	 * Our own pages, the testimonial post type, and the plugins list -- which is
-	 * where someone is already thinking about the plugins they run.
-	 *
-	 * @return bool
-	 */
 	public static function on_our_screen() {
 		if ( ! function_exists( 'get_current_screen' ) ) {
 			return false;
@@ -97,18 +49,6 @@ class BPBTB_Review_Request {
 			|| false !== strpos( (string) $screen->id, 'bpbtb' );
 	}
 
-	/**
-	 * Whether the plugin has actually been put to work.
-	 *
-	 * Two signals, either of which is enough: a testimonial has been entered, or
-	 * a block has been saved into a published page. Someone who activated the
-	 * plugin and never came back has no opinion worth asking for.
-	 *
-	 * Cached for a day -- a LIKE across post_content is not something to run on
-	 * every admin page load.
-	 *
-	 * @return bool
-	 */
 	private static function has_been_used() {
 		$cached = get_transient( 'bpbtb_usage_signal' );
 
@@ -137,11 +77,6 @@ class BPBTB_Review_Request {
 		return $used;
 	}
 
-	/**
-	 * Whether to show the notice on this request.
-	 *
-	 * @return bool
-	 */
 	private static function should_ask() {
 		if ( ! current_user_can( 'manage_options' ) || ! self::on_our_screen() ) {
 			return false;
@@ -149,12 +84,10 @@ class BPBTB_Review_Request {
 
 		$state = get_option( self::STATE_OPTION, '' );
 
-		// 'done' covers both "reviewed" and "no thanks". Neither is asked again.
 		if ( 'done' === $state ) {
 			return false;
 		}
 
-		// A snooze is stored as the timestamp it expires at.
 		if ( is_numeric( $state ) && time() < (int) $state ) {
 			return false;
 		}
@@ -168,9 +101,6 @@ class BPBTB_Review_Request {
 		return self::has_been_used();
 	}
 
-	/**
-	 * Print the notice.
-	 */
 	public static function maybe_render() {
 		if ( ! self::should_ask() ) {
 			return;

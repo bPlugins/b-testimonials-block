@@ -61,14 +61,14 @@ const FormFieldsPanel = ({ attributes = {}, setAttributes }) => {
         title={__("Field Labels", "b-testimonials-block")}
         initialOpen={false}>
         <Typography
-          className="mt10"
+          className="bPlMT10"
           label={__("Typography", "b-testimonials-block")}
           value={labelTypo}
           onChange={set("labelTypo")}
         />
 
         <ColorControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Color", "b-testimonials-block")}
           value={labelColor}
           onChange={set("labelColor")}
@@ -80,35 +80,35 @@ const FormFieldsPanel = ({ attributes = {}, setAttributes }) => {
         title={__("Input Fields", "b-testimonials-block")}
         initialOpen={false}>
         <Typography
-          className="mt10"
+          className="bPlMT10"
           label={__("Typography", "b-testimonials-block")}
           value={inputTypo}
           onChange={set("inputTypo")}
         />
 
         <ColorControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Text Color", "b-testimonials-block")}
           value={inputColor}
           onChange={set("inputColor")}
         />
 
         <ColorControl
-          className="mb10"
+          className="bPlMB10"
           label={__("Placeholder Color", "b-testimonials-block")}
           value={placeholderColor}
           onChange={set("placeholderColor")}
         />
 
         <ColorControl
-          className="mb10"
+          className="bPlMB10"
           label={__("Background", "b-testimonials-block")}
           value={surfaceColor}
           onChange={set("surfaceColor")}
         />
 
         <ColorControl
-          className="mb10"
+          className="bPlMB10"
           label={__("Border Color", "b-testimonials-block")}
           value={borderColor}
           onChange={set("borderColor")}
@@ -117,14 +117,14 @@ const FormFieldsPanel = ({ attributes = {}, setAttributes }) => {
         {/* The focused field's border, which had no control at all -- a form is
             filled in one field at a time and nothing marked which one. */}
         <ColorControl
-          className="mb10"
+          className="bPlMB10"
           label={__("Focus Border Color", "b-testimonials-block")}
           value={inputFocusColor}
           onChange={set("inputFocusColor")}
         />
 
         <RangeControl
-          className="mb10"
+          className="bPlMB10"
           label={__("Border Width", "b-testimonials-block")}
           value={borderWidth}
           onChange={set("borderWidth")}
@@ -135,7 +135,7 @@ const FormFieldsPanel = ({ attributes = {}, setAttributes }) => {
         />
 
         <UnitControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Corner Radius:", "b-testimonials-block")}
           labelPosition="left"
           value={inputRadius}
@@ -147,7 +147,7 @@ const FormFieldsPanel = ({ attributes = {}, setAttributes }) => {
         {/* min-height, so a longer review still grows the box instead of
             scrolling inside a fixed one. */}
         <UnitControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Review Box Height:", "b-testimonials-block")}
           labelPosition="left"
           value={textareaHeight}
@@ -161,7 +161,7 @@ const FormFieldsPanel = ({ attributes = {}, setAttributes }) => {
         />
 
         <BoxControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Padding", "b-testimonials-block")}
           values={inputPadding}
           onChange={set("inputPadding")}

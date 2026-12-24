@@ -18,10 +18,13 @@ if ( function_exists( 'bpbtb_prepare_block_items' ) ) {
 $attributes['pollEndpoint']  = rest_url( 'bptmb/v1/submit-nps' );
 $attributes['pollRestNonce'] = wp_create_nonce( 'wp_rest' );
 
+// Printed outside the block markup, so the script can tell it from a typed one.
+add_action( 'wp_footer', 'bpbtb_print_poll_endpoint', 100 );
+
 $btb_align     = $attributes['align'] ?? 'wide';
 $btb_c_id      = $attributes['cId'] ?? '';
 $btb_extra_cls = $attributes['className'] ?? '';
 $btb_classes   = trim( 'bTestimonials wp-block-bptmb-user-feedback-poll ' . $btb_extra_cls . ' align' . $btb_align );
 ?>
 
-<div class="<?php echo esc_attr( $btb_classes ); ?>" id="btbTestimonialsDir-<?php echo esc_attr( $btb_c_id ); ?>" data-attributes="<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>"></div>
+<div class="<?php echo esc_attr( $btb_classes ); ?>" id="btbTestimonialsDir-<?php echo esc_attr( $btb_c_id ); ?>" data-attributes="<?php echo esc_attr( bpbtb_block_json( $attributes ) ); ?>"></div>

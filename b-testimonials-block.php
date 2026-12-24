@@ -1,7 +1,6 @@
 <?php
 /**
- * Plugin Name: Testimonials Block
- * Plugin URI: https://wordpress.org/plugins/b-testimonials-block/
+ * Plugin Name: Testimonials Block – Customer Reviews, Ratings, Badges & Video Testimonials
  * Description: Boost your website's credibility with Testimonials Block, effortlessly showcasing customer ratings and reviews.
  * Version: 1.0.8
  * Requires at least: 6.5
@@ -9,7 +8,7 @@
  * Author: bPlugins
  * Author URI: https://bplugins.com/
  * License: GPLv3 or later
- * License URI: https://www.gnu.org/licenses/gpl-3.0.txt
+ * License URI: http://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: b-testimonials-block
  */
 
@@ -39,8 +38,11 @@ class BPBTB_Testimonials_Block{
      * Set a flag so we know a redirect is needed on the next admin page load.
      */
     public function on_activation() {
-        update_option( 'bpbtb_activation_redirect', true );
-        bpbtb_schema_default_for_new_install();
+        // First activation only. WP-CLI has no screen to redirect.
+        if ( ! get_option( BPBTB_Review_Request::INSTALLED_OPTION ) && ( ! defined( 'WP_CLI' ) || ! WP_CLI ) ) {
+            update_option( 'bpbtb_activation_redirect', true );
+        }
+        bpbtb_new_install_defaults();
     }
 
     public function on_deactivation() {
@@ -48,14 +50,15 @@ class BPBTB_Testimonials_Block{
     }
 
     public function maybe_redirect_after_activation() {
-        if ( ! get_option( 'bpbtb_activation_redirect', false ) ) {
+        if ( wp_doing_ajax() || ! get_option( 'bpbtb_activation_redirect', false ) || ! current_user_can( 'manage_options' ) ) {
             return;
         }
 
         delete_option( 'bpbtb_activation_redirect' );
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Core flag for bulk activation, only read.
         $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
-        if ( wp_doing_ajax() || ( defined( 'WP_CLI' ) && WP_CLI ) || ! empty( $activate_multi ) ) {
+        if ( ! empty( $activate_multi ) ) {
             return;
         }
 
@@ -115,8 +118,9 @@ class BPBTB_Testimonials_Block{
 			: [];
 
 		// Shared by every block. One handle each, so a page loads each file once.
+		// The first is for the editor only.
 		wp_register_style( 'bpbtb-blocks', plugins_url( 'build/blocks/index.css', __FILE__ ), [], BPBTB_PLUGIN_VERSION );
-		wp_register_style( 'bpbtb-blocks-view', plugins_url( 'build/blocks/view.css', __FILE__ ), [ 'bpbtb-blocks' ], BPBTB_PLUGIN_VERSION );
+		wp_register_style( 'bpbtb-blocks-view', plugins_url( 'build/blocks/view.css', __FILE__ ), [], BPBTB_PLUGIN_VERSION );
 
 		$view_asset = __DIR__ . '/build/blocks/view.asset.php';
 		if ( file_exists( $view_asset ) ) {
@@ -184,11 +188,11 @@ class BPBTB_Testimonials_Block{
 			}
 		}
 
-		array_unshift( $categories, [
+		$categories[] = [
 			'slug'  => 'bplugins',
 			'title' => __( 'Testimonials', 'b-testimonials-block' ),
 			'icon'  => 'categories-icon dashicons dashicons-format-quote',
-		] );
+		];
 
 		return $categories;
 	}

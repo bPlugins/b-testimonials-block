@@ -196,7 +196,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                 />
 
                 <UnitControl
-                  className="mt20"
+                  className="bPlMT20"
                   label={__("Corner radius:", "b-testimonials-block")}
                   labelPosition="left"
                   value={mediaRadius}

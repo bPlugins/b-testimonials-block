@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { __, sprintf } from "@wordpress/i18n";
 
 import BlockIcon, { resolveIconColor } from "./BlockIcon";
 
@@ -110,7 +111,7 @@ const AudioPlayer = ({ src = "", playIcon = {}, isBackend }) => {
         className="btb-audio-toggle"
         onClick={toggle}
         disabled={!src}
-        aria-label={isPlaying ? "Pause audio" : "Play audio"}
+        aria-label={isPlaying ? __("Pause audio", "b-testimonials-block") : __("Play audio", "b-testimonials-block")}
         style={{ color: resolveIconColor(playIcon) }}>
         {/* The pause glyph is drawn here rather than through BlockIcon, and
             takes its colour from the same Icon-panel slot the play glyph
@@ -148,11 +149,16 @@ const AudioPlayer = ({ src = "", playIcon = {}, isBackend }) => {
         onClick={src ? seek : undefined}
         role="slider"
         tabIndex={src ? 0 : -1}
-        aria-label="Seek audio"
+        aria-label={__("Seek audio", "b-testimonials-block")}
         aria-valuemin={0}
         aria-valuemax={Math.round(duration)}
         aria-valuenow={Math.round(currentTime)}
-        aria-valuetext={`${formatTime(currentTime)} of ${formatTime(duration)}`}
+        aria-valuetext={sprintf(
+          /* translators: 1: current time, 2: total time */
+          __("%1$s of %2$s", "b-testimonials-block"),
+          formatTime(currentTime),
+          formatTime(duration),
+        )}
         onKeyDown={(e) => {
           if ("ArrowRight" === e.key) {
             e.preventDefault();
@@ -202,7 +208,7 @@ const AudioPlayer = ({ src = "", playIcon = {}, isBackend }) => {
         />
       ) : (
         isBackend && (
-          <span className="btb-audio-hint">Add an audio file in the sidebar</span>
+          <span className="btb-audio-hint">{__("Add an audio file in the sidebar", "b-testimonials-block")}</span>
         )
       )}
     </div>

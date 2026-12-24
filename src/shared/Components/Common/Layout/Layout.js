@@ -1,7 +1,5 @@
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
-// Swiper's styles stay in the main bundle: a lazy chunk's CSS would be added
-// to the admin page, not to the editor iframe.
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -23,9 +21,6 @@ import BeforeAfterSlider from "../BeforeAfterSlider";
 import TestimonialForm from "../TestimonialForm";
 
 import { __, sprintf } from "@wordpress/i18n";
-// The Layout component below also receives `__` as a prop (for the editor-only
-// strings that need the canvas's own i18n instance). That prop is not passed on
-// the front end, so Layout falls back to this module-level import.
 import { __ as wpI18n } from "@wordpress/i18n";
 
 import { clickable, editorClickable } from "../../../utils/a11y";
@@ -48,36 +43,24 @@ import {
   resolveQuotes,
 } from "../../../utils/reviewSources";
 import { DEFAULT_AVATAR } from "../../../utils/defaultAvatar";
+import { isSampleData } from "../../../utils/sampleData";
 
-/**
- * The Feedback & NPS Poll scale, shared by the editor and the front end.
- *
- * On a published page the block's view script owns this interaction: it binds a
- * delegated click, writes `.is-selected` onto the button it was given and posts
- * the vote to the REST route. That script is registered as `viewScript`, so it
- * never loads in the editor -- which left every number completely dead there.
- * Clicking one did nothing, and the selected state could not be seen at all
- * while styling it.
- *
- * So the editor gets local state and the front end deliberately gets none. If
- * React owned `.is-selected` on the page, its next render would wipe whatever
- * the view script had just written; and nothing in the editor may post a real
- * vote, which is why the click here only ever sets state.
- *
- * It lives in its own component because Layout returns early for each layout,
- * and a hook cannot be called inside one of those branches.
- */
+
+// Whole stars from 0 to 5, whatever the saved value is.
+const starCountOf = (rating) =>
+  Math.min(5, Math.max(0, Math.round(Number(rating)) || 0));
+
 const FeedbackPoll = ({ attributes = {}, isBackend, bt, bd }) => {
   const [picked, setPicked] = useState(null);
 
   const minVal =
-    attributes.minScore !== undefined ? Number(attributes.minScore) : 0;
+    Math.max(0, Number(attributes.minScore ?? 0) || 0);
   const maxVal =
-    attributes.maxScore !== undefined ? Number(attributes.maxScore) : 10;
+    Math.min(10, Number(attributes.maxScore ?? 10));
   const lowLbl =
-    attributes.lowLabel !== undefined ? attributes.lowLabel : "Not likely";
+    attributes.lowLabel !== undefined ? attributes.lowLabel : __("Not likely", "b-testimonials-block");
   const highLbl =
-    attributes.highLabel !== undefined ? attributes.highLabel : "Very likely";
+    attributes.highLabel !== undefined ? attributes.highLabel : __("Very likely", "b-testimonials-block");
 
   const pollNumbers = [];
   for (let i = minVal; i <= maxVal; i++) {
@@ -87,21 +70,16 @@ const FeedbackPoll = ({ attributes = {}, isBackend, bt, bd }) => {
   const previewing = isBackend && picked !== null;
 
   return (
-    // Endpoint and REST nonce come from render.php; the view script reads them
-    // off this element rather than guessing the REST root.
     <div
       className="btb-poll-wrapper"
       data-endpoint={attributes.pollEndpoint || ""}
       data-rest-nonce={attributes.pollRestNonce || ""}>
       <h4 className="btb-poll-title">
-        {bt || "How likely are you to recommend us?"}
+        {bt || __("How likely are you to recommend us?", "b-testimonials-block")}
       </h4>
-      <p className="btb-poll-desc">{bd || "Net Promoter Score Survey"}</p>
+      <p className="btb-poll-desc">{bd || __("Net Promoter Score Survey", "b-testimonials-block")}</p>
       <div className="btb-poll-scale">
         {lowLbl && <span className="btb-poll-label-low">{lowLbl}</span>}
-        {/* A bare "7" tells a screen reader nothing about what it is out of,
-            and the selected button was distinguished only by colour. The row is
-            grouped so the question is read before the options. */}
         <div
           className="btb-poll-buttons"
           role="group"
@@ -137,7 +115,7 @@ const FeedbackPoll = ({ attributes = {}, isBackend, bt, bd }) => {
         className="btb-poll-response-msg"
         style={{ display: previewing ? "block" : "none" }}>
         {previewing
-          ? "Preview only: votes are recorded on the published page."
+          ? __("Preview only: votes are recorded on the published page.", "b-testimonials-block")
           : ""}
       </div>
     </div>
@@ -155,46 +133,21 @@ const SocialProofToast = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
-
-  /*
-   * The rotation runs in the editor too.
-   *
-   * It used to stop dead on `isBackend`, so the one thing this block is -- a
-   * notification that cycles -- could only be seen by previewing the page. The
-   * slider and the marquee both animate in the editor and both offer "Pause
-   * while editing" for when they get in the way; this now follows that
-   * convention rather than being the one animated layout that never moves.
-   */
   const isPaused = isBackend && pauseInEditor;
 
-  /*
-   * Picking a card in the sidebar jumps the preview to it.
-   *
-   * Without this the author would select card 3, watch the rotation carry on
-   * from wherever it was, and be styling something they cannot see. Syncing on
-   * `activeIndex` keeps the selection meaningful while the cycle continues from
-   * that card.
-   */
+
   useEffect(() => {
     if (isBackend && activeIndex < items.length) {
       setCurrentIndex(activeIndex);
     }
   }, [isBackend, activeIndex, items.length]);
 
-  // How fast the notifications cycle, and whether hovering holds one still.
-  //
-  // The rotation was a bare 4000 in this effect -- the one setting a "live
-  // social proof notification" is really made of, with nothing in the sidebar to
-  // change it. Stored in seconds, because that is how an author thinks about it.
+
   const { speed = 4, pauseOnHover = false } = toast || {};
   const delay = Math.max(1, Number(speed) || 4) * 1000;
 
   useEffect(() => {
     if (isPaused || items.length <= 1) return;
-    // Hovering pauses by tearing the timer down and rebuilding it on leave,
-    // rather than by tracking elapsed time: a notification the reader has
-    // stopped on should stay up as long as they are on it, then start its full
-    // interval again, not finish the remainder of an interval they interrupted.
     if (pauseOnHover && isHovered) return;
 
     const interval = setInterval(() => {
@@ -203,8 +156,7 @@ const SocialProofToast = ({
     return () => clearInterval(interval);
   }, [isPaused, items.length, delay, pauseOnHover, isHovered]);
 
-  // Paused in the editor, the card being edited is the one to show; otherwise
-  // the cycle decides, in the editor as on the page.
+
   const activeItemIndex = isPaused
     ? activeIndex < items.length
       ? activeIndex
@@ -215,10 +167,6 @@ const SocialProofToast = ({
   const currentItem = items[activeItemIndex] || {};
 
   return (
-    /* The card swaps itself out on a timer. Without a live region a screen
-       reader never learns that anything arrived; with "polite" it is read out
-       between sentences instead of interrupting, and aria-atomic makes it read
-       the whole card rather than the one word that changed. */
     <div
       className="btb-toast-wrapper"
       role="status"
@@ -244,99 +192,14 @@ const SocialProofToast = ({
           <p className="btb-toast-text">
             {currentItem.reviewText ||
               bt ||
-              "Someone just left a 5-star review!"}
+              __("Someone just left a 5-star review!", "b-testimonials-block")}
           </p>
           <span className="btb-toast-meta">
-            {currentItem.name || "John Doe"}, {bd || "Just now"}
+            {currentItem.name || "John Doe"}, {bd || __("Just now", "b-testimonials-block")}
           </span>
         </div>
       </div>
     </div>
-  );
-};
-
-const TRUSTBOX_LOADER =
-  "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
-
-/**
- * A platform's own official embed snippet (G2 Badge, Trustpilot TrustBox),
- * pasted once under Testimonials → Review Sources instead of the score being
- * drawn as our own markup. Its own component for the same reason FeedbackPoll
- * above is one: Layout returns early per layout, and a hook cannot live
- * inside one of those branches.
- *
- * `dangerouslySetInnerHTML` never executes a `<script>` tag it inserts --
- * only a tag parsed in with the rest of the document runs -- which would
- * leave a TrustBox's loader script sitting inert. Each script node found
- * after mount is cloned into a fresh one and swapped in, which the browser
- * does execute.
- *
- * Front end only -- `isBackend` is true inside the block editor (see Edit.js)
- * and false for the hydrated front-end mount (see shared/view.js), the same
- * meaning it has everywhere else in this file. The editor shows a plain note
- * instead of the live snippet, so opening a post never re-loads a widget
- * vendor's own bootstrap script on every keystroke.
- */
-const EmbedWidget = ({ html, isBackend }) => {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    if (isBackend || !ref.current) {
-      return;
-    }
-
-    ref.current.querySelectorAll("script").forEach((old) => {
-      const fresh = document.createElement("script");
-
-      Array.from(old.attributes).forEach((attr) =>
-        fresh.setAttribute(attr.name, attr.value),
-      );
-      fresh.text = old.text;
-
-      old.replaceWith(fresh);
-    });
-
-    // Trustpilot gives its loader script as a separate "add to <head>" step,
-    // so a pasted TrustBox is often only the widget div. Load it when missing.
-    const boxes = ref.current.querySelectorAll(".trustpilot-widget");
-
-    if (!boxes.length) {
-      return;
-    }
-
-    if (window.Trustpilot) {
-      boxes.forEach((box) => window.Trustpilot.loadFromElement(box, true));
-    } else if (!document.querySelector('script[src*="tp.widget.bootstrap"]')) {
-      const loader = document.createElement("script");
-
-      loader.src = TRUSTBOX_LOADER;
-      loader.async = true;
-      document.body.appendChild(loader);
-    }
-  }, [html, isBackend]);
-
-  if (isBackend) {
-    return (
-      <div className="btb-embed-widget btb-embed-widget-preview">
-        <p>
-          {__(
-            "Official embed widget: shown on the published page.",
-            "b-testimonials-block",
-          )}
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div
-      ref={ref}
-      className="btb-embed-widget"
-      // eslint-disable-next-line react/no-danger -- the whole point of this
-      // mode: a platform's own widget markup, admin-pasted under Review
-      // Sources and sanitised there, not built from our own JSX.
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
   );
 };
 
@@ -372,17 +235,6 @@ const Layout = ({
     ? columns
     : { desktop: 3, tablet: 2, mobile: 1 };
 
-  // The column count to render at the "base" size.
-  //
-  // On the front end that is always the desktop value, with the media queries
-  // taking over at narrower widths. In the editor it has to follow the device
-  // buttons directly, because those only produce a real viewport when the
-  // canvas is iframed -- and WordPress iframes it only when every registered
-  // block is apiVersion 3. A single v2 block from any other active plugin
-  // disables iframing for the whole editor, and then @media keeps measuring the
-  // browser window, so the tablet and mobile rules never fire no matter which
-  // device is selected. Resolving the count here works either way: when the
-  // canvas *is* iframed the media queries agree with this value.
   const previewCols =
     isBackend && "Tablet" === previewDevice
       ? tablet
@@ -396,24 +248,11 @@ const Layout = ({
   const [cardStackIdx, setCardStackIdx] = useState(0);
   const [activeModalItem, setActiveModalItem] = useState(null);
   const [stackHovered, setStackHovered] = useState(false);
-  // Which Review quotes cards currently show their full text, keyed by
-  // review id. Its own state rather than the items pipeline's ExpandButton /
-  // elements.expandBtn: quote cards are not `items` and are never saved into
-  // post content, so there is nothing there to hook into.
   const [expandedQuoteIds, setExpandedQuoteIds] = useState({});
   // Facebook photo links expire, so a photo that fails falls back to the initial.
   const [brokenAvatarIds, setBrokenAvatarIds] = useState({});
 
-  // Keyboard handling for the Popup Modal layout.
-  //
-  // Opening the modal used to leave the keyboard behind it: focus stayed on the
-  // page underneath, Escape did nothing, and Tab walked through the article
-  // rather than the dialog -- so a reader who opened one had no way out short of
-  // reloading. Three things fix that, and all three are required: move focus in,
-  // keep it in, put it back.
-  //
-  // Declared at the top level, like the deck autoplay above, because the popup
-  // branch is behind an early return and a hook cannot be.
+
   const modalRef = useRef(null);
   const modalOpenerRef = useRef(null);
 
@@ -422,7 +261,6 @@ const Layout = ({
       return undefined;
     }
 
-    // Whatever had focus when the modal opened, so it can be given back.
     modalOpenerRef.current =
       typeof document !== "undefined" ? document.activeElement : null;
 
@@ -448,8 +286,6 @@ const Layout = ({
       );
 
       if (!focusable.length) {
-        // Nothing to move between; keep focus on the dialog itself rather
-        // than letting Tab escape to the page behind.
         e.preventDefault();
         return;
       }
@@ -479,20 +315,6 @@ const Layout = ({
     };
   }, [activeModalItem]);
 
-  // The Stacked Review Cards deck advancing on its own.
-  //
-  // It is driven from here rather than from the block's `view.js`, which is where
-  // a DOM-side autoplay would naturally have gone. That script never runs: it
-  // hooks DOMContentLoaded and queries `.btb-card-stack-wrapper`, but
-  // `shared/view.js` mounts React on the same event, so the wrapper does not
-  // exist yet when it looks -- measured, the deck's `is-top` classes and its
-  // next/prev buttons all come from React below, and an autoplay added to that
-  // script sat dead. (Its drag-to-swipe is dead for the same reason; see the
-  // note in that file.)
-  //
-  // Declared at the top level of the component because the card-stack branch is
-  // an early return further down, and a hook cannot live behind one. The guard
-  // is inside the effect instead, so every other layout runs it and exits.
   const stackAutoPlay = !!attributes?.stackAutoPlay;
   const stackDelay =
     Math.max(1, Number(attributes?.stackAutoPlayDelay) || 5) * 1000;
@@ -500,8 +322,6 @@ const Layout = ({
 
   useEffect(() => {
     if ("testimonials-card-stack" !== layout) return;
-    // Not in the editor: the deck should hold still while it is being styled,
-    // the same way the marquee's Pause while editing works.
     if (isBackend || !stackAutoPlay || stackCount <= 1) return;
     if (stackHovered) return;
 
@@ -584,34 +404,25 @@ const Layout = ({
     return {
       total,
       avg,
-      countText: `Based on ${total} reviews`,
+      /* translators: %d: number of reviews */
+      countText: sprintf(__("Based on %d reviews", "b-testimonials-block"), total),
       counts,
     };
   })();
 
-  /*
-   * The six badges' title, score and count, resolved once.
-   *
-   * Each branch below used to work these out for itself, and all six did it the
-   * same way with different literals -- so the rule "prefer what the platform
-   * publishes over what somebody typed over the local average" had to be written
-   * six times to hold. It is written once, in resolveBadge(); see
-   * src/shared/utils/reviewSources.js for the precedence and why the live values
-   * arrive as unregistered attributes.
-   */
+  const showsSample = isSampleData(attributes, computedStats.total);
+
+  if (showsSample && !isBackend) {
+    return null;
+  }
+
+  // A new block with its own figures never fills the gaps with sample ones.
+  const ownFigures = undefined !== attributes.sample && !showsSample;
+
   const badge = isReviewBadge(layout)
     ? resolveBadge(layout, attributes, computedStats)
     : null;
 
-  /**
-   * The badge heading, linked to the platform profile when there is one.
-   *
-   * Only on a published page and only for a live score: the URL is the
-   * platform's own profile, so the link is what turns "4.9 on Google" into
-   * something a visitor can go and check. In the editor it stays a plain
-   * heading -- a target="_blank" inside the canvas is a trap for someone trying
-   * to select the block.
-   */
   const badgeTitleEl = () => {
     const heading = <h4 className="btb-badge-title">{badge.title}</h4>;
 
@@ -655,25 +466,17 @@ const Layout = ({
    * @return {JSX.Element}
    */
   const badgeStarsEl = () => {
-    const filled = Math.round(badge?.ratingValue ?? 5);
+    const filled = starCountOf(badge?.ratingValue ?? 5);
 
     return (
       <span className="stars">
         {"★".repeat(filled)}
-        {"☆".repeat(Math.max(0, 5 - filled))}
+        {"☆".repeat(5 - filled)}
       </span>
     );
   };
 
-  /**
-   * The "Review quotes" display mode's cards, shared by every badge layout
-   * that can show it: every platform badge and the generic
-   * review-badge-widget. Live quotes need a platform in PLATFORMS_WITH_QUOTES;
-   * Manual Quotes work on any of them.
-   *
-   * @param {Array} quotes Resolved reviews from resolveQuotes().
-   * @return {JSX.Element}
-   */
+
   const quoteCardsEl = (quotes) => (
     <div className="btb-quote-widget">
       <div className="btb-quote-grid">
@@ -696,19 +499,7 @@ const Layout = ({
             </span>
           );
 
-          // Google gives no page for the individual review, only for the
-          // person who wrote it -- which does list it. Linked on the front
-          // end only: a target="_blank" inside the editor canvas is a trap
-          // for someone trying to select the block, same reasoning as
-          // badgeTitleEl()'s link above.
           const canLinkAuthor = !isBackend && !!review.authorUrl;
-
-          // Left uncapped, one long review stretches every card in its grid
-          // row to match it (CSS Grid's default stretch), leaving the short
-          // ones mostly blank space. Cut to quoteTextLength with a Read more
-          // toggle instead, same idea as the items pipeline's Excerpt &
-          // Expand, but tracked in this component's own state -- these cards
-          // are not `items` and nothing about them is ever saved.
           const text = review.text || "";
           const limit = Math.max(1, Number(attributes.quoteTextLength) || 150);
           const isExpanded = !!expandedQuoteIds[review.id];
@@ -718,11 +509,6 @@ const Layout = ({
 
           return (
             <div className="btb-quote-card" key={review.id}>
-              {/* Everything Card Height's fixed-height clipping can land on
-                  without also taking the Read more toggle down with it -- see
-                  the rule Style.js emits for `.btb-quote-clip` and the
-                  comment above this class in frontend.scss. `is-expanded`
-                  lifts that height cap once there is more text to show. */}
               <div
                 className={
                   "btb-quote-clip" + (isExpanded ? " is-expanded" : "")
@@ -757,13 +543,7 @@ const Layout = ({
                     )}
                   </div>
                 </div>
-                {/* Facebook's own Page no longer shows stars at all -- a
-                    recommendation is yes/no, nothing in between -- so a
-                    review carrying `recommendationType` (see
-                    parse_facebook_reviews()) says exactly that instead of a
-                    star count Facebook never gave it. Everything else
-                    (Google, manual quotes) still has a real 1-5 number, so
-                    it keeps the star row below. */}
+  
                 {review.recommendationType ? (
                   <span
                     className={
@@ -779,8 +559,8 @@ const Layout = ({
                 ) : (
                   !!review.rating && (
                     <span className="btb-quote-stars" aria-hidden="true">
-                      {"★".repeat(Math.round(review.rating))}
-                      {"☆".repeat(Math.max(0, 5 - Math.round(review.rating)))}
+                      {"★".repeat(starCountOf(review.rating))}
+                      {"☆".repeat(5 - starCountOf(review.rating))}
                     </span>
                   )
                 )}
@@ -811,10 +591,6 @@ const Layout = ({
         })}
       </div>
 
-      {/* Same toggle and gating as badgeTitleEl()'s link: front end only, and
-          only once there is a live profile URL to send someone to. Quote
-          cards have no single heading to attach the link to the way the
-          badge's title does, so it gets its own line instead. */}
       {!isBackend && badge?.url && attributes.showLiveLink !== false && (
         <a
           className="btb-quote-more-link"
@@ -831,10 +607,6 @@ const Layout = ({
     </div>
   );
 
-  // Shared by every layout that can show quotes: falls through to that
-  // layout's own badge markup below when there is nothing to quote yet --
-  // an unconnected platform, one whose API doesn't hand over review text, or
-  // a curated pick that no longer matches the latest fetch.
   const quotesEl = (() => {
     if ("quotes" !== attributes.displayMode) {
       return null;
@@ -845,19 +617,16 @@ const Layout = ({
     return quotes.length ? quoteCardsEl(quotes) : null;
   })();
 
-  // Same shape as quotesEl just above: falls through to the layout's own
-  // badge markup when there is nothing pasted yet. `liveEmbedCode` is only
-  // ever injected for a platform that supports this mode (see
-  // bpbtb_apply_live_review_data() and withLiveReview()), so no platform
-  // check is needed here either.
-  const embedEl =
-    "embed" === attributes.displayMode && attributes.liveEmbedCode ? (
-      <EmbedWidget html={attributes.liveEmbedCode} isBackend={isBackend} />
-    ) : null;
+  // `liveFetch` marks a Google rating. With none to show and none typed, the
+  // widget must not put another figure under Google's name.
+  const noGoogleRating =
+    attributes.liveFetch && !badge?.isLive && !attributes.badgeScore;
 
-  // A brand badge with only sample figures would show visitors a rating that
-  // company never gave, so it renders nothing on the live page.
-  if (!isBackend && badge?.isDemo && badge.thirdParty && !quotesEl && !embedEl) {
+  if (
+    !isBackend &&
+    ((badge?.isDemo && badge.thirdParty) || noGoogleRating) &&
+    !quotesEl
+  ) {
     return null;
   }
 
@@ -971,10 +740,6 @@ const Layout = ({
       return quotesEl;
     }
 
-    if (embedEl) {
-      return embedEl;
-    }
-
     return (
       <div className="btb-badge-card btb-trustpilot-badge">
         <div className="btb-badge-header">
@@ -1004,10 +769,6 @@ const Layout = ({
   if (layout === "g2-review-badge") {
     if (quotesEl) {
       return quotesEl;
-    }
-
-    if (embedEl) {
-      return embedEl;
     }
 
     return (
@@ -1064,9 +825,9 @@ const Layout = ({
             )}
           />
           <div className="btb-badge-info">
-            <h4 className="btb-badge-title">{bt || "100% Verified Reviews"}</h4>
+            <h4 className="btb-badge-title">{bt || __("100% Verified Reviews", "b-testimonials-block")}</h4>
             <p className="btb-badge-desc">
-              {bd || "All customer testimonials are authenticated & verified."}
+              {bd || __("All customer testimonials are authenticated & verified.", "b-testimonials-block")}
             </p>
           </div>
         </div>
@@ -1077,10 +838,6 @@ const Layout = ({
   if (layout === "review-badge-widget") {
     if (quotesEl) {
       return quotesEl;
-    }
-
-    if (embedEl) {
-      return embedEl;
     }
 
     return (
@@ -1117,23 +874,18 @@ const Layout = ({
   }
 
   if (layout === "trust-badges") {
-    // Artwork from the shared list, so the editor preview draws the same badge
-    // this does; only the labels below belong to this branch, since they are
-    // read from the generic badge fields and used by the fallback alone.
     const TRUST_LABELS = [
-      bt || "Secure & Verified",
-      bd || "Money-Back Guarantee",
-      bs || "5-Star Support",
-      bc || "Trusted by 10K+ Users",
+      bt || __("Secure & Verified", "b-testimonials-block"),
+      bd || __("Money-Back Guarantee", "b-testimonials-block"),
+      bs || __("5-Star Support", "b-testimonials-block"),
+      bc || __("Trusted by 10K+ Users", "b-testimonials-block"),
     ];
     const trustItems = TRUST_BADGE_ART.map((art, index) => ({
       ...art,
       label: TRUST_LABELS[index],
     }));
 
-    // The Columns and Gap controls only reached this block's editor preview --
-    // the front end grid was a fixed repeat(4, 1fr). Same custom properties the
-    // video layout uses, so both honour the inspector.
+
     const gridVars = {
       "--cols-d": previewCols || 3,
       "--cols-t": tablet || 3,
@@ -1142,18 +894,7 @@ const Layout = ({
       "--row-gap": rowGap || "16px",
     };
 
-    // The block's editor is a repeater of badges -- icon image, title, subtitle
-    // -- and none of it reached the page: this branch rendered four fixed
-    // badges built out of the generic badge fields, so adding or editing a badge
-    // moved the editor preview only. Where the repeater has content it now
-    // drives the page, with the Icons panel supplying the artwork for any badge
-    // whose image is empty.
-    // Icon size reaches a picked icon through BlockIcon's `size` prop rather
-    // than CSS -- BlockIcon writes width and height inline, which no selector
-    // outranks. `lockSize` on both calls below is what makes this the one that
-    // lands: the slot's own size normally wins, and this block's Icons panel
-    // offers none, so an old saved value would override a control it can no
-    // longer be cleared from.
+
     const iconBox = attributes.badgeIconSize || 32;
     const iconTop = "top" === attributes.badgeIconPosition;
 
@@ -1167,8 +908,6 @@ const Layout = ({
         <div className="bTrustBadges">
           <div className="badges-grid" style={gridVars}>
             {badgeItems.map((item, index) => {
-              // Four drawings, no limit on badges: a fifth repeats the
-              // first, which is what the helper does.
               const slot = getTrustBadgeArt(index);
 
               return (
@@ -1182,9 +921,6 @@ const Layout = ({
                       alt={item.img.alt || ""}
                     />
                   ) : (
-                    /* `trust${index}` rather than the art's own slot: the
-                       drawings repeat past the fourth badge but the icon slots
-                       do not -- the Icon panel names one per badge. */
                     <BlockIcon
                       icon={getIcon(attributes, `trust${index}`)}
                       size={iconBox}
@@ -1221,9 +957,6 @@ const Layout = ({
       <div className="btb-trust-badges-grid" style={gridVars}>
         {trustItems.map((it) => (
           <div className="btb-trust-item" key={it.slot}>
-            {/* The four-badge fallback, shown until a badge is added. It kept
-                its own hardcoded 32px, so Icon Size moved the repeater's icons
-                and did nothing at all here. */}
             <BlockIcon
               icon={getIcon(attributes, it.slot)}
               size={iconBox}
@@ -1266,11 +999,6 @@ const Layout = ({
   }
 
   if (layout === "rating-summary") {
-    // The Rating panel's own fields -- Rating, Out of, Show review count and
-    // Count text -- reached the editor preview only: the score fell back to a
-    // hard-coded 4.8 and the count line to "Based on 256 reviews", and there was
-    // no way at all to turn the count off. Only Star color made it through,
-    // through its palette alias.
     const {
       rating,
       outOf = 5,
@@ -1280,11 +1008,6 @@ const Layout = ({
       stacked = false,
     } = attributes;
 
-    // Which of the two wins is decided by the data source, not by whether any
-    // testimonials happen to exist. `items` ships with three demo reviews, so
-    // "calculate when there are items" meant the Rating panel could never win --
-    // the block would have kept ignoring it. Choosing the testimonials source is
-    // the request to be calculated; anything else means the panel's own figures.
     const useComputed =
       "cpt" === attributes.dataSource && computedStats.total > 0;
 
@@ -1303,11 +1026,11 @@ const Layout = ({
     const displayCountText =
       bc ||
       (useComputed
-        ? `Based on ${computedStats.total} reviews`
-        : manualCountText || "Based on 256 reviews");
+        ? /* translators: %d: number of reviews */
+          sprintf(__("Based on %d reviews", "b-testimonials-block"), computedStats.total)
+        : manualCountText || __("Based on 256 reviews", "b-testimonials-block"));
 
-    // Out of is not always 5, so the star row is drawn rather than a literal
-    // run of five glyphs, with the filled overlay clipped to the score.
+
     const starCount = Math.max(1, Math.min(10, Number(outOf) || 5));
     const scoreNum = parseFloat(displayScore) || 0;
     const fillPct = Math.max(0, Math.min(100, (scoreNum / starCount) * 100));
@@ -1320,9 +1043,11 @@ const Layout = ({
       const starTotal = computedStats.counts[s];
       const pct = useComputed
         ? Math.round((starTotal / computedStats.total) * 100)
-        : attributes[`star${s}Pct`] ?? defaultPcts[s];
+        : attributes[`star${s}Pct`] ?? (ownFigures ? 0 : defaultPcts[s]);
       return { star: s, pct, count: starTotal };
     });
+    const showBars =
+      !ownFigures || useComputed || rows.some((r) => r.pct > 0);
 
     return (
       <div className={`btb-rating-summary ${stacked ? "is-stacked" : ""}`}>
@@ -1340,32 +1065,39 @@ const Layout = ({
             <span className="btb-rs-count">{displayCountText}</span>
           )}
         </div>
-        <div className="btb-rs-bars">
-          {rows.map((r) => (
-            <div key={r.star} className="btb-rs-bar-row">
-              <span className="btb-rs-bar-label">{r.star} ★</span>
-              <div className="btb-rs-bar-track">
-                <div
-                  className="btb-rs-bar-fill"
-                  style={{ width: `${r.pct}%` }}></div>
+        {showBars && (
+          <div className="btb-rs-bars">
+            {rows.map((r) => (
+              <div key={r.star} className="btb-rs-bar-row">
+                <span className="btb-rs-bar-label">{r.star} ★</span>
+                <div className="btb-rs-bar-track">
+                  <div
+                    className="btb-rs-bar-fill"
+                    style={{ width: `${r.pct}%` }}></div>
+                </div>
+                <span className="btb-rs-bar-pct">{r.pct}%</span>
               </div>
-              <span className="btb-rs-bar-pct">{r.pct}%</span>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
 
   if (layout === "star-rating-bars") {
-    const defaultCounts = { 5: 184, 4: 46, 3: 15, 2: 7, 1: 3 };
+    const stars = [5, 4, 3, 2, 1];
+    const defaultCounts = ownFigures
+      ? { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }
+      : { 5: 184, 4: 46, 3: 15, 2: 7, 1: 3 };
+    const countItems =
+      !ownFigures || !stars.some((s) => attributes[`star${s}Count`]);
 
-    const rows = [5, 4, 3, 2, 1].map((s) => {
+    const rows = stars.map((s) => {
       const overrideVal = attributes[`star${s}Count`];
       let count;
       if (overrideVal !== undefined && overrideVal !== "") {
         count = Number(overrideVal) || 0;
-      } else if (computedStats.total > 0 && computedStats.counts[s] > 0) {
+      } else if (countItems && computedStats.counts[s] > 0) {
         count = computedStats.counts[s];
       } else {
         count = defaultCounts[s];
@@ -1387,14 +1119,13 @@ const Layout = ({
 
     return (
       <div className="btb-star-rating-bars">
-        <h4 className="btb-srb-title">{bt || "Rating Breakdown"}</h4>
+        <h4 className="btb-srb-title">{bt || __("Rating Breakdown", "b-testimonials-block")}</h4>
         {rowsWithPct.map((r) => (
           <div key={r.star} className="btb-srb-row">
             <span className="btb-srb-label">
-              {r.star} {r.star === 1 ? "Star" : "Stars"}
+              {r.star} {r.star === 1 ? __("Star", "b-testimonials-block") : __("Stars", "b-testimonials-block")}
             </span>
-            {/* Decoration: the count and percentage sit next to it in text,
-                so announcing the bar as well would say everything twice. */}
+
             <div className="btb-srb-track" aria-hidden="true">
               <div
                 className="btb-srb-fill"
@@ -1419,12 +1150,6 @@ const Layout = ({
       "--accent": attributes.accentColor,
     };
 
-    // The block's editor is a repeater -- number, prefix, suffix, label per
-    // stat -- and its view script animates `.stat-number[data-number]` inside
-    // `.bTestimonialStats[data-animate="1"]`. Neither reached the page: this
-    // branch used to render four fixed cards out of the generic badge fields,
-    // so adding, removing or editing a stat changed only the editor, and Animate
-    // count never ran. Rendering the repeater fixes all of it at once.
     const statItems = Array.isArray(attributes.items) ? attributes.items : [];
     const hasRepeater = statItems.some(
       (it) =>
@@ -1459,9 +1184,6 @@ const Layout = ({
                     <span className="stat-prefix btb-ts-prefix">
                       {item?.prefix}
                     </span>
-                    {/* The literal stays in the markup so the number is still
-                        right with JavaScript off; the view script only takes
-                        over to count up to it. */}
                     <span
                       className="stat-number btb-ts-number"
                       data-number={item?.number}
@@ -1481,8 +1203,7 @@ const Layout = ({
       );
     }
 
-    // Fallback for blocks saved before the repeater existed, which described
-    // their stats through the generic badge fields.
+
     const fiveStarCount = computedStats.counts[5];
     const calcAvg = computedStats.total > 0 ? computedStats.avg : "4.9";
     const calc5Star = computedStats.total > 0 ? `${fiveStarCount}` : "500+";
@@ -1490,16 +1211,16 @@ const Layout = ({
     const legacyStats = [
       [
         bs || (computedStats.total > 0 ? `${computedStats.total}+` : "10K+"),
-        bt || "Happy Customers",
+        bt || __("Happy Customers", "b-testimonials-block"),
       ],
-      [bc || "98%", bd || "Satisfaction Rate"],
+      [bc || "98%", bd || __("Satisfaction Rate", "b-testimonials-block")],
       [
         attributes.stat3Number || calcAvg,
-        attributes.stat3Label || "Average Rating",
+        attributes.stat3Label || __("Average Rating", "b-testimonials-block"),
       ],
       [
         attributes.stat4Number || calc5Star,
-        attributes.stat4Label || "5-Star Reviews",
+        attributes.stat4Label || __("5-Star Reviews", "b-testimonials-block"),
       ],
     ];
 
@@ -1530,10 +1251,10 @@ const Layout = ({
   }
 
   if (layout === "comparison-testimonial-table") {
-    const title = bt || attributes.badgeTitle || "Customer Comparison";
-    const col1 = attributes.col1Header || "Customer";
-    const col2 = attributes.col2Header || "Rating";
-    const col3 = attributes.col3Header || "Review";
+    const title = bt || attributes.badgeTitle || __("Customer Comparison", "b-testimonials-block");
+    const col1 = attributes.col1Header || __("Customer", "b-testimonials-block");
+    const col2 = attributes.col2Header || __("Rating", "b-testimonials-block");
+    const col3 = attributes.col3Header || __("Review", "b-testimonials-block");
 
     return (
       <div className="btb-comparison-table">
@@ -1551,11 +1272,8 @@ const Layout = ({
               <tr key={i}>
                 <td className="btb-ct-name">{item.name || ""}</td>
                 <td className="btb-ct-rating">
-                  {"★".repeat(item.rating || 5)}
+                  {"★".repeat(starCountOf(item.rating || 5))}
                 </td>
-                {/* Routed through itemsEls so the excerpt length and the
-                    Expand/Less button apply here too, and so the cell is
-                    editable in place. */}
                 <td className="btb-ct-text">{itemsEls?.[i]?.reviewText}</td>
               </tr>
             ))}
@@ -1566,14 +1284,6 @@ const Layout = ({
   }
 
   if (layout === "faq-testimonial-accordion") {
-    // The two settings every accordion has, and this one had neither: rows could
-    // all be open at once and none opened on load.
-    //
-    // "One at a time" is the native `name` attribute on `<details>`, not a click
-    // handler -- browsers make a named group exclusive themselves, so it keeps
-    // working with JavaScript off and needs no state here. The name is scoped to
-    // the block's own clientId, or two accordions on one page would close each
-    // other's rows.
     const { faqExclusive = false, faqFirstOpen = false } = attributes || {};
     const groupName = faqExclusive
       ? `btb-faq-${attributes?.cId || "group"}`
@@ -1581,22 +1291,21 @@ const Layout = ({
 
     return (
       <div className="btb-faq-accordion">
-        <h4 className="btb-faq-title">{bt || "Frequently Asked Questions"}</h4>
+        <h4 className="btb-faq-title">{bt || __("Frequently Asked Questions", "b-testimonials-block")}</h4>
         {items.map((item, i) => (
           <details
             key={i}
             className="btb-faq-item"
             name={groupName}
-            // `defaultOpen` is not a thing on <details>; `open` is, and React
-            // treats it as a controlled-ish prop. Only the first row takes it,
-            // and only as the initial state -- the reader can still close it.
             open={faqFirstOpen && 0 === i ? true : undefined}>
             <summary className="btb-faq-question">
-              {item.name || `Question ${i + 1}`}
+              {item.name ||
+                /* translators: %d: question number */
+                sprintf(__("Question %d", "b-testimonials-block"), i + 1)}
             </summary>
             <div className="btb-faq-answer">
               {itemsEls?.[i]?.reviewText}
-              <span className="btb-faq-author">- {item.deg || "Customer"}</span>
+              <span className="btb-faq-author">- {item.deg || __("Customer", "b-testimonials-block")}</span>
             </div>
           </details>
         ))}
@@ -1641,8 +1350,6 @@ const Layout = ({
                 }
                 alt={it.name || ""}
               />
-              {/* Same hover-to-upload overlay the themed cards get. This
-                  layout draws its own avatar markup, so it has to opt in. */}
               {itemsEls?.[idx]?.img}
             </div>
           ))}
@@ -1723,27 +1430,6 @@ const Layout = ({
   }
 
   if (layout === "video-testimonials") {
-    // `grid-template-columns: repeat(N, 1fr)` always fills the grid's own box,
-    // whatever N is -- so fewer videos than columns left the extra tracks
-    // empty rather than absent, and the grid's own width still spanned all N
-    // of them. Block Width narrowed and Alignment shifted that whole box
-    // correctly, but the populated card sat wherever the grid placed it (the
-    // first track, flush left) and never moved with it: measured, blockAlign
-    // "right" on a single video in a 3-column grid put 50px between the box
-    // and the page's right edge, and 437px between the card and that same
-    // edge, so the box had moved but the card had not.
-    //
-    // Capping the effective column count at the item count -- desktop,
-    // tablet and mobile can each run out at a different count -- shrinks the
-    // grid's own box to only the tracks something is actually in, without
-    // touching how wide any one card renders: 2 items in a 3-column desktop
-    // grid still get 1/3 of the full width each, just inside a box that is
-    // now 2/3 as wide instead of 3/3 with an invisible empty third. That
-    // narrower box is then free to carry the block's own alignment, so a
-    // partially-filled grid follows Left/Center/Right the same as the block
-    // around it. A full grid keeps its box at 100% either way, so this is a
-    // no-op whenever there are at least as many videos as columns -- which is
-    // every grid that was already working correctly.
     const videoColCounts = {
       d: previewCols || 3,
       t: tablet || 2,
@@ -1755,9 +1441,7 @@ const Layout = ({
       t: Math.max(1, Math.min(videoItemCount, videoColCounts.t)),
       m: Math.max(1, Math.min(videoItemCount, videoColCounts.m)),
     };
-    // The same three options the block's own alignment offers, so a
-    // partially-filled grid reads as an extension of it rather than a
-    // separate setting -- "Default" falls back to today's flush-left.
+
     const VIDEO_GRID_ALIGN_MARGIN = {
       left: { l: "0", r: "auto" },
       center: { l: "auto", r: "auto" },
@@ -1813,32 +1497,29 @@ const Layout = ({
         {items.map((item, index) => {
           const sections = item.sections || [
             {
-              title: item.challengeTitle ?? item.challengeLabel ?? "Challenge",
+              title: item.challengeTitle ?? item.challengeLabel ?? __("Challenge", "b-testimonials-block"),
               content:
                 item.challenge ??
-                "The customer needed a reliable solution to improve their workflow.",
+                __("The customer needed a reliable solution to improve their workflow.", "b-testimonials-block"),
             },
             {
-              title: item.solutionTitle ?? item.solutionLabel ?? "Solution",
+              title: item.solutionTitle ?? item.solutionLabel ?? __("Solution", "b-testimonials-block"),
               content:
                 item.solution ??
                 item.reviewText ??
-                "It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout",
+                __("It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout", "b-testimonials-block"),
             },
             {
-              title: item.resultTitle ?? item.resultLabel ?? "Result",
+              title: item.resultTitle ?? item.resultLabel ?? __("Result", "b-testimonials-block"),
               content:
                 item.result ??
-                "95% improvement in efficiency and customer satisfaction.",
+                __("95% improvement in efficiency and customer satisfaction.", "b-testimonials-block"),
             },
           ];
 
           return (
             <div key={index} className="btb-case-study">
               <div className="btb-cs-header">
-                {/* Wrapper is rendered on both sides so the editor and the
-                    front end keep identical markup; it only carries the
-                    positioning the upload overlay needs. */}
                 <div className="btb-cs-avatar-wrap">
                   <img
                     src={
@@ -1874,14 +1555,6 @@ const Layout = ({
 
   if (layout === "client-logos") {
     const logoItems = items.length > 0 ? items : attributes.logos || [];
-
-    // Same markup and custom properties as the block's own editor.
-    //
-    // This used to render a `.btb-client-logos` grid of its own with the gap
-    // and the logo height written into the stylesheet as literals, so four of
-    // the block's controls -- Column Gap, Row Gap, Logo height and Grayscale --
-    // moved the editor preview and nothing else. Matching the editor markup is
-    // what makes them reach the page, and it is the markup logos.scss styles.
     return (
       <div className="bClientLogos">
         <div
@@ -1932,18 +1605,6 @@ const Layout = ({
 
   if (layout === "testimonials-hero") {
     const heroItem = items[0] || {};
-
-    // The spotlight takes the first testimonial, so the grid only ever holds
-    // the ones after it -- which is why Columns looks broken here. A hero block
-    // ships with a single testimonial and renders no grid at all, so the control
-    // has nothing to act on until a second card is added; and with more columns
-    // than follower cards the few that exist were squeezed into a fraction of
-    // the row with the remaining tracks left empty. Measured at 4 columns and
-    // one follower: a 310px card in a 1280px row.
-    //
-    // Clamping to the number of cards actually in the grid keeps the control
-    // honest at every count -- it can still reduce the columns, it just cannot
-    // ask for more tracks than there are cards to fill them.
     const followers = items.slice(1);
     const gridCols = (value) =>
       Math.max(1, Math.min(Number(value) || 1, followers.length));
@@ -1982,19 +1643,6 @@ const Layout = ({
             </div>
           ))}
         </div>
-
-        {/* The popup used to be built entirely out of inline styles -- overlay
-            colour, panel background, width, padding, radius, the close button
-            and every one of the five text parts. Inline styles outrank even the
-            ID-scoped rules Style.js emits, so the whole Style tab missed the one
-            thing this block exists to show: the panel stayed #fff however the
-            palette was set, which on a dark palette opened a white popup out of
-            a dark card.
-
-            Everything below is class-driven now. The stylesheet carries the
-            same values it had inline, so an untouched block is unchanged, and
-            the parts are named in Style.js's selector lists so the Card, Image,
-            Name, Designation and Review Text panels all reach inside. */}
         {activeModalItem && (
           <div
             className="btb-modal-overlay"
@@ -2005,8 +1653,6 @@ const Layout = ({
             <div
               className="btb-modal-content-box"
               ref={modalRef}
-              // -1 so it can be focused programmatically on open without
-              // joining the page's tab order.
               tabIndex={-1}
               role="dialog"
               aria-modal="true"
@@ -2019,8 +1665,6 @@ const Layout = ({
                 className="btb-modal-close"
                 aria-label={__("Close", "b-testimonials-block")}
                 onClick={() => setActiveModalItem(null)}>
-                {/* The glyph is the icon; the name comes from aria-label,
-                    because "×" is read as "times" or skipped entirely. */}
                 <span aria-hidden="true">×</span>
               </button>
               <div className="btb-modal-head">
@@ -2039,8 +1683,6 @@ const Layout = ({
                   <span className="btb-modal-deg">
                     {activeModalItem.deg || ""}
                   </span>
-                  {/* A run of star glyphs is read one "black star" at a time.
-                      One label, and the glyphs themselves are decoration. */}
                   <div
                     className="btb-modal-rating"
                     role="img"
@@ -2050,7 +1692,7 @@ const Layout = ({
                       String(activeModalItem.rating || 5),
                     )}>
                     <span aria-hidden="true">
-                      {"★".repeat(activeModalItem.rating || 5)}
+                      {"★".repeat(starCountOf(activeModalItem.rating || 5))}
                     </span>
                   </div>
                 </div>
@@ -2142,15 +1784,6 @@ const Layout = ({
                 ? (index - activeIdx + totalItems) % totalItems
                 : 0;
             const isTop = pos === 0;
-
-            // One state class, not two. This was `${isTop ? 'is-top' : ''}`
-            // followed by a separate `is-behind-N` / `is-hidden` ternary, so the
-            // top card came out as `is-top is-hidden`: both classes carry the
-            // same specificity and `.is-hidden` is declared last, so it won with
-            // `opacity: 0`. Every stack rendered its front card invisible, and a
-            // stack of one -- which is the default -- showed nothing at all. The
-            // front-end view script assigns these exclusively already, but it
-            // returns early on a single card, so it never repaired that case.
             const stateClass = isTop
               ? "is-top"
               : pos <= 2
@@ -2220,12 +1853,6 @@ const Layout = ({
   // ================================================================
   //  CATEGORY A: Standard layouts (existing switch logic, fixed)
   // ================================================================
-
-  // The block keeps its own identity classes; the arrangement adds its own on
-  // top. The one exception is a layout that only ever named an arrangement
-  // (default/slider/masonry/list/marquee) -- once an explicit arrangement is
-  // chosen, keeping the old class would let two arrangements style the same
-  // element, e.g. marquee's overflow rules wrapping a Swiper.
   const identityClasses =
     ARRANGEMENTS.includes(layout) && arrangement !== layout
       ? []
@@ -2234,8 +1861,6 @@ const Layout = ({
   const sectionClasses = [
     "layoutSection",
     ...identityClasses,
-    // Deduped: for a block whose layout already names its arrangement, the two
-    // produce the same class.
     ...(identityClasses.includes(`${arrangement}-layout`)
       ? []
       : [`${arrangement}-layout`]),
@@ -2256,11 +1881,15 @@ const Layout = ({
             const masonryItems = items.map((item, index) =>
               themeSelect(item, index),
             );
+            // Columns share the row, also when there are fewer cards than
+            // columns. The library's own width breaks on a two value gutter.
+            const masonryColumn = { flex: 1, width: 0 };
             if (isBackend) {
               return (
                 <Masonry
                   columnsCount={previewCols}
-                  gutter={`${rowGap} ${columnGap}`}>
+                  gutter={`${rowGap} ${columnGap}`}
+                  itemStyle={masonryColumn}>
                   {masonryItems}
                 </Masonry>
               );
@@ -2275,7 +1904,8 @@ const Layout = ({
                 }}>
                 <Masonry
                   columnsCount={desktop}
-                  gutter={`${rowGap} ${columnGap}`}>
+                  gutter={`${rowGap} ${columnGap}`}
+                  itemStyle={masonryColumn}>
                   {masonryItems}
                 </Masonry>
               </ResponsiveMasonry>

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T02:03:08+00:00\n"
+"POT-Creation-Date: 2026-12-24T02:40:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -909,12 +909,12 @@ msgstr[1] ""
 
 #: includes/admin-submissions.php:384
 #: includes/privacy.php:93
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Photo"
 msgstr ""
 
 #: includes/admin-submissions.php:385
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Customer"
 msgstr ""
 
@@ -924,7 +924,7 @@ msgstr ""
 #: includes/privacy.php:91
 #: includes/review-sources.php:126
 #: includes/review-sources.php:151
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Rating"
 msgstr ""
 
@@ -965,7 +965,7 @@ msgid "Submissions received from frontend form blocks will show up here."
 msgstr ""
 
 #: includes/cpt.php:35
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Testimonial"
 msgstr ""
 
@@ -1048,13 +1048,13 @@ msgstr ""
 
 #: includes/cpt.php:216
 #: includes/cpt.php:281
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Designation"
 msgstr ""
 
 #: includes/cpt.php:220
 #: includes/privacy.php:90
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Company"
 msgstr ""
 
@@ -1249,7 +1249,7 @@ msgid "Google, Trustpilot and G2 rating badges side by side."
 msgstr ""
 
 #: includes/patterns.php:197
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Google Reviews"
 msgstr ""
 
@@ -1260,7 +1260,7 @@ msgstr ""
 #: includes/patterns.php:207
 #: includes/review-sources.php:70
 #: includes/review-sources.php:780
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Trustpilot"
 msgstr ""
 
@@ -1325,12 +1325,12 @@ msgid "You can ask us for a copy of this data or ask us to erase it. Erasing rem
 msgstr ""
 
 #: includes/privacy.php:87
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Name"
 msgstr ""
 
 #: includes/privacy.php:88
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Email"
 msgstr ""
 
@@ -1339,7 +1339,7 @@ msgid "Job title"
 msgstr ""
 
 #: includes/privacy.php:92
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Review"
 msgstr ""
 
@@ -1455,7 +1455,7 @@ msgstr ""
 
 #: includes/review-sources.php:36
 #: includes/review-sources.php:515
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Google"
 msgstr ""
 
@@ -1483,7 +1483,7 @@ msgstr ""
 #: includes/review-sources.php:53
 #: includes/review-sources.php:584
 #: includes/review-sources.php:715
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Facebook"
 msgstr ""
 
@@ -1557,7 +1557,7 @@ msgstr ""
 #: includes/review-sources.php:864
 #: includes/review-sources.php:880
 #: includes/review-sources.php:890
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "G2"
 msgstr ""
 
@@ -1594,7 +1594,7 @@ msgid "G2 product page URL"
 msgstr ""
 
 #: includes/review-sources.php:143
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Capterra"
 msgstr ""
 
@@ -2078,11 +2078,11 @@ msgstr ""
 msgid "Leave empty to use the Rating settings above."
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Star"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Stars"
 msgstr ""
 
@@ -2262,11 +2262,11 @@ msgstr ""
 msgid "Badges"
 msgstr ""
 
-#: build/admin-dashboard.js build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/admin-dashboard.js build/blocks/index.js build/blocks/view.js
 msgid "Badge"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Add New Badge"
 msgstr ""
 
@@ -2382,7 +2382,7 @@ msgstr ""
 msgid "No cards match. Pick another category or change the search."
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Show more"
 msgstr ""
 
@@ -2662,7 +2662,7 @@ msgstr ""
 msgid "Background"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Border Color"
 msgstr ""
 
@@ -2670,7 +2670,7 @@ msgstr ""
 msgid "Focus Border Color"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Border Width"
 msgstr ""
 
@@ -2810,7 +2810,7 @@ msgstr ""
 msgid "Question"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Description"
 msgstr ""
 
@@ -3348,7 +3348,7 @@ msgstr ""
 msgid "\"All\" button text"
 msgstr ""
 
-#: build/admin-dashboard.js build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/admin-dashboard.js build/blocks/index.js build/blocks/view.js
 msgid "All"
 msgstr ""
 
@@ -3364,7 +3364,7 @@ msgstr ""
 msgid "Search placeholder"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Search reviews..."
 msgstr ""
 
@@ -3376,7 +3376,7 @@ msgstr ""
 msgid "Google Review Badge Settings"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Badge Title"
 msgstr ""
 
@@ -3384,7 +3384,7 @@ msgstr ""
 msgid "Rating Score"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Review Count"
 msgstr ""
 
@@ -4504,7 +4504,7 @@ msgstr ""
 msgid "Background and border are in the Colors panel: Card Surface, Border Color and Border Width."
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Badge Icon"
 msgstr ""
 
@@ -4532,36 +4532,36 @@ msgstr ""
 msgid "Colors are in the Colors panel: Body Text for the title, Secondary Text for the subtitle."
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Pause audio"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Play audio"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Seek audio"
 msgstr ""
 
 #. translators: 1: current time, 2: total time
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "%1$s of %2$s"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Add an audio file in the sidebar"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Before"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "After"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Before after slider handle"
 msgstr ""
 
@@ -4663,228 +4663,228 @@ msgstr ""
 msgid "Live demo of %s, opens in a new tab"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Not likely"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Very likely"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "How likely are you to recommend us?"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Net Promoter Score Survey"
 msgstr ""
 
 #. translators: 1: chosen score, 2: highest score on the scale
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Score %1$s of %2$s"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Preview only: votes are recorded on the published page."
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Someone just left a 5-star review!"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Just now"
 msgstr ""
 
 #. translators: %d: number of reviews
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Based on %d reviews"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Sample score. Connect the platform or type your score; until then this badge stays off the live page."
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Not Recommended"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Recommended"
 msgstr ""
 
 msgid "Read less"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Read more"
 msgstr ""
 
 #. translators: %s: platform title, e.g. "Google Reviews"
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "See more reviews on %s"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "100% Verified Reviews"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "All customer testimonials are authenticated & verified."
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Secure & Verified"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Money-Back Guarantee"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "5-Star Support"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Trusted by 10K+ Users"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Based on 256 reviews"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Rating Breakdown"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Happy Customers"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Satisfaction Rate"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Average Rating"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "5-Star Reviews"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Customer Comparison"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Frequently Asked Questions"
 msgstr ""
 
 #. translators: %d: question number
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Question %d"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Enter review text"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Enter name"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Enter designation"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Challenge"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "The customer needed a reliable solution to improve their workflow."
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Solution"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Result"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "95% improvement in efficiency and customer satisfaction."
 msgstr ""
 
-#: build/admin-dashboard.js build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/admin-dashboard.js build/blocks/index.js build/blocks/view.js
 msgid "Close"
 msgstr ""
 
 #. translators: %s: rating out of five
 #. translators: %s: rating out of five, e.g. 4.5
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Rated %s out of 5"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Previous card"
 msgstr ""
 
 #. translators: 1: card number, 2: total cards
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Go to card %1$s of %2$s"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Next card"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Filter testimonials by category"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Search testimonials"
 msgstr ""
 
 #. translators: %s: number of testimonials shown after filtering.
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "%s testimonials shown"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Leave a Customer Review"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Submit Testimonial"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Preview only. The form accepts submissions on the published page."
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Leave this field empty"
 msgstr ""
 
 #. translators: 1: testimonials shown, 2: testimonials in total
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Showing %1$d of %2$d testimonials"
 msgstr ""
 
 #. translators: %s: reviewer name
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "%s video"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Video testimonial"
 msgstr ""
 
@@ -4897,7 +4897,7 @@ msgstr ""
 msgid "This badge shows its uploaded image, so the icon below is unused until that image is removed."
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Play Icon"
 msgstr ""
 
@@ -5310,7 +5310,7 @@ msgstr ""
 msgid "General"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "(128+ Reviews)"
 msgstr ""
 
@@ -5321,19 +5321,19 @@ msgid_plural "(%s Reviews)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Capterra Rating"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Verified Software Reviews"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Facebook Reviews"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Recommended by 250+ Customers"
 msgstr ""
 
@@ -5344,11 +5344,11 @@ msgid_plural "Recommended by %s Customers"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Trustpilot Score"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "TrustScore | 500+ Reviews"
 msgstr ""
 
@@ -5359,19 +5359,19 @@ msgid_plural "TrustScore | %s Reviews"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "G2 Reviews"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "(120+ Reviews)"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Customer Reviews"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Based on 320+ reviews"
 msgstr ""
 
@@ -5383,123 +5383,123 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: rating, e.g. 4.9 — the "/ 5" says which scale it is on
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "%s / 5"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Accent"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Card Surface"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Divider Color"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Divider Width"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Headings"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Body Text"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Secondary Text"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Rating Stars"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Bars & Tracks"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Thank-you Message"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Thank-you Background"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Error Message"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Error Background"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Label Background"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Label Text"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Handle Arrow"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Play Button"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Logo Tile Background"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Header Row"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Bubble Background"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Nav Dots"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Nav Buttons & Active Dot"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Card Gradient Start"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Card Gradient End"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Left Bar"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Timeline Rail End"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Timeline Rail Start & Dots"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Poll Box Background"
 msgstr ""
 
-#: build/blocks/before-after/view.js build/blocks/client-logos/view.js build/blocks/index.js build/blocks/rating-summary/view.js build/blocks/testimonial-form/view.js build/blocks/testimonial-stats/view.js build/blocks/testimonials-card-stack/view.js build/blocks/testimonials-slider-3d/view.js build/blocks/trust-badges/view.js build/blocks/user-feedback-poll/view.js build/blocks/video-testimonials/view.js build/blocks/view.js
+#: build/blocks/index.js build/blocks/view.js
 msgid "Number Button Background"
 msgstr ""
 

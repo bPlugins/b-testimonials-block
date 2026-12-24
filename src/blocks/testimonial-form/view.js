@@ -1,6 +1,3 @@
-import '../../shared/styles/frontend.scss';
-import '../../shared/view';
-import '../../shared/styles/form.scss';
 import { __ } from '@wordpress/i18n';
 import { fetchFreshNonces, isNonceError } from '../../shared/freshNonces';
 import isOwnUrl from '../../shared/utils/isOwnUrl';

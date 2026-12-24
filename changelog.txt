@@ -18,6 +18,7 @@ The readme shows only the latest release. This file has every release.
 * Removed the TrustBox and G2 Badge embed code fields. Badges that used a widget show your typed or API rating, so check that a score is set on the Review Sources screen.
 
 **Fix**
+* A page with several blocks loads their shared styles and scripts once instead of once per block.
 * Activating the plugin from WP-CLI no longer redirects the next admin screen to the dashboard.
 * The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video. A YouTube link you added yourself keeps working.
 * Notices from WordPress and other plugins are no longer hidden on the plugin's admin pages.

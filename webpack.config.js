@@ -13,9 +13,7 @@ const plugins = defaultConfig.plugins.filter((p) => {
   return true;
 });
 
-// bpl-tools' admin stylesheet @imports Roboto and Lato from Google Fonts. The
-// plugin bundles both fonts (assets/admin-fonts.css), so the remote import is
-// dropped and the dashboard makes no request to Google.
+
 const dropGoogleFontImports = {
   postcssPlugin: "drop-google-font-imports",
   AtRule: {
@@ -174,6 +172,12 @@ class AssetPhpGuard {
 module.exports = {
   ...defaultConfig,
   module: { ...defaultConfig.module, rules },
+  // bpl-tools sources sit outside this folder. Their packages come from this
+  // plugin's node_modules, so package-lock.json pins every version.
+  resolve: {
+    ...defaultConfig.resolve,
+    modules: [path.resolve(__dirname, "node_modules"), "node_modules"],
+  },
   entry: {
     ...defaultConfig.entry(),
     "admin-dashboard": "./src/admin/dashboard.js",

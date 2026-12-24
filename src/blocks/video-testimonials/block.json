@@ -219,10 +219,10 @@
 	"editorStyle": "bpbtb-blocks",
 	"style": [
 		"bpbtb-blocks",
-		"file:./view.css"
+		"bpbtb-blocks-view"
 	],
 	"viewScript": [
-		"file:./view.js"
+		"bpbtb-blocks-view"
 	],
 	"render": "file:./render.php"
 }

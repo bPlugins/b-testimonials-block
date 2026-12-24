@@ -1,3 +1,5 @@
+![Testimonials Block](.wordpress-org/banner-1544x500.png)
+
 # Testimonials Block
 
 A WordPress plugin with 40 blocks for testimonials, reviews, ratings and social proof, built for the block editor.

@@ -19,21 +19,12 @@ function bpbtb_register_review_sources_menu() {
 }
 add_action( 'admin_menu', 'bpbtb_register_review_sources_menu' );
 
-/**
- * The screen's own URL, with an optional message key.
- *
- * @param string $msg Message key to append.
- * @return string
- */
 function bpbtb_review_sources_url( $msg = '' ) {
 	$url = admin_url( 'edit.php?post_type=testimonial&page=bpbtb-review-sources' );
 
 	return $msg ? add_query_arg( 'msg', $msg, $url ) : $url;
 }
 
-/**
- * Handle the screen's three form actions before anything renders.
- */
 function bpbtb_handle_review_sources_actions() {
 	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
@@ -42,8 +33,6 @@ function bpbtb_handle_review_sources_actions() {
 		return;
 	}
 
-	// Both buttons submit the whole form, so both paths save first; Test only
-	// adds a fetch on top of that.
 	if ( ! isset( $_POST['bpbtb_save_review_sources'] ) && ! isset( $_POST['bpbtb_test_review_source'] ) ) {
 		return;
 	}
@@ -52,7 +41,6 @@ function bpbtb_handle_review_sources_actions() {
 
 	$platforms = BPBTB_Review_Sources::platforms();
 	$existing  = BPBTB_Review_Sources::get_settings();
-	// No longer on the screen. A value saved before 1.0.7 is kept as it is.
 	$saved     = [ 'cache_hours' => $existing['cache_hours'] ];
 
 	foreach ( $platforms as $slug => $platform ) {
@@ -72,8 +60,6 @@ function bpbtb_handle_review_sources_actions() {
 			$raw = BPBTB_Review_Sources::clean_value( $key, $raw );
 
 			if ( ! empty( $field['secret'] ) ) {
-				// Write-only. An explicit Remove wins; an empty box means "leave
-				// it alone", because that is what the form shows a stored key as.
 				if ( ! empty( $_POST[ $input_name . '_clear' ] ) ) {
 					$saved[ $slug ][ $key ] = '';
 				} elseif ( '' === $raw ) {
@@ -86,9 +72,6 @@ function bpbtb_handle_review_sources_actions() {
 			}
 
 			if ( 'number' === $type ) {
-				// Empty stays empty -- that is how "no rating entered" is
-				// stored, and (float) '' would turn it into a real 0.0 and make
-				// the platform look connected with a zero-star rating.
 				$saved[ $slug ][ $key ] = '' === $raw
 					? ''
 					: (string) max( 0, min( 5, round( (float) $raw, 2 ) ) );
@@ -109,33 +92,16 @@ function bpbtb_handle_review_sources_actions() {
 	}
 
 	update_option( BPBTB_Review_Sources::OPTION, $saved, false );
-
-	// Credentials that changed invalidate what was fetched with the old ones,
-	// so the next read is a real fetch rather than yesterday's answer for a
-	// different account.
 	if ( $changed ) {
 		BPBTB_Review_Sources::flush_cache();
 	}
-
 	BPBTB_Review_Sources::maybe_schedule();
 
-	// "Test & fetch now" for one platform: saving first is deliberate, so the
-	// key just typed is the one being tested.
 	if ( isset( $_POST['bpbtb_test_review_source'] ) ) {
 		$platform = sanitize_key( wp_unslash( $_POST['bpbtb_test_review_source'] ) );
 
 		if ( BPBTB_Review_Sources::is_platform( $platform ) ) {
 			$result = BPBTB_Review_Sources::get_data( $platform, true );
-
-			/*
-			 * Three outcomes, not two.
-			 *
-			 * A fallback is neither a success nor a failure: nothing is broken,
-			 * the badge has a figure -- but nothing was fetched either, and
-			 * saying "Connected" over the top of that was the same overclaim the
-			 * pill used to make. An empty `error` is not enough to earn it;
-			 * `live` is.
-			 */
 			if ( '' !== $result['error'] ) {
 				$msg = 'test_failed';
 			} elseif ( empty( $result['live'] ) ) {
@@ -154,24 +120,13 @@ function bpbtb_handle_review_sources_actions() {
 }
 add_action( 'admin_init', 'bpbtb_handle_review_sources_actions' );
 
-/**
- * A short, human answer to "when was this fetched?".
- *
- * @param int $timestamp Unix time, 0 when never.
- * @return string
- */
 function bpbtb_review_source_age( $timestamp ) {
 	if ( ! $timestamp ) {
 		return __( 'never', 'b-testimonials-block' );
 	}
-
-	/* translators: %s: human-readable time difference, e.g. "20 mins" */
 	return sprintf( __( '%s ago', 'b-testimonials-block' ), human_time_diff( $timestamp, time() ) );
 }
 
-/**
- * Render the Review Sources screen.
- */
 function bpbtb_render_review_sources_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
@@ -219,23 +174,8 @@ function bpbtb_render_review_sources_page() {
 						$connected = $state['connected'];
 						$has_data  = null !== $state['score'];
 						$is_tested = ( $tested === $slug );
-						// Whether this platform uses an API at all, and whether the
-						// figure on show actually came from one. Two questions, and
-						// conflating them is what made this card claim "Connected"
-						// in green while quietly serving the typed fallback.
 						$uses_api = ! empty( $state['api'] );
 						$is_live  = ! empty( $state['live'] );
-
-						/*
-						 * Three states worth telling apart, so the pill never
-						 * says more than is true:
-						 *
-						 *   Connected  the figure below was fetched just now
-						 *   Fallback   an API is set up but could not be read,
-						 *              so the typed rating is on show
-						 *   In use     no API involved; the typed rating is the
-						 *              intended source
-						 */
 						if ( ! $uses_api ) {
 							$pill_on  = __( 'In use', 'b-testimonials-block' );
 							$pill_off = __( 'Not set', 'b-testimonials-block' );
@@ -331,7 +271,6 @@ function bpbtb_render_review_sources_page() {
 												<?php
 												echo esc_html(
 													sprintf(
-														/* translators: %s: review count */
 														_n( '%s review', '%s reviews', (int) $state['count'], 'b-testimonials-block' ),
 														number_format_i18n( (int) $state['count'] )
 													)
@@ -348,9 +287,7 @@ function bpbtb_render_review_sources_page() {
 										<?php
 										printf(
 											$is_live
-												/* translators: %s: how long ago, e.g. "20 mins ago" */
 												? esc_html__( 'fetched %s', 'b-testimonials-block' )
-												/* translators: %s: how long ago, e.g. "20 mins ago" */
 												: esc_html__( 'last checked %s', 'b-testimonials-block' ),
 											esc_html( bpbtb_review_source_age( $state['fetched'] ) )
 										);
@@ -382,7 +319,6 @@ function bpbtb_render_review_sources_page() {
 									<p class="bpbtb-source-ok"><?php esc_html_e( 'Test succeeded.', 'b-testimonials-block' ); ?></p>
 								<?php endif; ?>
 							<?php
-							// No empty grey box when there is nothing to report.
 							$state_html = trim( ob_get_clean() );
 							if ( '' !== $state_html ) {
 								echo '<div class="bpbtb-source-state">' . wp_kses_post( $state_html ) . '</div>';
@@ -405,17 +341,6 @@ function bpbtb_render_review_sources_page() {
 									</a>
 								<?php endif; ?>
 								<?php
-								/**
-								 * Extra actions for one platform's card.
-								 *
-								 * A platform whose credentials can be obtained by
-								 * something better than copy-and-paste hangs its
-								 * button here. Facebook does; see
-								 * includes/admin-facebook-connect.php.
-								 *
-								 * @param string $slug     Platform slug.
-								 * @param array  $platform Platform definition.
-								 */
 								do_action( 'bpbtb_review_source_actions', $slug, $platform );
 								?>
 							</p>

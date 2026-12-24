@@ -1,6 +1,5 @@
 <?php
 
-
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -16,7 +15,6 @@ class BPBTB_Review_Sources {
 	const DEFAULT_CACHE_HOURS = 12;
 	const ERROR_TTL = 900;
 	const GOOGLE_CALLS = 'bpbtb_google_calls';
-	// About 900 a month, inside Google's free allowance.
 	const GOOGLE_DAILY_LIMIT = 30;
 	private static $google = null;
 	const LAYOUT_PLATFORMS = [
@@ -243,10 +241,6 @@ class BPBTB_Review_Sources {
 
 		$settings = self::get_settings()[ $platform ];
 		$groups   = self::platforms()[ $platform ]['requires'];
-
-		// Any one complete group is enough. G2 has two -- an API token with a
-		// product slug, or a typed rating -- because either makes its badges
-		// work and neither is a prerequisite for the other.
 		foreach ( $groups as $group ) {
 			$complete = true;
 
@@ -323,7 +317,6 @@ class BPBTB_Review_Sources {
 		];
 	}
 
-
 	private static function read_cache() {
 		$cache = get_option( self::CACHE, [] );
 
@@ -356,8 +349,6 @@ class BPBTB_Review_Sources {
 			: null;
 
 		if ( ! self::is_connected( $platform ) ) {
-			// Deliberately still returns what was last fetched. Clearing a key
-			// to swap it should not blank every badge on the site in between.
 			$out = $stored ? $stored : self::blank();
 
 			$out['error'] = __( 'Not connected. Add this platform\'s details under Testimonials > Review Sources.', 'b-testimonials-block' );
@@ -369,9 +360,6 @@ class BPBTB_Review_Sources {
 			return $out;
 		}
 
-		// An errored result is held for ERROR_TTL, a good one for the configured
-		// window -- so a broken token is retried in minutes while a working one
-		// is left alone for hours.
 		$ttl     = ( $stored && '' !== $stored['error'] ) ? self::ERROR_TTL : self::cache_ttl();
 		$age     = $stored ? ( time() - (int) $stored['fetched'] ) : PHP_INT_MAX;
 		$is_fresh = $stored && $age < $ttl;
@@ -409,8 +397,6 @@ class BPBTB_Review_Sources {
 		if ( is_wp_error( $result ) ) {
 			$data            = $stored ? $stored : self::blank();
 			$data['error']   = $result->get_error_message();
-			// The note and its detail described where the kept figure came from
-			// last time; the error is now the more important thing to say about it.
 			$data['note']    = '';
 			$data['detail']  = '';
 			$data['live']    = false;
@@ -437,10 +423,6 @@ class BPBTB_Review_Sources {
 		return $data;
 	}
 
-	/**
-	 * Google's terms forbid storing its ratings and reviews, so every request
-	 * reads them again. Only an error message is ever saved.
-	 */
 	private static function get_google_data( $force ) {
 		if ( null !== self::$google && ! $force ) {
 			return self::$google;
@@ -474,9 +456,6 @@ class BPBTB_Review_Sources {
 		return $data;
 	}
 
-	/**
-	 * The rating typed on the Review Sources screen, or a blank result.
-	 */
 	public static function typed_data( $platform ) {
 		$typed = self::resolve_entered( self::get_settings()[ $platform ], self::platforms()[ $platform ]['label'] );
 
@@ -509,8 +488,6 @@ class BPBTB_Review_Sources {
 
 	private static function fetch( $platform ) {
 		$config = self::get_settings()[ $platform ];
-
-		// Trustpilot, G2 and Capterra without a saved API: the typed figure.
 		if ( ! self::is_live_source( $platform ) ) {
 			return self::resolve_entered( $config, self::platforms()[ $platform ]['label'] );
 		}
@@ -529,14 +506,12 @@ class BPBTB_Review_Sources {
 
 	private static function decode_json( $response, $label ) {
 		if ( is_wp_error( $response ) ) {
-			// translators: 1: service name, 2: error message.
 			return new WP_Error( 'bpbtb_http', sprintf( __( 'Could not reach %1$s: %2$s', 'b-testimonials-block' ), $label, sanitize_text_field( $response->get_error_message() ) ) );
 		}
 
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 
 		if ( ! is_array( $body ) ) {
-			/* translators: 1: platform name, 2: HTTP status code */
 			return new WP_Error( 'bpbtb_bad_json', sprintf( __( '%1$s returned an unreadable response (HTTP %2$d).', 'b-testimonials-block' ), $label, (int) wp_remote_retrieve_response_code( $response ) ) );
 		}
 
@@ -547,14 +522,11 @@ class BPBTB_Review_Sources {
 			} elseif ( is_string( $body['error'] ) ) {
 				$message = sanitize_text_field( $body['error'] );
 			}
-
-			/* translators: 1: platform name, 2: error message from the platform */
 			return new WP_Error( 'bpbtb_api_error', sprintf( __( '%1$s: %2$s', 'b-testimonials-block' ), $label, $message ? $message : __( 'request rejected', 'b-testimonials-block' ) ) );
 		}
 
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		if ( $code < 200 || $code > 299 ) {
-			/* translators: 1: platform name, 2: HTTP status code */
 			return new WP_Error( 'bpbtb_http_status', sprintf( __( '%1$s returned HTTP %2$d.', 'b-testimonials-block' ), $label, $code ) );
 		}
 
@@ -564,7 +536,6 @@ class BPBTB_Review_Sources {
 
 	private static function site_wants_google_reviews() {
 		global $wpdb;
-
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- runs once per cache window, see above.
 		$found = $wpdb->get_var(
 			"SELECT 1 FROM {$wpdb->posts}
@@ -584,9 +555,6 @@ class BPBTB_Review_Sources {
 	}
 	private static function fetch_google( $config ) {
 		$place = trim( $config['place_id'] );
-
-		// A Place ID pasted from the Places API response often arrives as
-		// `places/ChIJ...`; the URL below adds that prefix itself.
 		$place = preg_replace( '#^places/#', '', $place );
 
 		$field_mask = 'id,displayName,rating,userRatingCount,googleMapsUri';
@@ -635,9 +603,6 @@ class BPBTB_Review_Sources {
 
 		foreach ( $body['reviews'] as $review ) {
 			$text = sanitize_textarea_field( $review['text']['text'] ?? '' );
-
-			// A rating with no text is nothing a "Review quotes" card can show,
-			// and the badge above already has the score this review fed into.
 			if ( '' === trim( $text ) ) {
 				continue;
 			}
@@ -649,9 +614,6 @@ class BPBTB_Review_Sources {
 				'text'       => $text,
 				'time'       => sanitize_text_field( $review['relativePublishTimeDescription'] ?? '' ),
 				'avatarUrl'  => esc_url_raw( $review['authorAttribution']['photoUri'] ?? '' ),
-				// The reviewer's own Google Maps contributor profile -- Google
-				// doesn't hand out a URL to the individual review itself, only
-				// to the person who wrote it (which does list it).
 				'authorUrl'  => esc_url_raw( $review['authorAttribution']['uri'] ?? '' ),
 			];
 		}
@@ -820,10 +782,6 @@ class BPBTB_Review_Sources {
 
 		foreach ( array_values( $entries ) as $index => $entry ) {
 			$text = sanitize_textarea_field( $entry['review_text'] ?? '' );
-
-			// Same rule as Google's parse_google_reviews(): a rating with no
-			// written words is not a quote, so it is left out rather than
-			// shown as an empty card.
 			if ( '' === $text ) {
 				continue;
 			}
@@ -834,8 +792,6 @@ class BPBTB_Review_Sources {
 				'id'                 => 'fb-' . $index . '-' . substr( md5( $text ), 0, 8 ),
 				'author'             => sanitize_text_field( preg_replace( '/[\x{E000}-\x{F8FF}\x{F0000}-\x{FFFFD}\x{100000}-\x{10FFFD}]/u', '', (string) ( $entry['reviewer']['name'] ?? __( 'Facebook user', 'b-testimonials-block' ) ) ) ),
 				'rating'             => $rating,
-				// '' for a Page still on the old star system -- isset( $entry['rating'] )
-				// there, so this stays empty and the card falls back to real stars.
 				'recommendationType' => isset( $entry['rating'] ) ? '' : sanitize_key( $entry['recommendation_type'] ?? '' ),
 				'text'               => $text,
 				'time'               => isset( $entry['created_time'] )
@@ -853,8 +809,6 @@ class BPBTB_Review_Sources {
 		return $reviews;
 	}
 	private static function fetch_trustpilot( $config ) {
-		// Accepts a pasted URL as well as a bare domain, because the field is
-		// the one place a user is likely to paste their profile address.
 		$domain = trim( $config['domain'] );
 		$domain = preg_replace( '#^https?://#i', '', $domain );
 		$domain = preg_replace( '#^www\.#i', '', $domain );
@@ -875,7 +829,6 @@ class BPBTB_Review_Sources {
 		$body  = self::decode_json( $response, $label );
 
 		if ( is_wp_error( $body ) ) {
-			// A bare "HTTP 401" tells a site owner nothing, so name the fix.
 			$status = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
 			$hints  = [
 				401 => __( 'Trustpilot did not accept the API key. Copy it again from your Trustpilot Business account.', 'b-testimonials-block' ),
@@ -900,8 +853,6 @@ class BPBTB_Review_Sources {
 			);
 		}
 
-		// `numberOfReviews` has been both an object with a `total` and a plain
-		// integer across versions of this endpoint, so both are accepted.
 		$count = null;
 		if ( isset( $body['numberOfReviews']['total'] ) ) {
 			$count = (int) $body['numberOfReviews']['total'];
@@ -930,9 +881,6 @@ class BPBTB_Review_Sources {
 	private static function fetch_g2( $config ) {
 		$token = trim( (string) $config['api_token'] );
 		$slug  = trim( (string) $config['product_slug'] );
-
-		// Accepts a pasted product URL as well as a bare slug, since the field
-		// sits next to a URL and the two are easy to confuse.
 		if ( false !== strpos( $slug, '/' ) ) {
 			if ( preg_match( '#/products/([a-z0-9_-]+)#i', $slug, $m ) ) {
 				$slug = $m[1];
@@ -1004,7 +952,6 @@ class BPBTB_Review_Sources {
 			return $why;
 		}
 
-		// translators: %s: service name.
 		$entered['note']   = sprintf( __( 'Showing the fallback rating: the %s API could not be read.', 'b-testimonials-block' ), $label );
 		$entered['detail'] = $why->get_error_message();
 
@@ -1013,7 +960,6 @@ class BPBTB_Review_Sources {
 
 	private static function decode_g2( $response ) {
 		if ( is_wp_error( $response ) ) {
-			/* translators: %s: transport error */
 			return new WP_Error( 'bpbtb_http', sprintf( __( 'Could not reach the G2 API: %s', 'b-testimonials-block' ), sanitize_text_field( $response->get_error_message() ) ) );
 		}
 
@@ -1021,7 +967,6 @@ class BPBTB_Review_Sources {
 		$code = (int) wp_remote_retrieve_response_code( $response );
 
 		if ( ! is_array( $body ) ) {
-			/* translators: %d: HTTP status code */
 			return new WP_Error( 'bpbtb_bad_json', sprintf( __( 'The G2 API returned an unreadable response (HTTP %d).', 'b-testimonials-block' ), $code ) );
 		}
 
@@ -1036,15 +981,12 @@ class BPBTB_Review_Sources {
 			return new WP_Error(
 				'bpbtb_api_error',
 				$titles
-					/* translators: %s: error message from G2 */
 					? sprintf( __( 'G2: %s', 'b-testimonials-block' ), implode( '; ', $titles ) )
-					/* translators: %d: HTTP status code */
 					: sprintf( __( 'The G2 API returned HTTP %d.', 'b-testimonials-block' ), $code )
 			);
 		}
 
 		if ( $code < 200 || $code > 299 ) {
-			/* translators: %d: HTTP status code */
 			return new WP_Error( 'bpbtb_http_status', sprintf( __( 'The G2 API returned HTTP %d.', 'b-testimonials-block' ), $code ) );
 		}
 
@@ -1052,7 +994,6 @@ class BPBTB_Review_Sources {
 	}
 	private static function resolve_entered( $config, $label ) {
 		if ( '' === trim( (string) $config['score'] ) ) {
-			/* translators: %s: platform name */
 			return new WP_Error( 'bpbtb_no_rating', sprintf( __( 'No %s rating has been entered yet.', 'b-testimonials-block' ), $label ) );
 		}
 
@@ -1077,8 +1018,6 @@ class BPBTB_Review_Sources {
 	public static function refresh_stale() {
 		$seen = get_option( self::SEEN, [] );
 		$seen = is_array( $seen ) ? $seen : [];
-
-		// A rating saved by an earlier version.
 		$cache = self::read_cache();
 		if ( isset( $cache['google']['score'] ) ) {
 			self::forget_google();
@@ -1092,16 +1031,11 @@ class BPBTB_Review_Sources {
 			$recent = ! empty( $seen[ $platform ] ) && time() - (int) $seen[ $platform ] < self::SEEN_WINDOW;
 
 			if ( $recent && self::is_connected( $platform ) ) {
-				// Not forced -- get_data() decides whether this one is due, and
-				// wp_doing_cron() is what puts it on the blocking path.
 				self::get_data( $platform );
 			}
 		}
 	}
 
-	/**
-	 * Keep the hourly refresh scheduled while any platform is connected.
-	 */
 	public static function maybe_schedule() {
 		$connected = false;
 		foreach ( array_keys( self::platforms() ) as $platform ) {
@@ -1120,9 +1054,6 @@ class BPBTB_Review_Sources {
 		}
 	}
 
-	/**
-	 * Drop every cached score, so the next read fetches afresh.
-	 */
 	public static function flush_cache() {
 		self::$google = null;
 		delete_option( self::CACHE );
@@ -1156,7 +1087,6 @@ class BPBTB_Review_Sources {
 			'error'     => $error,
 			'note'      => (string) $data['note'],
 			'detail'    => $detail,
-			// Whether the figure on show was actually fetched.
 			'live'      => (bool) $data['live'],
 			'api'       => self::is_live_source( $platform ),
 			'stale'     => (bool) $data['stale'],
@@ -1211,8 +1141,6 @@ function bpbtb_apply_live_review_data( $attributes ) {
 		return $attributes;
 	}
 
-	// Google's figures are asked for by the visitor's page, so that no page
-	// cache keeps a copy of them.
 	if ( 'google' === $platform && BPBTB_Review_Sources::is_live_source( $platform ) ) {
 		// In the footer, not in the block's own output: the wrapper block filters
 		// scripts out, and a render can be thrown away.
@@ -1256,12 +1184,7 @@ function bpbtb_live_review_attributes( $data ) {
 	return $attributes;
 }
 
-/**
- * REST routes the editor reads a platform's live state from.
- */
 function bpbtb_register_review_source_routes() {
-	// Public: the badge on the front end. It takes no input and is held to the
-	// daily limit.
 	register_rest_route(
 		'bptmb/v1',
 		'/google-rating',

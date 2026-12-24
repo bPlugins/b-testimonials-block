@@ -1,12 +1,4 @@
 <?php
-/**
- * Admin Management & REST Endpoint for Feedback & NPS Poll.
- *
- * Provides REST API submission handling for NPS poll votes and an
- * Admin Submenu dashboard page under Testimonials -> Feedback & NPS Poll.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -22,43 +14,17 @@ function bpbtb_register_nps_poll_route() {
 		[
 			'methods'             => 'POST',
 			'callback'            => 'bpbtb_handle_nps_poll_submit',
-			// Public poll: no login needed, but the page's nonce is.
 			'permission_callback' => 'bpbtb_nps_poll_permission',
 		]
 	);
 }
 add_action( 'rest_api_init', 'bpbtb_register_nps_poll_route' );
 
-/**
- * Get all saved NPS poll votes.
- *
- * @return array
- */
 function bpbtb_get_nps_poll_votes() {
 	$votes = get_option( 'bpbtb_nps_poll_votes', [] );
 	return is_array( $votes ) ? $votes : [];
 }
 
-/**
- * The bands a mark is sorted into, and what each one is called.
- *
- * The 9/7 cut-offs were written out three times -- once in the stats, once per
- * row of the log, and once more in the "Promoters (Marks 9-10)" card label --
- * so moving a boundary meant finding all three or leaving the summary
- * contradicting the table it summarises. They come from here now.
- *
- * The defaults are the NPS standard, and the metric is only comparable to
- * anyone else's while they stay that way; the settings exist for polls that
- * are not really NPS (a 1-5 satisfaction scale, say) rather than for tuning
- * the score upward.
- *
- * @return array {
- *     @type int    $promoter_min  Lowest mark counted as a promoter.
- *     @type int    $passive_min   Lowest mark counted as a passive.
- *     @type array  $labels        Label per band key.
- *     @type array  $colors        Hex colour per band key.
- * }
- */
 function bpbtb_get_nps_categories() {
 	$defaults = [
 		'promoter_min' => 9,
@@ -77,32 +43,13 @@ function bpbtb_get_nps_categories() {
 
 	$saved    = get_option( 'bpbtb_nps_categories', [] );
 	$settings = is_array( $saved ) ? array_merge( $defaults, $saved ) : $defaults;
-
-	// Merged one level deeper so a saved partial set of labels or colours does
-	// not drop the keys it left out.
 	$settings['labels'] = array_merge( $defaults['labels'], (array) ( $settings['labels'] ?? [] ) );
 	$settings['colors'] = array_merge( $defaults['colors'], (array) ( $settings['colors'] ?? [] ) );
-
-	// A passive floor at or above the promoter floor would leave the middle
-	// band unreachable, so the stored pair is clamped on the way out as well as
-	// on the way in -- a filter can return anything.
 	$settings['promoter_min'] = max( 1, min( 10, (int) $settings['promoter_min'] ) );
 	$settings['passive_min']  = max( 0, min( $settings['promoter_min'] - 1, (int) $settings['passive_min'] ) );
-
-	/**
-	 * Filters the NPS category bands.
-	 *
-	 * @param array $settings Thresholds, labels and colours.
-	 */
 	return apply_filters( 'bpbtb_nps_categories', $settings );
 }
 
-/**
- * Which band a single mark falls in.
- *
- * @param int $mark Selected mark.
- * @return array { @type string $key, @type string $label, @type string $color }
- */
 function bpbtb_get_nps_category_for_mark( $mark ) {
 	$cats = bpbtb_get_nps_categories();
 	$mark = (int) $mark;
@@ -122,11 +69,6 @@ function bpbtb_get_nps_category_for_mark( $mark ) {
 	];
 }
 
-/**
- * Calculate NPS poll analytics.
- *
- * @return array
- */
 function bpbtb_get_nps_poll_stats() {
 	$votes = bpbtb_get_nps_poll_votes();
 	$total = count( $votes );
@@ -186,14 +128,6 @@ function bpbtb_get_nps_poll_stats() {
 	];
 }
 
-/**
- * Whether a post's content holds the poll, directly, in a synced pattern or
- * through a [bpbtb_testimonials_block] or old [testimonials_block] shortcode.
- *
- * @param WP_Post $post  Post to check.
- * @param int     $depth Guards against patterns that include each other.
- * @return bool
- */
 function bpbtb_nps_poll_in_post( $post, $depth = 0 ) {
 	if ( ! $post || 'publish' !== $post->post_status || $depth > 3 ) {
 		return false;
@@ -218,17 +152,6 @@ function bpbtb_nps_poll_in_post( $post, $depth = 0 ) {
 	return false;
 }
 
-/**
- * Whether the page a vote came from really shows the poll.
- *
- * A valid nonce only proves someone loaded a page on this site, so without
- * this a script could post votes for a site that has no poll anywhere.
- * Polls in templates, template parts and block widgets are not tied to one
- * URL, so any of those counts for every page.
- *
- * @param string $page_url Page URL, already limited to this site.
- * @return bool
- */
 function bpbtb_nps_poll_page_has_poll( $page_url ) {
 	if ( '' === $page_url ) {
 		return false;
@@ -239,7 +162,6 @@ function bpbtb_nps_poll_page_has_poll( $page_url ) {
 		$post_id = (int) get_option( 'page_on_front' );
 	}
 	if ( $post_id ) {
-		// Lets editors try the poll on a draft or a preview.
 		if ( current_user_can( 'edit_post', $post_id ) ) {
 			return true;
 		}
@@ -264,21 +186,10 @@ function bpbtb_nps_poll_page_has_poll( $page_url ) {
 	);
 }
 
-/**
- * Permission check for the poll route.
- *
- * Without a nonce and the throttle, a script could push 5000 votes in and evict
- * every real one from the capped list.
- *
- * @param WP_REST_Request $request Request.
- * @return true|WP_Error
- */
 function bpbtb_nps_poll_permission( $request ) {
 	if ( bpbtb_request_has_valid_nonce( $request, [ 'wp_rest' ] ) ) {
 		return true;
 	}
-
-	// Same code WordPress uses, so the view script shows its reload message.
 	return new WP_Error(
 		'rest_cookie_invalid_nonce',
 		__( 'This page has been open too long. Please reload and vote again.', 'b-testimonials-block' ),
@@ -286,12 +197,6 @@ function bpbtb_nps_poll_permission( $request ) {
 	);
 }
 
-/**
- * Handle REST API submission for NPS Poll.
- *
- * @param WP_REST_Request $request
- * @return WP_REST_Response
- */
 function bpbtb_handle_nps_poll_submit( $request ) {
 	$params = $request->get_params();
 
@@ -305,8 +210,6 @@ function bpbtb_handle_nps_poll_submit( $request ) {
 		);
 	}
 
-	// A poll asks one question, so one person has one answer to give. Ten an
-	// hour is generous for a shared address behind a single NAT.
 	if ( class_exists( 'BPBTB_Form_Security' ) && ! BPBTB_Form_Security::throttle( 'nps', 10 ) ) {
 		return new WP_REST_Response(
 			[
@@ -317,7 +220,6 @@ function bpbtb_handle_nps_poll_submit( $request ) {
 		);
 	}
 
-	// Whole marks 0 to 10 only; anything else is refused.
 	$mark_raw = is_scalar( $params['mark'] ) ? (string) $params['mark'] : '';
 	if ( ! preg_match( '/^(?:[0-9]|10)$/', $mark_raw ) ) {
 		return new WP_REST_Response(
@@ -329,8 +231,6 @@ function bpbtb_handle_nps_poll_submit( $request ) {
 		);
 	}
 	$mark = (int) $mark_raw;
-
-	// The page link must be on this site, otherwise it is stored empty.
 	$page_url = '';
 	if ( isset( $params['page_url'] ) && is_scalar( $params['page_url'] ) ) {
 		$candidate = esc_url_raw( (string) $params['page_url'] );
@@ -355,8 +255,6 @@ function bpbtb_handle_nps_poll_submit( $request ) {
 	if ( isset( $params['page_title'] ) && is_scalar( $params['page_title'] ) ) {
 		$page_title = mb_substr( sanitize_text_field( (string) $params['page_title'] ), 0, 200 );
 	}
-
-	// Everyone together, so many addresses cannot push real votes off the list.
 	$site_key   = 'bpbtb_nps_site_rate_' . gmdate( 'YmdH' );
 	$site_count = (int) get_transient( $site_key );
 	if ( $site_count >= (int) apply_filters( 'bpbtb_nps_site_hourly_limit', 300 ) ) {
@@ -378,21 +276,10 @@ function bpbtb_handle_nps_poll_submit( $request ) {
 		'page_url'   => $page_url,
 		'page_title' => $page_title,
 		'date'       => current_time( 'mysql' ),
-		/*
-		 * No IP address. One was stored here in plain text on every vote and
-		 * then never read -- not by the dashboard, not by the export, not by
-		 * anything. Personal data collected for no purpose is the kind a site
-		 * owner has to declare and cannot justify, so it is simply not taken.
-		 * Repeat voting is handled by the throttle above, which keys on a
-		 * salted hash it never writes down.
-		 */
 	];
 
 	array_unshift( $votes, $new_vote );
-	// Explicitly not autoloaded: this grows to thousands of rows, and an
-	// autoloaded option is read on every single request to the site.
 	update_option( 'bpbtb_nps_poll_votes', array_slice( $votes, 0, 5000 ), false );
-
 	return new WP_REST_Response(
 		[
 			'success' => true,
@@ -438,20 +325,13 @@ function bpbtb_handle_nps_poll_admin_actions() {
 	if ( 'bpbtb-nps-poll' !== $page || ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-
-	// Category bands. Saved before the page renders so the table below reflects
-	// the new boundaries on the same load.
 	if ( isset( $_POST['bpbtb_save_nps_categories'] ) ) {
 		check_admin_referer( 'bpbtb_save_nps_categories', 'bpbtb_categories_nonce' );
 
 		$promoter_min = isset( $_POST['promoter_min'] ) ? absint( wp_unslash( $_POST['promoter_min'] ) ) : 9;
 		$passive_min  = isset( $_POST['passive_min'] ) ? absint( wp_unslash( $_POST['passive_min'] ) ) : 7;
-
 		$promoter_min = max( 1, min( 10, $promoter_min ) );
-		// Equal floors would erase the middle band entirely, so the passive one
-		// is held one mark below rather than rejected with an error.
 		$passive_min = max( 0, min( $promoter_min - 1, $passive_min ) );
-
 		$labels = [];
 		$colors = [];
 		foreach ( [ 'promoter', 'passive', 'detractor' ] as $key ) {
@@ -532,7 +412,7 @@ function bpbtb_render_nps_poll_admin_page() {
 
 	<div class="bpbtb-admin-page">
 
-		<?php // The dashboard's header, so these screens read as part of it.
+		<?php
 		BPBTB_Admin_Menu::render_header(); ?>
 
 		<div class="bpbtb-admin-main">
@@ -572,7 +452,6 @@ function bpbtb_render_nps_poll_admin_page() {
 						<div class="bpbtb-stat-label">
 							<?php
 							printf(
-								/* translators: 1: promoter label, 2: lowest promoter mark, 3: highest mark on the scale */
 								esc_html__( '%1$s (Marks %2$d-%3$d)', 'b-testimonials-block' ),
 								esc_html( $cats['labels']['promoter'] ),
 								(int) $cats['promoter_min'],
@@ -622,14 +501,6 @@ function bpbtb_render_nps_poll_admin_page() {
 							$band  = bpbtb_get_nps_category_for_mark( $m );
 							?>
 							<div class="bpbtb-mark-row">
-								<?php
-								/*
-								 * The band's colour fills the pill only for marks that were
-								 * actually picked. Colouring all eleven turned the column
-								 * into a traffic-light gradient in which the marks with
-								 * votes were no easier to find than the ones without.
-								 */
-								?>
 								<span
 									class="bpbtb-mark-pill<?php echo $count > 0 ? ' has-votes' : ''; ?>"
 									<?php echo $count > 0 ? 'style="background: ' . esc_attr( $band['color'] ) . ';"' : ''; ?>
@@ -642,7 +513,6 @@ function bpbtb_render_nps_poll_admin_page() {
 								<div class="bpbtb-mark-count">
 									<?php
 									printf(
-										/* translators: 1: vote count, 2: share of all votes as a percentage. */
 										esc_html( _n( '%1$s vote (%2$s%%)', '%1$s votes (%2$s%%)', $count, 'b-testimonials-block' ) ),
 										'<strong>' . esc_html( number_format_i18n( $count ) ) . '</strong>',
 										esc_html( number_format_i18n( $pct ) )
@@ -667,17 +537,15 @@ function bpbtb_render_nps_poll_admin_page() {
 							<?php
 							$rows = [
 								'promoter'  => [
-									/* translators: %d: lowest mark in the band */
+
 									'range' => sprintf( __( 'Marks %1$d and above', 'b-testimonials-block' ), $cats['promoter_min'] ),
 									'field' => 'promoter_min',
 								],
 								'passive'   => [
-									/* translators: 1: lowest mark in the band, 2: highest mark in the band */
 									'range' => sprintf( __( 'Marks %1$d to %2$d', 'b-testimonials-block' ), $cats['passive_min'], $cats['promoter_min'] - 1 ),
 									'field' => 'passive_min',
 								],
 								'detractor' => [
-									/* translators: %d: highest mark in the band */
 									'range' => sprintf( __( 'Marks 0 to %d', 'b-testimonials-block' ), max( 0, $cats['passive_min'] - 1 ) ),
 									'field' => '',
 								],
@@ -732,14 +600,6 @@ function bpbtb_render_nps_poll_admin_page() {
 						<p><?php esc_html_e( 'The 50 most recent marks, newest first.', 'b-testimonials-block' ); ?></p>
 					</div>
 
-					<?php
-					/*
-					 * The same table class the Submissions screen uses, rather than core's
-					 * `wp-list-table widefat striped`: one table style for both screens, and
-					 * the phone layout comes from the shared `data-label` rules -- which is
-					 * why the cells below carry `data-label` and not core's `data-colname`.
-					 */
-					?>
 					<table class="bpbtb-modern-table">
 						<thead>
 							<tr>

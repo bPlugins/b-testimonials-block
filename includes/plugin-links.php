@@ -1,9 +1,4 @@
 <?php
-/**
- * Plugins screen links, the same as the Video Player Block row.
- * Action links: a bold orange "Dashboard!" last.
- * Row meta: Support, Rate. Only links that point to a live page are added.
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

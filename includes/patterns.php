@@ -1,82 +1,31 @@
 <?php
-/**
- * Bundled block patterns.
- *
- * Forty blocks is a lot to choose between on an empty page, and a block dragged
- * in from the inserter arrives as one demo testimonial in a default theme --
- * which is a long way from the sections people actually came here to build.
- * These patterns are those sections, ready made: insert one, rewrite the words,
- * done.
- *
- * The testimonials come from bpbtb_sample_testimonials(), which the JSON-LD
- * builder also reads, so a pattern that has not been rewritten yet is kept out
- * of structured data. See includes/samples.php.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Serialise one of our blocks into block markup.
- *
- * @param string $name  Block name without the `bptmb/` prefix.
- * @param array  $attrs Block attributes.
- * @return string
- */
 function bpbtb_pattern_block( $name, $attrs = [] ) {
-	// Self-closing block comments: every block here renders from render.php and
-	// stores nothing between its delimiters.
 	$json = $attrs ? ' ' . wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) : '';
 	$child = '<!-- wp:bptmb/' . $name . $json . ' /-->';
-
-	// Every layout here is restricted to a bptmb/b-testimonials parent (see
-	// each layout's block.json), so it needs that wrapper to be a valid,
-	// insertable block at all -- without it the editor silently drops the
-	// whole pattern from the inserter instead of showing it.
 	return '<!-- wp:bptmb/b-testimonials -->' . $child . '<!-- /wp:bptmb/b-testimonials -->';
 }
 
-/**
- * A core heading, centred, for the patterns that open with one.
- *
- * @param string $text  Heading text.
- * @param int    $level Heading level.
- * @return string
- */
 function bpbtb_pattern_heading( $text, $level = 2 ) {
 	return '<!-- wp:heading {"textAlign":"center","level":' . (int) $level . '} -->'
 		. '<h' . (int) $level . ' class="wp-block-heading has-text-align-center">' . esc_html( $text ) . '</h' . (int) $level . '>'
 		. '<!-- /wp:heading -->';
 }
 
-/**
- * A core paragraph, centred and muted, for pattern sub-headings.
- *
- * @param string $text Paragraph text.
- * @return string
- */
 function bpbtb_pattern_subheading( $text ) {
 	return '<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"1.05rem"}}} -->'
 		. '<p class="has-text-align-center" style="font-size:1.05rem">' . esc_html( $text ) . '</p>'
 		. '<!-- /wp:paragraph -->';
 }
 
-/**
- * The first N sample testimonials.
- *
- * @param int $count How many.
- * @return array[]
- */
 function bpbtb_pattern_items( $count ) {
 	return array_slice( bpbtb_sample_testimonials(), 0, max( 1, (int) $count ) );
 }
 
-/**
- * Register the pattern category and the patterns themselves.
- */
 function bpbtb_register_patterns() {
 	if ( ! function_exists( 'register_block_pattern' ) ) {
 		return;
@@ -88,7 +37,6 @@ function bpbtb_register_patterns() {
 	);
 
 	$category = [ 'bpbtb-testimonials' ];
-
 	$patterns = [];
 
 	// 1. Wall of Love -- the section this whole category exists for.
@@ -279,9 +227,4 @@ function bpbtb_register_patterns() {
 	}
 }
 
-/*
- * Late on init: register_block_pattern() silently drops a pattern whose blocks
- * are not registered yet, and our blocks register on init at the default
- * priority.
- */
 add_action( 'init', 'bpbtb_register_patterns', 20 );

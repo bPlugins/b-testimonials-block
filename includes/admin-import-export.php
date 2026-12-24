@@ -1,33 +1,13 @@
 <?php
-/**
- * The Import / Export screen.
- *
- * Under Testimonials, because that is where someone stands when they realise
- * their testimonials are still in another plugin.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 class BPBTB_Import_Export_Page {
-
 	const PAGE_SLUG = 'bpbtb-import-export';
 	const NONCE     = 'bpbtb_import_export';
-
-	/**
-	 * Largest CSV accepted, in bytes.
-	 *
-	 * A testimonial export is measured in kilobytes. Anything past this is not
-	 * a testimonial file, and parsing it would only tie up the request.
-	 */
 	const MAX_CSV_BYTES = 5242880; // 5 MB.
-
-	/**
-	 * Hook up.
-	 */
 	public static function init() {
 		add_action( 'admin_menu', [ __CLASS__, 'add_page' ] );
 		add_action( 'admin_init', [ __CLASS__, 'handle_export' ] );
@@ -49,12 +29,6 @@ class BPBTB_Import_Export_Page {
 		);
 	}
 
-	/**
-	 * This screen's URL, optionally carrying a result to report.
-	 *
-	 * @param array $args Query args.
-	 * @return string
-	 */
 	private static function url( $args = [] ) {
 		return add_query_arg(
 			array_merge(
@@ -127,12 +101,6 @@ class BPBTB_Import_Export_Page {
 			wp_safe_redirect( self::url( [ 'bpbtb_error' => 'too-big' ] ) );
 			exit;
 		}
-
-		/*
-		 * The extension and the sniffed type must both agree this is text. An
-		 * upload named .csv is not evidence of anything on its own, and this
-		 * file is about to be parsed and turned into published posts.
-		 */
 		$check = wp_check_filetype_and_ext(
 			$file['tmp_name'],
 			sanitize_file_name( (string) ( $file['name'] ?? '' ) ),
@@ -156,13 +124,10 @@ class BPBTB_Import_Export_Page {
 		}
 
 		while ( false !== ( $cells = fgetcsv( $handle, 0, ',', '"', '' ) ) ) {
-			// fgetcsv gives [ null ] for a blank line.
 			if ( [ null ] === $cells ) {
 				continue;
 			}
 
-			// Undo the quote the export puts in front of formula-like cells, so
-			// an exported file imports back exactly as it was.
 			foreach ( $cells as $c => $cell ) {
 				if ( is_string( $cell ) && strlen( $cell ) > 1 && "'" === $cell[0] && false !== strpos( "=+-@\t\r", $cell[1] ) ) {
 					$cells[ $c ] = substr( $cell, 1 );
@@ -200,13 +165,6 @@ class BPBTB_Import_Export_Page {
 		exit;
 	}
 
-	/**
-	 * Stream every testimonial out as a CSV download.
-	 *
-	 * On admin_init rather than admin_post so that the nonce and the screen are
-	 * the same ones the rest of this page uses, and so nothing has been printed
-	 * before the headers go out.
-	 */
 	public static function handle_export() {
 		if ( ! isset( $_GET['bpbtb_export'] ) || 'csv' !== sanitize_key( wp_unslash( $_GET['bpbtb_export'] ) ) ) {
 			return;
@@ -222,8 +180,6 @@ class BPBTB_Import_Export_Page {
 
 		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streaming a download.
 
-		// A BOM, so Excel opens accented names and non-Latin scripts correctly
-		// instead of as mojibake. Every other reader ignores it.
 		echo "\xEF\xBB\xBF";
 
 		foreach ( $rows as $row ) {
@@ -256,14 +212,12 @@ class BPBTB_Import_Export_Page {
 			$skipped  = isset( $_GET['bpbtb_skipped'] ) ? absint( $_GET['bpbtb_skipped'] ) : 0;
 
 			$message = sprintf(
-				/* translators: %s: number of testimonials imported. */
 				_n( '%s testimonial imported.', '%s testimonials imported.', $imported, 'b-testimonials-block' ),
 				number_format_i18n( $imported )
 			);
 
 			if ( $skipped ) {
 				$message .= ' ' . sprintf(
-					/* translators: %s: number of rows skipped. */
 					_n( '%s was already here and was left alone.', '%s were already here and were left alone.', $skipped, 'b-testimonials-block' ),
 					number_format_i18n( $skipped )
 				);
@@ -318,11 +272,6 @@ class BPBTB_Import_Export_Page {
 				<div class="bpbtb-admin-wrap">
 
 					<?php
-					/*
-					 * Inside the wrapper, like the other styled pages: the
-					 * stylesheet hides the notices core prints above the canvas,
-					 * so a notice left outside would not show at all.
-					 */
 					self::render_notices();
 					?>
 
@@ -435,7 +384,6 @@ class BPBTB_Import_Export_Page {
 			<p class="description">
 				<?php
 				printf(
-					/* translators: %s: comma-separated list of column names. */
 					esc_html__( 'Recognised columns: %s', 'b-testimonials-block' ),
 					esc_html( implode( ', ', BPBTB_Import_Sources::csv_columns() ) )
 				);

@@ -1,52 +1,14 @@
 <?php
-/**
- * Bringing testimonials in from somewhere else.
- *
- * The three plugins that dominate this niche between them hold several hundred
- * thousand sites' testimonials, and all three charge for the importer that would
- * let someone leave. That is the moat, and this is the bridge over it: reading
- * their storage is free, it is one-way, and it changes nothing on their side.
- *
- * Nothing here deletes, edits or deactivates anything belonging to another
- * plugin. A migration that breaks the thing you migrated from is not a
- * migration, it is a hostage situation -- and someone who tries this and does
- * not like the result must be able to simply carry on as before.
- *
- * Re-running an import is safe. Every testimonial created here remembers where
- * it came from, and a row already imported is skipped rather than duplicated, so
- * "import" doubles as "import whatever has been added since".
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 class BPBTB_Import_Sources {
-
-	/**
-	 * Meta recording which plugin a testimonial was imported from.
-	 */
 	const SOURCE_META = '_bpbtb_import_source';
-
-	/**
-	 * Meta recording the post or comment ID it was imported from.
-	 */
 	const SOURCE_ID_META = '_bpbtb_import_source_id';
 
-	/**
-	 * Post-type sources, as data.
-	 *
-	 * Each entry says where a plugin keeps its testimonials and which meta keys
-	 * hold the parts we need. Several keys per field, tried in order, because
-	 * these plugins have renamed their meta across major versions and a site
-	 * that has been upgraded in place can hold either -- Site Reviews in
-	 * particular has moved its storage more than once, so its keys are listed
-	 * oldest-last and the first one that answers wins.
-	 *
-	 * Adding a fourth source is one array entry, not a new method.
-	 */
+
 	private static function post_type_sources() {
 		return [
 			'strong-testimonials' => [
@@ -79,11 +41,7 @@ class BPBTB_Import_Sources {
 		];
 	}
 
-	/**
-	 * Every source that can be imported from, post types and WooCommerce alike.
-	 *
-	 * @return array[]
-	 */
+
 	public static function all() {
 		$sources = self::post_type_sources();
 
@@ -93,32 +51,15 @@ class BPBTB_Import_Sources {
 			'plugin'    => 'woocommerce/woocommerce.php',
 		];
 
-		/**
-		 * Sources offered on the import screen.
-		 *
-		 * @param array[] $sources Source definitions keyed by slug.
-		 */
+
 		return (array) apply_filters( 'bpbtb_import_sources', $sources );
 	}
 
-	/**
-	 * How many testimonials a source is holding, and how many we already took.
-	 *
-	 * Counts rather than a boolean, because "Strong Testimonials: 42 found, 42
-	 * already imported" is the only version of this screen that tells someone
-	 * whether pressing the button will do anything.
-	 *
-	 * @return array[] Keyed by slug: label, available, imported.
-	 */
+
 	public static function survey() {
 		$out = [];
 
 		foreach ( self::all() as $slug => $source ) {
-			/*
-			 * A source that lives somewhere other than a post type -- a remote
-			 * platform, say -- says how to count itself. Everything on this site
-			 * falls through to the post-type count as before.
-			 */
 			if ( isset( $source['count_callback'] ) && is_callable( $source['count_callback'] ) ) {
 				$available = (int) call_user_func( $source['count_callback'] );
 			} else {
@@ -141,17 +82,7 @@ class BPBTB_Import_Sources {
 		return $out;
 	}
 
-	/**
-	 * Published posts of a type, without registering the type ourselves.
-	 *
-	 * wp_count_posts() needs the post type registered, and a source plugin that
-	 * has been deactivated no longer registers its own -- which is exactly the
-	 * case someone migrating is most likely to be in. Counted directly so that
-	 * the testimonials of a switched-off plugin are still reachable.
-	 *
-	 * @param string $post_type Post type.
-	 * @return int
-	 */
+
 	private static function count_posts( $post_type ) {
 		global $wpdb;
 
@@ -168,11 +99,7 @@ class BPBTB_Import_Sources {
 		);
 	}
 
-	/**
-	 * Approved WooCommerce product reviews.
-	 *
-	 * @return int
-	 */
+
 	private static function count_woo_reviews() {
 		global $wpdb;
 
@@ -182,12 +109,7 @@ class BPBTB_Import_Sources {
 		);
 	}
 
-	/**
-	 * How many testimonials we already hold from a given source.
-	 *
-	 * @param string $slug Source slug.
-	 * @return int
-	 */
+
 	public static function count_imported( $slug ) {
 		global $wpdb;
 
@@ -203,16 +125,7 @@ class BPBTB_Import_Sources {
 		);
 	}
 
-	/**
-	 * The source IDs already imported from one source.
-	 *
-	 * Fetched in one query and held for the length of the import, rather than a
-	 * lookup per row: importing four hundred reviews should not mean four
-	 * hundred round trips to answer a question one query answers.
-	 *
-	 * @param string $slug Source slug.
-	 * @return array Map of source ID => true.
-	 */
+
 	private static function already_imported( $slug ) {
 		global $wpdb;
 
@@ -232,13 +145,6 @@ class BPBTB_Import_Sources {
 		return $ids ? array_fill_keys( array_map( 'strval', $ids ), true ) : [];
 	}
 
-	/**
-	 * First non-empty value among several meta keys.
-	 *
-	 * @param int      $post_id Post ID.
-	 * @param string[] $keys    Candidate meta keys, best first.
-	 * @return string
-	 */
 	private static function meta( $post_id, $keys ) {
 		foreach ( (array) $keys as $key ) {
 			$value = get_post_meta( $post_id, $key, true );
@@ -256,26 +162,11 @@ class BPBTB_Import_Sources {
 		return '';
 	}
 
-	/**
-	 * Read one source into our own testimonial shape.
-	 *
-	 * @param string $slug Source slug.
-	 * @return array[] Rows: source_id, name, content, job, company, rating, image_id.
-	 */
 	public static function read( $slug ) {
 		if ( 'woocommerce' === $slug ) {
 			return self::read_woo();
 		}
 
-		/**
-		 * Rows for a source that is not a local post type.
-		 *
-		 * Returning an array here short-circuits the post-type reader below, so
-		 * a remote platform can be added without this file knowing anything
-		 * about it. Null means "not mine, carry on".
-		 *
-		 * @param array|null $rows Normalised rows, or null.
-		 */
 		$external = apply_filters( 'bpbtb_import_read_' . sanitize_key( $slug ), null );
 
 		if ( is_array( $external ) ) {
@@ -292,10 +183,6 @@ class BPBTB_Import_Sources {
 
 		global $wpdb;
 
-		// Direct, not get_posts(): a deactivated source plugin no longer
-		// registers its post type, and WP_Query returns nothing for one it does
-		// not know.
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- see count_posts().
 		$posts = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT ID, post_title, post_content, post_excerpt, post_date, post_status FROM {$wpdb->posts}
@@ -310,13 +197,6 @@ class BPBTB_Import_Sources {
 		foreach ( $posts as $post ) {
 			$name = self::meta( $post->ID, $source['name'] );
 
-			/*
-			 * Whether the title is the person or the review is not consistent
-			 * between these plugins, or even between two rows of the same one.
-			 * When no name meta answered, the title is the best candidate for
-			 * the name -- unless the body is empty, in which case the title is
-			 * evidently the review itself and there is no name to be had.
-			 */
 			$content = trim( (string) $post->post_content );
 
 			if ( '' === $content ) {
@@ -352,15 +232,7 @@ class BPBTB_Import_Sources {
 		return $rows;
 	}
 
-	/**
-	 * Read approved WooCommerce product reviews.
-	 *
-	 * The product being reviewed becomes the company line, which is what makes a
-	 * shop's reviews readable once they are out of their product context and
-	 * sitting together in a grid.
-	 *
-	 * @return array[]
-	 */
+
 	private static function read_woo() {
 		$comments = get_comments(
 			[
@@ -401,16 +273,7 @@ class BPBTB_Import_Sources {
 		return $rows;
 	}
 
-	/**
-	 * Create testimonials from a source, skipping anything already taken.
-	 *
-	 * @param string $slug Source slug.
-	 * @return array {
-	 *     @type int $imported Newly created.
-	 *     @type int $skipped  Already present.
-	 *     @type int $total    Rows read.
-	 * }
-	 */
+
 	public static function import( $slug ) {
 		$rows    = self::read( $slug );
 		$seen    = self::already_imported( $slug );
@@ -435,13 +298,6 @@ class BPBTB_Import_Sources {
 		];
 	}
 
-	/**
-	 * Create one testimonial from a normalised row.
-	 *
-	 * @param string $slug Source slug, or '' for a CSV row.
-	 * @param array  $row  Normalised row.
-	 * @return int|false New post ID, or false.
-	 */
 	public static function create( $slug, $row ) {
 		$name    = sanitize_text_field( (string) ( $row['name'] ?? '' ) );
 		$content = wp_kses_post( (string) ( $row['content'] ?? '' ) );
@@ -452,18 +308,13 @@ class BPBTB_Import_Sources {
 
 		$time = ! empty( $row['date'] ) && is_string( $row['date'] ) ? strtotime( $row['date'] ) : false;
 
-		// Slashed, because wp_insert_post() unslashes and would drop backslashes.
+
 		$post_id = wp_insert_post(
 			wp_slash(
 				[
 					'post_type'    => 'testimonial',
-					// A testimonial with no name still needs a title to be findable
-					// in the admin list, so the opening words of the review stand in.
 					'post_title'   => '' !== $name ? $name : wp_trim_words( wp_strip_all_tags( $content ), 6, '...' ),
 					'post_content' => $content,
-					// CSV and review-site rows carry no status and are published, as
-					// before. Rows from another plugin keep theirs: a review still
-					// waiting for approval there must not go live here.
 					'post_status'  => in_array( $row['status'] ?? '', [ 'pending', 'private' ], true ) ? $row['status'] : 'publish',
 					'post_date'    => $time ? gmdate( 'Y-m-d H:i:s', $time ) : '',
 				]
@@ -506,20 +357,11 @@ class BPBTB_Import_Sources {
 		return $post_id;
 	}
 
-	/**
-	 * The CSV column order, used for both export and import.
-	 *
-	 * @return string[]
-	 */
 	public static function csv_columns() {
 		return [ 'name', 'designation', 'company', 'rating', 'review', 'image_url', 'date' ];
 	}
 
-	/**
-	 * Every testimonial as CSV rows, header first.
-	 *
-	 * @return array[]
-	 */
+
 	public static function export_rows() {
 		$posts = get_posts(
 			[
@@ -545,11 +387,6 @@ class BPBTB_Import_Sources {
 			];
 		}
 
-		/*
-		 * Names and reviews come from visitors. A cell that starts with =, +,
-		 * -, @, a tab or a return is run as a formula by Excel and Sheets, so
-		 * it gets a leading quote and opens as plain text.
-		 */
 		foreach ( $rows as $r => $row ) {
 			foreach ( $row as $c => $cell ) {
 				if ( is_string( $cell ) && '' !== $cell && false !== strpos( "=+-@\t\r", $cell[0] ) ) {
@@ -561,17 +398,6 @@ class BPBTB_Import_Sources {
 		return $rows;
 	}
 
-	/**
-	 * Map a CSV header to our field names.
-	 *
-	 * People export from all sorts of places, and a column called "Author",
-	 * "Client" or "Reviewer" means the same thing. Matching on a normalised
-	 * label rather than an exact string is the difference between an import that
-	 * works and a support ticket.
-	 *
-	 * @param array $header Raw header cells.
-	 * @return array Position => field name.
-	 */
 	public static function map_header( $header ) {
 		$aliases = [
 			'name'          => 'name',
@@ -629,16 +455,7 @@ class BPBTB_Import_Sources {
 		return $map;
 	}
 
-	/**
-	 * Create testimonials from parsed CSV rows.
-	 *
-	 * @param array[] $rows Rows, header included.
-	 * @return array {
-	 *     @type int    $imported Created.
-	 *     @type int    $skipped  Rows with nothing usable in them.
-	 *     @type string $error    Reason the file could not be used at all.
-	 * }
-	 */
+
 	public static function import_csv_rows( $rows ) {
 		$rows = array_values( array_filter( (array) $rows, 'is_array' ) );
 
@@ -707,16 +524,6 @@ class BPBTB_Import_Sources {
 		];
 	}
 
-	/**
-	 * Resolve a media-library URL back to its attachment.
-	 *
-	 * Only local attachments. A CSV from another site can name any URL at all,
-	 * and downloading one on the strength of a spreadsheet cell would let an
-	 * uploaded file reach out to an arbitrary host from the server.
-	 *
-	 * @param string $url Image URL.
-	 * @return int Attachment ID, or 0.
-	 */
 	private static function attachment_id_from_url( $url ) {
 		$url = esc_url_raw( $url );
 

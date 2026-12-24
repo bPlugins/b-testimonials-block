@@ -1,13 +1,4 @@
 <?php
-/**
- * Privacy tools for testimonials sent through the Testimonial Form block.
- *
- * Plugs the form's stored details into Tools > Export Personal Data and
- * Tools > Erase Personal Data, matched by the email the visitor gave, and
- * adds suggested text to the privacy policy guide.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -50,13 +41,6 @@ class BPBTB_Privacy {
 		return $erasers;
 	}
 
-	/**
-	 * Testimonials sent with this email, in any status.
-	 *
-	 * @param string $email Email address.
-	 * @param int    $page  Page number, from 1.
-	 * @return int[]
-	 */
 	private static function find( $email, $page ) {
 		$email = sanitize_email( $email );
 		if ( '' === $email ) {
@@ -119,11 +103,6 @@ class BPBTB_Privacy {
 		];
 	}
 
-	/**
-	 * Removes what identifies the sender and keeps the review text, the same
-	 * way WordPress erases comments. Matched posts lose their email, so the
-	 * next batch is always page 1.
-	 */
 	public static function erase( $email, $page = 1 ) {
 		$ids     = self::find( $email, 1 );
 		$removed = false;
@@ -148,9 +127,7 @@ class BPBTB_Privacy {
 					]
 				)
 			);
-			// WordPress keeps the old slug for redirects.
 			delete_post_meta( $id, '_wp_old_slug' );
-
 			$removed = true;
 		}
 

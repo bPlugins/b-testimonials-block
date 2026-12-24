@@ -1,30 +1,14 @@
 <?php
-/**
- * Admin Submissions Management Page for Customer Testimonials & Feedback.
- *
- * Provides a dedicated modern dashboard for site admins to review, approve,
- * reject, or delete customer submissions collected via frontend form blocks.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Get count of pending customer submissions.
- *
- * @return int
- */
 function bpbtb_get_pending_submissions_count() {
 	$count_posts = wp_count_posts( 'testimonial' );
 	return isset( $count_posts->pending ) ? (int) $count_posts->pending : 0;
 }
 
-/**
- * Add "Submissions" submenu item under Testimonials in the WP admin menu.
- */
 function bpbtb_register_admin_submissions_menu() {
 	$pending_count = bpbtb_get_pending_submissions_count();
 	$badge         = '';
@@ -47,39 +31,18 @@ function bpbtb_register_admin_submissions_menu() {
 }
 add_action( 'admin_menu', 'bpbtb_register_admin_submissions_menu' );
 
-/**
- * User meta key holding the pending count this user last dismissed the
- * notice at.
- */
 if ( ! defined( 'BPBTB_SUBMISSIONS_NOTICE_DISMISSED_META' ) ) {
 	define( 'BPBTB_SUBMISSIONS_NOTICE_DISMISSED_META', 'bpbtb_submissions_notice_dismissed_count' );
 }
 
-/**
- * Display top dashboard notice when there are pending customer submissions.
- *
- * `is-dismissible` only ever removed the notice from that one page's DOM --
- * WordPress's own dismiss button has no server-side memory of its own, so the
- * next admin page load ran this function again, saw the same pending count,
- * and printed it right back. Measured: the button promised a dismissal it
- * never delivered.
- *
- * Fixed the way persistent WP admin notices normally are: the pending count
- * at the moment of dismissal is stored per-user (`bpbtb_ajax_dismiss_
- * submissions_notice()` below), and the notice stays hidden as long as the
- * current count has not grown past that. A newly arrived submission -- a
- * count higher than what was dismissed -- is different information and
- * surfaces again; the count dropping from someone being reviewed is not.
- */
 function bpbtb_pending_submissions_notice() {
-	// Only on the plugin's own screens and the Plugins page.
 	if ( ! current_user_can( 'manage_options' ) || ! BPBTB_Review_Request::on_our_screen() ) {
 		return;
 	}
 
 	$screen = get_current_screen();
 	if ( $screen && 'testimonial_page_bpbtb-submissions' === $screen->id ) {
-		return; // Already on the submissions page.
+		return;
 	}
 
 	$pending_count = bpbtb_get_pending_submissions_count();
@@ -248,10 +211,6 @@ function bpbtb_render_admin_submissions_page() {
 	$approved_num  = isset( $counts->publish ) ? (int) $counts->publish : 0;
 	$trash_num     = isset( $counts->trash ) ? (int) $counts->trash : 0;
 	$total_num     = $pending_num + $approved_num;
-	/*
-	 * The page's own labels, so the hero, the count line and the empty state all
-	 * name the same filter rather than each inventing a phrase for it.
-	 */
 	$btb_tabs = [
 		'pending' => [
 			'label'  => __( 'Pending Review', 'b-testimonials-block' ),
@@ -280,7 +239,7 @@ function bpbtb_render_admin_submissions_page() {
 
 	<div class="bpbtb-admin-page">
 
-		<?php // The dashboard's header, so these screens read as part of it.
+		<?php
 		BPBTB_Admin_Menu::render_header(); ?>
 
 		<div class="bpbtb-admin-main">
@@ -368,7 +327,6 @@ function bpbtb_render_admin_submissions_page() {
 					<p class="bpbtb-count">
 						<?php
 						printf(
-							/* translators: 1: number of submissions on this page, 2: name of the active filter. */
 							esc_html( _n( '%1$s submission in %2$s', '%1$s submissions in %2$s', $btb_shown, 'b-testimonials-block' ) ),
 							'<strong>' . esc_html( number_format_i18n( $btb_shown ) ) . '</strong>',
 							esc_html( $btb_tabs[ $status_filter ]['label'] )
@@ -444,8 +402,6 @@ function bpbtb_render_admin_submissions_page() {
 											<td data-label="<?php esc_attr_e( 'Feedback Content', 'b-testimonials-block' ); ?>">
 												<div class="bpbtb-cell-body">
 													<?php
-													// The stored text, not the_content(): a visitor's [shortcode] or
-													// bare URL must not run or embed in an admin's session.
 													echo wp_kses_post( wpautop( get_post_field( 'post_content', get_the_ID() ) ) );
 													?>
 												</div>

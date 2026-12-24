@@ -1214,12 +1214,9 @@ function bpbtb_apply_live_review_data( $attributes ) {
 	// Google's figures are asked for by the visitor's page, so that no page
 	// cache keeps a copy of them.
 	if ( 'google' === $platform && BPBTB_Review_Sources::is_live_source( $platform ) ) {
-		static $printed = false;
-
-		if ( ! $printed ) {
-			wp_print_inline_script_tag( 'window.bpbtbGoogleRating = ' . wp_json_encode( rest_url( 'bptmb/v1/google-rating' ), JSON_HEX_TAG ) . ';' );
-			$printed = true;
-		}
+		// In the footer, not in the block's own output: the wrapper block filters
+		// scripts out, and a render can be thrown away.
+		add_action( 'wp_footer', 'bpbtb_print_google_rating_url', 5 );
 
 		$attributes['liveFetch'] = true;
 		$data                    = BPBTB_Review_Sources::typed_data( $platform );
@@ -1228,6 +1225,10 @@ function bpbtb_apply_live_review_data( $attributes ) {
 	}
 
 	return array_merge( $attributes, bpbtb_live_review_attributes( $data ) );
+}
+
+function bpbtb_print_google_rating_url() {
+	wp_print_inline_script_tag( 'window.bpbtbGoogleRating = ' . wp_json_encode( rest_url( 'bptmb/v1/google-rating' ), JSON_HEX_TAG ) . ';' );
 }
 
 /**

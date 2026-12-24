@@ -607,7 +607,16 @@ const Layout = ({
     return quotes.length ? quoteCardsEl(quotes) : null;
   })();
 
-  if (!isBackend && badge?.isDemo && badge.thirdParty && !quotesEl) {
+  // `liveFetch` marks a Google rating. With none to show and none typed, the
+  // widget must not put another figure under Google's name.
+  const noGoogleRating =
+    attributes.liveFetch && !badge?.isLive && !attributes.badgeScore;
+
+  if (
+    !isBackend &&
+    ((badge?.isDemo && badge.thirdParty) || noGoogleRating) &&
+    !quotesEl
+  ) {
     return null;
   }
 
@@ -1853,11 +1862,15 @@ const Layout = ({
             const masonryItems = items.map((item, index) =>
               themeSelect(item, index),
             );
+            // Columns share the row, also when there are fewer cards than
+            // columns. The library's own width breaks on a two value gutter.
+            const masonryColumn = { flex: 1, width: 0 };
             if (isBackend) {
               return (
                 <Masonry
                   columnsCount={previewCols}
-                  gutter={`${rowGap} ${columnGap}`}>
+                  gutter={`${rowGap} ${columnGap}`}
+                  itemStyle={masonryColumn}>
                   {masonryItems}
                 </Masonry>
               );
@@ -1872,7 +1885,8 @@ const Layout = ({
                 }}>
                 <Masonry
                   columnsCount={desktop}
-                  gutter={`${rowGap} ${columnGap}`}>
+                  gutter={`${rowGap} ${columnGap}`}
+                  itemStyle={masonryColumn}>
                   {masonryItems}
                 </Masonry>
               </ResponsiveMasonry>

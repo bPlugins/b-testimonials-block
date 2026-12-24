@@ -446,7 +446,6 @@
 	"viewScript": "bpbtb-blocks-view",
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
 		"bpbtb-blocks-view"
 	]
 }

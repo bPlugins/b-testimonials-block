@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { fetchFreshNonces, isNonceError } from '../../shared/freshNonces';
-import isOwnUrl from '../../shared/utils/isOwnUrl';
+import ownEndpoint from '../../shared/utils/ownEndpoint';
 
 // Message text from the server goes in as text, never as markup.
 const showMessage = (el, text, type) => {
@@ -56,20 +56,18 @@ document.addEventListener('click', (e) => {
 		btn.classList.remove('is-selected');
 	};
 
-	const { endpoint } = pollWrapper.dataset;
-	const restUrl =
-		(endpoint && isOwnUrl(endpoint, window.bpbtbPollEndpoint) && endpoint) ||
-		window.bpbtbPollEndpoint;
+	const restUrl = ownEndpoint(window.bpbtbPollEndpoint, pollWrapper.dataset.endpoint, 'bptmb/v1/submit-nps');
+	if (!restUrl) {
+		failed(__('Your vote could not be saved. Please try again.', 'b-testimonials-block'));
+		return;
+	}
 
 	// Only send the nonce header when there is a nonce. An empty `X-WP-Nonce` is
 	// not the same as none: rest_cookie_check_errors() takes the header being
 	// present as a claim of cookie authentication and rejects the empty value
 	// with a 403, which is what stopped every vote from this block reaching the
 	// endpoint.
-	const restNonce =
-		pollWrapper.dataset.restNonce ||
-		(window.wpApiSettings && window.wpApiSettings.nonce) ||
-		'';
+	const restNonce = pollWrapper.dataset.restNonce || '';
 	const send = (rest) => {
 		const headers = { 'Content-Type': 'application/json' };
 		if (rest) {

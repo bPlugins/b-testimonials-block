@@ -51,9 +51,10 @@ function bpbtb_form_nonce_action() {
 }
 
 function bpbtb_request_has_valid_nonce( $request, $actions ) {
+	$nonce  = $request->get_param( 'nonce' );
 	$nonces = array_filter(
 		[
-			sanitize_text_field( wp_unslash( (string) $request->get_param( 'nonce' ) ) ),
+			is_string( $nonce ) ? sanitize_text_field( wp_unslash( $nonce ) ) : '',
 			sanitize_text_field( wp_unslash( (string) $request->get_header( 'x_wp_nonce' ) ) ),
 		]
 	);
@@ -97,6 +98,18 @@ function bpbtb_handle_form_submit( $request ) {
 		);
 	}
 	if ( class_exists( 'BPBTB_Form_Security' ) ) {
+		$files = $request->get_file_params();
+
+		if ( isset( $files['image'] ) && ! BPBTB_Form_Security::is_single_file( $files['image'] ) ) {
+			return new WP_REST_Response(
+				[
+					'success' => false,
+					'message' => __( 'Please choose one photo.', 'b-testimonials-block' ),
+				],
+				400
+			);
+		}
+
 		$guard = BPBTB_Form_Security::check( $request );
 
 		if ( is_wp_error( $guard ) ) {

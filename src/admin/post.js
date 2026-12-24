@@ -2,7 +2,7 @@ import './post.scss';
 
 window.bpbtbCopyShortcode = id => {
     var input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-    var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .tooltip');
+    var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .bpbtb-tooltip');
     input.select();
     input.setSelectionRange(0, 30);
     document.execCommand('copy');

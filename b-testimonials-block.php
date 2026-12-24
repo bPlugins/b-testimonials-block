@@ -118,8 +118,9 @@ class BPBTB_Testimonials_Block{
 			: [];
 
 		// Shared by every block. One handle each, so a page loads each file once.
+		// The first is for the editor only.
 		wp_register_style( 'bpbtb-blocks', plugins_url( 'build/blocks/index.css', __FILE__ ), [], BPBTB_PLUGIN_VERSION );
-		wp_register_style( 'bpbtb-blocks-view', plugins_url( 'build/blocks/view.css', __FILE__ ), [ 'bpbtb-blocks' ], BPBTB_PLUGIN_VERSION );
+		wp_register_style( 'bpbtb-blocks-view', plugins_url( 'build/blocks/view.css', __FILE__ ), [], BPBTB_PLUGIN_VERSION );
 
 		$view_asset = __DIR__ . '/build/blocks/view.asset.php';
 		if ( file_exists( $view_asset ) ) {
@@ -187,11 +188,11 @@ class BPBTB_Testimonials_Block{
 			}
 		}
 
-		array_unshift( $categories, [
+		$categories[] = [
 			'slug'  => 'bplugins',
 			'title' => __( 'Testimonials', 'b-testimonials-block' ),
 			'icon'  => 'categories-icon dashicons dashicons-format-quote',
-		] );
+		];
 
 		return $categories;
 	}

@@ -25,16 +25,24 @@ const dropGoogleFontImports = {
   },
 };
 
-// bpl-tools' shared styles carry rules for its Pro labels, plan badge,
-// upgrade button and sale tag. Free renders none of them, so those selectors are dropped.
-const proLabel = /\.(labelPro|bplProIdentifier|planBadge|upgrade|onSale|bPlNowEditing)\b/;
-const dropProLabelRules = {
-  postcssPlugin: "drop-pro-label-rules",
+// bpl-tools' shared styles carry rules for parts this plugin never renders: Pro labels, plan
+// badge, upgrade button, sale tag, video popup, demo gallery, calendar and icon colour.
+const unusedPart =
+  /\.(labelPro|bplProIdentifier|planBadge|upgrade|onSale|bPlNowEditing|bPlVideoModal\w*|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon)\b/;
+const dropUnusedRules = {
+  postcssPlugin: "drop-unused-rules",
+  AtRule: {
+    keyframes: (atRule) => {
+      if (/^bPlVideo(FadeIn|Pop)$/.test(atRule.params)) {
+        atRule.remove();
+      }
+    },
+  },
   Rule: (rule) => {
-    if (!proLabel.test(rule.selector)) {
+    if (!unusedPart.test(rule.selector)) {
       return;
     }
-    const kept = rule.selectors.filter((selector) => !proLabel.test(selector));
+    const kept = rule.selectors.filter((selector) => !unusedPart.test(selector));
     if (kept.length) {
       rule.selectors = kept;
     } else {
@@ -47,7 +55,7 @@ const dropProLabelRules = {
 // core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule, a dashicon
 // rule and a rule on the core editor canvas. Here they are limited to this plugin's own panels
 // and blocks, and the canvas rule is dropped (bpl-tools is untouched).
-const OWN_PANELS = ":is(.block-editor-block-inspector, .components-popover, .components-modal__frame)";
+const OWN_PANELS = ':is(.btbInspector, .components-popover[class*="bPl"], .components-modal__frame[class*="bPl"])';
 const scopeBplToolsStyles = {
   postcssPlugin: "scope-bpl-tools-styles",
   Once(root, { result }) {
@@ -104,7 +112,7 @@ const withLoaderTweaks = (loader) => {
             postcssNesting(),
             ...(postcssOptions.plugins || []),
             dropGoogleFontImports,
-            dropProLabelRules,
+            dropUnusedRules,
             scopeBplToolsStyles,
           ],
         },
@@ -114,7 +122,7 @@ const withLoaderTweaks = (loader) => {
   return loader;
 };
 
-// The crown and lock icons belong to Pro screens this plugin never shows.
+// The crown, lock and upgrade icons belong to Pro screens this plugin never shows.
 const dropProIcons = {
   test: /bpl-tools[\\/](Admin[\\/])?utils[\\/]icons\.js$/,
   enforce: "pre",

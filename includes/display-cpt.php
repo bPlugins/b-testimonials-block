@@ -120,7 +120,7 @@ function bpbtb_display_column_content( $col, $post_id ) {
 			value="<?php echo esc_attr( $shortcode ); ?>"
 			onclick="bpbtbCopyShortcode(<?php echo (int) $post_id; ?>)"
 		/>
-		<span class="tooltip"><?php esc_html_e( 'Copy To Clipboard', 'b-testimonials-block' ); ?></span>
+		<span class="bpbtb-tooltip"><?php esc_html_e( 'Copy To Clipboard', 'b-testimonials-block' ); ?></span>
 	</div>
 	<?php
 }

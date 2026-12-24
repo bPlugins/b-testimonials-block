@@ -2,39 +2,39 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-24T06:23:29+00:00\n"
 "Project-Id-Version: Testimonials Block – Customer Reviews, Ratings, Badges & Video Testimonials 1.0.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-testimonials-block\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-24T06:38:42+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
-"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: b-testimonials-block.php:5
+#: b-testimonials-block.php
 msgid "Testimonials Block – Customer Reviews, Ratings, Badges & Video Testimonials"
 msgstr ""
 
 #. Description of the plugin
-#: b-testimonials-block.php:7
+#: b-testimonials-block.php
 msgid "Boost your website's credibility with Testimonials Block, effortlessly showcasing customer ratings and reviews."
 msgstr ""
 
 #. Author of the plugin
-#: b-testimonials-block.php:15
+#: b-testimonials-block.php
 msgid "bPlugins"
 msgstr ""
 
 #. Author URI of the plugin
-#: b-testimonials-block.php:17
+#: b-testimonials-block.php
 msgid "https://bplugins.com/"
 msgstr ""
 
-#: b-testimonials-block.php:192
+#: b-testimonials-block.php:193
 #: includes/admin-menu.php:69
 #: includes/admin-menu.php:71
 #: includes/admin-source-health.php:239
@@ -96,7 +96,6 @@ msgstr ""
 
 #. translators: %s: transport error
 #: includes/admin-facebook-connect.php:155
-#, php-format
 msgid "Could not reach the authorisation service: %s"
 msgstr ""
 
@@ -132,150 +131,155 @@ msgstr ""
 msgid "You are not allowed to import or export testimonials."
 msgstr ""
 
-#: includes/admin-import-export.php:205
+#: includes/admin-import-export.php:204
 msgid "Fetched again from the platform."
 msgstr ""
 
 #. translators: %s: number of testimonials imported.
-#: includes/admin-import-export.php:217
-#, php-format
+#: includes/admin-import-export.php:216
 msgid "%s testimonial imported."
 msgid_plural "%s testimonials imported."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of rows skipped.
-#: includes/admin-import-export.php:224
-#, php-format
+#: includes/admin-import-export.php:223
 msgid "%s was already here and was left alone."
 msgid_plural "%s were already here and were left alone."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-import-export.php:230
+#: includes/admin-import-export.php:229
 msgid "Nothing to import: no usable rows were found."
 msgstr ""
 
-#: includes/admin-import-export.php:241
+#: includes/admin-import-export.php:240
 msgid "That import source is not available."
 msgstr ""
 
-#: includes/admin-import-export.php:242
+#: includes/admin-import-export.php:241
 msgid "Choose a CSV file first."
 msgstr ""
 
-#: includes/admin-import-export.php:243
+#: includes/admin-import-export.php:242
 msgid "That file is larger than 5 MB. Split it and try again."
 msgstr ""
 
-#: includes/admin-import-export.php:244
+#: includes/admin-import-export.php:243
 msgid "That does not look like a CSV file."
 msgstr ""
 
-#: includes/admin-import-export.php:245
+#: includes/admin-import-export.php:244
 msgid "That file could not be read."
 msgstr ""
 
-#: includes/admin-import-export.php:250
+#: includes/admin-import-export.php:245
+msgid "That file has no rows under its header."
+msgstr ""
+
+#: includes/admin-import-export.php:246
+msgid "No column in that file looks like a name or a review. Expected a header row with columns such as Name, Review and Rating."
+msgstr ""
+
+#: includes/admin-import-export.php:249
 msgid "Something went wrong."
 msgstr ""
 
-#: includes/admin-import-export.php:282
+#: includes/admin-import-export.php:281
 msgid "Import / Export Testimonials"
 msgstr ""
 
-#: includes/admin-import-export.php:285
+#: includes/admin-import-export.php:284
 msgid "Import from another plugin"
 msgstr ""
 
-#: includes/admin-import-export.php:289
+#: includes/admin-import-export.php:288
 msgid "No testimonials from another plugin were found on this site. Strong Testimonials, Real Testimonials, Site Reviews and WooCommerce product reviews are detected automatically, including when the other plugin has been deactivated."
 msgstr ""
 
-#: includes/admin-import-export.php:293
+#: includes/admin-import-export.php:292
 msgid "Nothing is changed or removed in the other plugin. You can run an import again later to pick up anything added since. Testimonials already imported are left alone rather than duplicated."
 msgstr ""
 
-#: includes/admin-import-export.php:299
+#: includes/admin-import-export.php:298
 #: build/blocks/index.js
 msgid "Source"
 msgstr ""
 
-#: includes/admin-import-export.php:300
+#: includes/admin-import-export.php:299
 msgid "Found"
 msgstr ""
 
-#: includes/admin-import-export.php:301
+#: includes/admin-import-export.php:300
 msgid "Already imported"
 msgstr ""
 
-#: includes/admin-import-export.php:317
+#: includes/admin-import-export.php:316
 msgid "Fetch again from the platform instead of using the cached copy."
 msgstr ""
 
-#: includes/admin-import-export.php:318
+#: includes/admin-import-export.php:317
 msgid "Refresh"
 msgstr ""
 
-#: includes/admin-import-export.php:330
+#: includes/admin-import-export.php:329
 msgid "Check for new"
 msgstr ""
 
-#: includes/admin-import-export.php:331
+#: includes/admin-import-export.php:330
 msgid "Import"
 msgstr ""
 
-#: includes/admin-import-export.php:344
+#: includes/admin-import-export.php:343
 msgid "Import from Facebook"
 msgstr ""
 
-#: includes/admin-import-export.php:356
+#: includes/admin-import-export.php:355
 msgid "Not connected."
 msgstr ""
 
-#: includes/admin-import-export.php:358
+#: includes/admin-import-export.php:357
 msgid "Add your credentials on the Review Sources screen"
 msgstr ""
 
-#: includes/admin-import-export.php:360
+#: includes/admin-import-export.php:359
 msgid "These are the same ones the rating badges use."
 msgstr ""
 
-#: includes/admin-import-export.php:364
+#: includes/admin-import-export.php:363
 msgid "Connected. Reviews appear in the table above when there are any to import."
 msgstr ""
 
-#: includes/admin-import-export.php:373
+#: includes/admin-import-export.php:372
 msgid "Facebook returns recommendations for a Page you administer; those with no written text are skipped, because a bare thumbs-up is not a testimonial."
 msgstr ""
 
-#: includes/admin-import-export.php:383
+#: includes/admin-import-export.php:382
 msgid "Import a CSV"
 msgstr ""
 
-#: includes/admin-import-export.php:385
+#: includes/admin-import-export.php:384
 msgid "The first row must be a header. Columns are matched by name, so Name, Author, Client or Reviewer all work, as do Review, Text, Testimonial or Feedback, and Rating, Stars or Score. Anything unrecognised is ignored."
 msgstr ""
 
 #. translators: %s: comma-separated list of column names.
-#: includes/admin-import-export.php:391
-#, php-format
+#: includes/admin-import-export.php:390
 msgid "Recognised columns: %s"
 msgstr ""
 
-#: includes/admin-import-export.php:400
+#: includes/admin-import-export.php:399
 msgid "Import CSV"
 msgstr ""
 
-#: includes/admin-import-export.php:405
+#: includes/admin-import-export.php:404
 msgid "Export"
 msgstr ""
 
-#: includes/admin-import-export.php:406
+#: includes/admin-import-export.php:405
 msgid "Download every testimonial as a CSV: for a backup, for a spreadsheet, or to move to another site."
 msgstr ""
 
-#: includes/admin-import-export.php:409
+#: includes/admin-import-export.php:408
 msgid "Export CSV"
 msgstr ""
 
@@ -328,8 +332,8 @@ msgstr ""
 msgid "Plugin data will be kept when the plugin is uninstalled."
 msgstr ""
 
+#. translators: %d is how many blocks are switched off.
 #: includes/admin-menu.php:343
-#, php-format
 msgid "%d block switched off."
 msgid_plural "%d blocks switched off."
 msgstr[0] ""
@@ -378,7 +382,6 @@ msgstr ""
 
 #. translators: %d: rating score selected by user
 #: includes/admin-nps-poll.php:287
-#, php-format
 msgid "Thank you for your feedback! You selected mark %d."
 msgstr ""
 
@@ -427,13 +430,11 @@ msgstr ""
 
 #. translators: 1: promoter label, 2: lowest promoter mark, 3: highest mark on the scale
 #: includes/admin-nps-poll.php:456
-#, php-format
 msgid "%1$s (Marks %2$d-%3$d)"
 msgstr ""
 
 #. translators: %s: number of poll responses recorded.
 #: includes/admin-nps-poll.php:472
-#, php-format
 msgid "%s response recorded"
 msgid_plural "%s responses recorded"
 msgstr[0] ""
@@ -457,7 +458,6 @@ msgstr ""
 
 #. translators: 1: vote count, 2: share of all votes as a percentage.
 #: includes/admin-nps-poll.php:518
-#, php-format
 msgid "%1$s vote (%2$s%%)"
 msgid_plural "%1$s votes (%2$s%%)"
 msgstr[0] ""
@@ -473,19 +473,16 @@ msgstr ""
 
 #. translators: %d: lowest mark in the band
 #: includes/admin-nps-poll.php:544
-#, php-format
 msgid "Marks %1$d and above"
 msgstr ""
 
 #. translators: 1: lowest mark in the band, 2: highest mark in the band
 #: includes/admin-nps-poll.php:549
-#, php-format
 msgid "Marks %1$d to %2$d"
 msgstr ""
 
 #. translators: %d: highest mark in the band
 #: includes/admin-nps-poll.php:554
-#, php-format
 msgid "Marks 0 to %d"
 msgstr ""
 
@@ -614,7 +611,6 @@ msgstr ""
 #. translators: %s: time since the review, e.g. "3 days"
 #: includes/admin-review-sources.php:128
 #: includes/review-sources.php:804
-#, php-format
 msgid "%s ago"
 msgstr ""
 
@@ -677,20 +673,19 @@ msgstr ""
 
 #. translators: %s: review count
 #: includes/admin-review-sources.php:276
-#, js-format,php-format
 msgid "%s review"
 msgid_plural "%s reviews"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: %s: how long ago, e.g. "20 mins ago"
 #: includes/admin-review-sources.php:293
-#, js-format,php-format
 #: build/blocks/index.js
 msgid "fetched %s"
 msgstr ""
 
+#. translators: %s: how long ago, e.g. "20 mins ago"
 #: includes/admin-review-sources.php:295
-#, js-format,php-format
 #: build/blocks/index.js
 msgid "last checked %s"
 msgstr ""
@@ -799,7 +794,6 @@ msgstr ""
 
 #. translators: %d: number of pending submissions
 #: includes/admin-submissions.php:70
-#, php-format
 msgid "You have %d pending customer submission awaiting review."
 msgid_plural "You have %d pending customer submissions awaiting review."
 msgstr[0] ""
@@ -891,7 +885,6 @@ msgstr ""
 
 #. translators: 1: number of submissions on this page, 2: name of the active filter.
 #: includes/admin-submissions.php:331
-#, php-format
 msgid "%1$s submission in %2$s"
 msgid_plural "%1$s submissions in %2$s"
 msgstr[0] ""
@@ -1145,19 +1138,23 @@ msgstr ""
 msgid "That review has already been submitted. Thank you."
 msgstr ""
 
-#: includes/form.php:79
+#: includes/form.php:80
 msgid "Security check failed. Please refresh the page and try again."
 msgstr ""
 
-#: includes/form.php:94
+#: includes/form.php:95
 msgid "Please provide your name and a review."
 msgstr ""
 
-#: includes/form.php:132
+#: includes/form.php:107
+msgid "Please choose one photo."
+msgstr ""
+
+#: includes/form.php:145
 msgid "Could not save your testimonial. Please try again later."
 msgstr ""
 
-#: includes/form.php:185
+#: includes/form.php:198
 #: build/blocks/index.js
 msgid "Thank you! Your testimonial has been submitted and is awaiting review."
 msgstr ""
@@ -1168,14 +1165,6 @@ msgstr ""
 
 #: includes/import-sources.php:265
 msgid "Verified buyer"
-msgstr ""
-
-#: includes/import-sources.php:465
-msgid "That file has no rows under its header."
-msgstr ""
-
-#: includes/import-sources.php:475
-msgid "No column in that file looks like a name or a review. Expected a header row with columns such as Name, Review and Rating."
 msgstr ""
 
 #: includes/patterns.php:36
@@ -1559,29 +1548,26 @@ msgstr ""
 
 #. translators: 1: service name, 2: error message.
 #: includes/review-sources.php:510
-#, php-format
 msgid "Could not reach %1$s: %2$s"
 msgstr ""
 
 #. translators: 1: platform name, 2: HTTP status code
 #: includes/review-sources.php:517
-#, php-format
 msgid "%1$s returned an unreadable response (HTTP %2$d)."
 msgstr ""
 
 #. translators: 1: platform name, 2: error message from the platform
 #: includes/review-sources.php:528
-#, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
+#. translators: 1: platform name, 2: error message from the platform
 #: includes/review-sources.php:528
 msgid "request rejected"
 msgstr ""
 
 #. translators: 1: platform name, 2: HTTP status code
 #: includes/review-sources.php:534
-#, php-format
 msgid "%1$s returned HTTP %2$d."
 msgstr ""
 
@@ -1611,7 +1597,6 @@ msgstr ""
 
 #. translators: %s: product slug
 #: includes/review-sources.php:922
-#, php-format
 msgid "G2 returned no product for the slug \"%s\". Either the slug is wrong (it is the last part of your G2 product URL), or this token's account has no G2 product listing attached to it. Check that the token's Resource Owner is your organization rather than your user."
 msgstr ""
 
@@ -1625,37 +1610,32 @@ msgstr ""
 
 #. translators: %s: service name.
 #: includes/review-sources.php:960
-#, php-format
 msgid "Showing the fallback rating: the %s API could not be read."
 msgstr ""
 
 #. translators: %s: transport error
 #: includes/review-sources.php:969
-#, php-format
 msgid "Could not reach the G2 API: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
 #: includes/review-sources.php:977
-#, php-format
 msgid "The G2 API returned an unreadable response (HTTP %d)."
 msgstr ""
 
+#. translators: %s: error message from G2
 #: includes/review-sources.php:992
-#, php-format
 msgid "G2: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
 #: includes/review-sources.php:994
 #: includes/review-sources.php:1000
-#, php-format
 msgid "The G2 API returned HTTP %d."
 msgstr ""
 
 #. translators: %s: platform name
 #: includes/review-sources.php:1008
-#, php-format
 msgid "No %s rating has been entered yet."
 msgstr ""
 
@@ -1792,13 +1772,11 @@ msgid "Plugin active"
 msgstr ""
 
 #. translators: %s: Plugin name.
-#, js-format
 #: build/admin-dashboard.js
 msgid "Welcome to %s"
 msgstr ""
 
 #. translators: %s: Current user's first name.
-#, js-format
 #: build/admin-dashboard.js
 msgid "Hi <strong>%s</strong>,"
 msgstr ""
@@ -2232,11 +2210,11 @@ msgid "Submitting your response..."
 msgstr ""
 
 #: build/blocks/user-feedback-poll/view.js
-msgid "Thank you for your feedback!"
+msgid "Your vote could not be saved. Please try again."
 msgstr ""
 
 #: build/blocks/user-feedback-poll/view.js
-msgid "Your vote could not be saved. Please try again."
+msgid "Thank you for your feedback!"
 msgstr ""
 
 #: build/blocks/index.js
@@ -2731,12 +2709,10 @@ msgstr ""
 msgid "Icon Size"
 msgstr ""
 
-#, js-format
 #: build/blocks/index.js
 msgid "%1$s %2$d"
 msgstr ""
 
-#, js-format
 #: build/blocks/index.js
 msgid "%s:"
 msgstr ""
@@ -2745,7 +2721,6 @@ msgstr ""
 msgid "Card"
 msgstr ""
 
-#, js-format
 #: build/blocks/index.js
 msgid "%1$s %2$d:"
 msgstr ""
@@ -2758,7 +2733,6 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
-#, js-format
 #: build/blocks/index.js
 msgid "Add New %s"
 msgstr ""
@@ -2891,19 +2865,16 @@ msgstr ""
 msgid "just now"
 msgstr ""
 
-#, js-format
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#, js-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#, js-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] ""
@@ -2914,13 +2885,11 @@ msgid "Showing the quotes typed in below."
 msgstr ""
 
 #. translators: %s: platform name, e.g. Trustpilot
-#, js-format
 #: build/blocks/index.js
 msgid "No score typed yet, so this shows the average of the testimonials in this block. Type your %s score below."
 msgstr ""
 
 #. translators: %s: platform name, e.g. Trustpilot
-#, js-format
 #: build/blocks/index.js
 msgid "No score typed yet, so this shows a sample. Type your %s score below."
 msgstr ""
@@ -2938,7 +2907,6 @@ msgid "Checking..."
 msgstr ""
 
 #. translators: %s: platform name, e.g. Google
-#, js-format
 #: build/blocks/index.js
 msgid "%s is not set up yet, so this badge is showing demo figures. Set it up once and every badge for it follows."
 msgstr ""
@@ -2972,7 +2940,6 @@ msgid "Rating Source"
 msgstr ""
 
 #. translators: %s: platform name, e.g. Google
-#, js-format
 #: build/blocks/index.js
 msgid "Live from %s"
 msgstr ""
@@ -3070,7 +3037,6 @@ msgid "Quote"
 msgstr ""
 
 #. translators: %s: platform name, e.g. Facebook
-#, js-format
 #: build/blocks/index.js
 msgid "%s reviews, typed in by hand:"
 msgstr ""
@@ -3124,7 +3090,6 @@ msgid "No review text has come back yet. Check again after the next refresh."
 msgstr ""
 
 #. translators: 1: number picked, 2: number available
-#, js-format
 #: build/blocks/index.js
 msgid "%1$d of %2$d selected. Clear all to go back to showing the top few automatically."
 msgstr ""
@@ -3222,7 +3187,6 @@ msgid "All categories"
 msgstr ""
 
 #. translators: %s: category slug
-#, js-format
 #: build/blocks/index.js
 msgid "%s (not found)"
 msgstr ""
@@ -3288,14 +3252,12 @@ msgid "No testimonials match these settings."
 msgstr ""
 
 #. translators: 1: testimonials found, 2: the Number setting
-#, js-format
 msgid "Found %1$d testimonial, which is all there is. Number allows up to %2$d."
 msgid_plural "Found %1$d testimonials, which is all there is. Number allows up to %2$d."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: testimonials shown
-#, js-format
 msgid "Showing %d testimonial."
 msgid_plural "Showing %d testimonials."
 msgstr[0] ""
@@ -3815,6 +3777,16 @@ msgstr ""
 
 #: build/blocks/index.js
 msgid "Add or Remove Testimonial Cards"
+msgstr ""
+
+#. translators: %d: Card number.
+#: build/blocks/index.js
+msgid "Card %d"
+msgstr ""
+
+#. translators: %d: Card number.
+#: build/blocks/index.js
+msgid "Card %d:"
 msgstr ""
 
 #: build/blocks/index.js
@@ -4518,7 +4490,6 @@ msgid "Seek audio"
 msgstr ""
 
 #. translators: 1: current time, 2: total time
-#, js-format
 #: build/blocks/index.js build/blocks/view.js
 msgid "%1$s of %2$s"
 msgstr ""
@@ -4588,7 +4559,6 @@ msgid "Switch to Classic Single Block Mode"
 msgstr ""
 
 #. translators: %d is how many blocks are available.
-#, js-format
 #: build/blocks/index.js
 msgid "All %d Blocks"
 msgstr ""
@@ -4634,7 +4604,6 @@ msgid "Live Demo"
 msgstr ""
 
 #. translators: %s is the block's name.
-#, js-format
 #: build/blocks/index.js
 msgid "Live demo of %s, opens in a new tab"
 msgstr ""
@@ -4656,7 +4625,6 @@ msgid "Net Promoter Score Survey"
 msgstr ""
 
 #. translators: 1: chosen score, 2: highest score on the scale
-#, js-format
 #: build/blocks/index.js build/blocks/view.js
 msgid "Score %1$s of %2$s"
 msgstr ""
@@ -4674,7 +4642,6 @@ msgid "Just now"
 msgstr ""
 
 #. translators: %d: number of reviews
-#, js-format
 #: build/blocks/index.js build/blocks/view.js
 msgid "Based on %d reviews"
 msgstr ""
@@ -4699,7 +4666,6 @@ msgid "Read more"
 msgstr ""
 
 #. translators: %s: platform title, e.g. "Google Reviews"
-#, js-format
 #: build/blocks/index.js build/blocks/view.js
 msgid "See more reviews on %s"
 msgstr ""
@@ -4761,7 +4727,6 @@ msgid "Frequently Asked Questions"
 msgstr ""
 
 #. translators: %d: question number
-#, js-format
 #: build/blocks/index.js build/blocks/view.js
 msgid "Question %d"
 msgstr ""
@@ -4808,7 +4773,6 @@ msgstr ""
 
 #. translators: %s: rating out of five
 #. translators: %s: rating out of five, e.g. 4.5
-#, js-format
 #: build/blocks/index.js build/blocks/view.js
 msgid "Rated %s out of 5"
 msgstr ""
@@ -4818,7 +4782,6 @@ msgid "Previous card"
 msgstr ""
 
 #. translators: 1: card number, 2: total cards
-#, js-format
 #: build/blocks/index.js build/blocks/view.js
 msgid "Go to card %1$s of %2$s"
 msgstr ""
@@ -4836,7 +4799,6 @@ msgid "Search testimonials"
 msgstr ""
 
 #. translators: %s: number of testimonials shown after filtering.
-#, js-format
 #: build/blocks/index.js build/blocks/view.js
 msgid "%s testimonials shown"
 msgstr ""
@@ -4858,13 +4820,11 @@ msgid "Leave this field empty"
 msgstr ""
 
 #. translators: 1: testimonials shown, 2: testimonials in total
-#, js-format
 #: build/blocks/index.js build/blocks/view.js
 msgid "Showing %1$d of %2$d testimonials"
 msgstr ""
 
 #. translators: %s: reviewer name
-#, js-format
 #: build/blocks/index.js build/blocks/view.js
 msgid "%s video"
 msgstr ""
@@ -4874,7 +4834,6 @@ msgid "Video testimonial"
 msgstr ""
 
 #. translators: %d is the badge's position, starting at 1.
-#, js-format
 #: build/blocks/index.js
 msgid "Badge %d"
 msgstr ""
@@ -5302,7 +5261,6 @@ msgstr ""
 
 #. translators: %s: number of reviews
 #. translators: %s: number of testimonials on this site
-#, js-format
 msgid "(%s Review)"
 msgid_plural "(%s Reviews)"
 msgstr[0] ""
@@ -5326,7 +5284,6 @@ msgstr ""
 
 #. translators: %s: number of recommendations
 #. translators: %s: number of testimonials on this site
-#, js-format
 msgid "Recommended by %s Customer"
 msgid_plural "Recommended by %s Customers"
 msgstr[0] ""
@@ -5342,7 +5299,6 @@ msgstr ""
 
 #. translators: %s: number of reviews
 #. translators: %s: number of testimonials on this site
-#, js-format
 msgid "TrustScore | %s Review"
 msgid_plural "TrustScore | %s Reviews"
 msgstr[0] ""
@@ -5366,14 +5322,12 @@ msgstr ""
 
 #. translators: %s: number of reviews
 #. translators: %s: number of testimonials on this site
-#, js-format
 msgid "Based on %s review"
 msgid_plural "Based on %s reviews"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: rating, e.g. 4.9 — the "/ 5" says which scale it is on
-#, js-format
 #: build/blocks/index.js build/blocks/view.js
 msgid "%s / 5"
 msgstr ""

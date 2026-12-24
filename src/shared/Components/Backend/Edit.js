@@ -142,13 +142,13 @@ const Edit = (props) => {
   // Only true on the "Testimonials Block" CPT screen (Testimonials -> Shortcode;
   // see includes/display-cpt.php), where this block is the whole post and a
   // shortcode can target it by post ID. Inserted into a regular page/post,
-  // currentPostType is that page's own type.
+  // currentPostType is that page's own type. The Widgets screen has no post.
   const currentPostType = useSelect(
-    (select) => select("core/editor").getCurrentPostType(),
+    (select) => select("core/editor")?.getCurrentPostType?.(),
     [],
   );
   const currentPostId = useSelect(
-    (select) => select("core/editor").getCurrentPostId(),
+    (select) => select("core/editor")?.getCurrentPostId?.(),
     [],
   );
   const isDisplayCpt = "testimonials-block" === currentPostType;

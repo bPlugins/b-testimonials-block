@@ -10,6 +10,9 @@ The readme shows only the latest release. This file has every release.
 * Data received from review platforms is sanitized before it is saved.
 * Review text and other visitor input can no longer run shortcodes or change block settings.
 * Feedback and NPS Poll votes are sent only to your own site, with a site-wide hourly limit.
+* The Testimonial Form and the poll send only to the plugin's own address on your site.
+* A form or CSV upload sent in an unexpected format is refused before anything is saved.
+* Custom SVG icons can no longer load files from other sites.
 * CSV export and import keep a cell with a backslash in one piece, so it cannot turn into a spreadsheet formula.
 * Erasing personal data also removes the name from the testimonial address.
 * The form link limit also covers name, job title and company.
@@ -23,6 +26,10 @@ The readme shows only the latest release. This file has every release.
 
 **Fix**
 * A page with several blocks loads their shared styles and scripts once instead of once per block.
+* The front end no longer loads the block editor styles.
+* The Testimonials block works on the Widgets screen again.
+* The block icons of other plugins keep their own colour, and the Testimonials category comes after the WordPress ones in the block list.
+* One damaged block no longer stops the other testimonial blocks on the page.
 * Activating the plugin from WP-CLI no longer redirects the next admin screen to the dashboard.
 * The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video. A YouTube link you added yourself keeps working.
 * Notices from WordPress and other plugins are no longer hidden on the plugin's admin pages.

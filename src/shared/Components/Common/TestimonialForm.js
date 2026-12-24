@@ -1,6 +1,6 @@
 import { useState, cloneElement } from 'react';
 import { __ } from '@wordpress/i18n';
-import isOwnUrl from '../../utils/isOwnUrl';
+import ownEndpoint from '../../utils/ownEndpoint';
 
 /**
  * The Testimonial Form block's markup, shared by the editor and the front end.
@@ -85,8 +85,9 @@ const TestimonialForm = ( { attributes = {}, isBackend = false } ) => {
 	// The two required fields carry a marker after whatever they are called.
 	const required = ( label ) => `${ label } *`;
 
-	const url = attributes.formEndpoint || '';
-	const endpoint = ! isBackend && isOwnUrl( url, window.bpbtbFormEndpoint ) ? url : '';
+	const endpoint = isBackend
+		? ''
+		: ownEndpoint( window.bpbtbFormEndpoint, attributes.formEndpoint, 'bptmb/v1/submit' );
 
 	return (
 		<div className="bTestimonialForm">

@@ -2601,3 +2601,13 @@ $brandColor: #146ef5;
 	height: 1px;
 	overflow: hidden;
 }
+
+// Avatars anchor what is laid over them, such as the upload button in the editor.
+.bTestimonials {
+	.authorImg .img,
+	.btb-avatar-thumb,
+	.btb-bubble-avatar,
+	.btb-cs-avatar-wrap {
+		position: relative;
+	}
+}

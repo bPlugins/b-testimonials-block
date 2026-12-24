@@ -53,7 +53,7 @@ export const cssSafeAttributes = (attributes) => clean(attributes || {});
 
 // Attribute names whose values can end up in an inline `style`.
 const STYLE_KEY = /color|bg|accent|track|surface|radius|gap|width|height|size|columns|align|speed|style|shadow/i;
-const CAN_LOAD = /(url|image-set|image)\s*\(|\\/i;
+export const CAN_LOAD = /(url|image-set|image)\s*\(|\\/i;
 
 /**
  * For the front end, where some values also go straight into inline styles:

@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { fetchFreshNonces, isNonceError } from '../../shared/freshNonces';
-import isOwnUrl from '../../shared/utils/isOwnUrl';
+import ownEndpoint from '../../shared/utils/ownEndpoint';
 
 const setMessage = ( form, text, type ) => {
 	const msg = form.querySelector( '.btb-tform-msg' );
@@ -13,26 +13,27 @@ const setMessage = ( form, text, type ) => {
 
 const submitForm = async ( form ) => {
 	const submitBtn = form.querySelector( '.btb-tform-submit' );
-	const endpoint = form.dataset.endpoint;
+	const endpoint = ownEndpoint( window.bpbtbFormEndpoint, form.dataset.endpoint, 'bptmb/v1/submit' );
 
 	// Nothing to post to: render.php fills this in, so an empty value means
 	// stale cached markup rather than a visitor mistake.
-	if ( ! endpoint || ! isOwnUrl( endpoint, window.bpbtbFormEndpoint ) ) {
+	if ( ! endpoint ) {
 		setMessage( form, __( 'This form is not available right now. Please reload the page.', 'b-testimonials-block' ), 'error' );
 		return;
 	}
 
 	const data = new FormData( form );
+	// WordPress also reads the route from a field with this name.
+	Array.from( data.keys() )
+		.filter( ( key ) => /^\s*rest.route/i.test( key ) )
+		.forEach( ( key ) => data.delete( key ) );
 	const formNonce = data.get( 'nonce' ) || form.dataset.nonce || '';
 
 	// Cookie-authenticated REST requests must carry the REST nonce, or
 	// WordPress drops the current user to 0 for the duration of the
 	// request -- which makes the form's own nonce fail to verify for
 	// anyone logged in. Anonymous visitors are unaffected either way.
-	const restNonce =
-		form.dataset.restNonce ||
-		( window.wpApiSettings && window.wpApiSettings.nonce ) ||
-		'';
+	const restNonce = form.dataset.restNonce || '';
 
 	const send = async ( nonce, rest ) => {
 		data.set( 'nonce', nonce );

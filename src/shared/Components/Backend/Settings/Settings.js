@@ -1741,7 +1741,11 @@ const Settings = ({
                                 }
                                 isSmall
                                 onClick={() => setActiveIndex(idx)}>
-                                {__(`Card ${idx + 1}`, "b-testimonials-block")}
+                                {sprintf(
+                                  /* translators: %d: Card number. */
+                                  __("Card %d", "b-testimonials-block"),
+                                  idx + 1,
+                                )}
                               </Button>
                             ))}
                           </div>
@@ -1750,9 +1754,10 @@ const Settings = ({
                           <>
                             {!isSingleItemBlock && (
                               <h3 className="bplItemTitle">
-                                {__(
-                                  `Card ${activeIndex + 1}:`,
-                                  "b-testimonials-block",
+                                {sprintf(
+                                  /* translators: %d: Card number. */
+                                  __("Card %d:", "b-testimonials-block"),
+                                  activeIndex + 1,
                                 )}
                               </h3>
                             )}

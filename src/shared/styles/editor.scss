@@ -248,15 +248,8 @@ $brandColor: #146ef5;
 // layouts that wrap their cards in that element. Hero, timeline and card-stack
 // build their own wrapper, which left their overlay unpositioned -- and once
 // `.img` started clipping its overflow, invisible. Anchoring is per-avatar
-// below; the overlay rule itself is layout-agnostic.
+// in frontend.scss; the overlay rule itself is layout-agnostic.
 .bTestimonials {
-  .authorImg .img,
-  .btb-avatar-thumb,
-  .btb-bubble-avatar,
-  .btb-cs-avatar-wrap {
-    position: relative;
-  }
-
   .upload {
     position: absolute;
     top: 0;

@@ -29,7 +29,13 @@ export const initTestimonials = (selector = ".bTestimonials") => {
       return;
     }
 
-    const attributes = withoutStyleRequests(JSON.parse(el.dataset.attributes));
+    let attributes;
+    try {
+      attributes = withoutStyleRequests(JSON.parse(el.dataset.attributes));
+    } catch (err) {
+      // One damaged block must not stop the others on the page.
+      return;
+    }
 
     const root = createRoot(el);
     root.render(<TestimonialsView attributes={attributes} />);

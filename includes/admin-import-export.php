@@ -92,7 +92,7 @@ class BPBTB_Import_Export_Page {
 		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.NonceVerification.Missing -- $_FILES, validated below; nonce checked in require_permission().
 		$file = isset( $_FILES['bpbtb_csv'] ) ? $_FILES['bpbtb_csv'] : null;
 
-		if ( ! $file || ! isset( $file['tmp_name'] ) || ! is_uploaded_file( $file['tmp_name'] ) ) {
+		if ( ! $file || ! is_string( $file['tmp_name'] ?? null ) || ! is_uploaded_file( $file['tmp_name'] ) ) {
 			wp_safe_redirect( self::url( [ 'bpbtb_error' => 'no-file' ] ) );
 			exit;
 		}
@@ -145,8 +145,7 @@ class BPBTB_Import_Export_Page {
 			wp_safe_redirect(
 				self::url(
 					[
-						'bpbtb_error'   => 'csv',
-						'bpbtb_message' => rawurlencode( $result['error'] ),
+						'bpbtb_error' => $result['error'],
 					]
 				)
 			);
@@ -243,11 +242,11 @@ class BPBTB_Import_Export_Page {
 				'too-big'        => __( 'That file is larger than 5 MB. Split it and try again.', 'b-testimonials-block' ),
 				'not-csv'        => __( 'That does not look like a CSV file.', 'b-testimonials-block' ),
 				'unreadable'     => __( 'That file could not be read.', 'b-testimonials-block' ),
+				'no-rows'        => __( 'That file has no rows under its header.', 'b-testimonials-block' ),
+				'no-columns'     => __( 'No column in that file looks like a name or a review. Expected a header row with columns such as Name, Review and Rating.', 'b-testimonials-block' ),
 			];
 
-			$message = isset( $messages[ $error ] )
-				? $messages[ $error ]
-				: ( isset( $_GET['bpbtb_message'] ) ? sanitize_text_field( wp_unslash( $_GET['bpbtb_message'] ) ) : __( 'Something went wrong.', 'b-testimonials-block' ) );
+			$message = $messages[ $error ] ?? __( 'Something went wrong.', 'b-testimonials-block' );
 
 			printf(
 				'<div class="notice notice-error is-dismissible"><p>%s</p></div>',

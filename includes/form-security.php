@@ -236,6 +236,17 @@ class BPBTB_Form_Security {
 	}
 
 
+	/**
+	 * Whether an uploaded field holds one file. A field sent as `image[]` holds
+	 * arrays instead of strings.
+	 *
+	 * @param array $file One entry of the uploaded files.
+	 * @return bool
+	 */
+	public static function is_single_file( $file ) {
+		return is_string( $file['name'] ?? null ) && is_string( $file['tmp_name'] ?? null );
+	}
+
 	public static function may_upload( $request ) {
 		$token = self::read_token( $request->get_param( 'bpbtb_token' ) );
 		if ( ! $token || empty( $token['img'] ) ) {
@@ -244,7 +255,7 @@ class BPBTB_Form_Security {
 
 		$files = $request->get_file_params();
 
-		if ( empty( $files['image']['name'] ) || empty( $files['image']['tmp_name'] ) ) {
+		if ( empty( $files['image']['name'] ) || empty( $files['image']['tmp_name'] ) || ! self::is_single_file( $files['image'] ) ) {
 			return false;
 		}
 

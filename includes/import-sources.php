@@ -462,7 +462,7 @@ class BPBTB_Import_Sources {
 			return [
 				'imported' => 0,
 				'skipped'  => 0,
-				'error'    => __( 'That file has no rows under its header.', 'b-testimonials-block' ),
+				'error'    => 'no-rows',
 			];
 		}
 
@@ -472,7 +472,7 @@ class BPBTB_Import_Sources {
 			return [
 				'imported' => 0,
 				'skipped'  => 0,
-				'error'    => __( 'No column in that file looks like a name or a review. Expected a header row with columns such as Name, Review and Rating.', 'b-testimonials-block' ),
+				'error'    => 'no-columns',
 			];
 		}
 

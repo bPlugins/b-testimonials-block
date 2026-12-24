@@ -81,8 +81,16 @@ const dropProIcons = {
   loader: path.resolve(__dirname, "scripts/drop-pro-icons.js"),
 };
 
+// There is no docs page for this plugin yet, so the guide links open its FAQ.
+const faqWording = {
+  test: /bpl-tools[\\/]Admin[\\/]Welcome[\\/]GettingStarted[\\/]index\.js$/,
+  enforce: "pre",
+  loader: path.resolve(__dirname, "scripts/faq-wording.js"),
+};
+
 const rules = [
   dropProIcons,
+  faqWording,
   ...defaultConfig.module.rules.map((rule) =>
     Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withLoaderTweaks) } : rule,
   ),

@@ -212,6 +212,7 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * Testimonials sent through the form are part of the WordPress privacy export and erase tools.
 * Every text in the plugin can be translated.
 * The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.
+* The help buttons on the Welcome page open the FAQ of this plugin.
 * Swiper and Immer are updated, and several small fixes.
 
 The full list for this release and every earlier release is in changelog.txt in the plugin folder.

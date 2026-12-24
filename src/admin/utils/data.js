@@ -233,7 +233,7 @@ export const dashboardInfo = (info) => {
     },
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
-      docs: "https://bplugins.com/docs/",
+      docs: "https://wordpress.org/plugins/b-testimonials-block/#faq",
     },
     adminUrl,
     demoUrls,
@@ -551,6 +551,7 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fix</strong> The readme lists every outside service with its Terms and Privacy links.",
         "<strong>Fix</strong> Demos in the dashboard now open in a new browser tab.",
         "<strong>Fix</strong> The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.",
+        "<strong>Tweak</strong> The help buttons on this page open the FAQ of the plugin.",
       ],
     },
     {

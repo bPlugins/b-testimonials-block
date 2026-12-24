@@ -69,7 +69,7 @@ const Overview = ({ name, version, description, media, pages, startButton, curre
 				{pages?.docs && (
 					<Button className="secondaryBtn" href={pages.docs} target="_blank" rel="noopener noreferrer">
 						{questionIcon}
-						{__('Read Documentation', 'b-testimonials-block')}
+						{__('Read the FAQ', 'b-testimonials-block')}
 					</Button>
 				)}
 			</div>

@@ -79,6 +79,15 @@ export const withoutStyleRequests = (value, isStyle = false) => {
 };
 
 /**
+ * A colour for an SVG `fill` or an inline background, which do not go through
+ * Style.
+ *
+ * @param {string} color
+ * @return {string}
+ */
+export const safeColor = (color) => withoutStyleRequests(color, true);
+
+/**
  * An id for use in a selector: letters, digits, _ and - only. Anything else
  * (a space, a comma) could add a second selector that reaches outside the
  * block.

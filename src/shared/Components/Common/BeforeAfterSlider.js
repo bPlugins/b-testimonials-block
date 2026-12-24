@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { __ } from "@wordpress/i18n";
+import { safeColor } from "../../utils/cssSafe";
 import { DEFAULT_AVATAR } from "../../utils/defaultAvatar";
 
 const BeforeAfterSlider = ({ attributes = {} }) => {
@@ -169,11 +170,11 @@ const BeforeAfterSlider = ({ attributes = {} }) => {
           onKeyDown={handleKeyDown}>
           <span
             className="ba-handle-line"
-            style={{ background: accentColor }}
+            style={{ background: safeColor(accentColor) }}
           />
           <span
             className="ba-handle-grip"
-            style={{ background: accentColor }}
+            style={{ background: safeColor(accentColor) }}
           />
         </div>
       </div>

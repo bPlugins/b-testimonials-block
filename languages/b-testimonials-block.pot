@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Testimonials Block 1.0.8\n"
+"Project-Id-Version: Testimonials Block – Customer Reviews, Ratings, Badges & Video Testimonials 1.0.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-testimonials-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,6 +16,9 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: b-testimonials-block.php
+msgid "Testimonials Block – Customer Reviews, Ratings, Badges & Video Testimonials"
+msgstr ""
+
 #: includes/display-cpt.php:33
 #: includes/display-cpt.php:34
 #: includes/display-cpt.php:54

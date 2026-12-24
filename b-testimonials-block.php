@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Testimonials Block
+ * Plugin Name: Testimonials Block – Customer Reviews, Ratings, Badges & Video Testimonials
  * Description: Boost your website's credibility with Testimonials Block, effortlessly showcasing customer ratings and reviews.
  * Version: 1.0.8
  * Requires at least: 6.5

@@ -28,6 +28,7 @@ function bpbtb_register_testimonial_cpt() {
 		'menu_name'          => __( 'Testimonials', 'b-testimonials-block' ),
 	];
 
+	// Old names without the prefix. Saved testimonials and categories use them, so they cannot be renamed.
 	register_post_type(
 		'testimonial',
 		[
@@ -420,6 +421,7 @@ function bpbtb_testimonial_shortcode( $atts ) {
 	return $html;
 }
 add_shortcode( 'bpbtb_testimonial', 'bpbtb_testimonial_shortcode' );
+// Kept for posts made before 1.0.7. New content uses [bpbtb_testimonial].
 add_shortcode( 'testimonial', 'bpbtb_testimonial_shortcode' );
 
 function bpbtb_decode_entities( $value ) {

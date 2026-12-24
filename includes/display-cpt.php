@@ -22,6 +22,7 @@ function bpbtb_register_display_cpt() {
 		'menu_name'          => __( 'Shortcode', 'b-testimonials-block' ),
 	];
 
+	// Old name without the prefix. Saved layouts use it, so it cannot be renamed.
 	register_post_type(
 		'testimonials-block',
 		[
@@ -80,6 +81,7 @@ function bpbtb_display_shortcode( $atts ) {
 	}
 }
 add_shortcode( 'bpbtb_testimonials_block', 'bpbtb_display_shortcode' );
+// Kept for posts made before 1.0.7. New content uses [bpbtb_testimonials_block].
 add_shortcode( 'testimonials_block', 'bpbtb_display_shortcode' );
 
 function bpbtb_display_content( $post ) {

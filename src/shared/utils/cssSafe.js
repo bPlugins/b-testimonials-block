@@ -51,6 +51,33 @@ const clean = (value) => {
  */
 export const cssSafeAttributes = (attributes) => clean(attributes || {});
 
+// Attribute names whose values can end up in an inline `style`.
+const STYLE_KEY = /color|bg|accent|track|surface|radius|gap|width|height|size|columns|align|speed|style|shadow/i;
+const CAN_LOAD = /(url|image-set|image)\s*\(|\\/i;
+
+/**
+ * For the front end, where some values also go straight into inline styles:
+ * style settings lose anything that could load a file. Text and addresses are
+ * left as saved.
+ */
+export const withoutStyleRequests = (value, isStyle = false) => {
+  if ("string" === typeof value) {
+    return isStyle && CAN_LOAD.test(value) ? strip(value) : value;
+  }
+
+  if (Array.isArray(value)) {
+    return value.map((item) => withoutStyleRequests(item, isStyle));
+  }
+
+  if (value && "object" === typeof value) {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => [key, withoutStyleRequests(item, isStyle || STYLE_KEY.test(key))]),
+    );
+  }
+
+  return value;
+};
+
 /**
  * An id for use in a selector: letters, digits, _ and - only. Anything else
  * (a space, a comma) could add a second selector that reaches outside the

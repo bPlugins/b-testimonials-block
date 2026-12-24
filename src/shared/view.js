@@ -1,5 +1,6 @@
 import { createRoot } from "@wordpress/element";
 import TestimonialsView from "./Components/Common/TestimonialsView";
+import { withoutStyleRequests } from "./utils/cssSafe";
 
 /**
  * Shared frontend renderer for every testimonials block.
@@ -15,7 +16,7 @@ export const initTestimonials = (selector = ".bTestimonials") => {
       return;
     }
 
-    const attributes = JSON.parse(el.dataset.attributes);
+    const attributes = withoutStyleRequests(JSON.parse(el.dataset.attributes));
 
     createRoot(el).render(<TestimonialsView attributes={attributes} />);
 

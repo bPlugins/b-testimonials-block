@@ -94,7 +94,7 @@ const ItemCards = ({
       {label && <Label>{label}</Label>}
 
       {1 < items.length && (
-        <div className="btb-card-selector-list mb15">
+        <div className="btb-card-selector-list bPlMB15">
           {items.map((_, i) => (
             <Button
               key={i}
@@ -125,7 +125,7 @@ const ItemCards = ({
 
           {children(current, index, update)}
 
-          <PanelRow className="itemAction mt10 mb15">
+          <PanelRow className="itemAction bPlMT10 bPlMB15">
             {minItems < items.length && (
               <Button
                 className="removeItem"

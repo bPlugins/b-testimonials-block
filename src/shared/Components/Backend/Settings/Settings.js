@@ -1130,12 +1130,12 @@ const Settings = ({
                     // 0 !important }`, so a WordPress control contributes no
                     // spacing of its own here and each call site has to supply
                     // its own top margin. The layout-specific rows under each
-                    // panel asked for `mt5`, half the `mt10` the rest of this
+                    // panel asked for `bPlMT5`, half the `bPlMT10` the rest of this
                     // file uses -- and a control with no `help` line has nothing
                     // else to space it, so a field and the next field's label
                     // ended up 5px apart while the ones with help looked fine.
                     // The poll's Low and High Scale Label pair was the clearest
-                    // case. `mt10` throughout, so the rhythm does not depend on
+                    // case. `bPlMT10` throughout, so the rhythm does not depend on
                     // whether a given field happens to carry help text.
 
                     return (
@@ -1248,7 +1248,7 @@ const Settings = ({
                               )}
                             </Label>
                             <TextControl
-                              className="mt10"
+                              className="bPlMT10"
                               label={__("Minimum Mark", "b-testimonials-block")}
                               type="number"
                               value={attributes.minScore ?? 0}
@@ -1263,7 +1263,7 @@ const Settings = ({
                               )}
                             />
                             <TextControl
-                              className="mt10"
+                              className="bPlMT10"
                               label={__("Maximum Mark", "b-testimonials-block")}
                               type="number"
                               value={attributes.maxScore ?? 10}
@@ -1278,7 +1278,7 @@ const Settings = ({
                               )}
                             />
                             <TextControl
-                              className="mt10"
+                              className="bPlMT10"
                               label={__(
                                 "Low Scale Label",
                                 "b-testimonials-block",
@@ -1291,7 +1291,7 @@ const Settings = ({
                               }
                             />
                             <TextControl
-                              className="mt10"
+                              className="bPlMT10"
                               label={__(
                                 "High Scale Label",
                                 "b-testimonials-block",
@@ -1320,7 +1320,7 @@ const Settings = ({
                               )}
                             </Label>
                             <TextControl
-                              className="mt10"
+                              className="bPlMT10"
                               label={__("5-Star Count", "b-testimonials-block")}
                               type="number"
                               value={attributes.star5Count ?? ""}
@@ -1335,7 +1335,7 @@ const Settings = ({
                               )}
                             />
                             <TextControl
-                              className="mt10"
+                              className="bPlMT10"
                               label={__("4-Star Count", "b-testimonials-block")}
                               type="number"
                               value={attributes.star4Count ?? ""}
@@ -1346,7 +1346,7 @@ const Settings = ({
                               }
                             />
                             <TextControl
-                              className="mt10"
+                              className="bPlMT10"
                               label={__("3-Star Count", "b-testimonials-block")}
                               type="number"
                               value={attributes.star3Count ?? ""}
@@ -1357,7 +1357,7 @@ const Settings = ({
                               }
                             />
                             <TextControl
-                              className="mt10"
+                              className="bPlMT10"
                               label={__("2-Star Count", "b-testimonials-block")}
                               type="number"
                               value={attributes.star2Count ?? ""}
@@ -1368,7 +1368,7 @@ const Settings = ({
                               }
                             />
                             <TextControl
-                              className="mt10"
+                              className="bPlMT10"
                               label={__("1-Star Count", "b-testimonials-block")}
                               type="number"
                               value={attributes.star1Count ?? ""}
@@ -1395,7 +1395,7 @@ const Settings = ({
                               )}
                             </Label>
                             <TextControl
-                              className="mt10"
+                              className="bPlMT10"
                               label={__(
                                 "Column 1 Header",
                                 "b-testimonials-block",
@@ -1408,7 +1408,7 @@ const Settings = ({
                               }
                             />
                             <TextControl
-                              className="mt10"
+                              className="bPlMT10"
                               label={__(
                                 "Column 2 Header",
                                 "b-testimonials-block",
@@ -1421,7 +1421,7 @@ const Settings = ({
                               }
                             />
                             <TextControl
-                              className="mt10"
+                              className="bPlMT10"
                               label={__(
                                 "Column 3 Header",
                                 "b-testimonials-block",
@@ -1449,7 +1449,7 @@ const Settings = ({
                             {items.map((rowItem, rowIdx) => (
                               <div
                                 key={rowIdx}
-                                className="mt10 btb-section-card"
+                                className="bPlMT10 btb-section-card"
                                 style={{
                                   border: "1px solid #e2e8f0",
                                   borderRadius: "8px",
@@ -1522,7 +1522,7 @@ const Settings = ({
                                 </div>
 
                                 <TextControl
-                                  className="mt10"
+                                  className="bPlMT10"
                                   label={__(
                                     "Customer Name",
                                     "b-testimonials-block",
@@ -1539,7 +1539,7 @@ const Settings = ({
                                 />
 
                                 <NumberControl
-                                  className="mt10"
+                                  className="bPlMT10"
                                   label={__(
                                     "Rating (1 - 5)",
                                     "b-testimonials-block",
@@ -1560,7 +1560,7 @@ const Settings = ({
                                 />
 
                                 <TextareaControl
-                                  className="mt10"
+                                  className="bPlMT10"
                                   label={__(
                                     "Review / Content",
                                     "b-testimonials-block",
@@ -1579,7 +1579,7 @@ const Settings = ({
                             ))}
 
                             <Button
-                              className="mt15"
+                              className="bPlMT15"
                               variant="secondary"
                               onClick={() => {
                                 const newItems = [
@@ -1732,7 +1732,7 @@ const Settings = ({
                               )
                         }>
                         {!isSingleItemBlock && items?.length > 1 && (
-                          <div className="btb-card-selector-list mb15">
+                          <div className="btb-card-selector-list bPlMB15">
                             {items.map((_, idx) => (
                               <Button
                                 key={idx}
@@ -1787,7 +1787,7 @@ const Settings = ({
                                 also the default. */}
                             {isAudio && (
                               <>
-                                <Label className="mt10">
+                                <Label className="bPlMT10">
                                   {__("Audio File:", "b-testimonials-block")}
                                 </Label>
                                 <InlineDetailMediaUpload
@@ -1903,7 +1903,7 @@ const Settings = ({
                                   };
 
                                   return (
-                                    <div className="mt15 btb-case-study-sections">
+                                    <div className="bPlMT15 btb-case-study-sections">
                                       <Label>
                                         {__(
                                           "Case Study Sections:",
@@ -1913,7 +1913,7 @@ const Settings = ({
                                       {sections.map((sec, secIdx) => (
                                         <div
                                           key={secIdx}
-                                          className="mt10 btb-section-card"
+                                          className="bPlMT10 btb-section-card"
                                           style={{
                                             border: "1px dashed #cbd5e1",
                                             borderRadius: "6px",
@@ -1953,7 +1953,7 @@ const Settings = ({
                                             )}
                                           </div>
                                           <TextControl
-                                            className="mt10"
+                                            className="bPlMT10"
                                             label={__(
                                               "Section Title",
                                               "b-testimonials-block",
@@ -1968,7 +1968,7 @@ const Settings = ({
                                             }
                                           />
                                           <TextareaControl
-                                            className="mt10"
+                                            className="bPlMT10"
                                             label={__(
                                               "Section Content",
                                               "b-testimonials-block",
@@ -1985,7 +1985,7 @@ const Settings = ({
                                         </div>
                                       ))}
                                       <Button
-                                        className="mt10"
+                                        className="bPlMT10"
                                         variant="secondary"
                                         onClick={addSection}
                                         style={{
@@ -2031,7 +2031,7 @@ const Settings = ({
                               )}
 
                             {!isSingleItemBlock && (
-                              <PanelRow className="itemAction mb15">
+                              <PanelRow className="itemAction bPlMB15">
                                 {1 < items?.length && (
                                   <Button
                                     className="removeItem"
@@ -2095,7 +2095,7 @@ const Settings = ({
                       initialOpen={false}>
                       {controls.elements.includes("img") && (
                         <ToggleControl
-                          className="mt10"
+                          className="bPlMT10"
                           label={__("Image", "b-testimonials-block")}
                           labelPosition="left"
                           checked={elements?.img}
@@ -2107,7 +2107,7 @@ const Settings = ({
 
                       {controls.elements.includes("name") && (
                         <ToggleControl
-                          className="mt10"
+                          className="bPlMT10"
                           label={__("Name", "b-testimonials-block")}
                           labelPosition="left"
                           checked={elements?.name}
@@ -2119,7 +2119,7 @@ const Settings = ({
 
                       {controls.elements.includes("deg") && (
                         <ToggleControl
-                          className="mt10"
+                          className="bPlMT10"
                           label={__("Designation", "b-testimonials-block")}
                           labelPosition="left"
                           checked={elements?.deg}
@@ -2131,7 +2131,7 @@ const Settings = ({
 
                       {controls.elements.includes("reviewText") && (
                         <ToggleControl
-                          className="mt10"
+                          className="bPlMT10"
                           label={__("Review Text", "b-testimonials-block")}
                           labelPosition="left"
                           checked={elements?.reviewText}
@@ -2147,7 +2147,7 @@ const Settings = ({
                           Rating off changed nothing in the rendered card. */}
                       {controls.elements.includes("icon") && themeHasRating && (
                         <ToggleControl
-                          className="mt10"
+                          className="bPlMT10"
                           label={__("Rating", "b-testimonials-block")}
                           labelPosition="left"
                           checked={elements?.icon}
@@ -2195,7 +2195,7 @@ const Settings = ({
                       {elements?.expandBtn && (
                         <>
                           <RangeControl
-                            className="mt10"
+                            className="bPlMT10"
                             label={__("Excerpt length", "b-testimonials-block")}
                             value={textLength}
                             onChange={(val) =>
@@ -2213,7 +2213,7 @@ const Settings = ({
                           />
 
                           <TextControl
-                            className="mt10"
+                            className="bPlMT10"
                             label={__("Expand Text", "b-testimonials-block")}
                             value={elements?.expandText ?? "Expand"}
                             onChange={(val) =>
@@ -2222,7 +2222,7 @@ const Settings = ({
                           />
 
                           <TextControl
-                            className="mt10"
+                            className="bPlMT10"
                             label={__("Collapse Text", "b-testimonials-block")}
                             value={elements?.collapseText ?? "Less"}
                             onChange={(val) =>
@@ -2258,7 +2258,7 @@ const Settings = ({
                                 -- the rest return their own markup before it. */}
                       {canArrange && (
                         <PanelRow>
-                          <Label className="mt0 mb0">
+                          <Label className="bPlMT0 bPlMB0">
                             {__("Arrangement:", "b-testimonials-block")}
                           </Label>
                           <SelectControl
@@ -2281,7 +2281,7 @@ const Settings = ({
                             theme wrote a value WordPress then dropped. */}
                       {controls.theme && (
                         <PanelRow>
-                          <Label className="mt0 mb0">
+                          <Label className="bPlMT0 bPlMB0">
                             {__("Theme:", "b-testimonials-block")}
                           </Label>
                           <SelectControl
@@ -2354,7 +2354,7 @@ const Settings = ({
                             use is worked out above. */}
                       {showColumnGap && (
                         <UnitControl
-                          className="mt20"
+                          className="bPlMT20"
                           label={__("Column Gap:", "b-testimonials-block")}
                           labelPosition="left"
                           value={columnGap}
@@ -2370,7 +2370,7 @@ const Settings = ({
 
                       {showRowGap && (
                         <UnitControl
-                          className="mt20"
+                          className="bPlMT20"
                           label={__("Row Gap:", "b-testimonials-block")}
                           labelPosition="left"
                           value={rowGap}
@@ -2396,7 +2396,7 @@ const Settings = ({
                             Height in the Style tab covers it and works for grids
                             too, so it is gone rather than revived. */}
                       <ToggleControl
-                        className="mt10"
+                        className="bPlMT10"
                         label={__("AutoPlay", "b-testimonials-block")}
                         labelPosition="left"
                         checked={autoPlay}
@@ -2409,7 +2409,7 @@ const Settings = ({
                             advanced was not adjustable at all. */}
                       {autoPlay && (
                         <RangeControl
-                          className="mt10"
+                          className="bPlMT10"
                           label={__(
                             "Slide Every (seconds)",
                             "b-testimonials-block",
@@ -2428,7 +2428,7 @@ const Settings = ({
 
                       {autoPlay && (
                         <ToggleControl
-                          className="mt10"
+                          className="bPlMT10"
                           label={__(
                             "Pause while editing",
                             "b-testimonials-block",
@@ -2448,7 +2448,7 @@ const Settings = ({
                       )}
 
                       <ToggleControl
-                        className="mt10"
+                        className="bPlMT10"
                         label={__("MouseWheel", "b-testimonials-block")}
                         labelPosition="left"
                         checked={mouseWheel}
@@ -2461,7 +2461,7 @@ const Settings = ({
                             turn it off. On by default, so an existing block is
                             unchanged. */}
                       <ToggleControl
-                        className="mt10"
+                        className="bPlMT10"
                         label={__("Loop", "b-testimonials-block")}
                         labelPosition="left"
                         checked={loop}
@@ -2473,7 +2473,7 @@ const Settings = ({
                       />
 
                       <ToggleControl
-                        className="mt10"
+                        className="bPlMT10"
                         label={__("Navigation", "b-testimonials-block")}
                         labelPosition="left"
                         checked={navigation}
@@ -2489,7 +2489,7 @@ const Settings = ({
                       {navigation && (
                         <>
                           <RangeControl
-                            className="mt20"
+                            className="bPlMT20"
                             label={__("Arrow Size", "b-testimonials-block")}
                             value={navSize}
                             onChange={(val) =>
@@ -2527,7 +2527,7 @@ const Settings = ({
                           />
 
                           <ColorControl
-                            className="mt10"
+                            className="bPlMT10"
                             label={__("Arrow Color:", "b-testimonials-block")}
                             value={navColor}
                             onChange={(val) =>
@@ -2536,7 +2536,7 @@ const Settings = ({
                           />
 
                           <ColorControl
-                            className="mt10"
+                            className="bPlMT10"
                             label={__(
                               "Arrow Hover Color:",
                               "b-testimonials-block",
@@ -2548,7 +2548,7 @@ const Settings = ({
                           />
 
                           <ColorControl
-                            className="mt10"
+                            className="bPlMT10"
                             label={__(
                               "Arrow Background:",
                               "b-testimonials-block",
@@ -2560,7 +2560,7 @@ const Settings = ({
                           />
 
                           <ColorControl
-                            className="mt10"
+                            className="bPlMT10"
                             label={__(
                               "Arrow Hover Background:",
                               "b-testimonials-block",
@@ -2572,7 +2572,7 @@ const Settings = ({
                           />
 
                           <BorderControl
-                            className="mt20"
+                            className="bPlMT20"
                             label={__("Arrow Border:", "b-testimonials-block")}
                             value={navBorder}
                             onChange={(val) =>
@@ -2588,7 +2588,7 @@ const Settings = ({
                               Left undefined until touched, like the rest of these,
                               so the stylesheet's own shadow stands. */}
                           <ShadowControl
-                            className="mt20"
+                            className="bPlMT20"
                             label={__("Arrow Shadow:", "b-testimonials-block")}
                             value={navShadow}
                             onChange={(val) =>
@@ -2641,7 +2641,7 @@ const Settings = ({
                                 slider, so asking for more side cards necessarily
                                 makes every card narrower. */}
                           <UnitControl
-                            className="mt20"
+                            className="bPlMT20"
                             label={__("Card Width:", "b-testimonials-block")}
                             labelPosition="left"
                             value={cardWidth}
@@ -2657,7 +2657,7 @@ const Settings = ({
                           />
 
                           <RangeControl
-                            className="mt20"
+                            className="bPlMT20"
                             label={__(
                               "3D Tilt (degrees)",
                               "b-testimonials-block",
@@ -2723,7 +2723,7 @@ const Settings = ({
                               breaking the overlap the effect is made of. It was
                               fixed at 0. */}
                           <RangeControl
-                            className="mt20"
+                            className="bPlMT20"
                             label={__("Card Spread", "b-testimonials-block")}
                             value={coverStretch}
                             onChange={(val) =>
@@ -2775,7 +2775,7 @@ const Settings = ({
                               Still off by default -- the cards carry their own
                               shadow from the Card panel. */}
                           <ToggleControl
-                            className="mt20"
+                            className="bPlMT20"
                             label={__("Slide shadows", "b-testimonials-block")}
                             checked={!!slideShadows}
                             onChange={(val) =>
@@ -2819,7 +2819,7 @@ const Settings = ({
                       />
 
                       <PanelRow>
-                        <Label className="mt0 mb0">
+                        <Label className="bPlMT0 bPlMB0">
                           {__("Direction:", "b-testimonials-block")}
                         </Label>
                         <SelectControl
@@ -2841,7 +2841,7 @@ const Settings = ({
                       </PanelRow>
 
                       <ToggleControl
-                        className="mt10"
+                        className="bPlMT10"
                         label={__("Pause on hover", "b-testimonials-block")}
                         labelPosition="left"
                         checked={marqueePauseOnHover}
@@ -2851,7 +2851,7 @@ const Settings = ({
                       />
 
                       <ToggleControl
-                        className="mt10"
+                        className="bPlMT10"
                         label={__(
                           "Pause while editing",
                           "b-testimonials-block",
@@ -2898,7 +2898,7 @@ const Settings = ({
                       />
 
                       <ToggleControl
-                        className="mt10"
+                        className="bPlMT10"
                         label={__("Pause on hover", "b-testimonials-block")}
                         labelPosition="left"
                         checked={toastPauseOnHover}
@@ -2917,7 +2917,7 @@ const Settings = ({
                           review without it cycling away mid-edit. Selecting a
                           card in the Reviews panel also jumps the preview to it. */}
                       <ToggleControl
-                        className="mt10"
+                        className="bPlMT10"
                         label={__(
                           "Pause while editing",
                           "b-testimonials-block",
@@ -2962,7 +2962,7 @@ const Settings = ({
                       />
 
                       <ToggleControl
-                        className="mt10"
+                        className="bPlMT10"
                         label={__("Open first row", "b-testimonials-block")}
                         labelPosition="left"
                         checked={!!attributes.faqFirstOpen}
@@ -3004,7 +3004,7 @@ const Settings = ({
 
                       {attributes.stackAutoPlay && (
                         <RangeControl
-                          className="mt20"
+                          className="bPlMT20"
                           label={__("Delay (seconds)", "b-testimonials-block")}
                           value={attributes.stackAutoPlayDelay}
                           onChange={(val) =>
@@ -3144,7 +3144,7 @@ const Settings = ({
                       title={__("Card", "b-testimonials-block")}
                       initialOpen={false}>
                       <ColorControl
-                        className="mb10"
+                        className="bPlMB10"
                         label={cardBackgroundLabel}
                         value={cardBackgroundValue}
                         onChange={setCardBackground}
@@ -3168,7 +3168,7 @@ const Settings = ({
                       {attributes.cardWash && (
                         <>
                           <RangeControl
-                            className="mt10"
+                            className="bPlMT10"
                             label={__(
                               "Wash Strength (%)",
                               "b-testimonials-block",
@@ -3187,7 +3187,7 @@ const Settings = ({
                           {/* Empty follows the Accent colour, which is what the
                               wash has always been mixed from. */}
                           <ColorControl
-                            className="mt10 mb10"
+                            className="bPlMT10 bPlMB10"
                             label={__("Wash Color", "b-testimonials-block")}
                             value={attributes.cardWashColor}
                             onChange={(val) =>
@@ -3262,7 +3262,7 @@ const Settings = ({
                       <Label>{__("Hover:", "b-testimonials-block")}</Label>
 
                       <ColorControl
-                        className="mt10 mb10"
+                        className="bPlMT10 bPlMB10"
                         label={__("Background Color", "b-testimonials-block")}
                         value={attributes.cardHoverBg}
                         onChange={(val) => setAttributes({ cardHoverBg: val })}
@@ -3272,7 +3272,7 @@ const Settings = ({
                           the resting border to avoid the card resizing under the
                           pointer, so they stay the Border control's above. */}
                       <ColorControl
-                        className="mb10"
+                        className="bPlMB10"
                         label={__("Border Color", "b-testimonials-block")}
                         value={attributes.cardHoverBorderColor}
                         onChange={(val) =>
@@ -3292,7 +3292,7 @@ const Settings = ({
                       {/* 0 is a real choice -- it holds the card still, which is
                           the only way to turn the lift off. */}
                       <RangeControl
-                        className="mt10"
+                        className="bPlMT10"
                         label={__("Lift (px)", "b-testimonials-block")}
                         value={attributes.cardHoverLift}
                         onChange={(val) =>
@@ -3309,7 +3309,7 @@ const Settings = ({
                           snapping. Both are empty until set, so an untouched
                           card keeps its current instant hover. */}
                       <RangeControl
-                        className="mt10"
+                        className="bPlMT10"
                         label={__(
                           "Transition Duration (ms)",
                           "b-testimonials-block",
@@ -3326,7 +3326,7 @@ const Settings = ({
                       />
 
                       <SelectControl
-                        className="mt10"
+                        className="bPlMT10"
                         label={__("Transition Easing", "b-testimonials-block")}
                         value={attributes.cardHoverTransitionEasing || ""}
                         options={[
@@ -3381,7 +3381,7 @@ const Settings = ({
 
                       <PanelRow>
                         <NumberControl
-                          className="mt10"
+                          className="bPlMT10"
                           label={__("Width:", "b-testimonials-block")}
                           labelPosition="left"
                           value={imageSize("width", device)}
@@ -3389,7 +3389,7 @@ const Settings = ({
                         />
 
                         <NumberControl
-                          className="mt10"
+                          className="bPlMT10"
                           label={__("Height:", "b-testimonials-block")}
                           labelPosition="left"
                           value={imageSize("height", device)}
@@ -3460,7 +3460,7 @@ const Settings = ({
                           />
 
                           <ColorControl
-                            className="mb10"
+                            className="bPlMB10"
                             label={__(
                               "Circle Line Color",
                               "b-testimonials-block",
@@ -3512,7 +3512,7 @@ const Settings = ({
                       {controls.imageBorder && (
                         <>
                           <ToggleControl
-                            className="mt10"
+                            className="bPlMT10"
                             label={__("Outer ring", "b-testimonials-block")}
                             checked={!!attributes.avatarRing}
                             onChange={(val) =>
@@ -3527,7 +3527,7 @@ const Settings = ({
                           {attributes.avatarRing && (
                             <>
                               <RangeControl
-                                className="mt10"
+                                className="bPlMT10"
                                 label={__(
                                   "Ring Width (px)",
                                   "b-testimonials-block",
@@ -3546,7 +3546,7 @@ const Settings = ({
                               {/* Empty follows the Accent colour at the alpha it
                                   ships with, which is what it has always done. */}
                               <ColorControl
-                                className="mt10"
+                                className="bPlMT10"
                                 label={__("Ring Color", "b-testimonials-block")}
                                 value={attributes.avatarRingColor}
                                 onChange={(val) =>
@@ -3572,7 +3572,7 @@ const Settings = ({
                       title={nameLabel}
                       initialOpen={false}>
                       <Typography
-                        className="mt10"
+                        className="bPlMT10"
                         label={__("Typography", "b-testimonials-block")}
                         value={nameTypo}
                         onChange={(val) =>
@@ -3584,7 +3584,7 @@ const Settings = ({
                       />
 
                       <ColorControl
-                        className="mb10"
+                        className="bPlMB10"
                         label={__("Color", "b-testimonials-block")}
                         value={textColorValue("titleColor", nameColor)}
                         onChange={setTextColor("titleColor", "nameColor")}
@@ -3598,7 +3598,7 @@ const Settings = ({
                       title={degLabel}
                       initialOpen={false}>
                       <Typography
-                        className="mt10"
+                        className="bPlMT10"
                         label={__("Typography", "b-testimonials-block")}
                         value={degTypo}
                         onChange={(val) =>
@@ -3610,7 +3610,7 @@ const Settings = ({
                       />
 
                       <ColorControl
-                        className="mb10"
+                        className="bPlMB10"
                         label={__("Color", "b-testimonials-block")}
                         value={textColorValue("mutedColor", degColor)}
                         onChange={setTextColor("mutedColor", "degColor")}
@@ -3621,12 +3621,12 @@ const Settings = ({
                             three more controls that move nothing. */}
                       {!isQuoteDisplay && "theme_1" === theme && (
                         <>
-                          <Label className="mt20">
+                          <Label className="bPlMT20">
                             {__("Divider", "b-testimonials-block")}
                           </Label>
 
                           <ColorControl
-                            className="mb10"
+                            className="bPlMB10"
                             label={__("Color", "b-testimonials-block")}
                             value={degDivider?.color || ""}
                             onChange={(val) =>
@@ -3721,7 +3721,7 @@ const Settings = ({
                       {hasTextStyle && (
                         <>
                           <Typography
-                            className="mt10"
+                            className="bPlMT10"
                             label={__("Typography", "b-testimonials-block")}
                             value={textTypo}
                             onChange={(val) =>
@@ -3733,7 +3733,7 @@ const Settings = ({
                           />
 
                           <ColorControl
-                            className="mb10"
+                            className="bPlMB10"
                             label={__("Color", "b-testimonials-block")}
                             value={textColorValue("bodyColor", textColor)}
                             onChange={setTextColor("bodyColor", "textColor")}
@@ -3744,7 +3744,7 @@ const Settings = ({
                       {hasRatingColor && (
                         <>
                           <ColorControl
-                            className="mb10"
+                            className="bPlMB10"
                             label={__(
                               "Rating Icon Color",
                               "b-testimonials-block",
@@ -3768,7 +3768,7 @@ const Settings = ({
                               compact card sizes its own at 14px), so a default
                               here would quietly resize several of them. */}
                           <RangeControl
-                            className="mb10"
+                            className="bPlMB10"
                             label={__(
                               "Rating Icon Size (px)",
                               "b-testimonials-block",
@@ -3808,7 +3808,7 @@ const Settings = ({
                       title={__("Expand / Less Button", "b-testimonials-block")}
                       initialOpen={false}>
                       <Typography
-                        className="mt10"
+                        className="bPlMT10"
                         label={__("Typography", "b-testimonials-block")}
                         value={expandedTypo}
                         onChange={(val) =>
@@ -3820,7 +3820,7 @@ const Settings = ({
                       />
 
                       <ColorControl
-                        className="mb10"
+                        className="bPlMB10"
                         label={__("Color", "b-testimonials-block")}
                         value={expandColor}
                         onChange={(val) =>
@@ -3831,7 +3831,7 @@ const Settings = ({
                       />
 
                       <ColorControl
-                        className="mb10"
+                        className="bPlMB10"
                         label={__("Hover Color", "b-testimonials-block")}
                         value={expandHoverColor}
                         onChange={(val) =>
@@ -3854,7 +3854,7 @@ const Settings = ({
                         title={__("Header Strip", "b-testimonials-block")}
                         initialOpen={false}>
                         <ColorControl
-                          className="mb10"
+                          className="bPlMB10"
                           label={__("Background Color", "b-testimonials-block")}
                           value={grid2Bg}
                           onChange={(val) =>
@@ -3903,7 +3903,7 @@ const Settings = ({
                             left every other Theme 2 layout -- the coverflow
                             carousel among them -- with a fixed wash. */}
                         <ToggleControl
-                          className="mt10"
+                          className="bPlMT10"
                           label={__("Accent wash", "b-testimonials-block")}
                           checked={!!attributes.headerWash}
                           onChange={(val) => setAttributes({ headerWash: val })}
@@ -3915,7 +3915,7 @@ const Settings = ({
 
                         {attributes.headerWash && (
                           <RangeControl
-                            className="mt10"
+                            className="bPlMT10"
                             label={__(
                               "Wash Strength (%)",
                               "b-testimonials-block",

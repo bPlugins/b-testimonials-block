@@ -107,7 +107,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                   beforeIcon="grid-view"
                 />
                 <UnitControl
-                  className="mt20"
+                  className="bPlMT20"
                   label={__("Column Gap:", "b-testimonials-block")}
                   labelPosition="left"
                   value={columnGap}
@@ -116,7 +116,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                   isResetValueOnUnitChange={true}
                 />
                 <UnitControl
-                  className="mt20"
+                  className="bPlMT20"
                   label={__("Row Gap:", "b-testimonials-block")}
                   labelPosition="left"
                   value={rowGap}

@@ -25,19 +25,12 @@ const dropGoogleFontImports = {
   },
 };
 
-// bpl-tools' shared styles carry rules for parts this plugin never renders: Pro labels, plan
-// badge, upgrade button, sale tag, video popup, demo gallery, calendar and icon colour.
+// bpl-tools' shared styles carry rules for parts this plugin never renders: plan badge,
+// upgrade button, demo gallery, calendar and icon colour.
 const unusedPart =
-  /\.(labelPro|bplProIdentifier|planBadge|upgrade|onSale|bPlNowEditing|bPlVideoModal\w*|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon)\b/;
+  /\.(planBadge|upgrade|bPlNowEditing|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon)\b/;
 const dropUnusedRules = {
   postcssPlugin: "drop-unused-rules",
-  AtRule: {
-    keyframes: (atRule) => {
-      if (/^bPlVideo(FadeIn|Pop)$/.test(atRule.params)) {
-        atRule.remove();
-      }
-    },
-  },
   Rule: (rule) => {
     if (!unusedPart.test(rule.selector)) {
       return;
@@ -48,46 +41,6 @@ const dropUnusedRules = {
     } else {
       rule.remove();
     }
-  },
-};
-
-// bpl-tools' editor stylesheet has generic rules that would restyle other plugins and the
-// core editor: the .mt10 / .gap0 style spacing classes, a full-width block rule, a dashicon
-// rule and a rule on the core editor canvas. Here they are limited to this plugin's own panels
-// and blocks, and the canvas rule is dropped (bpl-tools is untouched).
-const OWN_PANELS = ':is(.btbInspector, .components-popover[class*="bPl"], .components-modal__frame[class*="bPl"])';
-const scopeBplToolsStyles = {
-  postcssPlugin: "scope-bpl-tools-styles",
-  Once(root, { result }) {
-    const file = String(root.source?.input?.file || result.opts?.from || "");
-    if (!/bpl-tools[\\/]Components[\\/]style\.scss/.test(file)) {
-      return;
-    }
-    root.each((node) => {
-      if (node.type !== "rule") {
-        return;
-      }
-      const selectors = node.selectors.map((selector) => {
-        if (selector === ".edit-post-visual-editor .editor-styles-wrapper") {
-          return null;
-        }
-        if (/^\.(gap|mt|mb|ml|mr)\d+$/.test(selector)) {
-          return OWN_PANELS + " " + selector;
-        }
-        if (/^(\.block-editor-block-list__block|\.wp-block)\[data-align=.?full.?\]$/.test(selector)) {
-          return '.wp-block[data-type^="bptmb/"][data-align=full]';
-        }
-        if (selector === ".components-button.has-icon .dashicon") {
-          return OWN_PANELS + " " + selector;
-        }
-        return selector;
-      }).filter(Boolean);
-      if (!selectors.length) {
-        node.remove();
-        return;
-      }
-      node.selectors = Array.from(new Set(selectors));
-    });
   },
 };
 
@@ -113,7 +66,6 @@ const withLoaderTweaks = (loader) => {
             ...(postcssOptions.plugins || []),
             dropGoogleFontImports,
             dropUnusedRules,
-            scopeBplToolsStyles,
           ],
         },
       },

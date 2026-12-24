@@ -31,35 +31,35 @@ const ShowMoreStylePanel = ({ showMore = {}, setAttributes }) => {
       />
 
       <ColorControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Background:", "b-testimonials-block")}
         value={value.bg || ""}
         onChange={(val) => update("bg", val)}
       />
 
       <ColorControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Border Color:", "b-testimonials-block")}
         value={value.borderColor || ""}
         onChange={(val) => update("borderColor", val)}
       />
 
       <ColorControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Hover Text Color:", "b-testimonials-block")}
         value={value.hoverColor || ""}
         onChange={(val) => update("hoverColor", val)}
       />
 
       <ColorControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Hover Background:", "b-testimonials-block")}
         value={value.hoverBg || ""}
         onChange={(val) => update("hoverBg", val)}
       />
 
       <RangeControl
-        className="mt20"
+        className="bPlMT20"
         label={__("Font Size (px)", "b-testimonials-block")}
         value={value.fontSize}
         onChange={(val) => update("fontSize", val)}

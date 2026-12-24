@@ -33,7 +33,7 @@ const FilterBarPanel = ({
   const update = (key, val) =>
     setAttributes({ filterStyle: { ...style, [key]: val } });
 
-  const color = (label, key, className = "mt10") => (
+  const color = (label, key, className = "bPlMT10") => (
     <ColorControl
       className={className}
       label={label}

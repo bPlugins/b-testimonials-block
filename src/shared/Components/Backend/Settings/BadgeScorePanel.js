@@ -34,7 +34,7 @@ const BadgeScorePanel = ({ attributes = {}, setAttributes }) => {
       title={__("Badge Score", "b-testimonials-block")}
       initialOpen={false}>
       <Typography
-        className="mt10"
+        className="bPlMT10"
         label={__("Score", "b-testimonials-block")}
         value={badgeScoreTypo}
         onChange={(val) => setAttributes({ badgeScoreTypo: val })}
@@ -42,7 +42,7 @@ const BadgeScorePanel = ({ attributes = {}, setAttributes }) => {
       />
 
       <RangeControl
-        className="mt20 mb10"
+        className="bPlMT20 bPlMB10"
         label={__("Stars Size (px)", "b-testimonials-block")}
         value={badgeStarsSize}
         onChange={(val) => setAttributes({ badgeStarsSize: val })}

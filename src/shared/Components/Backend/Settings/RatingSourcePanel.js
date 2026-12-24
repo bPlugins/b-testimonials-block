@@ -301,7 +301,7 @@ const RatingSourcePanel = ({
       <Label>{__("Rating Source", "b-testimonials-block")}</Label>
 
       <SelectControl
-        className="mt10"
+        className="bPlMT10"
         value={ratingSource}
         options={[
           {
@@ -330,7 +330,7 @@ const RatingSourcePanel = ({
 
       {isGeneric && (
         <SelectControl
-          className="mt10"
+          className="bPlMT10"
           label={__("Platform", "b-testimonials-block")}
           value={attributes.ratingPlatform || ""}
           options={[
@@ -359,7 +359,7 @@ const RatingSourcePanel = ({
         (isManualQuotesCapable && !!platform) ||
         typedOnly) && (
         <SelectControl
-          className="mt10"
+          className="bPlMT10"
           label={__("Display as", "b-testimonials-block")}
           value={displayMode}
           options={[
@@ -389,13 +389,13 @@ const RatingSourcePanel = ({
         />
       )}
 
-      <div className="mt10">{status()}</div>
+      <div className="bPlMT10">{status()}</div>
 
       {/* Shared by both the live picker below and the manual typed-in list
           further down -- how a quote card looks is the same question whether
           the words came from an API or a keyboard. */}
       {isQuotesMode && (
-        <div className="mt10">
+        <div className="bPlMT10">
           <ToggleControl
             label={__("Show reviewer avatar", "b-testimonials-block")}
             checked={false !== attributes.showQuoteAvatar}
@@ -435,7 +435,7 @@ const RatingSourcePanel = ({
       )}
 
       {isQuotesMode && isLiveMode && !!data?.connected && (
-        <div className="mt10">
+        <div className="bPlMT10">
           <RangeControl
             label={__("Reviews to show", "b-testimonials-block")}
             value={Number(attributes.quoteCount) || 3}
@@ -471,7 +471,7 @@ const RatingSourcePanel = ({
       )}
 
       {isQuotesMode && !isLiveMode && (
-        <div className="mt10">
+        <div className="bPlMT10">
           <ItemCards
             items={
               Array.isArray(attributes.manualQuotes)
@@ -549,7 +549,7 @@ const RatingSourcePanel = ({
 
       {isLiveMode && !!data?.url && (
         <ToggleControl
-          className="mt10"
+          className="bPlMT10"
           label={
             isQuotesMode
               ? __(

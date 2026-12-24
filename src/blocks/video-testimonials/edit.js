@@ -116,7 +116,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                   beforeIcon="grid-view"
                 />
                 <UnitControl
-                  className="mt20"
+                  className="bPlMT20"
                   label={__("Column Gap:", "b-testimonials-block")}
                   labelPosition="left"
                   value={columnGap}
@@ -125,7 +125,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                   isResetValueOnUnitChange={true}
                 />
                 <UnitControl
-                  className="mt20"
+                  className="bPlMT20"
                   label={__("Row Gap:", "b-testimonials-block")}
                   labelPosition="left"
                   value={rowGap}
@@ -202,7 +202,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                         and existing content is untouched.
                       */}
                       {/* Any edit ends the sample, so a cleared URL leaves an empty card. */}
-                      <Label className="mb5">
+                      <Label className="bPlMB5">
                         {__("Video URL", "b-testimonials-block")}
                       </Label>
                       <PanelRow className="bPlInlineMediaUpload">
@@ -290,14 +290,14 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                 title={__("Video Name", "b-testimonials-block")}
                 initialOpen={false}>
                 <Typography
-                  className="mt10"
+                  className="bPlMT10"
                   label={__("Typography", "b-testimonials-block")}
                   value={nameTypo}
                   onChange={(val) => setAttributes({ nameTypo: val })}
                   produce={produce}
                 />
                 <ColorControl
-                  className="mb10"
+                  className="bPlMB10"
                   label={__("Video Colors", "b-testimonials-block")}
                   value={nameColor}
                   onChange={(val) => setAttributes({ nameColor: val })}
@@ -308,14 +308,14 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                 title={__("Video Designation", "b-testimonials-block")}
                 initialOpen={false}>
                 <Typography
-                  className="mt10"
+                  className="bPlMT10"
                   label={__("Typography", "b-testimonials-block")}
                   value={degTypo}
                   onChange={(val) => setAttributes({ degTypo: val })}
                   produce={produce}
                 />
                 <ColorControl
-                  className="mb10"
+                  className="bPlMB10"
                   label={__("Video Colors", "b-testimonials-block")}
                   value={degColor}
                   onChange={(val) => setAttributes({ degColor: val })}

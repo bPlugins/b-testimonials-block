@@ -107,7 +107,7 @@ const ReviewPicker = ({ reviews = [], selectedIds = [], onChange }) => {
           just glance down. */}
       {withText.length > SEARCH_THRESHOLD && (
         <TextControl
-          className="btbReviewPickerSearch mt10"
+          className="btbReviewPickerSearch bPlMT10"
           placeholder={__("Search by name or text...", "b-testimonials-block")}
           value={search}
           onChange={setSearch}

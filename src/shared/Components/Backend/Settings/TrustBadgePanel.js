@@ -70,7 +70,7 @@ const TrustBadgePanel = ({ attributes = {}, setAttributes }) => {
         />
 
         <UnitControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Corner Radius:", "b-testimonials-block")}
           labelPosition="left"
           value={badgeRadius}
@@ -82,7 +82,7 @@ const TrustBadgePanel = ({ attributes = {}, setAttributes }) => {
         {/* The badge ships flat, so this adds a shadow rather than replacing
             one -- an untouched block stays flat. */}
         <ShadowControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Shadow:", "b-testimonials-block")}
           value={badgeShadow}
           onChange={set("badgeShadow")}
@@ -115,7 +115,7 @@ const TrustBadgePanel = ({ attributes = {}, setAttributes }) => {
         />
 
         <RangeControl
-          className="mt20 mb10"
+          className="bPlMT20 bPlMB10"
           label={__("Icon Size (px)", "b-testimonials-block")}
           value={badgeIconSize}
           onChange={set("badgeIconSize")}
@@ -130,7 +130,7 @@ const TrustBadgePanel = ({ attributes = {}, setAttributes }) => {
         />
 
         <RangeControl
-          className="mb10"
+          className="bPlMB10"
           label={__("Gap (px)", "b-testimonials-block")}
           value={badgeIconGap}
           onChange={set("badgeIconGap")}
@@ -146,14 +146,14 @@ const TrustBadgePanel = ({ attributes = {}, setAttributes }) => {
         title={__("Badge Text", "b-testimonials-block")}
         initialOpen={false}>
         <Typography
-          className="mt10"
+          className="bPlMT10"
           label={__("Title", "b-testimonials-block")}
           value={badgeTitleTypo}
           onChange={set("badgeTitleTypo")}
         />
 
         <Typography
-          className="mt20"
+          className="bPlMT20"
           label={__("Subtitle", "b-testimonials-block")}
           value={badgeSubtitleTypo}
           onChange={set("badgeSubtitleTypo")}

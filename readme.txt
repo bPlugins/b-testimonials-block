@@ -154,7 +154,7 @@ The **Testimonial Form** stores what a visitor enters on your own site: name, em
 The non-minified source code is public on GitHub:
 
 * **Plugin source:** [github.com/bPlugins/b-testimonials-block](https://github.com/bPlugins/b-testimonials-block), version [1.0.8](https://github.com/bPlugins/b-testimonials-block/tree/v1.0.8). Each release has a tag, except 1.0.1, which was made outside this repository.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
 
 To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder. Then run `npm ci` and `npm run build` in the plugin folder. The packages that `bpl-tools` code needs come from the plugin's `package-lock.json`, so `bpl-tools` needs no install of its own. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
 
@@ -168,7 +168,7 @@ To build it, clone both repositories into the same parent folder, so `bpl-tools`
 * [Bootstrap Icons](https://github.com/twbs/icons) - MIT License (block Icon picker).
 * [Lucide](https://github.com/lucide-icons/lucide) icons - ISC License (block Icon picker).
 * [Roboto](https://github.com/googlefonts/roboto-3-classic) 3.015 and [Lato](https://www.latofonts.com/) 1.104 fonts - SIL Open Font License 1.1 (bundled in assets/fonts for the admin screens, licence in assets/fonts/OFL.txt).
-* [bpl-tools](https://github.com/bPlugins/bpl-tools) 3.1.2 - GPL-2.0-or-later (bPlugins' shared dashboard and editor components).
+* [bpl-tools](https://github.com/bPlugins/bpl-tools) 3.2.0 - GPL-2.0-or-later (bPlugins' shared dashboard and editor components).
 * The sample video and poster in the Video Testimonials block were made for this plugin and share its license.
 
 == Developers ==

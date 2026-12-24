@@ -72,7 +72,7 @@ const AvatarCircleControls = ({ layout, avatarCircle = {}, setAttributes }) => {
       />
 
       <RangeControl
-        className="mt20"
+        className="bPlMT20"
         label={__("Outer Ring Width (px)", "b-testimonials-block")}
         value={value.ringWidth}
         onChange={(val) => update({ ringWidth: val })}

@@ -38,8 +38,8 @@ class BPBTB_Testimonials_Block{
      * Set a flag so we know a redirect is needed on the next admin page load.
      */
     public function on_activation() {
-        // No screen to redirect when activated from WP-CLI.
-        if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
+        // First activation only. WP-CLI has no screen to redirect.
+        if ( ! get_option( BPBTB_Review_Request::INSTALLED_OPTION ) && ( ! defined( 'WP_CLI' ) || ! WP_CLI ) ) {
             update_option( 'bpbtb_activation_redirect', true );
         }
         bpbtb_new_install_defaults();
@@ -50,7 +50,7 @@ class BPBTB_Testimonials_Block{
     }
 
     public function maybe_redirect_after_activation() {
-        if ( ! get_option( 'bpbtb_activation_redirect', false ) ) {
+        if ( wp_doing_ajax() || ! get_option( 'bpbtb_activation_redirect', false ) || ! current_user_can( 'manage_options' ) ) {
             return;
         }
 
@@ -58,7 +58,7 @@ class BPBTB_Testimonials_Block{
 
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Core flag for bulk activation, only read.
         $activate_multi = isset( $_GET['activate-multi'] ) ? sanitize_text_field( wp_unslash( $_GET['activate-multi'] ) ) : '';
-        if ( wp_doing_ajax() || ! empty( $activate_multi ) ) {
+        if ( ! empty( $activate_multi ) ) {
             return;
         }
 

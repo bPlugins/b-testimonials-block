@@ -28,7 +28,11 @@ The readme shows only the latest release. This file has every release.
 * Notices from WordPress and other plugins are no longer hidden on the plugin's admin pages.
 * The Testimonial Form and Feedback & NPS Poll messages can now be translated.
 * Connected review platforms are only refreshed in the background when a badge has shown them in the last 7 days, so unused connections spend no API quota.
-* Deleting the plugin with "delete data" on no longer removes testimonials when a theme or another plugin also uses the testimonial post type.
+* Deleting the plugin with "delete data" on removes only testimonials made with this plugin. Those of another plugin or theme that uses the same post type stay.
+* New Rating Summary, Testimonial Stats, Star Rating Bars and Social Proof Toast blocks keep their sample content off the live page until you edit it or choose to show it. Blocks you already use do not change.
+* The Review Platform Trust Bar and SaaS Hero with Rating patterns no longer come with sample scores.
+* One visitor can use at most 10 of the day's Google rating requests.
+* The dashboard opens only after the first activation, not every time.
 * Review quote cards show the reviewer initial when a Google or Facebook photo can no longer be loaded.
 * Connect with Facebook saves the Page again, and the review source warning shows again when a connected platform stops answering.
 * Disconnecting or reconnecting Facebook, saving Review Sources or deleting the plugin removes the cached Facebook Page token.

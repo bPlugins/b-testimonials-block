@@ -1167,7 +1167,14 @@ function bpbtb_apply_live_review_data( $attributes ) {
 }
 
 function bpbtb_print_google_rating_url() {
-	wp_print_inline_script_tag( 'window.bpbtbGoogleRating = ' . wp_json_encode( rest_url( 'bptmb/v1/google-rating' ), JSON_HEX_TAG ) . ';' );
+	$url = rest_url( 'bptmb/v1/google-rating' );
+
+	// Lets the endpoint know an administrator, who has no limit per visitor.
+	if ( current_user_can( 'manage_options' ) ) {
+		$url = add_query_arg( '_wpnonce', wp_create_nonce( 'wp_rest' ), $url );
+	}
+
+	wp_print_inline_script_tag( 'window.bpbtbGoogleRating = ' . wp_json_encode( $url, JSON_HEX_TAG ) . ';' );
 }
 
 /**
@@ -1244,7 +1251,13 @@ function bpbtb_register_review_source_routes() {
 add_action( 'rest_api_init', 'bpbtb_register_review_source_routes' );
 
 function bpbtb_rest_google_rating() {
-	$response = rest_ensure_response( (object) bpbtb_live_review_attributes( BPBTB_Review_Sources::get_data( 'google' ) ) );
+	// One visitor cannot use up the day's requests for everyone.
+	$allowed = ! BPBTB_Review_Sources::is_live_source( 'google' )
+		|| current_user_can( 'manage_options' )
+		|| BPBTB_Form_Security::throttle( 'google', 10, DAY_IN_SECONDS );
+	$data    = $allowed ? BPBTB_Review_Sources::get_data( 'google' ) : BPBTB_Review_Sources::typed_data( 'google' );
+
+	$response = rest_ensure_response( (object) bpbtb_live_review_attributes( $data ) );
 	$response->header( 'Cache-Control', 'no-store' );
 
 	return $response;

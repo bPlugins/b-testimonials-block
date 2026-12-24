@@ -329,9 +329,7 @@ class BPBTB_Import_Sources {
 
 		$rating = isset( $row['rating'] ) && is_numeric( $row['rating'] ) ? (float) $row['rating'] : 0;
 
-		if ( $rating > 0 ) {
-			update_post_meta( $post_id, 'bpbtb_rating', round( min( 5, max( 0, $rating ) ), 1 ) );
-		}
+		update_post_meta( $post_id, 'bpbtb_rating', $rating > 0 ? round( min( 5, $rating ), 1 ) : 5 );
 
 		if ( ! empty( $row['job'] ) ) {
 			update_post_meta( $post_id, 'bpbtb_designation', sanitize_text_field( (string) $row['job'] ) );

@@ -209,7 +209,7 @@ class BPBTB_Facebook_Connect {
 		$facebook['page_id']      = BPBTB_Review_Sources::clean_value( 'page_id', $page_id );
 		$facebook['access_token'] = BPBTB_Review_Sources::clean_value( 'access_token', $token );
 		$stored['facebook'] = $facebook;
-		update_option( BPBTB_Review_Sources::OPTION, $stored );
+		update_option( BPBTB_Review_Sources::OPTION, $stored, false );
 		BPBTB_Review_Sources::flush_cache();
 		delete_transient( 'bpbtb_imported_reviews_facebook' );
 
@@ -234,7 +234,7 @@ class BPBTB_Facebook_Connect {
 
 			$stored['facebook'] = [ 'page_id' => '', 'access_token' => '' ];
 
-			update_option( BPBTB_Review_Sources::OPTION, $stored );
+			update_option( BPBTB_Review_Sources::OPTION, $stored, false );
 			BPBTB_Review_Sources::flush_cache();
 		}
 

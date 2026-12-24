@@ -56,7 +56,8 @@ export const PLATFORMS_WITH_QUOTES = ["google", "facebook"];
  * Platforms whose site-wide figure comes from their API. The others use the
  * figure typed into the block.
  *
- * Mirror of the platforms without 'manual' in BPBTB_Review_Sources::platforms().
+ * The platforms in BPBTB_Review_Sources::platforms() that are read from an API
+ * without a separate developer plan.
  */
 export const LIVE_API_PLATFORMS = ["google", "facebook"];
 

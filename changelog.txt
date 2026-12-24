@@ -17,6 +17,10 @@ The readme shows only the latest release. This file has every release.
 * Review platform warnings now say the badge is hidden instead of mentioning sample figures.
 * Removed the TrustBox and G2 Badge embed code fields. Badges that used a widget show your typed or API rating, so check that a score is set on the Review Sources screen.
 
+**Change**
+* Google ratings and reviews are no longer saved, as Google's terms require. Badges read them when shown, up to 30 times a day, then show the rating typed on the Review Sources screen.
+* Removed the Google review import. Testimonials already imported stay.
+
 **Fix**
 * A page with several blocks loads their shared styles and scripts once instead of once per block.
 * Activating the plugin from WP-CLI no longer redirects the next admin screen to the dashboard.

@@ -242,13 +242,6 @@ class BPBTB_Import_Export_Page {
 		$done  = isset( $_GET['bpbtb_done'] ) ? sanitize_key( wp_unslash( $_GET['bpbtb_done'] ) ) : '';
 		$error = isset( $_GET['bpbtb_error'] ) ? sanitize_key( wp_unslash( $_GET['bpbtb_error'] ) ) : '';
 
-		if ( 'endpoint' === $done ) {
-			printf(
-				'<div class="notice notice-success is-dismissible"><p>%s</p></div>',
-				esc_html__( 'Endpoint saved, and Google was read again with it.', 'b-testimonials-block' )
-			);
-		}
-
 		if ( 'refreshed' === $done ) {
 			printf(
 				'<div class="notice notice-success is-dismissible"><p>%s</p></div>',
@@ -396,7 +389,7 @@ class BPBTB_Import_Export_Page {
 			<?php endif; ?>
 
 			<?php if ( class_exists( 'BPBTB_Review_Import' ) ) : ?>
-				<h2><?php esc_html_e( 'Import from Google and Facebook', 'b-testimonials-block' ); ?></h2>
+				<h2><?php esc_html_e( 'Import from Facebook', 'b-testimonials-block' ); ?></h2>
 				<table class="widefat striped" style="max-width:820px;">
 					<tbody>
 					<?php foreach ( BPBTB_Review_Import::platforms() as $bpbtb_slug => $bpbtb_label ) : ?>
@@ -423,45 +416,10 @@ class BPBTB_Import_Export_Page {
 					<?php endforeach; ?>
 					</tbody>
 				</table>
-				<?php
-				$bpbtb_mode   = BPBTB_Review_Import::endpoint_mode();
-				$bpbtb_report = BPBTB_Review_Import::endpoint_report();
-				$bpbtb_tone   = [ 'good' => '#1e7e34', 'warn' => '#8a6d3b', 'bad' => '#b32d2e' ];
-				?>
-				<h3 style="margin-top:1.5em;"><?php esc_html_e( 'Which Google endpoint to read', 'b-testimonials-block' ); ?></h3>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="max-width:820px;">
-					<?php wp_nonce_field( 'bpbtb_import_export' ); ?>
-					<input type="hidden" name="action" value="bpbtb_google_endpoint" />
-					<p>
-						<select name="endpoint" style="max-width:100%;">
-							<?php foreach ( BPBTB_Review_Import::endpoint_modes() as $bpbtb_value => $bpbtb_label ) : ?>
-								<option value="<?php echo esc_attr( $bpbtb_value ); ?>" <?php selected( $bpbtb_mode, $bpbtb_value ); ?>>
-									<?php echo esc_html( $bpbtb_label ); ?>
-								</option>
-							<?php endforeach; ?>
-						</select>
-						<button type="submit" class="button"><?php esc_html_e( 'Save and read again', 'b-testimonials-block' ); ?></button>
-					</p>
-				</form>
-				<?php if ( '' !== $bpbtb_report['text'] ) : ?>
-					<p style="max-width:820px;color:<?php echo esc_attr( $bpbtb_tone[ $bpbtb_report['tone'] ] ); ?>;">
-						<strong><?php esc_html_e( 'Last read:', 'b-testimonials-block' ); ?></strong>
-						<?php echo esc_html( $bpbtb_report['text'] ); ?>
-					</p>
-				<?php endif; ?>
 				<p class="description" style="max-width:820px;">
 					<?php
 					esc_html_e(
-						'Google has two Place Details endpoints. The legacy one still works for Cloud projects that already had it switched on, but it was frozen on 1 March 2025 and cannot be enabled on a project created since, so a key made today only gets Places API (New). Automatic tries the old one first and falls back, which is the safe setting for a site being handed to someone else. Either way the imported reviews are identical, and switching between them re-imports nothing.',
-						'b-testimonials-block'
-					);
-					?>
-				</p>
-
-				<p class="description" style="max-width:820px;">
-					<?php
-					esc_html_e(
-						'Google returns at most five reviews per listing. That is a Google limit rather than a plugin one: Place Details has no pagination, and no API key raises it. Facebook returns recommendations for a Page you administer; those with no written text are skipped, because a bare thumbs-up is not a testimonial.',
+						'Facebook returns recommendations for a Page you administer; those with no written text are skipped, because a bare thumbs-up is not a testimonial.',
 						'b-testimonials-block'
 					);
 					?>

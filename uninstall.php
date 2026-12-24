@@ -92,6 +92,7 @@ function bpbtb_uninstall_credentials() {
 	}
 
 	delete_option( 'bpbtb_review_import_errors' );
+	delete_option( 'bpbtb_google_calls' );
 	delete_option( 'bpbtb_google_endpoint' );
 	delete_option( 'bpbtb_google_endpoint_state' );
 

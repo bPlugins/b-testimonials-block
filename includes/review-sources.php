@@ -15,6 +15,10 @@ class BPBTB_Review_Sources {
 	const LOCK_PREFIX = 'bpbtb_review_lock_';
 	const DEFAULT_CACHE_HOURS = 12;
 	const ERROR_TTL = 900;
+	const GOOGLE_CALLS = 'bpbtb_google_calls';
+	// About 900 a month, inside Google's free allowance.
+	const GOOGLE_DAILY_LIMIT = 30;
+	private static $google = null;
 	const LAYOUT_PLATFORMS = [
 		'google-review-badge'     => 'google',
 		'capterra-review-badge'   => 'capterra',
@@ -34,9 +38,12 @@ class BPBTB_Review_Sources {
 		return [
 			'google'     => [
 				'label'  => __( 'Google', 'b-testimonials-block' ),
-				'note'   => __( 'Official Places API (New). The rating and review count come straight from your Google Business Profile listing.', 'b-testimonials-block' ),
+				'note'   => __( 'Official Places API (New). Google does not allow its ratings to be saved, so they are read when a badge is shown, up to 30 times a day. After that the badge shows the rating typed below.', 'b-testimonials-block' ),
 				'doc'      => 'https://developers.google.com/maps/documentation/places/web-service/place-id',
-				'requires' => [ [ 'place_id', 'api_key' ] ],
+				'manual'   => true,
+				'api'      => [ 'place_id', 'api_key' ],
+				'typed'    => [ 'score', 'count', 'profile_url' ],
+				'requires' => [ [ 'place_id', 'api_key' ], [ 'score' ] ],
 				'fields'   => [
 					'place_id' => [
 						'label'    => __( 'Place ID', 'b-testimonials-block' ),
@@ -46,6 +53,21 @@ class BPBTB_Review_Sources {
 						'label'    => __( 'API key', 'b-testimonials-block' ),
 						'help'     => __( 'A Google Cloud API key with the Places API (New) enabled.', 'b-testimonials-block' ),
 						'secret'   => true,
+					],
+					'score'       => [
+						'label' => __( 'Rating', 'b-testimonials-block' ),
+						'help'  => __( 'Optional. Out of 5, shown when Google cannot be read.', 'b-testimonials-block' ),
+						'type'  => 'number',
+					],
+					'count'       => [
+						'label' => __( 'Review count', 'b-testimonials-block' ),
+						'help'  => __( 'Optional. Total reviews, shown with the rating above.', 'b-testimonials-block' ),
+						'type'  => 'integer',
+					],
+					'profile_url' => [
+						'label' => __( 'Google listing URL', 'b-testimonials-block' ),
+						'help'  => __( 'Optional. The badge title links here so a visitor can check the rating.', 'b-testimonials-block' ),
+						'type'  => 'url',
 					],
 				],
 			],
@@ -320,6 +342,10 @@ class BPBTB_Review_Sources {
 			return self::blank();
 		}
 
+		if ( 'google' === $platform ) {
+			return self::get_google_data( $force );
+		}
+
 		if ( ! is_admin() && ! wp_doing_cron() ) {
 			self::mark_seen( $platform );
 		}
@@ -411,6 +437,76 @@ class BPBTB_Review_Sources {
 		return $data;
 	}
 
+	/**
+	 * Google's terms forbid storing its ratings and reviews, so every request
+	 * reads them again. Only an error message is ever saved.
+	 */
+	private static function get_google_data( $force ) {
+		if ( null !== self::$google && ! $force ) {
+			return self::$google;
+		}
+
+		$data = self::typed_data( 'google' );
+
+		if ( ! self::is_connected( 'google' ) ) {
+			$data['error'] = __( 'Not connected. Add this platform\'s details under Testimonials > Review Sources.', 'b-testimonials-block' );
+		} elseif ( self::is_live_source( 'google' ) ) {
+			if ( self::take_google_call() ) {
+				$result = self::fetch_google( self::get_settings()['google'] );
+
+				if ( is_wp_error( $result ) ) {
+					$data['error'] = $result->get_error_message();
+					self::write_cache( 'google', array_merge( self::blank( $data['error'] ), [ 'fetched' => time() ] ) );
+				} else {
+					$data          = array_merge( self::blank(), $result );
+					$data['score'] = max( 0, min( 5, (float) $data['score'] ) );
+					self::forget_google();
+				}
+
+				$data['fetched'] = time();
+			} else {
+				$data['error'] = __( 'Today\'s Google request limit is used up. It resets at midnight UTC.', 'b-testimonials-block' );
+			}
+		}
+
+		self::$google = $data;
+
+		return $data;
+	}
+
+	/**
+	 * The rating typed on the Review Sources screen, or a blank result.
+	 */
+	public static function typed_data( $platform ) {
+		$typed = self::resolve_entered( self::get_settings()[ $platform ], self::platforms()[ $platform ]['label'] );
+
+		return is_wp_error( $typed ) ? self::blank() : array_merge( self::blank(), $typed );
+	}
+
+	private static function take_google_call() {
+		$limit = (int) apply_filters( 'bpbtb_google_daily_limit', self::GOOGLE_DAILY_LIMIT );
+		$today = gmdate( 'Y-m-d' );
+		$used  = get_option( self::GOOGLE_CALLS, [] );
+		$count = isset( $used['day'], $used['count'] ) && $today === $used['day'] ? (int) $used['count'] : 0;
+
+		if ( $count >= $limit ) {
+			return false;
+		}
+
+		update_option( self::GOOGLE_CALLS, [ 'day' => $today, 'count' => $count + 1 ], false );
+
+		return true;
+	}
+
+	private static function forget_google() {
+		$cache = self::read_cache();
+
+		if ( isset( $cache['google'] ) ) {
+			unset( $cache['google'] );
+			update_option( self::CACHE, $cache, false );
+		}
+	}
+
 	private static function fetch( $platform ) {
 		$config = self::get_settings()[ $platform ];
 
@@ -420,8 +516,6 @@ class BPBTB_Review_Sources {
 		}
 
 		switch ( $platform ) {
-			case 'google':
-				return self::fetch_google( $config );
 			case 'facebook':
 				return self::fetch_facebook( $config );
 			case 'trustpilot':
@@ -984,7 +1078,17 @@ class BPBTB_Review_Sources {
 		$seen = get_option( self::SEEN, [] );
 		$seen = is_array( $seen ) ? $seen : [];
 
+		// A rating saved by an earlier version.
+		$cache = self::read_cache();
+		if ( isset( $cache['google']['score'] ) ) {
+			self::forget_google();
+		}
+
 		foreach ( array_keys( self::platforms() ) as $platform ) {
+			if ( 'google' === $platform ) {
+				continue;
+			}
+
 			$recent = ! empty( $seen[ $platform ] ) && time() - (int) $seen[ $platform ] < self::SEEN_WINDOW;
 
 			if ( $recent && self::is_connected( $platform ) ) {
@@ -1020,6 +1124,7 @@ class BPBTB_Review_Sources {
 	 * Drop every cached score, so the next read fetches afresh.
 	 */
 	public static function flush_cache() {
+		self::$google = null;
 		delete_option( self::CACHE );
 		delete_transient( self::FB_PAGE_TOKEN );
 
@@ -1086,7 +1191,7 @@ function bpbtb_apply_live_review_data( $attributes ) {
 		return $attributes;
 	}
 
-	foreach ( [ 'liveScore', 'liveCount', 'liveTitle', 'liveUrl', 'liveReviews' ] as $live_key ) {
+	foreach ( [ 'liveScore', 'liveCount', 'liveTitle', 'liveUrl', 'liveReviews', 'liveFetch' ] as $live_key ) {
 		unset( $attributes[ $live_key ] );
 	}
 
@@ -1106,7 +1211,30 @@ function bpbtb_apply_live_review_data( $attributes ) {
 		return $attributes;
 	}
 
-	$data = BPBTB_Review_Sources::get_data( $platform );
+	// Google's figures are asked for by the visitor's page, so that no page
+	// cache keeps a copy of them.
+	if ( 'google' === $platform && BPBTB_Review_Sources::is_live_source( $platform ) ) {
+		static $printed = false;
+
+		if ( ! $printed ) {
+			wp_print_inline_script_tag( 'window.bpbtbGoogleRating = ' . wp_json_encode( rest_url( 'bptmb/v1/google-rating' ), JSON_HEX_TAG ) . ';' );
+			$printed = true;
+		}
+
+		$attributes['liveFetch'] = true;
+		$data                    = BPBTB_Review_Sources::typed_data( $platform );
+	} else {
+		$data = BPBTB_Review_Sources::get_data( $platform );
+	}
+
+	return array_merge( $attributes, bpbtb_live_review_attributes( $data ) );
+}
+
+/**
+ * A platform result as the attributes the badge draws from.
+ */
+function bpbtb_live_review_attributes( $data ) {
+	$attributes = [];
 
 	if ( null === $data['score'] ) {
 		return $attributes;
@@ -1131,6 +1259,18 @@ function bpbtb_apply_live_review_data( $attributes ) {
  * REST routes the editor reads a platform's live state from.
  */
 function bpbtb_register_review_source_routes() {
+	// Public: the badge on the front end. It takes no input and is held to the
+	// daily limit.
+	register_rest_route(
+		'bptmb/v1',
+		'/google-rating',
+		[
+			'methods'             => 'GET',
+			'callback'            => 'bpbtb_rest_google_rating',
+			'permission_callback' => '__return_true',
+		]
+	);
+
 	register_rest_route(
 		'bptmb/v1',
 		'/review-sources',
@@ -1167,6 +1307,13 @@ function bpbtb_register_review_source_routes() {
 	);
 }
 add_action( 'rest_api_init', 'bpbtb_register_review_source_routes' );
+
+function bpbtb_rest_google_rating() {
+	$response = rest_ensure_response( (object) bpbtb_live_review_attributes( BPBTB_Review_Sources::get_data( 'google' ) ) );
+	$response->header( 'Cache-Control', 'no-store' );
+
+	return $response;
+}
 
 function bpbtb_rest_review_sources() {
 	$out = [];

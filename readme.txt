@@ -22,14 +22,14 @@ Build testimonial, review, rating and social proof sections in the block editor.
 * **40+ layouts**: grids, sliders, carousels, masonry, card stacks, speech bubbles, timelines, marquees, quote boxes, rating summaries, NPS polls, comparison tables and more.
 * **Reviews and ratings**: name, photo, job title, review text and star rating.
 * **Video and audio testimonials**: YouTube, Vimeo or MP4 videos, and audio reviews with a waveform player.
-* **Review badges**: Google, Facebook, Trustpilot, G2, Capterra and verified buyer badges. Google and Facebook read their official APIs, and Trustpilot and G2 can too with your own API key. For any badge you can also type the score once on the Review Sources screen, or in the block.
+* **Review badges**: Google, Facebook, Trustpilot, G2, Capterra and verified buyer badges. Google and Facebook read their official APIs, and Trustpilot and G2 can too with your own API key. Google ratings are never saved; they are read when a badge is shown, up to 30 times a day. For any badge you can also type the score once on the Review Sources screen, or in the block.
 * **Testimonial Form**: visitors send a testimonial and you approve it before it shows. A honeypot, a timing check, a link limit, a rate limit and a duplicate check stop spam, with no CAPTCHA.
 * **One place to manage**: the Testimonials post type keeps every testimonial, with categories, ready for any layout.
 * **Filter, search and Show More**: visitors filter by category, search by keyword and load more without reloading the page.
 * **Responsive and easy to style**: columns and gaps per device, plus colors, typography, spacing, borders, shadows, avatars and stars. Long reviews get a Read More link.
 * **Rich results**: turn on **Review schema** in Settings to add Schema.org Review and AggregateRating JSON-LD. Google decides whether to show stars.
 * **Patterns**: seven ready sections, such as Wall of Love and Ask for a Review.
-* **Import**: bring testimonials from Strong Testimonials, Real Testimonials, Site Reviews or WooCommerce reviews, import Google reviews and Facebook recommendations, or use CSV. The other plugin is not changed.
+* **Import**: bring testimonials from Strong Testimonials, Real Testimonials, Site Reviews or WooCommerce reviews, import Facebook recommendations, or use CSV. The other plugin is not changed.
 * **Accessible**: ratings, filters, toggles and dialogs work with the keyboard and screen readers.
 
 = Quick start =
@@ -130,9 +130,9 @@ In the WordPress.org support forum or at [bPlugins Support](https://bplugins.com
 
 Nothing is sent anywhere when you install or activate the plugin. Each service below is used only after you set it up or click something that needs it.
 
-Once a review platform below is connected, your site also asks it again in these cases: an hourly WP-Cron check fetches figures that are older than the cache time (12 hours by default) for platforms a badge has shown in the last 7 days, opening the Review Sources screen, the Import / Export screen (Google and Facebook only) or a block that uses the platform in the editor fetches figures that are out of date, a visitor's page view fetches them when none are saved yet, and the "Test & fetch now" button fetches them at once. The cron check stops when no platform is connected.
+Once a review platform below other than Google is connected, your site also asks it again in these cases: an hourly WP-Cron check fetches figures that are older than the cache time (12 hours by default) for platforms a badge has shown in the last 7 days, opening the Review Sources screen, the Import / Export screen (Facebook only) or a block that uses the platform in the editor fetches figures that are out of date, a visitor's page view fetches them when none are saved yet, and the "Test & fetch now" button fetches them at once. The cron check stops when no platform is connected.
 
-* **Google Places API** (`places.googleapis.com`, `maps.googleapis.com`): used only if you enter a Google API key and Place ID on the Review Sources screen. Your site sends the key and Place ID and gets back your public rating and reviews. This happens when a Google badge loads its figures, when you press Refresh and when you import reviews. When a block shows Google reviews, the visitor's browser loads each reviewer's profile photo from Google (`googleusercontent.com`). [Terms](https://cloud.google.com/maps-platform/terms) | [Privacy Policy](https://policies.google.com/privacy)
+* **Google Places API** (`places.googleapis.com`): used only if you enter a Google API key and Place ID on the Review Sources screen. Your site sends the key and Place ID and gets back your public rating and reviews. Google does not allow its ratings and reviews to be saved, so nothing is kept: your site asks again each time a visitor's page shows a Google badge, when you open the Review Sources screen or a Google block in the editor, and when you press "Test & fetch now". It stops at 30 requests a day, which keeps a site inside Google's free allowance, and then shows the rating you typed on the Review Sources screen, if any. Google may bill your Google Cloud account if you raise the limit. When a block shows Google reviews, the visitor's browser loads each reviewer's profile photo from Google (`googleusercontent.com`). [Terms](https://cloud.google.com/maps-platform/terms) | [Privacy Policy](https://policies.google.com/privacy)
 * **Facebook Graph API** (`graph.facebook.com`): used only after you connect a Facebook Page on the Review Sources screen. Your site sends the Page access token and Page ID and gets back the Page rating and recommendations. This happens when a Facebook badge loads its figures, when you press Refresh and when you import. When a block shows Facebook recommendations, the visitor's browser loads each reviewer's profile photo from Facebook (`fbcdn.net`, `fbsbx.com`), so Facebook receives the visitor's IP address and browser details. [Terms](https://developers.facebook.com/terms/) | [Privacy Policy](https://www.facebook.com/privacy/policy/)
 * **bPlugins authorisation service** (`api.bplugins.com`): used only when you press "Connect with Facebook" on the Review Sources screen. It does the Facebook login for you and returns your Page access token to your site. Your site sends a random single-use key. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/)
 * **Trustpilot Business API** (`api.trustpilot.com`): used only if you enter a Trustpilot API key and business domain on the Review Sources screen. Your site sends them and gets back your TrustScore, review count and profile link. This happens when a Trustpilot badge loads its figures and when you press Refresh. [Terms](https://legal.trustpilot.com/for-businesses/business-terms-of-use) | [Privacy Policy](https://legal.trustpilot.com/for-reviewers/end-user-privacy-terms)
@@ -182,6 +182,8 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 * `bpbtb_schema_data`: the finished document, with `$data` and `$reviews`.
 * `bpbtb_schema_excluded_blocks`: block names that add no reviews.
 
+The most Google Places requests in a day is 30. Change it with the `bpbtb_google_daily_limit` filter.
+
 == Changelog ==
 
 = 1.0.8 - 23 December 2026 =
@@ -195,6 +197,7 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 * Security: visitor text can no longer run shortcodes, and poll votes, CSV files and data erasure are hardened.
 * Styles and scripts shared by the blocks load once per page.
 * More front end labels can be translated.
+* Google ratings and reviews are no longer saved, as Google's terms require. Badges read them when shown, up to 30 times a day, and Google reviews can no longer be imported. Testimonials already imported stay.
 * All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again.
 * Nothing is loaded from other sites on activation or in the dashboard. Google Fonts stay off until you turn them on in Settings, also on sites that used the plugin before.
 * The plugin loads its files only on its own admin pages and in the block editor, and its notices show only there and on the Plugins page.

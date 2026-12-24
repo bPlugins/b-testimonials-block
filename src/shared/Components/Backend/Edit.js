@@ -32,6 +32,7 @@ import "../../styles/editor.scss";
 import Settings from "./Settings/Settings";
 import FrontShortCode from "./FrontShortCode";
 import Style from "../Common/Style";
+import SampleNote from "./SampleNote";
 import Layout from "../Common/Layout/Layout";
 import TestimonialsView from "../Common/TestimonialsView";
 import TestimonialFilter from "../Common/TestimonialFilter";
@@ -43,6 +44,7 @@ import useReviewSource, { withLiveReview } from "../../utils/useReviewSource";
 import { sanitizeInlineHtml } from "../../utils/sanitizeInlineHtml";
 import { getBadgePlatform } from "../../utils/reviewSources";
 import { DEFAULT_AVATAR } from "../../utils/defaultAvatar";
+import { useOwnNumbers } from "../../utils/sampleData";
 
 // Preview results by request path, shared by every block in the editor. Only
 // lives until the page reloads, so a testimonial edited in another tab shows
@@ -91,7 +93,8 @@ const mapCptPost = (post) => ({
 });
 
 const Edit = (props) => {
-  const { attributes = {}, setAttributes, clientId, isSelected, name } = props;
+  const { attributes = {}, clientId, isSelected, name } = props;
+  const setAttributes = useOwnNumbers(attributes.sample, props.setAttributes);
   const {
     items: rawItems = [],
     elements: rawElements = {},
@@ -556,6 +559,7 @@ const Edit = (props) => {
         ) : (
           <>
             <Style attributes={attributes} clientId={clientId} />
+            <SampleNote attributes={attributes} setAttributes={setAttributes} />
 
             <div className="btbTestimonialsDir">
               {/* Works as on the page. Layout gets only the cards showing, and

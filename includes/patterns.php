@@ -69,9 +69,8 @@ function bpbtb_register_patterns() {
 			'rating-summary',
 			[
 				'badgeTitle' => __( 'Rated by our customers', 'b-testimonials-block' ),
-				'rating'     => 4.9,
-				'count'      => 1240,
 				'showCount'  => true,
+				'sample'     => true,
 			]
 		)
 			. bpbtb_pattern_heading( __( 'Teams ship faster with us', 'b-testimonials-block' ) )
@@ -116,7 +115,7 @@ function bpbtb_register_patterns() {
 		'title'       => __( 'Agency Results & Testimonials', 'b-testimonials-block' ),
 		'description' => __( 'Headline statistics above a testimonial slider, for agency and consultancy pages.', 'b-testimonials-block' ),
 		'keywords'    => [ 'agency', 'stats', 'slider', 'results' ],
-		'content'     => bpbtb_pattern_block( 'testimonial-stats', [ 'align' => 'wide' ] )
+		'content'     => bpbtb_pattern_block( 'testimonial-stats', [ 'align' => 'wide', 'sample' => true ] )
 			. bpbtb_pattern_heading( __( 'The clients behind those numbers', 'b-testimonials-block' ) )
 			. bpbtb_pattern_block(
 				'testimonials-slider',
@@ -143,8 +142,6 @@ function bpbtb_register_patterns() {
 				'google-review-badge',
 				[
 					'badgeTitle' => __( 'Google Reviews', 'b-testimonials-block' ),
-					'badgeScore' => '4.9',
-					'badgeCount' => __( '312 reviews', 'b-testimonials-block' ),
 				]
 			)
 			. '</div><!-- /wp:column -->'
@@ -153,8 +150,6 @@ function bpbtb_register_patterns() {
 				'trustpilot-review-badge',
 				[
 					'badgeTitle' => __( 'Trustpilot', 'b-testimonials-block' ),
-					'badgeScore' => '4.8',
-					'badgeCount' => __( '1,204 reviews', 'b-testimonials-block' ),
 				]
 			)
 			. '</div><!-- /wp:column -->'
@@ -163,8 +158,6 @@ function bpbtb_register_patterns() {
 				'g2-review-badge',
 				[
 					'badgeTitle' => __( 'G2 Crowd', 'b-testimonials-block' ),
-					'badgeScore' => '4.7',
-					'badgeCount' => __( '486 reviews', 'b-testimonials-block' ),
 				]
 			)
 			. '</div><!-- /wp:column -->'

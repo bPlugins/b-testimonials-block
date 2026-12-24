@@ -43,6 +43,10 @@ export const createLayoutBlock = ( name ) => {
 		attributes.badgeTitle = heading;
 	}
 
+	if ( defaults.sample ) {
+		attributes.sample = true;
+	}
+
 	const elements = defaults.elements?.default;
 	if ( elements?.expandText ) {
 		attributes.elements = {

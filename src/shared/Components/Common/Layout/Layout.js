@@ -43,6 +43,7 @@ import {
   resolveQuotes,
 } from "../../../utils/reviewSources";
 import { DEFAULT_AVATAR } from "../../../utils/defaultAvatar";
+import { isSampleData } from "../../../utils/sampleData";
 
 
 // Whole stars from 0 to 5, whatever the saved value is.
@@ -408,6 +409,15 @@ const Layout = ({
       counts,
     };
   })();
+
+  const showsSample = isSampleData(attributes, computedStats.total);
+
+  if (showsSample && !isBackend) {
+    return null;
+  }
+
+  // A new block with its own figures never fills the gaps with sample ones.
+  const ownFigures = undefined !== attributes.sample && !showsSample;
 
   const badge = isReviewBadge(layout)
     ? resolveBadge(layout, attributes, computedStats)
@@ -1033,9 +1043,11 @@ const Layout = ({
       const starTotal = computedStats.counts[s];
       const pct = useComputed
         ? Math.round((starTotal / computedStats.total) * 100)
-        : attributes[`star${s}Pct`] ?? defaultPcts[s];
+        : attributes[`star${s}Pct`] ?? (ownFigures ? 0 : defaultPcts[s]);
       return { star: s, pct, count: starTotal };
     });
+    const showBars =
+      !ownFigures || useComputed || rows.some((r) => r.pct > 0);
 
     return (
       <div className={`btb-rating-summary ${stacked ? "is-stacked" : ""}`}>
@@ -1053,32 +1065,39 @@ const Layout = ({
             <span className="btb-rs-count">{displayCountText}</span>
           )}
         </div>
-        <div className="btb-rs-bars">
-          {rows.map((r) => (
-            <div key={r.star} className="btb-rs-bar-row">
-              <span className="btb-rs-bar-label">{r.star} ★</span>
-              <div className="btb-rs-bar-track">
-                <div
-                  className="btb-rs-bar-fill"
-                  style={{ width: `${r.pct}%` }}></div>
+        {showBars && (
+          <div className="btb-rs-bars">
+            {rows.map((r) => (
+              <div key={r.star} className="btb-rs-bar-row">
+                <span className="btb-rs-bar-label">{r.star} ★</span>
+                <div className="btb-rs-bar-track">
+                  <div
+                    className="btb-rs-bar-fill"
+                    style={{ width: `${r.pct}%` }}></div>
+                </div>
+                <span className="btb-rs-bar-pct">{r.pct}%</span>
               </div>
-              <span className="btb-rs-bar-pct">{r.pct}%</span>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
 
   if (layout === "star-rating-bars") {
-    const defaultCounts = { 5: 184, 4: 46, 3: 15, 2: 7, 1: 3 };
+    const stars = [5, 4, 3, 2, 1];
+    const defaultCounts = ownFigures
+      ? { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }
+      : { 5: 184, 4: 46, 3: 15, 2: 7, 1: 3 };
+    const countItems =
+      !ownFigures || !stars.some((s) => attributes[`star${s}Count`]);
 
-    const rows = [5, 4, 3, 2, 1].map((s) => {
+    const rows = stars.map((s) => {
       const overrideVal = attributes[`star${s}Count`];
       let count;
       if (overrideVal !== undefined && overrideVal !== "") {
         count = Number(overrideVal) || 0;
-      } else if (computedStats.total > 0 && computedStats.counts[s] > 0) {
+      } else if (countItems && computedStats.counts[s] > 0) {
         count = computedStats.counts[s];
       } else {
         count = defaultCounts[s];

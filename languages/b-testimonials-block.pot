@@ -2,25 +2,21 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Testimonials Block 1.0.8\n"
+"Project-Id-Version: Testimonials Block – Customer Reviews, Ratings, Badges & Video Testimonials 1.0.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-testimonials-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T02:26:13+00:00\n"
+"POT-Creation-Date: 2026-12-27T02:51:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
 
 #. Plugin Name of the plugin
 #: b-testimonials-block.php
-#: includes/display-cpt.php:10
-#: includes/display-cpt.php:11
-#: includes/display-cpt.php:29
-#: includes/privacy.php:25
-msgid "Testimonials Block"
+msgid "Testimonials Block – Customer Reviews, Ratings, Badges & Video Testimonials"
 msgstr ""
 
 #. Description of the plugin
@@ -38,7 +34,7 @@ msgstr ""
 msgid "https://bplugins.com/"
 msgstr ""
 
-#: b-testimonials-block.php:188
+#: b-testimonials-block.php:193
 #: includes/admin-menu.php:69
 #: includes/admin-menu.php:71
 #: includes/admin-source-health.php:239
@@ -1066,6 +1062,13 @@ msgstr ""
 
 #: includes/display-block-editor.php:65
 msgid "Testimonials Block needs the WordPress block editor, and something on this site has switched it off for this screen: usually the Classic Editor plugin, a \"Disable Gutenberg\" plugin, or a theme option. The empty box below is the classic editor; the layout picker cannot load into it. Switch the block editor back on for this site, or ask your developer to, and this screen will work."
+msgstr ""
+
+#: includes/display-cpt.php:10
+#: includes/display-cpt.php:11
+#: includes/display-cpt.php:29
+#: includes/privacy.php:25
+msgid "Testimonials Block"
 msgstr ""
 
 #: includes/display-cpt.php:13

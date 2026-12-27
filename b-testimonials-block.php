@@ -37,12 +37,16 @@ class BPBTB_Testimonials_Block{
     /**
      * Set a flag so we know a redirect is needed on the next admin page load.
      */
-    public function on_activation() {
+    public function on_activation( $network_wide = false ) {
         // First activation only. WP-CLI has no screen to redirect.
         if ( ! get_option( BPBTB_Review_Request::INSTALLED_OPTION ) && ( ! defined( 'WP_CLI' ) || ! WP_CLI ) ) {
             update_option( 'bpbtb_activation_redirect', true );
         }
-        bpbtb_new_install_defaults();
+        if ( $network_wide && is_multisite() ) {
+            bpbtb_network_install_defaults();
+        } else {
+            bpbtb_new_install_defaults();
+        }
     }
 
     public function on_deactivation() {

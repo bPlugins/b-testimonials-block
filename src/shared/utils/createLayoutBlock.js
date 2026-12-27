@@ -1,4 +1,4 @@
-import { createBlock, getBlockType } from '@wordpress/blocks';
+import { createBlock, getBlockType, getBlockVariations } from '@wordpress/blocks';
 import { __ } from '@wordpress/i18n';
 
 /**
@@ -43,7 +43,7 @@ export const createLayoutBlock = ( name ) => {
 		attributes.badgeTitle = heading;
 	}
 
-	if ( defaults.sample ) {
+	if ( getBlockVariations( name )?.some( ( { attributes: own } ) => own?.sample ) ) {
 		attributes.sample = true;
 	}
 

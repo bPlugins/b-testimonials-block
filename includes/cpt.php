@@ -485,7 +485,7 @@ function bpbtb_block_json( $attributes ) {
 
 /**
  * The manual items of a block without the sample ones its author has not
- * edited. Blocks saved before the `sample` attribute existed keep all items.
+ * edited. A block that is all sample has none. Blocks saved before the `sample` attribute existed keep all items.
  *
  * @param array $attributes Block attributes.
  * @return array
@@ -495,6 +495,10 @@ function bpbtb_own_items( $attributes ) {
 
 	if ( ! isset( $attributes['sample'] ) ) {
 		return $items;
+	}
+
+	if ( $attributes['sample'] ) {
+		return [];
 	}
 
 	return array_values(

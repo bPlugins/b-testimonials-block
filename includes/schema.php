@@ -27,6 +27,33 @@ function bpbtb_new_install_defaults() {
 	}
 }
 
+/**
+ * Set the defaults on every site when the plugin is activated for a network.
+ */
+function bpbtb_network_install_defaults() {
+	foreach ( get_sites( [ 'fields' => 'ids', 'number' => 0 ] ) as $site_id ) {
+		switch_to_blog( $site_id );
+		bpbtb_new_install_defaults();
+		restore_current_blog();
+	}
+}
+
+/**
+ * The same for a site added to the network later.
+ *
+ * @param WP_Site $site New site.
+ */
+function bpbtb_new_site_defaults( $site ) {
+	$active = (array) get_site_option( 'active_sitewide_plugins', [] );
+
+	if ( isset( $active[ plugin_basename( dirname( __DIR__ ) . '/b-testimonials-block.php' ) ] ) ) {
+		switch_to_blog( $site->blog_id );
+		bpbtb_new_install_defaults();
+		restore_current_blog();
+	}
+}
+add_action( 'wp_initialize_site', 'bpbtb_new_site_defaults', 100 );
+
 function bpbtb_schema_enabled() {
 	if ( is_admin() || is_feed() ) {
 		return false;
@@ -172,8 +199,7 @@ function bpbtb_schema_collect_block( $block_content, $block ) {
 		$query = isset( $attrs['query'] ) && is_array( $attrs['query'] ) ? $attrs['query'] : [];
 		$items = bpbtb_get_testimonial_items( $query );
 	} else {
-		// A block that is all sample is not on the page.
-		$items = empty( $attrs['sample'] ) ? bpbtb_own_items( $attrs ) : [];
+		$items = bpbtb_own_items( $attrs );
 	}
 
 	foreach ( $items as $item ) {

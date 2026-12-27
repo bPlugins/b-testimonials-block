@@ -17,6 +17,9 @@
 	],
 	"textdomain": "b-testimonials-block",
 	"attributes": {
+		"sample": {
+			"type": "boolean"
+		},
 		"arrangement": {
 			"type": "string"
 		},

@@ -56,6 +56,7 @@ function bpbtb_register_patterns() {
 						'mobile'  => 1,
 					],
 					'items'   => bpbtb_pattern_items( 6 ),
+					'sample'  => true,
 				]
 			),
 	];
@@ -84,6 +85,7 @@ function bpbtb_register_patterns() {
 						'mobile'  => 1,
 					],
 					'items'   => bpbtb_pattern_items( 3 ),
+					'sample'  => true,
 				]
 			)
 			. bpbtb_pattern_block( 'client-logos', [ 'align' => 'wide' ] ),
@@ -105,6 +107,7 @@ function bpbtb_register_patterns() {
 						'mobile'  => 1,
 					],
 					'items'   => bpbtb_pattern_items( 3 ),
+					'sample'  => true,
 				]
 			)
 			. bpbtb_pattern_block( 'trust-badges', [ 'align' => 'wide', 'sample' => true ] ),
@@ -127,6 +130,7 @@ function bpbtb_register_patterns() {
 						'mobile'  => 1,
 					],
 					'items'   => bpbtb_pattern_items( 5 ),
+					'sample'  => true,
 				]
 			),
 	];
@@ -175,6 +179,7 @@ function bpbtb_register_patterns() {
 				[
 					'align'   => 'full',
 					'items'   => bpbtb_pattern_items( 6 ),
+					'sample'  => true,
 					'marquee' => [
 						'speed'        => 30,
 						'direction'    => 'left',
@@ -197,6 +202,7 @@ function bpbtb_register_patterns() {
 				'testimonials-list',
 				[
 					'items' => bpbtb_pattern_items( 4 ),
+					'sample' => true,
 				]
 			)
 			. '</div><!-- /wp:column -->'

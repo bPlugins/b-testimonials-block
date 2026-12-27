@@ -48,12 +48,22 @@ const isIn = (list, item) =>
  * Blocks with several sample items. An item the author has not touched keeps a
  * `sample` flag: it stays in the editor and off the live page.
  */
-const ITEM_SAMPLES = [
+const REVIEW_SAMPLES = [
   "social-proof-toast",
   "comparison-testimonial-table",
-  "trust-badges",
   "case-study-card",
+  // Layouts the block patterns insert with sample reviews.
+  "masonry",
+  "testimonials-hero",
+  "default",
+  "slider",
+  "marquee",
+  "list",
 ];
+const ITEM_SAMPLES = [...REVIEW_SAMPLES, "trust-badges"];
+
+// These show testimonials, with or without a rating.
+export const showsUnrated = (layout) => REVIEW_SAMPLES.includes(layout);
 
 // The texts a new case study comes with, as saved and as translated.
 const CASE_TEXTS = [

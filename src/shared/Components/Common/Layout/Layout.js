@@ -48,6 +48,7 @@ import {
   isSampleData,
   isSampleSection,
   SAMPLE_COUNT,
+  showsUnrated,
 } from "../../../utils/sampleData";
 
 
@@ -423,10 +424,7 @@ const Layout = ({
 
   const showsSample = isSampleData(
     attributes,
-    // These show testimonials, with or without a rating.
-    ["social-proof-toast", "comparison-testimonial-table", "case-study-card"].includes(layout)
-      ? items?.length
-      : computedStats.total,
+    showsUnrated(layout) ? items?.length : computedStats.total,
   );
 
   if (showsSample && !isBackend) {

@@ -173,14 +173,6 @@ class BPBTB_Review_Import {
 				continue;
 			}
 
-			if ( isset( $entry['rating'] ) && is_numeric( $entry['rating'] ) ) {
-				$rating = (float) $entry['rating'];
-			} elseif ( isset( $entry['recommendation_type'] ) ) {
-				$rating = 'positive' === $entry['recommendation_type'] ? 5.0 : 1.0;
-			} else {
-				$rating = 0.0;
-			}
-
 			$name = BPBTB_Review_Sources::text( $entry['reviewer']['name'] ?? '' );
 
 			$rows[] = [
@@ -189,7 +181,7 @@ class BPBTB_Review_Import {
 				'content'   => self::plain_text( $text ),
 				'job'       => '',
 				'company'   => '',
-				'rating'    => $rating,
+				'rating'    => (float) BPBTB_Review_Sources::facebook_entry_rating( $entry ),
 				'image_id'  => 0,
 				'date'      => self::to_mysql( BPBTB_Review_Sources::text( $entry['created_time'] ?? '' ) ),
 			];

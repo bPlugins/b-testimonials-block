@@ -516,8 +516,13 @@ class BPBTB_Review_Sources {
 		return is_numeric( $value ) ? (float) $value : null;
 	}
 
+	// A count no platform can have is treated as missing.
 	private static function whole_number( $value ) {
-		return is_numeric( $value ) ? (int) $value : null;
+		return is_numeric( $value ) && $value >= 0 && $value <= 1000000000 ? (int) $value : null;
+	}
+
+	private static function stars( $value ) {
+		return max( 0, min( 5, (float) self::number( $value ) ) );
 	}
 
 	private static function decode_json( $response, $label ) {
@@ -632,7 +637,7 @@ class BPBTB_Review_Sources {
 			$reviews[] = [
 				'id'         => sanitize_text_field( $review['name'] ?? '' ),
 				'author'     => sanitize_text_field( $review['authorAttribution']['displayName'] ?? '' ),
-				'rating'     => self::number( $review['rating'] ?? null ),
+				'rating'     => self::stars( $review['rating'] ?? null ),
 				'text'       => $text,
 				'time'       => sanitize_text_field( $review['relativePublishTimeDescription'] ?? '' ),
 				'avatarUrl'  => esc_url_raw( self::text( $review['authorAttribution']['photoUri'] ?? '' ) ),
@@ -710,9 +715,9 @@ class BPBTB_Review_Sources {
 		return $n ? round( $sum / $n, 1 ) : null;
 	}
 
-	private static function facebook_entry_rating( $entry ) {
+	public static function facebook_entry_rating( $entry ) {
 		if ( is_numeric( $entry['rating'] ?? null ) ) {
-			return (int) $entry['rating'];
+			return (int) self::stars( $entry['rating'] );
 		}
 
 		if ( 'positive' === ( $entry['recommendation_type'] ?? '' ) ) {

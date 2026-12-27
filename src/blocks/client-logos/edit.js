@@ -109,7 +109,7 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 				/>
 			</InspectorControls>
 
-			<div { ...useBlockProps( { className: 'bClientLogos' } ) } id={ `btbTestimonialsDir-${ clientId }` }>
+			<div { ...useBlockProps( { className: 'btb-client-logos bClientLogos' } ) } id={ `btbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
 				<div className={ `logos-grid ${ grayscale ? 'is-grayscale' : '' } ${ attributes.trackColor || attributes.borderColor ? 'has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 4 ) } }>
 					{ logos.map( ( logo, index ) => {

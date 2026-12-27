@@ -1,8 +1,8 @@
 import './post.scss';
 
 window.bpbtbCopyShortcode = id => {
-    var input = document.querySelector('#bPlAdminShortcode-' + id + ' input');
-    var tooltip = document.querySelector('#bPlAdminShortcode-' + id + ' .bpbtb-tooltip');
+    var input = document.querySelector('#bpbtb-admin-shortcode-' + id + ' input');
+    var tooltip = document.querySelector('#bpbtb-admin-shortcode-' + id + ' .bpbtb-tooltip');
     input.select();
     input.setSelectionRange(0, input.value.length);
     var copied = document.execCommand('copy');

@@ -126,7 +126,7 @@ const BeforeAfterSlider = ({ attributes = {} }) => {
   }
 
   return (
-    <div className="bBeforeAfter">
+    <div className="btb-before-after bBeforeAfter">
       {badgeTitle && <h4 className="btb-ba-title">{badgeTitle}</h4>}
       <div
         ref={containerRef}

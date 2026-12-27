@@ -106,7 +106,7 @@ const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
 				/>
 			</InspectorControls>
 
-			<div { ...useBlockProps( { className: 'bTestimonialStats' } ) } id={ `btbTestimonialsDir-${ clientId }` }>
+			<div { ...useBlockProps( { className: 'btb-testimonial-stats bTestimonialStats' } ) } id={ `btbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
 				<SampleNote attributes={ attributes } setAttributes={ setAttributes } />
 				<div className={ `stats-grid btb-ts-grid ${ attributes.surfaceColor || attributes.borderColor ? 'has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 3 ) } }>

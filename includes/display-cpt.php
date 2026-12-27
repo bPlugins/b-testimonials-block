@@ -116,7 +116,7 @@ function bpbtb_display_column_content( $col, $post_id ) {
 
 	$shortcode = '[bpbtb_testimonials_block id=' . absint( $post_id ) . ']';
 	?>
-	<div class="bPlAdminShortcode" id="bPlAdminShortcode-<?php echo esc_attr( $post_id ); ?>">
+	<div class="bpbtb-admin-shortcode" id="bpbtb-admin-shortcode-<?php echo esc_attr( $post_id ); ?>">
 		<input
 			type="text"
 			readonly="readonly"

@@ -39,7 +39,9 @@ const App = (props) => {
 								cleanupItems={[
 									__('All testimonials, including pending submissions', 'b-testimonials-block'),
 									__('Photos sent through the form with those testimonials, unless the site uses them elsewhere', 'b-testimonials-block'),
+									__('Categories used only by those testimonials', 'b-testimonials-block'),
 									__('Feedback & NPS Poll responses and category settings', 'b-testimonials-block'),
+									__('Plugin settings, saved review ratings, API keys and access tokens', 'b-testimonials-block'),
 								]}
 							>
 								<SettingToggle

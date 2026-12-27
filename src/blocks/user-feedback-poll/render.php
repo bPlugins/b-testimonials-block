@@ -21,7 +21,7 @@ $attributes['pollRestNonce'] = wp_create_nonce( 'wp_rest' );
 // Printed outside the block markup, so the script can tell it from a typed one.
 add_action( 'wp_footer', 'bpbtb_print_poll_endpoint', 100 );
 
-$btb_align     = $attributes['align'] ?? 'wide';
+$btb_align     = bpbtb_block_align( $attributes );
 $btb_c_id      = $attributes['cId'] ?? '';
 $btb_extra_cls = $attributes['className'] ?? '';
 $btb_classes   = trim( 'bTestimonials wp-block-bptmb-user-feedback-poll ' . $btb_extra_cls . ' align' . $btb_align );

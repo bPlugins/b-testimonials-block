@@ -214,38 +214,78 @@ function bpbtb_handle_form_submit( $request ) {
 function bpbtb_photo_used_elsewhere( $photo_id, $post_id ) {
 	global $wpdb;
 
-	$stem = pathinfo( (string) get_post_meta( $photo_id, '_wp_attached_file', true ), PATHINFO_FILENAME );
-	$stem = preg_replace( '/-scaled$/', '', $stem );
+	$photo_id = (int) $photo_id;
+	$stem     = pathinfo( (string) get_post_meta( $photo_id, '_wp_attached_file', true ), PATHINFO_FILENAME );
+	$stem     = preg_replace( '/-scaled$/', '', $stem );
 
-	$site_images = [ get_option( 'site_icon' ), get_option( 'site_logo' ), get_theme_mod( 'custom_logo' ) ];
-
-	if ( '' === $stem || in_array( (int) $photo_id, array_map( 'absint', $site_images ), true ) ) {
+	if ( '' === $stem || in_array( $photo_id, [ (int) get_option( 'site_icon' ), (int) get_option( 'site_logo' ) ], true ) ) {
 		return true;
 	}
 
+	// The file name finds every size of the image. The ID is saved alone, in a list, or in a serialized array.
+	$file    = '%' . $wpdb->esc_like( $stem ) . '%';
+	$text    = '%"' . $photo_id . '"%';
+	$integer = '%i:' . $photo_id . ';%';
+	$list    = '%,' . $photo_id . ',%';
+
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery -- runs once, when a testimonial with a form photo is deleted.
-	$by_id = $wpdb->get_var(
+	$used = $wpdb->get_var(
 		$wpdb->prepare(
-			"SELECT post_id FROM {$wpdb->postmeta} WHERE post_id <> %d AND ( meta_value = %s OR ( meta_key = '_product_image_gallery' AND CONCAT( ',', meta_value, ',' ) LIKE %s ) ) LIMIT 1",
+			"SELECT post_id FROM {$wpdb->postmeta} WHERE post_id NOT IN ( %d, %d ) AND meta_key NOT IN ( '_wp_attached_file', '_wp_attachment_metadata' ) AND ( meta_value LIKE %s OR meta_value LIKE %s OR meta_value LIKE %s OR CONCAT( ',', meta_value, ',' ) LIKE %s ) LIMIT 1",
+			$photo_id,
 			$post_id,
-			(string) $photo_id,
-			'%,' . $photo_id . ',%'
+			$file,
+			$text,
+			$integer,
+			$list
 		)
 	);
 
-	// The file name finds every size of the image, in block settings too.
-	$content = $by_id ? null : $wpdb->get_var(
+	$used = $used ?: $wpdb->get_var(
 		$wpdb->prepare(
-			"SELECT ID FROM {$wpdb->posts} WHERE ID NOT IN ( %d, %d ) AND post_parent <> %d AND post_content LIKE %s LIMIT 1",
+			"SELECT term_id FROM {$wpdb->termmeta} WHERE meta_value LIKE %s OR meta_value LIKE %s OR meta_value LIKE %s OR CONCAT( ',', meta_value, ',' ) LIKE %s LIMIT 1",
+			$file,
+			$text,
+			$integer,
+			$list
+		)
+	);
+
+	$used = $used ?: $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT user_id FROM {$wpdb->usermeta} WHERE meta_value LIKE %s OR meta_value = %s LIMIT 1",
+			$file,
+			(string) $photo_id
+		)
+	);
+
+	// Widgets, theme settings (logo, header, background) and other plugins' settings.
+	$used = $used ?: $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT option_id FROM {$wpdb->options} WHERE option_name NOT LIKE %s AND ( option_value LIKE %s OR ( ( option_name LIKE %s OR option_name LIKE %s ) AND ( option_value LIKE %s OR option_value LIKE %s ) ) ) LIMIT 1",
+			'%' . $wpdb->esc_like( '_transient_' ) . '%',
+			$file,
+			$wpdb->esc_like( 'widget_' ) . '%',
+			$wpdb->esc_like( 'theme_mods_' ) . '%',
+			$text,
+			$integer
+		)
+	);
+
+	// A gallery shortcode holds only the IDs.
+	$used = $used ?: $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT ID FROM {$wpdb->posts} WHERE ID NOT IN ( %d, %d ) AND post_parent <> %d AND ( post_content LIKE %s OR post_content LIKE %s ) LIMIT 1",
 			$photo_id,
 			$post_id,
 			$post_id,
-			'%' . $wpdb->esc_like( $stem ) . '%'
+			$file,
+			'%[gallery%' . $photo_id . '%'
 		)
 	);
 	// phpcs:enable
 
-	return $by_id || $content || false !== strpos( (string) maybe_serialize( get_option( 'widget_block', [] ) ), $stem );
+	return (bool) $used;
 }
 
 /**

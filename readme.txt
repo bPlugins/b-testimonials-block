@@ -7,7 +7,7 @@ Tested up to: 7.2
 Stable tag: 1.0.8
 Requires PHP: 7.4
 License: GPLv3 or later
-License URI: http://www.gnu.org/licenses/gpl-3.0.html
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Testimonials Block makes it easy to display customer testimonials and reviews in a professional, responsive layout using the WordPress block editor.
 
@@ -154,7 +154,7 @@ The **Testimonial Form** stores what a visitor enters on your own site: name, em
 The non-minified source code is public on GitHub:
 
 * **Plugin source:** [github.com/bPlugins/b-testimonials-block](https://github.com/bPlugins/b-testimonials-block), version [1.0.8](https://github.com/bPlugins/b-testimonials-block/tree/v1.0.8). Each release has a tag, except 1.0.1, which was made outside this repository.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.2.0](https://github.com/bPlugins/bpl-tools/tree/v3.2.0), commit `d320866`
 
 To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder. Then run `npm ci` and `npm run build` in the plugin folder. The packages that `bpl-tools` code needs come from the plugin's `package-lock.json`, so `bpl-tools` needs no install of its own. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
 
@@ -223,6 +223,11 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * The Testimonial Form works on pages cached for more than 12 hours.
 * Deleting the plugin with its data removes only photos sent through the form, and only when the site does not use them elsewhere.
 * Rating Summary schema is correct when the rating is out of a number other than 5.
+* Rating Summary and Star Rating Bars never mix sample numbers with your saved testimonials, and stay off the live page when none of them has a rating.
+* Uninstalling the plugin removes saved API keys and keeps the ratings you typed, unless you chose to delete the data.
+* A photo sent with a testimonial is also kept when it is used in a gallery, a widget, a category or the site settings.
+* A wrong character in a font or color setting no longer breaks the styles of the block.
+* The All Blocks page of the dashboard fits small screens.
 * The Case Study Card shows only the review of a saved testimonial, without sample challenge and result texts.
 * New Review Badge Widget, Verified Buyer Trust Seal and Trust Badges blocks keep their sample content off the live page until you add your own. Setting your rating in a new Rating Summary or Testimonial Stats block clears the other sample numbers. Blocks you already use do not change.
 * Facebook ratings and reviews use a current version of the Facebook API.

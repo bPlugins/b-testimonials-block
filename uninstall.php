@@ -118,6 +118,26 @@ function bpbtb_uninstall_site_data() {
 	delete_option( 'bpbtb_delete_data_on_uninstall' );
 	delete_option( 'bpbtb_google_fonts' );
 	delete_option( 'bpbtb_review_schema' );
+	delete_option( 'bpbtb_review_sources' );
+}
+
+/**
+ * Take the API keys and tokens out of the review sources. Typed ratings stay.
+ */
+function bpbtb_uninstall_review_keys() {
+	$sources = get_option( 'bpbtb_review_sources' );
+
+	if ( ! is_array( $sources ) ) {
+		return;
+	}
+
+	foreach ( $sources as $platform => $fields ) {
+		if ( is_array( $fields ) ) {
+			$sources[ $platform ] = array_diff_key( $fields, array_flip( [ 'api_key', 'access_token', 'api_token' ] ) );
+		}
+	}
+
+	update_option( 'bpbtb_review_sources', $sources, false );
 }
 
 /**
@@ -126,7 +146,7 @@ function bpbtb_uninstall_site_data() {
 function bpbtb_uninstall_credentials() {
 	global $wpdb;
 
-	delete_option( 'bpbtb_review_sources' );
+	bpbtb_uninstall_review_keys();
 	delete_option( 'bpbtb_review_sources_cache' );
 	delete_option( 'bpbtb_review_sources_seen' );
 	delete_transient( 'bpbtb_fb_page_token' );

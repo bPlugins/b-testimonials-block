@@ -1117,7 +1117,7 @@ function bpbtb_editor_review_sources_url() {
 	}
 
 	wp_add_inline_script(
-		'wp-blocks',
+		'bpbtb-blocks-editor',
 		'window.bpbtbReviewSources = ' . wp_json_encode(
 			[
 				'settingsUrl' => admin_url( 'edit.php?post_type=testimonial&page=bpbtb-review-sources' ),
@@ -1126,7 +1126,7 @@ function bpbtb_editor_review_sources_url() {
 		'before'
 	);
 }
-add_action( 'enqueue_block_editor_assets', 'bpbtb_editor_review_sources_url' );
+add_action( 'enqueue_block_editor_assets', 'bpbtb_editor_review_sources_url', 20 );
 
 function bpbtb_apply_live_review_data( $attributes ) {
 	if ( ! class_exists( 'BPBTB_Review_Sources' ) || ! is_array( $attributes ) ) {

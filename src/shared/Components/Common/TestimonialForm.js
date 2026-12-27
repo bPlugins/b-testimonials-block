@@ -90,7 +90,7 @@ const TestimonialForm = ( { attributes = {}, isBackend = false } ) => {
 		: ownEndpoint( window.bpbtbFormEndpoint, attributes.formEndpoint, 'bptmb/v1/submit' );
 
 	return (
-		<div className="bTestimonialForm">
+		<div className="btb-testimonial-form bTestimonialForm">
 			<form
 				className="btb-tform"
 				method="post"

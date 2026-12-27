@@ -11,7 +11,7 @@ if ( function_exists( 'bpbtb_prepare_block_items' ) ) {
 	$attributes = bpbtb_prepare_block_items( $attributes );
 }
 
-$btb_align     = $attributes['align'] ?? 'wide';
+$btb_align     = bpbtb_block_align( $attributes );
 $btb_c_id      = $attributes['cId'] ?? '';
 $btb_extra_cls = $attributes['className'] ?? '';
 $btb_classes   = trim( 'bTestimonials wp-block-bptmb-testimonials-grid-3 ' . $btb_extra_cls . ' align' . $btb_align );

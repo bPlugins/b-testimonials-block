@@ -3,7 +3,7 @@
 // the shared Edit does -- without this a picked icon has no sizing, fill or
 // stroke in the editor preview while looking right on the published page.
 @use './custom-icon' as *;
-.bTrustBadges {
+.btb-trust-badges {
 	// minmax(0, 1fr): a bare `1fr` will not shrink past its content's min-content
 	// width, and a 44px icon beside its text is wider than a third of a phone.
 	// At 3 columns on mobile this ran 116px past a 420px viewport.

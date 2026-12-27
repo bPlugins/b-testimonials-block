@@ -2,6 +2,7 @@ const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
 const path = require("path");
 const postcssNesting = require("postcss-nesting");
+const { NAMES: LIBRARY_NAMES } = require("./scripts/library-names");
 const plugins = defaultConfig.plugins.filter((p) => {
   if (
     Object.values(p).length === 2 &&
@@ -29,7 +30,7 @@ const dropGoogleFontImports = {
 // upgrade button, demo gallery, calendar, icon colour, the media, url and colour popover controls,
 // and the dashboard's extra button styles, header links, chips and video banner caption.
 const unusedPart =
-  /\.(planBadge|upgrade|bPlNowEditing|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon|rateUs|bPlMediaArea\w*|bPlUrlInput|bPlColorPopover|bPlCustomPopover\w*|bPlInspectorInfo|bPlDashboardContainer|bPlDashboardButtons|navButtons|playBtn|bannerCaption|formatChip|ghostBtn|variant-secondary|variant-danger|size-medium|size-small)\b/;
+  /\.(planBadge|upgrade|bPlNowEditing|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon|rateUs|bPlMediaArea\w*|bPlUrlInput|bPlColorPopover|bPlCustomPopover\w*|bPlInspectorInfo|bPlDashboardContainer|bPlDashboardButtons|navButtons|playBtn|bannerCaption|formatChip|ghostBtn|variant-secondary|variant-danger|size-medium|size-small|css-\w+-(BeforeIconWrapper|ThumbWrapper|Wrapper))\b/;
 const dropUnusedRules = {
   postcssPlugin: "drop-unused-rules",
   Rule: (rule) => {
@@ -42,6 +43,42 @@ const dropUnusedRules = {
     } else {
       rule.remove();
     }
+  },
+};
+
+// bpl-tools' control styles start with spacing classes marked !important. Keep the ones in use
+// and limit them to this plugin's own panels, so they never reach another plugin.
+const OWN_PANELS = ':is(.btbInspector, .components-popover[class*="bPl"], .components-modal__frame[class*="bPl"])';
+const usedSpacing = /^\.bPl(MT(0|5|10|15|20)|MB(0|5|10|15))$/;
+const libraryName = new RegExp(`\\.(${LIBRARY_NAMES.join("|")})(?![\\w-])`, "g");
+const libraryKeyframes = /\bbpl(?=[A-Z])/gi;
+const scopeLibraryStyles = {
+  postcssPlugin: "scope-library-styles",
+  Once(root, { result }) {
+    const file = String(root.source?.input?.file || result.opts?.from || "");
+    if (!/bpl-tools[\\/]/.test(file)) {
+      return;
+    }
+    root.walkAtRules(/keyframes$/, (atRule) => {
+      atRule.params = atRule.params.replace(libraryKeyframes, "bpbtb");
+    });
+    root.walkDecls(/^animation(-name)?$/, (decl) => {
+      decl.value = decl.value.replace(libraryKeyframes, "bpbtb");
+    });
+    root.walkRules((rule) => {
+      if (/^\.bPl(Gap|M[TBLR])\d+$/.test(rule.selector)) {
+        if (usedSpacing.test(rule.selector)) {
+          rule.selector = OWN_PANELS + " " + rule.selector;
+        } else {
+          rule.remove();
+        }
+        return;
+      }
+      rule.selector = rule.selector.replace(/,\s*\.bPlDashboardBlocksCard(?=\))/g, "");
+      if (/bpl-tools[\\/]Components[\\/]/.test(file)) {
+        rule.selector = rule.selector.replace(libraryName, ".bpbtb-$1");
+      }
+    });
   },
 };
 
@@ -76,6 +113,7 @@ const withLoaderTweaks = (loader) => {
             ...(postcssOptions.plugins || []),
             dropGoogleFontImports,
             dropUnusedRules,
+            scopeLibraryStyles,
           ],
         },
       },
@@ -84,23 +122,29 @@ const withLoaderTweaks = (loader) => {
   return loader;
 };
 
-// The crown, lock and upgrade icons belong to Pro screens this plugin never shows.
+// The crown, lock, key and upgrade icons belong to Pro screens this plugin never shows.
 const dropProIcons = {
   test: /bpl-tools[\\/](Admin[\\/])?utils[\\/]icons\.js$/,
   enforce: "pre",
   loader: path.resolve(__dirname, "scripts/drop-pro-icons.js"),
 };
 
-// There is no docs page for this plugin yet, so the guide links open its FAQ.
-const faqWording = {
-  test: /bpl-tools[\\/]Admin[\\/]Welcome[\\/]GettingStarted[\\/]index\.js$/,
+const wording = {
+  test: /bpl-tools[\\/]Admin[\\/](Welcome[\\/]GettingStarted|Settings)[\\/]index\.js$/,
   enforce: "pre",
-  loader: path.resolve(__dirname, "scripts/faq-wording.js"),
+  loader: path.resolve(__dirname, "scripts/wording.js"),
+};
+
+const libraryNames = {
+  test: /bpl-tools[\\/]Components[\\/].*\.js$/,
+  enforce: "pre",
+  loader: path.resolve(__dirname, "scripts/library-names.js"),
 };
 
 const rules = [
   dropProIcons,
-  faqWording,
+  wording,
+  libraryNames,
   ...defaultConfig.module.rules.map((rule) =>
     Array.isArray(rule.use) ? { ...rule, use: rule.use.map(withLoaderTweaks) } : rule,
   ),
@@ -149,6 +193,7 @@ class AssetPhpGuard {
 
 module.exports = {
   ...defaultConfig,
+  output: { ...defaultConfig.output, uniqueName: "bpbtb", chunkLoadingGlobal: "webpackChunkbpbtb" },
   module: { ...defaultConfig.module, rules },
   // bpl-tools sources sit outside this folder. Their packages come from this
   // plugin's node_modules, so package-lock.json pins every version.

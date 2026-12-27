@@ -1,5 +1,5 @@
 @use './devices' as *;
-.bClientLogos {
+.btb-client-logos {
 	.logos-grid {
 		display: grid;
 		gap: var(--row-gap, 30px) var(--col-gap, 30px);

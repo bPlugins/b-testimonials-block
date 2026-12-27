@@ -182,7 +182,7 @@ const Edit = ({ attributes, setAttributes: saveAttributes, clientId }) => {
       </InspectorControls>
 
       <div
-        {...useBlockProps({ className: "bTrustBadges" })}
+        {...useBlockProps({ className: "btb-trust-badges bTrustBadges" })}
         id={`btbTestimonialsDir-${clientId}`}>
         <Style attributes={attributes} clientId={clientId} />
         <SampleNote attributes={attributes} setAttributes={setAttributes} />

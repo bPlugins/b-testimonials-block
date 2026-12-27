@@ -1509,8 +1509,6 @@ $brandColor: #146ef5;
 	}
 	.btb-poll-response-msg {
 		margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--btb-accent, #{$brandColor});
-		.btb-poll-success { color: var(--btb-success, #10b981); }
-		.btb-poll-error { color: var(--btb-muted, #64748b); }
 	}
 }
 

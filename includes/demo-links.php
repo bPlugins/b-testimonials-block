@@ -83,7 +83,7 @@ function bpbtb_demo_urls() {
 
 function bpbtb_demo_editor_data() {
 	wp_add_inline_script(
-		'wp-blocks',
+		'bpbtb-blocks-editor',
 		'window.bpbtbDemos = ' . wp_json_encode(
 			[
 				'index' => bpbtb_demo_index_url(),
@@ -93,4 +93,4 @@ function bpbtb_demo_editor_data() {
 		'before'
 	);
 }
-add_action( 'enqueue_block_editor_assets', 'bpbtb_demo_editor_data' );
+add_action( 'enqueue_block_editor_assets', 'bpbtb_demo_editor_data', 20 );

@@ -4,7 +4,7 @@ const STARS = [5, 4, 3, 2, 1];
 
 // The figures block.json puts in a new block.
 const SAMPLE_RATING = 4.8;
-const SAMPLE_COUNT = 1234;
+export const SAMPLE_COUNT = 1234;
 const SAMPLE_STATS = [5000, 4.9, 98];
 
 const has = (next, keys) => keys.some((key) => key in next);

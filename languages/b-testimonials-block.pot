@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T04:54:22+00:00\n"
+"POT-Creation-Date: 2026-12-27T06:14:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -34,7 +34,7 @@ msgstr ""
 msgid "https://bplugins.com/"
 msgstr ""
 
-#: b-testimonials-block.php:193
+#: b-testimonials-block.php:188
 #: includes/admin-menu.php:69
 #: includes/admin-menu.php:71
 #: includes/admin-source-health.php:239
@@ -90,35 +90,35 @@ msgstr ""
 msgid "Connected. Reloading..."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:140
+#: includes/admin-facebook-connect.php:141
 msgid "That login attempt has expired. Press Connect and try again."
 msgstr ""
 
 #. translators: %s: transport error
-#: includes/admin-facebook-connect.php:155
+#: includes/admin-facebook-connect.php:156
 msgid "Could not reach the authorisation service: %s"
 msgstr ""
 
-#: includes/admin-facebook-connect.php:167
+#: includes/admin-facebook-connect.php:168
 msgid "The authorisation service returned something unreadable."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:175
+#: includes/admin-facebook-connect.php:176
 msgid "Facebook rejected the request."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:186
+#: includes/admin-facebook-connect.php:187
 msgid "Facebook did not return a Page. The account you logged in with needs to administer at least one Page, and the Page needs recommendations switched on."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:226
-#: includes/admin-facebook-connect.php:253
+#: includes/admin-facebook-connect.php:227
+#: includes/admin-facebook-connect.php:254
 #: includes/admin-source-health.php:207
 #: includes/review-import.php:215
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:259
+#: includes/admin-facebook-connect.php:260
 msgid "This page has been open too long. Reload it and try again."
 msgstr ""
 
@@ -1228,7 +1228,7 @@ msgid "Headline statistics above a testimonial slider, for agency and consultanc
 msgstr ""
 
 #: includes/patterns.php:119
-msgid "The clients behind those numbers"
+msgid "What our clients say"
 msgstr ""
 
 #: includes/patterns.php:136
@@ -1668,7 +1668,15 @@ msgid "Photos sent through the form with those testimonials, unless the site use
 msgstr ""
 
 #: build/admin-dashboard.js
+msgid "Categories used only by those testimonials"
+msgstr ""
+
+#: build/admin-dashboard.js
 msgid "Feedback & NPS Poll responses and category settings"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Plugin settings, saved review ratings, API keys and access tokens"
 msgstr ""
 
 #: build/admin-dashboard.js
@@ -4664,6 +4672,10 @@ msgstr ""
 #. translators: %d: number of reviews
 #: build/blocks/index.js build/blocks/view.js
 msgid "Based on %d reviews"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/view.js
+msgid "The testimonials shown here have no rating yet, so this block stays off the live page."
 msgstr ""
 
 #: build/blocks/index.js build/blocks/view.js

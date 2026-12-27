@@ -1,5 +1,4 @@
 import '../../../../bpl-tools/Admin/Welcome/style.scss';
-
 import Overview from './Overview';
 import GettingStarted from '../../../../bpl-tools/Admin/Welcome/GettingStarted';
 import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';

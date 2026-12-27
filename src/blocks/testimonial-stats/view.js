@@ -23,7 +23,7 @@ const animateEl = ( el ) => {
 };
 
 const initStats = () => {
-	const numbers = [ ...document.querySelectorAll( '.bTestimonialStats[data-animate="1"] .btb-ts-number' ) ]
+	const numbers = [ ...document.querySelectorAll( '.btb-testimonial-stats[data-animate="1"] .btb-ts-number' ) ]
 		.filter( ( el ) => ! el.dataset.bound );
 
 	if ( ! numbers.length ) {

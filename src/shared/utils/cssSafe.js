@@ -5,6 +5,7 @@
  * block attributes are not checked inside their values. A colour saved as
  * `red;} body{display:none} .x{` would close its rule and restyle the whole
  * page. Without `{`, `}` and `;` a value cannot leave its own declaration, and
+ * without quotes or an open bracket it cannot swallow the rules after it, and
  * without comment markers it cannot hide the rules after it. No real colour,
  * size, font or gradient needs any of them. `url(` and `image-set(` go too, so a
  * value cannot make a visitor's browser call another site, and so does the
@@ -15,12 +16,23 @@
  * saved attributes as they are.
  */
 
-const UNSAFE = /[{};<>\\]|\/\*|\*\/|(url|image-set|image)\s*\(/gi;
+const UNSAFE = /[{};<>\\"']|\/\*|\*\/|(url|image-set|image)\s*\(/gi;
+
+// An open bracket hides everything after it from the browser.
+const closeBrackets = (value) => {
+  let open = 0;
+  const balanced = [...value].every((char) => {
+    open += "(" === char ? 1 : ")" === char ? -1 : 0;
+    return open >= 0 && "[" !== char && "]" !== char;
+  });
+
+  return balanced && !open ? value : value.replace(/[()[\]]/g, "");
+};
 
 // Repeated, because removing one match can join the text around it into another.
 const strip = (value) => {
   const next = value.replace(UNSAFE, "");
-  return next === value ? value : strip(next);
+  return next === value ? closeBrackets(value) : strip(next);
 };
 
 const clean = (value) => {

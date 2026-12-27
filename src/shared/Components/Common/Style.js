@@ -1197,7 +1197,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // focus state. So the one layout built almost entirely out of form fields had
   // the least say over how those fields look.
   //
-  // Scoped to `.bTestimonialForm` rather than hung off `mainEl` alone: that is
+  // Scoped to `.btb-testimonial-form` rather than hung off `mainEl` alone: that is
   // what the form component wraps itself in, and naming it keeps these rules
   // ahead of form.scss even on a block saved without a `cId`, where `mainEl`
   // falls back to a single class and would otherwise lose to the stylesheet's
@@ -1205,7 +1205,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   //
   // Every declaration below is conditional, so a form nobody has styled emits an
   // empty string here and renders exactly as it always has.
-  const formEl = `${mainEl} .bTestimonialForm`;
+  const formEl = `${mainEl} .btb-testimonial-form`;
   const labelEl = `${formEl} .btb-tform-field label`;
   const inputParts = ["input", "textarea", "select"];
   const inputEl = inputParts

@@ -132,3 +132,27 @@
 .bPlDashboardSettings .bpbtbToggleCard .settingsToggle input:checked + .toggleSlider {
 	background: var(--bpl-dashboard-primary-color, #0b81ee);
 }
+
+// Long block names must not squeeze the switch.
+.bPlDashboard .bPlDashboardBlocks .toggleSwitch {
+	flex-shrink: 0;
+}
+
+// All Blocks on small screens: fewer columns, and the search and buttons wrap.
+@media (max-width: 1100px) {
+	.bPlDashboard .bPlDashboardBlocks .dashboardBlocks {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 600px) {
+	.bPlDashboard .bPlDashboardBlocks {
+		.dashboardBlocks {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.blocksTop {
+			flex-wrap: wrap;
+		}
+	}
+}

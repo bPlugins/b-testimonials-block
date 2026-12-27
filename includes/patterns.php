@@ -116,7 +116,7 @@ function bpbtb_register_patterns() {
 		'description' => __( 'Headline statistics above a testimonial slider, for agency and consultancy pages.', 'b-testimonials-block' ),
 		'keywords'    => [ 'agency', 'stats', 'slider', 'results' ],
 		'content'     => bpbtb_pattern_block( 'testimonial-stats', [ 'align' => 'wide', 'sample' => true ] )
-			. bpbtb_pattern_heading( __( 'The clients behind those numbers', 'b-testimonials-block' ) )
+			. bpbtb_pattern_heading( __( 'What our clients say', 'b-testimonials-block' ) )
 			. bpbtb_pattern_block(
 				'testimonials-slider',
 				[

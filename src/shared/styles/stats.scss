@@ -1,5 +1,5 @@
 @use './devices' as *;
-.bTestimonialStats {
+.btb-testimonial-stats {
 	// minmax(0, 1fr) rather than a bare 1fr.
 	//
 	// A `1fr` track is really `minmax(auto, 1fr)`, so it refuses to shrink below

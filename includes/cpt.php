@@ -223,7 +223,7 @@ function bpbtb_testimonial_column_content( $col, $post_id ) {
 	} elseif ( 'bpbtb_shortcode' === $col ) {
 		$shortcode = '[bpbtb_testimonial id=' . absint( $post_id ) . ']';
 		?>
-		<div class="bPlAdminShortcode" id="bPlAdminShortcode-<?php echo esc_attr( $post_id ); ?>">
+		<div class="bpbtb-admin-shortcode" id="bpbtb-admin-shortcode-<?php echo esc_attr( $post_id ); ?>">
 			<input
 				type="text"
 				readonly="readonly"
@@ -460,6 +460,18 @@ function bpbtb_decode_entities( $value ) {
 	return implode( '', $parts );
 }
 
+
+/**
+ * The alignment of a block, for its class name.
+ *
+ * @param array $attributes Block attributes.
+ * @return string
+ */
+function bpbtb_block_align( $attributes ) {
+	$align = $attributes['align'] ?? 'wide';
+
+	return in_array( $align, [ '', 'left', 'center', 'right', 'wide', 'full' ], true ) ? $align : 'wide';
+}
 
 function bpbtb_block_json( $attributes ) {
 	return (string) preg_replace_callback(

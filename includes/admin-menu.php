@@ -41,12 +41,12 @@ class BPBTB_Admin_Menu {
 		add_action( 'wp_head', [ $this, 'google_fonts_flag' ], 1 );
 		add_action( 'admin_head', [ $this, 'google_fonts_flag' ], 1 );
 		add_action( 'wp_ajax_bpbtbSaveDisabledBlocks', [ $this, 'save_disabled_blocks' ] );
-		add_action( 'enqueue_block_editor_assets', [ $this, 'editor_disabled_blocks' ] );
+		add_action( 'enqueue_block_editor_assets', [ $this, 'editor_disabled_blocks' ], 20 );
 	}
 
 	public function editor_disabled_blocks() {
 		wp_add_inline_script(
-			'wp-blocks',
+			'bpbtb-blocks-editor',
 			'window.bpbtbDisabledBlocks = ' . wp_json_encode( self::disabled_blocks() ) . ';',
 			'before'
 		);

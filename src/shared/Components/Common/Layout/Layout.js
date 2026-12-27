@@ -43,7 +43,7 @@ import {
   resolveQuotes,
 } from "../../../utils/reviewSources";
 import { DEFAULT_AVATAR } from "../../../utils/defaultAvatar";
-import { isSampleData } from "../../../utils/sampleData";
+import { isSampleData, SAMPLE_COUNT } from "../../../utils/sampleData";
 
 
 // Whole stars from 0 to 5, whatever the saved value is.
@@ -422,8 +422,27 @@ const Layout = ({
     return null;
   }
 
+  // Saved testimonials that all came without a rating: there is no figure to show.
+  const unrated =
+    "cpt" === attributes.dataSource && items?.length > 0 && !computedStats.total;
+  const typedFigure =
+    "star-rating-bars" === layout
+      ? [5, 4, 3, 2, 1].some((star) => attributes[`star${star}Count`])
+      : bs;
+
+  if (unrated && !typedFigure && ["rating-summary", "star-rating-bars"].includes(layout)) {
+    return isBackend ? (
+      <p className="btb-badge-sample-note">
+        {__(
+          "The testimonials shown here have no rating yet, so this block stays off the live page.",
+          "b-testimonials-block",
+        )}
+      </p>
+    ) : null;
+  }
+
   // A new block with its own figures never fills the gaps with sample ones.
-  const ownFigures = undefined !== attributes.sample && !showsSample;
+  const ownFigures = unrated || (undefined !== attributes.sample && !showsSample);
 
   const badge = isReviewBadge(layout)
     ? resolveBadge(layout, attributes, computedStats)
@@ -920,7 +939,7 @@ const Layout = ({
 
     if (hasRepeater) {
       return (
-        <div className="bTrustBadges">
+        <div className="btb-trust-badges bTrustBadges">
           <div className="badges-grid" style={gridVars}>
             {badgeItems.map((item, index) => {
               const slot = getTrustBadgeArt(index);
@@ -1050,7 +1069,11 @@ const Layout = ({
         : manualCountText || __("Based on 256 reviews", "b-testimonials-block"));
 
 
-    const hasCount = !ownFigures || useComputed || !!bc || Number(count) > 0;
+    const hasCount =
+      !ownFigures ||
+      useComputed ||
+      !!bc ||
+      (Number(count) > 0 && !(unrated && SAMPLE_COUNT === Number(count)));
     const starCount = Math.max(1, Math.min(10, Number(outOf) || 5));
     const scoreNum = parseFloat(displayScore) || 0;
     const fillPct = Math.max(0, Math.min(100, (scoreNum / starCount) * 100));
@@ -1106,7 +1129,9 @@ const Layout = ({
 
   if (layout === "star-rating-bars") {
     const stars = [5, 4, 3, 2, 1];
-    const defaultCounts = ownFigures
+    // Real counts of saved testimonials are never mixed with sample ones.
+    const realCounts = "cpt" === attributes.dataSource && computedStats.total > 0;
+    const defaultCounts = ownFigures || realCounts
       ? { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 }
       : { 5: 184, 4: 46, 3: 15, 2: 7, 1: 3 };
     const countItems =
@@ -1185,7 +1210,7 @@ const Layout = ({
     if (hasRepeater) {
       return (
         <div
-          className="bTestimonialStats"
+          className="btb-testimonial-stats bTestimonialStats"
           data-animate={attributes.animate ? "1" : "0"}>
           <div
             className={`stats-grid btb-ts-grid ${
@@ -1488,7 +1513,7 @@ const Layout = ({
     };
 
     return (
-      <div className="bVideoTestimonials">
+      <div className="btb-video-testimonials bVideoTestimonials">
         <div className="videos-grid" style={videoGridVars}>
           {items.map((item, index) => (
             <VideoCard
@@ -1584,7 +1609,7 @@ const Layout = ({
   if (layout === "client-logos") {
     const logoItems = items.length > 0 ? items : attributes.logos || [];
     return (
-      <div className="bClientLogos">
+      <div className="btb-client-logos bClientLogos">
         <div
           className={`logos-grid ${
             attributes.grayscale ? "is-grayscale" : ""

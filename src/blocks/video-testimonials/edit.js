@@ -326,7 +326,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
       </InspectorControls>
 
       <div
-        {...useBlockProps({ className: "bVideoTestimonials" })}
+        {...useBlockProps({ className: "btb-video-testimonials bVideoTestimonials" })}
         id={`btbTestimonialsDir-${clientId}`}>
         <Style attributes={attributes} clientId={clientId} />
         <div

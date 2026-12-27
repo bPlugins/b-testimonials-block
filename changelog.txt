@@ -37,6 +37,11 @@ The readme shows only the latest release. This file has every release.
 * The Testimonial Form works on pages cached for more than 12 hours.
 * Deleting the plugin with its data removes only photos sent through the form, and only when the site does not use them elsewhere.
 * Rating Summary schema is correct when the rating is out of a number other than 5.
+* Rating Summary and Star Rating Bars never mix sample numbers with your saved testimonials, and stay off the live page when none of them has a rating.
+* Uninstalling the plugin removes saved API keys and keeps the ratings you typed, unless you chose to delete the data.
+* A photo sent with a testimonial is also kept when it is used in a gallery, a widget, a category or the site settings.
+* A wrong character in a font or color setting no longer breaks the styles of the block.
+* The All Blocks page of the dashboard fits small screens.
 * The Case Study Card shows only the review of a saved testimonial, without sample challenge and result texts.
 * New Review Badge Widget, Verified Buyer Trust Seal and Trust Badges blocks keep their sample content off the live page until you add your own. Setting your rating in a new Rating Summary or Testimonial Stats block clears the other sample numbers. Blocks you already use do not change.
 * Facebook ratings and reviews use a current version of the Facebook API.

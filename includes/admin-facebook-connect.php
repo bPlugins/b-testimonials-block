@@ -132,6 +132,7 @@ class BPBTB_Facebook_Connect {
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Checked in guard().
 		$state = isset( $_POST['state'] ) ? sanitize_text_field( wp_unslash( $_POST['state'] ) ) : '';
+		$state = preg_match( '/^[A-Za-z0-9]{32}$/', $state ) ? $state : '';
 		$key   = self::STATE_PREFIX . $state;
 		$owner = $state ? get_transient( $key ) : false;
 

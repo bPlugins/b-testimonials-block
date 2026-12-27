@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/testimonials-popup-modal",
 	"title": "Popup Modal Review Trigger",
-	"description": "Clickable badge/button that opens a full review popup modal.",
+	"description": "Cards that open the full review in a popup.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"

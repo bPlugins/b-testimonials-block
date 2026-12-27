@@ -33,7 +33,7 @@ const ThemeTwo = ({
         isBackend && index === activeIndex ? "btbNowEditing" : ""
       }`}
       {...editorClickable(isBackend, () => setActiveIndex?.(index))}>
-      {showStarBadge && (
+      {showStarBadge && null !== rating && (
         <span className="btb-star-badge">
           <span className="btb-star-badge-icon" aria-hidden="true">
             ★

@@ -23,6 +23,8 @@ import ColorsPanel from "../../shared/Components/Backend/Settings/ColorsPanel";
 import SizeSpacingPanel from "../../shared/Components/Backend/Settings/SizeSpacingPanel";
 import TrustBadgePanel from "../../shared/Components/Backend/Settings/TrustBadgePanel";
 import Style from "../../shared/Components/Common/Style";
+import SampleNote from "../../shared/Components/Backend/SampleNote";
+import { useOwnNumbers } from "../../shared/utils/sampleData";
 import IconSettings from "../../shared/Components/Backend/Settings/IconSettings";
 import BlockIcon from "../../shared/Components/Common/BlockIcon";
 import { getIcon } from "../../shared/utils/blockIcons";
@@ -40,7 +42,8 @@ const gridVars = ({ columns, columnGap, rowGap }) => ({
   "--row-gap": rowGap,
 });
 
-const Edit = ({ attributes, setAttributes, clientId }) => {
+const Edit = ({ attributes, setAttributes: saveAttributes, clientId }) => {
+  const setAttributes = useOwnNumbers(attributes, saveAttributes);
   const {
     items = [],
     columns,
@@ -182,6 +185,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
         {...useBlockProps({ className: "bTrustBadges" })}
         id={`btbTestimonialsDir-${clientId}`}>
         <Style attributes={attributes} clientId={clientId} />
+        <SampleNote attributes={attributes} setAttributes={setAttributes} />
         <div
           className="badges-grid"
           style={{

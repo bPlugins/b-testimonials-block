@@ -54,10 +54,14 @@ const submitForm = async ( form ) => {
 	try {
 		let { res, json } = await send( formNonce, restNonce );
 
-		// A cached page can hold expired nonces: get new ones and retry once.
-		if ( isNonceError( json.code ) ) {
-			const fresh = await fetchFreshNonces( endpoint );
+		// A cached page can hold expired nonces and an expired form token:
+		// get new ones and retry once.
+		if ( isNonceError( json.code ) || 'bpbtb_stale' === json.code ) {
+			const fresh = await fetchFreshNonces( endpoint, data.get( 'bpbtb_token' ) );
 			if ( fresh ) {
+				if ( fresh.token ) {
+					data.set( 'bpbtb_token', fresh.token );
+				}
 				( { res, json } = await send( fresh.form, fresh.rest, 'omit' ) );
 			}
 		}

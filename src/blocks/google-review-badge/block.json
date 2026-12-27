@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/google-review-badge",
 	"title": "Google Reviews Badge",
-	"description": "Official style Google Business score badge.",
+	"description": "Google rating and review count badge.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"

@@ -316,7 +316,7 @@ class BPBTB_Import_Sources {
 					'post_type'    => 'testimonial',
 					'post_title'   => '' !== $name ? $name : wp_trim_words( wp_strip_all_tags( $content ), 6, '...' ),
 					'post_content' => $content,
-					'post_status'  => in_array( $row['status'] ?? '', [ 'pending', 'private' ], true ) ? $row['status'] : 'publish',
+					'post_status'  => in_array( $row['status'] ?? '', [ 'draft', 'pending', 'private' ], true ) ? $row['status'] : 'publish',
 					'post_date'    => $time ? gmdate( 'Y-m-d H:i:s', $time ) : '',
 				]
 			),
@@ -329,7 +329,7 @@ class BPBTB_Import_Sources {
 
 		$rating = isset( $row['rating'] ) && is_numeric( $row['rating'] ) ? (float) $row['rating'] : 0;
 
-		update_post_meta( $post_id, 'bpbtb_rating', $rating > 0 ? round( min( 5, $rating ), 1 ) : 5 );
+		update_post_meta( $post_id, 'bpbtb_rating', bpbtb_sanitize_rating( $rating ) );
 
 		if ( ! empty( $row['job'] ) ) {
 			update_post_meta( $post_id, 'bpbtb_designation', sanitize_text_field( (string) $row['job'] ) );
@@ -357,7 +357,7 @@ class BPBTB_Import_Sources {
 	}
 
 	public static function csv_columns() {
-		return [ 'name', 'designation', 'company', 'rating', 'review', 'image_url', 'date' ];
+		return [ 'name', 'designation', 'company', 'rating', 'review', 'image_url', 'date', 'status' ];
 	}
 
 
@@ -376,13 +376,14 @@ class BPBTB_Import_Sources {
 
 		foreach ( $posts as $post ) {
 			$rows[] = [
-				get_the_title( $post ),
+				$post->post_title,
 				(string) get_post_meta( $post->ID, 'bpbtb_designation', true ),
 				(string) get_post_meta( $post->ID, 'bpbtb_company', true ),
-				(string) get_post_meta( $post->ID, 'bpbtb_rating', true ),
+				(string) bpbtb_get_rating( $post->ID ),
 				$post->post_content,
 				(string) get_the_post_thumbnail_url( $post->ID, 'full' ),
 				$post->post_date,
+				$post->post_status,
 			];
 		}
 
@@ -436,6 +437,8 @@ class BPBTB_Import_Sources {
 			'date'          => 'date',
 			'created'       => 'date',
 			'published'     => 'date',
+			'status'        => 'status',
+			'post_status'   => 'status',
 		];
 
 		$map = [];
@@ -501,7 +504,7 @@ class BPBTB_Import_Sources {
 					continue;
 				}
 
-				$row[ $field ] = $value;
+				$row[ $field ] = 'status' === $field ? self::csv_status( $value ) : $value;
 			}
 
 			if ( '' === $row['name'] && '' === $row['content'] ) {
@@ -521,6 +524,23 @@ class BPBTB_Import_Sources {
 			'skipped'  => $skipped,
 			'error'    => '',
 		];
+	}
+
+	/**
+	 * The post status for a CSV row. A file without a status column publishes,
+	 * and a status this plugin does not know waits for review.
+	 *
+	 * @param string $status Cell value.
+	 * @return string
+	 */
+	private static function csv_status( $status ) {
+		$status = strtolower( $status );
+
+		if ( in_array( $status, [ '', 'publish', 'published', 'approved', 'active' ], true ) ) {
+			return 'publish';
+		}
+
+		return in_array( $status, [ 'draft', 'private' ], true ) ? $status : 'pending';
 	}
 
 	private static function attachment_id_from_url( $url ) {

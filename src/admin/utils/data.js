@@ -426,7 +426,7 @@ export const welcomeInfo = (adminUrl) => ({
           {
             num: 2,
             title: "Choose Layout & Child Block",
-            body: "Select from <strong>40+ modern layouts</strong> (Grid, Slider, Video, Marquee, Rating Summary, Feedback Form) on the canvas or via the Popup Modal.",
+            body: "Select from <strong>39 modern layouts</strong> (Grid, Slider, Video, Marquee, Rating Summary, Feedback Form) on the canvas or via the Popup Modal.",
           },
           {
             num: 3,
@@ -497,7 +497,7 @@ export const welcomeInfo = (adminUrl) => ({
           {
             num: 3,
             title: "Enter & Preview",
-            body: "Paste the block shortcode or use the <strong>Gutenberg Block</strong> widget in Elementor to embed the B Testimonials block directly.",
+            body: "Paste the block shortcode into the widget, then preview and update the page.",
           },
         ],
       },
@@ -556,6 +556,11 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fix</strong> The old [testimonial] and [testimonials_block] shortcodes no longer replace the same shortcode of another plugin.",
         "<strong>Fix</strong> The Testimonial Form and the poll work for logged-in visitors on a cached page.",
         "<strong>Fix</strong> Permanently deleting a testimonial also deletes the photo sent with it, unless the site uses the photo elsewhere.",
+        "<strong>Fix</strong> A review that comes without a rating shows no stars instead of five.",
+        "<strong>Fix</strong> CSV export and import keep the status of each testimonial.",
+        "<strong>Fix</strong> The Testimonial Form works on pages cached for more than 12 hours.",
+        "<strong>Fix</strong> Deleting the plugin with its data keeps images the site uses elsewhere.",
+        "<strong>Fix</strong> New trust, verified and review badge blocks stay off the live page until you add your own text or score.",
         "<strong>Tweak</strong> The help buttons on this page open the FAQ of the plugin.",
       ],
     },
@@ -615,9 +620,9 @@ export const welcomeInfo = (adminUrl) => ({
       version: "1.0.3",
       type: "new",
       list: [
-        "<strong>New</strong> Expanded to 40+ child block layouts, plus social proof and rating badges.",
+        "<strong>New</strong> Expanded to 39 child block layouts, plus social proof and rating badges.",
         "<strong>New</strong> Testimonials CPT, Customer Submissions dashboard and NPS Poll dashboard.",
-        "<strong>New</strong> Block Switcher: change layout from the sidebar without losing content.",
+        "<strong>New</strong> Block Switcher: change the layout from the sidebar.",
         "<strong>Fix</strong> Security hardening: output escaping, input sanitization and nonce verification.",
       ],
     },

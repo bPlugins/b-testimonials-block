@@ -220,7 +220,7 @@ class BPBTB_Import_Export_Page {
 			if ( $skipped ) {
 				$message .= ' ' . sprintf(
 					/* translators: %s: number of rows skipped. */
-					_n( '%s was already here and was left alone.', '%s were already here and were left alone.', $skipped, 'b-testimonials-block' ),
+					_n( '%s was left out: it is already here or empty.', '%s were left out: they are already here or empty.', $skipped, 'b-testimonials-block' ),
 					number_format_i18n( $skipped )
 				);
 			}

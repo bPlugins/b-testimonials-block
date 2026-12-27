@@ -33,11 +33,12 @@ function bpbtb_register_nonce_route() {
 add_action( 'rest_api_init', 'bpbtb_register_nonce_route' );
 
 
-function bpbtb_get_fresh_nonces() {
+function bpbtb_get_fresh_nonces( $request ) {
 	$response = new WP_REST_Response(
 		[
-			'form' => wp_create_nonce( bpbtb_form_nonce_action() ),
-			'rest' => wp_create_nonce( 'wp_rest' ),
+			'form'  => wp_create_nonce( bpbtb_form_nonce_action() ),
+			'rest'  => wp_create_nonce( 'wp_rest' ),
+			'token' => BPBTB_Form_Security::renew_token( $request->get_param( 'token' ) ),
 		]
 	);
 	$response->header( 'Cache-Control', 'no-store, max-age=0' );
@@ -116,6 +117,7 @@ function bpbtb_handle_form_submit( $request ) {
 			return new WP_REST_Response(
 				[
 					'success' => false,
+					'code'    => $guard->get_error_code(),
 					'message' => $guard->get_error_message(),
 				],
 				'bpbtb_rate_limited' === $guard->get_error_code() ? 429 : 400
@@ -148,7 +150,7 @@ function bpbtb_handle_form_submit( $request ) {
 		);
 	}
 
-	$rating = isset( $params['rating'] ) ? min( 5, max( 1, absint( $params['rating'] ) ) ) : 5;
+	$rating = isset( $params['rating'] ) ? min( 5, max( 1, absint( $params['rating'] ) ) ) : 0;
 	update_post_meta( $post_id, 'bpbtb_rating', $rating );
 
 	$bpbtb_limits = class_exists( 'BPBTB_Form_Security' ) ? BPBTB_Form_Security::limits() : [];
@@ -215,21 +217,24 @@ function bpbtb_photo_used_elsewhere( $photo_id, $post_id ) {
 	$stem = pathinfo( (string) get_post_meta( $photo_id, '_wp_attached_file', true ), PATHINFO_FILENAME );
 	$stem = preg_replace( '/-scaled$/', '', $stem );
 
-	if ( '' === $stem ) {
+	$site_images = [ get_option( 'site_icon' ), get_option( 'site_logo' ), get_theme_mod( 'custom_logo' ) ];
+
+	if ( '' === $stem || in_array( (int) $photo_id, array_map( 'absint', $site_images ), true ) ) {
 		return true;
 	}
 
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery -- runs once, when a testimonial with a form photo is deleted.
-	$thumbnail = $wpdb->get_var(
+	$by_id = $wpdb->get_var(
 		$wpdb->prepare(
-			"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_thumbnail_id' AND meta_value = %s AND post_id <> %d LIMIT 1",
+			"SELECT post_id FROM {$wpdb->postmeta} WHERE post_id <> %d AND ( meta_value = %s OR ( meta_key = '_product_image_gallery' AND CONCAT( ',', meta_value, ',' ) LIKE %s ) ) LIMIT 1",
+			$post_id,
 			(string) $photo_id,
-			$post_id
+			'%,' . $photo_id . ',%'
 		)
 	);
 
 	// The file name finds every size of the image, in block settings too.
-	$content = $thumbnail ? null : $wpdb->get_var(
+	$content = $by_id ? null : $wpdb->get_var(
 		$wpdb->prepare(
 			"SELECT ID FROM {$wpdb->posts} WHERE ID NOT IN ( %d, %d ) AND post_parent <> %d AND post_content LIKE %s LIMIT 1",
 			$photo_id,
@@ -240,7 +245,7 @@ function bpbtb_photo_used_elsewhere( $photo_id, $post_id ) {
 	);
 	// phpcs:enable
 
-	return $thumbnail || $content || false !== strpos( (string) maybe_serialize( get_option( 'widget_block', [] ) ), $stem );
+	return $by_id || $content || false !== strpos( (string) maybe_serialize( get_option( 'widget_block', [] ) ), $stem );
 }
 
 /**

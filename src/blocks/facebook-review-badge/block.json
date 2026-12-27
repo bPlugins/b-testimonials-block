@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/facebook-review-badge",
 	"title": "Facebook Recommendation Badge",
-	"description": "Official style Facebook page recommendation & rating summary badge.",
+	"description": "Facebook Page rating and recommendation badge.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"

@@ -24,7 +24,7 @@ import { __, sprintf } from "@wordpress/i18n";
 import { __ as wpI18n } from "@wordpress/i18n";
 
 import { clickable, editorClickable } from "../../../utils/a11y";
-import { safeHttpUrl } from "../../../utils/functions";
+import { htmlTagsStrip, safeHttpUrl } from "../../../utils/functions";
 import BlockIcon from "../BlockIcon";
 import VideoCard from "../VideoCard";
 import AudioPlayer from "../AudioPlayer";
@@ -49,6 +49,9 @@ import { isSampleData } from "../../../utils/sampleData";
 // Whole stars from 0 to 5, whatever the saved value is.
 const starCountOf = (rating) =>
   Math.min(5, Math.max(0, Math.round(Number(rating)) || 0));
+
+// A card's rating. null is a saved testimonial that came without one.
+const itemRating = ({ rating }) => (null === rating ? 0 : rating || 5);
 
 const FeedbackPoll = ({ attributes = {}, isBackend, bt, bd }) => {
   const [picked, setPicked] = useState(null);
@@ -190,7 +193,7 @@ const SocialProofToast = ({
         </div>
         <div className="btb-toast-body">
           <p className="btb-toast-text">
-            {currentItem.reviewText ||
+            {htmlTagsStrip(currentItem.reviewText) ||
               bt ||
               __("Someone just left a 5-star review!", "b-testimonials-block")}
           </p>
@@ -382,7 +385,10 @@ const Layout = ({
 
   // Helper to calculate dynamic rating stats from items array
   const computedStats = (() => {
-    const total = Array.isArray(items) ? items.length : 0;
+    const rated = (Array.isArray(items) ? items : []).filter(
+      (it) => null !== it?.rating,
+    );
+    const total = rated.length;
     if (total === 0) {
       return {
         total: 0,
@@ -393,7 +399,7 @@ const Layout = ({
     }
     const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
     let sum = 0;
-    items.forEach((it) => {
+    rated.forEach((it) => {
       const rawVal = Number(it?.rating ?? 5);
       const r = Math.min(5, Math.max(1, isNaN(rawVal) ? 5 : rawVal));
       const rounded = Math.round(r);
@@ -426,7 +432,7 @@ const Layout = ({
   const badgeTitleEl = () => {
     const heading = <h4 className="btb-badge-title">{badge.title}</h4>;
 
-    if (isBackend && badge.isDemo && badge.thirdParty) {
+    if (isBackend && badge.isDemo && (badge.thirdParty || ownFigures)) {
       return (
         <>
           {heading}
@@ -624,7 +630,7 @@ const Layout = ({
 
   if (
     !isBackend &&
-    ((badge?.isDemo && badge.thirdParty) || noGoogleRating) &&
+    ((badge?.isDemo && (badge.thirdParty || ownFigures)) || noGoogleRating) &&
     !quotesEl
   ) {
     return null;
@@ -804,6 +810,17 @@ const Layout = ({
   }
 
   if (layout === "verified-buyer-badge") {
+    const verifiedTitle =
+      bt ||
+      (ownFigures
+        ? __("Customer Reviews", "b-testimonials-block")
+        : __("100% Verified Reviews", "b-testimonials-block"));
+    const verifiedDesc =
+      bd ||
+      (ownFigures
+        ? ""
+        : __("All customer testimonials are authenticated & verified.", "b-testimonials-block"));
+
     return (
       <div className="btb-badge-card btb-verified-badge">
         <div className="btb-badge-header">
@@ -825,10 +842,8 @@ const Layout = ({
             )}
           />
           <div className="btb-badge-info">
-            <h4 className="btb-badge-title">{bt || __("100% Verified Reviews", "b-testimonials-block")}</h4>
-            <p className="btb-badge-desc">
-              {bd || __("All customer testimonials are authenticated & verified.", "b-testimonials-block")}
-            </p>
+            <h4 className="btb-badge-title">{verifiedTitle}</h4>
+            {!!verifiedDesc && <p className="btb-badge-desc">{verifiedDesc}</p>}
           </div>
         </div>
       </div>
@@ -1019,6 +1034,10 @@ const Layout = ({
     const displayScore =
       bs || (useComputed ? computedStats.avg : manualScore || "4.8");
 
+    if (!isBackend && ownFigures && !parseFloat(displayScore)) {
+      return null;
+    }
+
     const manualCountText = countText
       ? countText.replace("{count}", Number(count || 0).toLocaleString())
       : "";
@@ -1031,6 +1050,7 @@ const Layout = ({
         : manualCountText || __("Based on 256 reviews", "b-testimonials-block"));
 
 
+    const hasCount = !ownFigures || useComputed || !!bc || Number(count) > 0;
     const starCount = Math.max(1, Math.min(10, Number(outOf) || 5));
     const scoreNum = parseFloat(displayScore) || 0;
     const fillPct = Math.max(0, Math.min(100, (scoreNum / starCount) * 100));
@@ -1061,7 +1081,7 @@ const Layout = ({
               {starRow}
             </span>
           </div>
-          {showCount && (
+          {showCount && hasCount && (
             <span className="btb-rs-count">{displayCountText}</span>
           )}
         </div>
@@ -1150,7 +1170,9 @@ const Layout = ({
       "--accent": attributes.accentColor,
     };
 
-    const statItems = Array.isArray(attributes.items) ? attributes.items : [];
+    const statItems = (
+      Array.isArray(attributes.items) ? attributes.items : []
+    ).filter((it) => !ownFigures || "" !== it?.number);
     const hasRepeater = statItems.some(
       (it) =>
         it &&
@@ -1272,7 +1294,7 @@ const Layout = ({
               <tr key={i}>
                 <td className="btb-ct-name">{item.name || ""}</td>
                 <td className="btb-ct-rating">
-                  {"★".repeat(starCountOf(item.rating || 5))}
+                  {"★".repeat(starCountOf(itemRating(item)))}
                 </td>
                 <td className="btb-ct-text">{itemsEls?.[i]?.reviewText}</td>
               </tr>
@@ -1385,7 +1407,7 @@ const Layout = ({
           ) : (
             <>
               <p className="btb-avatar-review">
-                &quot;{activeItem.reviewText || ""}&quot;
+                &quot;{htmlTagsStrip(activeItem.reviewText)}&quot;
               </p>
               <h4 className="btb-avatar-name">{activeItem.name || ""}</h4>
               <span className="btb-avatar-deg">{activeItem.deg || ""}</span>
@@ -1495,7 +1517,11 @@ const Layout = ({
       <div
         className={`btb-case-study-grid btb-columns-${previewCols} btb-columns-tablet-${tablet} btb-columns-mobile-${mobile}`}>
         {items.map((item, index) => {
-          const sections = item.sections || [
+          // A saved testimonial holds only the review, no challenge or result.
+          const cptSections = "cpt" === attributes.dataSource && [
+            { content: htmlTagsStrip(item.reviewText) },
+          ];
+          const sections = cptSections || item.sections || [
             {
               title: item.challengeTitle ?? item.challengeLabel ?? __("Challenge", "b-testimonials-block"),
               content:
@@ -1533,7 +1559,9 @@ const Layout = ({
                 </div>
                 <div>
                   <h4 className="btb-cs-name">{item.name || "John Doe"}</h4>
-                  <span className="btb-cs-deg">{item.deg || "Developer"}</span>
+                  <span className="btb-cs-deg">
+                    {item.deg || ("cpt" === attributes.dataSource ? "" : "Developer")}
+                  </span>
                 </div>
               </div>
               <div className="btb-cs-body">
@@ -1683,22 +1711,24 @@ const Layout = ({
                   <span className="btb-modal-deg">
                     {activeModalItem.deg || ""}
                   </span>
-                  <div
-                    className="btb-modal-rating"
-                    role="img"
-                    aria-label={sprintf(
-                      /* translators: %s: rating out of five */
-                      __("Rated %s out of 5", "b-testimonials-block"),
-                      String(activeModalItem.rating || 5),
-                    )}>
-                    <span aria-hidden="true">
-                      {"★".repeat(starCountOf(activeModalItem.rating || 5))}
-                    </span>
-                  </div>
+                  {!!itemRating(activeModalItem) && (
+                    <div
+                      className="btb-modal-rating"
+                      role="img"
+                      aria-label={sprintf(
+                        /* translators: %s: rating out of five */
+                        __("Rated %s out of 5", "b-testimonials-block"),
+                        String(itemRating(activeModalItem)),
+                      )}>
+                      <span aria-hidden="true">
+                        {"★".repeat(starCountOf(itemRating(activeModalItem)))}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
               <p className="btb-modal-review">
-                &quot;{activeModalItem.reviewText || ""}&quot;
+                &quot;{htmlTagsStrip(activeModalItem.reviewText)}&quot;
               </p>
             </div>
           </div>

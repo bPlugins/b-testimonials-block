@@ -1,13 +1,14 @@
 import { __ } from "@wordpress/i18n";
 import { Button } from "@wordpress/components";
+import { isSampleData } from "../../utils/sampleData";
 import "../../styles/sample-note.scss";
 
 const SampleNote = ({ attributes, setAttributes }) =>
-  attributes.sample && "cpt" !== attributes.dataSource ? (
+  "cpt" !== attributes.dataSource && isSampleData(attributes) ? (
     <div className="btbSampleNote">
       <span>
         {__(
-          "Sample content. Visitors will not see this block until you edit it.",
+          "Sample content. Visitors will not see this block until you add your own.",
           "b-testimonials-block",
         )}
       </span>

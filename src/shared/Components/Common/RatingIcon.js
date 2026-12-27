@@ -13,7 +13,8 @@ const RatingIcon = ( { attributes = {}, getStar, rating = 5, starIconColor = '#F
 	const { elements = {} } = attributes || {};
 	const showIcon = elements?.icon ?? true;
 
-	if ( ! showIcon ) {
+	// null is a saved testimonial that came without a rating.
+	if ( ! showIcon || null === rating ) {
 		return null;
 	}
 

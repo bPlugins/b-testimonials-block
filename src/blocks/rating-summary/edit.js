@@ -15,7 +15,7 @@ import { ColorControl } from '../../../../bpl-tools/Components/ColorControl/Colo
 import '../../shared/styles/frontend.scss';
 
 const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
-	const setAttributes = useOwnNumbers( attributes.sample, saveAttributes );
+	const setAttributes = useOwnNumbers( attributes, saveAttributes );
 	const { rating, outOf, count, showCount, countText, starColor, stacked, badgeTitle, badgeScore, badgeCount } = attributes;
 
 	useEffect( () => {

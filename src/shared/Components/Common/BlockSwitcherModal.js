@@ -175,7 +175,7 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 						<div>
 							<h3 className="btb-modal-title">{__('Testimonial Block Switcher', 'b-testimonials-block')}</h3>
 							<p className="btb-modal-desc">
-								{__('Select from 40+ modern layouts & social proof widgets', 'b-testimonials-block')}
+								{__('Select from 39 modern layouts & social proof widgets', 'b-testimonials-block')}
 							</p>
 						</div>
 					</div>

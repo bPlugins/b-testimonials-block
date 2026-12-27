@@ -44,8 +44,8 @@ function bpbtb_register_patterns() {
 		'title'       => __( 'Wall of Love', 'b-testimonials-block' ),
 		'description' => __( 'A heading over a masonry wall of six customer testimonials.', 'b-testimonials-block' ),
 		'keywords'    => [ 'wall of love', 'masonry', 'testimonials', 'reviews' ],
-		'content'     => bpbtb_pattern_heading( __( 'Loved by teams everywhere', 'b-testimonials-block' ) )
-			. bpbtb_pattern_subheading( __( 'What our customers say after living with us for a while.', 'b-testimonials-block' ) )
+		'content'     => bpbtb_pattern_heading( __( 'What our customers say', 'b-testimonials-block' ) )
+			. bpbtb_pattern_subheading( __( 'Reviews from the people who use our product.', 'b-testimonials-block' ) )
 			. bpbtb_pattern_block(
 				'testimonials-masonry',
 				[
@@ -73,7 +73,7 @@ function bpbtb_register_patterns() {
 				'sample'     => true,
 			]
 		)
-			. bpbtb_pattern_heading( __( 'Teams ship faster with us', 'b-testimonials-block' ) )
+			. bpbtb_pattern_heading( __( 'Why customers choose us', 'b-testimonials-block' ) )
 			. bpbtb_pattern_block(
 				'testimonials-hero',
 				[
@@ -92,7 +92,7 @@ function bpbtb_register_patterns() {
 	// 3. E-commerce -- proof next to the buy button.
 	$patterns['ecommerce-social-proof'] = [
 		'title'       => __( 'E-commerce Social Proof', 'b-testimonials-block' ),
-		'description' => __( 'Verified buyer reviews with a trust badge row, for product and checkout pages.', 'b-testimonials-block' ),
+		'description' => __( 'Customer reviews with a trust badge row, for product and checkout pages.', 'b-testimonials-block' ),
 		'keywords'    => [ 'ecommerce', 'woocommerce', 'product', 'verified buyer', 'trust' ],
 		'content'     => bpbtb_pattern_heading( __( 'What buyers are saying', 'b-testimonials-block' ) )
 			. bpbtb_pattern_block(
@@ -107,7 +107,7 @@ function bpbtb_register_patterns() {
 					'items'   => bpbtb_pattern_items( 3 ),
 				]
 			)
-			. bpbtb_pattern_block( 'trust-badges', [ 'align' => 'wide' ] ),
+			. bpbtb_pattern_block( 'trust-badges', [ 'align' => 'wide', 'sample' => true ] ),
 	];
 
 	// 4. Agency -- the numbers, then the words behind them.
@@ -169,7 +169,7 @@ function bpbtb_register_patterns() {
 		'title'       => __( 'Scrolling Testimonial Marquee', 'b-testimonials-block' ),
 		'description' => __( 'A continuously scrolling row of testimonials under a short heading.', 'b-testimonials-block' ),
 		'keywords'    => [ 'marquee', 'scrolling', 'ticker', 'landing page' ],
-		'content'     => bpbtb_pattern_heading( __( 'Trusted by thousands', 'b-testimonials-block' ) )
+		'content'     => bpbtb_pattern_heading( __( 'In our customers\' words', 'b-testimonials-block' ) )
 			. bpbtb_pattern_block(
 				'testimonials-marquee',
 				[
@@ -190,7 +190,7 @@ function bpbtb_register_patterns() {
 		'description' => __( 'A submission form beside existing testimonials, for a dedicated review page.', 'b-testimonials-block' ),
 		'keywords'    => [ 'form', 'collect', 'submit', 'review page' ],
 		'content'     => bpbtb_pattern_heading( __( 'Tell us how we did', 'b-testimonials-block' ) )
-			. bpbtb_pattern_subheading( __( 'Every review is read by a person and published once approved.', 'b-testimonials-block' ) )
+			. bpbtb_pattern_subheading( __( 'Your review appears here once we approve it.', 'b-testimonials-block' ) )
 			. '<!-- wp:columns {"align":"wide"} --><div class="wp-block-columns alignwide">'
 			. '<!-- wp:column {"width":"55%"} --><div class="wp-block-column" style="flex-basis:55%">'
 			. bpbtb_pattern_block(

@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/case-study-card",
 	"title": "Customer Case Study",
-	"description": "Detailed case study card with metrics & quote.",
+	"description": "Challenge, solution and result of each customer.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"

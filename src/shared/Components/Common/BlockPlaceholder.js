@@ -42,7 +42,7 @@ const BlockPlaceholder = ({ clientId, currentBlockName, setAttributes }) => {
 			<header className="btbPickerHero">
 				<span className="btbPickerEyebrow">{__('Testimonial Layouts', 'b-testimonials-block')}</span>
 				<h2>{__('Select Your Testimonial Block', 'b-testimonials-block')}</h2>
-				<p>{__('Choose from the popular testimonial layouts or click below for all 40+ layouts', 'b-testimonials-block')}</p>
+				<p>{__('Choose from the popular testimonial layouts or click below for all 39 layouts', 'b-testimonials-block')}</p>
 				{/* One link for the whole collection, for the author who wants to
 				    look before picking. Absent unless a demo index was supplied,
 				    so it cannot become a link to nowhere once the demos move to
@@ -99,7 +99,7 @@ const BlockPlaceholder = ({ clientId, currentBlockName, setAttributes }) => {
 					<span style={{ marginRight: '6px', display: 'inline-flex', alignItems: 'center' }}>
 						{getLayoutSvgIcon('grid-view', 18)}
 					</span>
-					{__('View All 40+ Layouts & Widgets in Modal Popup', 'b-testimonials-block')}
+					{__('View All 39 Layouts & Widgets in Modal Popup', 'b-testimonials-block')}
 				</Button>
 
 				{setAttributes && (

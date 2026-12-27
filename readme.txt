@@ -13,13 +13,13 @@ Testimonials Block makes it easy to display customer testimonials and reviews in
 
 == Description ==
 
-Build testimonial, review, rating and social proof sections in the block editor. Pick from 40+ layouts, style them to match your site and manage every testimonial in one place. No coding needed.
+Build testimonial, review, rating and social proof sections in the block editor. Pick from 39 layouts, style them to match your site and manage every testimonial in one place. No coding needed.
 
 [Testimonials](https://bplugins.com/products/b-testimonials-block/) | [Support](https://bplugins.com/support/) | [Demo](https://bblockswp.com/demo/testimonials-all-demos/)
 
 = Features =
 
-* **40+ layouts**: grids, sliders, carousels, masonry, card stacks, speech bubbles, timelines, marquees, quote boxes, rating summaries, NPS polls, comparison tables and more.
+* **39 layouts**: grids, sliders, carousels, masonry, card stacks, speech bubbles, timelines, marquees, quote boxes, rating summaries, NPS polls, comparison tables and more.
 * **Reviews and ratings**: name, photo, job title, review text and star rating.
 * **Video and audio testimonials**: YouTube, Vimeo or MP4 videos, and audio reviews with a waveform player.
 * **Review badges**: Google, Facebook, Trustpilot, G2, Capterra and verified buyer badges. Google and Facebook read their official APIs, and Trustpilot and G2 can too with your own API key. Google ratings are never saved; they are read when a badge is shown, up to 30 times a day. For any badge you can also type the score once on the Review Sources screen, or in the block.
@@ -210,7 +210,7 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * Deleting the plugin with its data leaves testimonials made by other plugins alone.
 * Connect with Facebook saves the Page again.
 * Testimonials sent through the form are part of the WordPress privacy export and erase tools.
-* Every text in the plugin can be translated.
+* More texts in the blocks and the editor can be translated.
 * The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.
 * The help buttons on the Welcome page open the FAQ of this plugin.
 * Copying a shortcode copies all of it. The closing bracket was cut off for longer post IDs.
@@ -218,6 +218,15 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * The old `[testimonial]` and `[testimonials_block]` shortcodes no longer replace the same shortcode of another plugin.
 * The Testimonial Form and the poll work for logged-in visitors on a cached page.
 * Permanently deleting a testimonial also deletes the photo sent with it, unless the site uses the photo elsewhere. Photos sent before this version stay.
+* A review that comes without a rating shows no stars instead of five, and is left out of averages and schema. Set the rating of a testimonial to 0 for the same.
+* CSV export has a status column, and import keeps drafts, pending and private testimonials that way.
+* The Testimonial Form works on pages cached for more than 12 hours.
+* Deleting the plugin with its data removes only photos sent through the form, and only when the site does not use them elsewhere.
+* Rating Summary schema is correct when the rating is out of a number other than 5.
+* The Case Study Card shows only the review of a saved testimonial, without sample challenge and result texts.
+* New Review Badge Widget, Verified Buyer Trust Seal and Trust Badges blocks keep their sample content off the live page until you add your own. Setting your rating in a new Rating Summary or Testimonial Stats block clears the other sample numbers. Blocks you already use do not change.
+* Facebook ratings and reviews use a current version of the Facebook API.
+* Block descriptions say what each block does.
 * Swiper and Immer are updated, and several small fixes.
 
 The full list for this release and every earlier release is in changelog.txt in the plugin folder.

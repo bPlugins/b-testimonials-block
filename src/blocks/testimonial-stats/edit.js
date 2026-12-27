@@ -30,7 +30,7 @@ const gridVars = ( { columns, columnGap, rowGap, accentColor } ) => ( {
 } );
 
 const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
-	const setAttributes = useOwnNumbers( attributes.sample, saveAttributes );
+	const setAttributes = useOwnNumbers( attributes, saveAttributes );
 	const { items = [], columns, columnGap, rowGap, accentColor, animate } = attributes;
 
 	// The device switch below is the editor's own preview device, so picking a
@@ -81,7 +81,7 @@ const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
 							>
 								{ ( item, i, update ) => (
 									<>
-										<TextControl label={ __( 'Number', 'b-testimonials-block' ) } type="number" value={ item?.number } onChange={ ( v ) => update( 'number', Number( v ) ) } />
+										<TextControl label={ __( 'Number', 'b-testimonials-block' ) } type="number" value={ item?.number } help={ '' === item?.number ? __( 'This stat shows on the page once it has a number.', 'b-testimonials-block' ) : undefined } onChange={ ( v ) => update( 'number', Number( v ) ) } />
 										<div className="btb-stat-inline">
 											<TextControl label={ __( 'Prefix', 'b-testimonials-block' ) } value={ item?.prefix || '' } onChange={ ( v ) => update( 'prefix', v ) } />
 											<TextControl label={ __( 'Suffix', 'b-testimonials-block' ) } value={ item?.suffix || '' } onChange={ ( v ) => update( 'suffix', v ) } />
@@ -114,7 +114,7 @@ const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
 						<div className="stat-item btb-ts-item" key={ i }>
 							<div className="stat-value btb-ts-value" style={ { color: accentColor } }>
 								<span className="stat-prefix btb-ts-prefix">{ item?.prefix }</span>
-								<span className="stat-number btb-ts-number">{ Number( item?.number ).toLocaleString() }</span>
+								<span className="stat-number btb-ts-number">{ '' === item?.number ? '–' : Number( item?.number ).toLocaleString() }</span>
 								<span className="stat-suffix btb-ts-suffix">{ item?.suffix }</span>
 							</div>
 							<div className="stat-label btb-ts-label">{ item?.label }</div>

@@ -80,9 +80,8 @@ const mapCptPost = (post) => ({
   deg: post?.meta?.bpbtb_designation || "",
   company: post?.meta?.bpbtb_company || "",
   reviewText: post?.content?.rendered || "",
-  // Same rule as bpbtb_get_testimonial_items(): an empty or zero rating
-  // shows as 5, so the editor and the page always agree.
-  rating: Number(post?.meta?.bpbtb_rating) || 5,
+  // Same rule as bpbtb_get_testimonial_items(): 0 means no rating.
+  rating: Number(post?.meta?.bpbtb_rating ?? 5) || null,
   // Same { slug, name } shape bpbtb_get_testimonial_items() gives the page, so
   // the category filter bar has buttons to draw in the editor too. `_embed`
   // already brings each post's terms along.
@@ -94,7 +93,7 @@ const mapCptPost = (post) => ({
 
 const Edit = (props) => {
   const { attributes = {}, clientId, isSelected, name } = props;
-  const setAttributes = useOwnNumbers(attributes.sample, props.setAttributes);
+  const setAttributes = useOwnNumbers(attributes, props.setAttributes);
   const {
     items: rawItems = [],
     elements: rawElements = {},
@@ -559,7 +558,7 @@ const Edit = (props) => {
         ) : (
           <>
             <Style attributes={attributes} clientId={clientId} />
-            <SampleNote attributes={attributes} setAttributes={setAttributes} />
+            <SampleNote attributes={previewAttributes} setAttributes={setAttributes} />
 
             <div className="btbTestimonialsDir">
               {/* Works as on the page. Layout gets only the cards showing, and

@@ -156,10 +156,12 @@ function bpbtb_schema_collect_block( $block_content, $block ) {
 		$declared_rating = isset( $attrs['rating'] ) && is_numeric( $attrs['rating'] ) ? (float) $attrs['rating'] : 0;
 		$declared_count  = isset( $attrs['count'] ) && is_numeric( $attrs['count'] ) ? (int) $attrs['count'] : 0;
 
-		if ( $declared_rating > 0 && $declared_count > 0 ) {
+		$declared_scale  = isset( $attrs['outOf'] ) && is_numeric( $attrs['outOf'] ) && $attrs['outOf'] > 0 ? (float) $attrs['outOf'] : 5;
+
+		if ( $declared_rating > 0 && $declared_count > 0 && 'cpt' !== ( $attrs['dataSource'] ?? 'manual' ) ) {
 			bpbtb_schema_declared_aggregate(
 				[
-					'rating' => min( 5, $declared_rating ),
+					'rating' => min( 5, $declared_rating / $declared_scale * 5 ),
 					'count'  => $declared_count,
 				]
 			);

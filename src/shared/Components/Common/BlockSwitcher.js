@@ -145,7 +145,7 @@ const BlockSwitcher = ({ clientId, currentBlockName, attributes = {} }) => {
 								style={{ fontSize: '11px', height: 'auto', padding: '4px 0', textDecoration: 'underline' }}
 								onClick={handleSwitchToPlaceholder}
 							>
-								{__('Switch to 40+ Layout Placeholder', 'b-testimonials-block')}
+								{__('Switch to 39 Layout Placeholder', 'b-testimonials-block')}
 							</Button>
 						) : (
 							<Button

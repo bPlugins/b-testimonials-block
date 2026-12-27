@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/social-proof-toast",
 	"title": "Social Proof Toast",
-	"description": "Live social proof popup notification toast.",
+	"description": "Small popup that shows short messages one by one.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"

@@ -12,6 +12,19 @@ function bpbtb_sanitize_rating( $value ) {
 	return round( min( 5, max( 0, (float) $value ) ), 1 );
 }
 
+/**
+ * The rating of a testimonial. A saved 0 means the review came without one.
+ * Testimonials with nothing saved keep the 5 they always had.
+ *
+ * @param int $post_id Testimonial ID.
+ * @return float
+ */
+function bpbtb_get_rating( $post_id ) {
+	$rating = get_post_meta( $post_id, 'bpbtb_rating', true );
+
+	return is_numeric( $rating ) ? bpbtb_sanitize_rating( $rating ) : 5.0;
+}
+
 function bpbtb_register_testimonial_cpt() {
 	$labels = [
 		'name'               => __( 'Testimonials', 'b-testimonials-block' ),
@@ -138,13 +151,12 @@ add_action( 'add_meta_boxes_testimonial', 'bpbtb_testimonial_remove_slug_box' );
 function bpbtb_testimonial_meta_box_cb( $post ) {
 	wp_nonce_field( 'bpbtb_save_testimonial', 'bpbtb_testimonial_nonce' );
 
-	$rating      = (float) get_post_meta( $post->ID, 'bpbtb_rating', true );
+	$rating      = bpbtb_get_rating( $post->ID );
 	$designation = (string) get_post_meta( $post->ID, 'bpbtb_designation', true );
 	$company     = (string) get_post_meta( $post->ID, 'bpbtb_company', true );
-	$rating      = $rating ? $rating : 5;
 	?>
 	<p>
-		<label for="bpbtb_rating"><strong><?php esc_html_e( 'Rating (0 to 5)', 'b-testimonials-block' ); ?></strong></label>
+		<label for="bpbtb_rating"><strong><?php esc_html_e( 'Rating (0 to 5, 0 for no rating)', 'b-testimonials-block' ); ?></strong></label>
 		<input type="number" min="0" max="5" step="0.1" id="bpbtb_rating" name="bpbtb_rating" value="<?php echo esc_attr( $rating ); ?>" style="width:100%;" />
 	</p>
 	<p>
@@ -205,8 +217,7 @@ add_filter( 'manage_testimonial_posts_columns', 'bpbtb_testimonial_columns' );
 
 function bpbtb_testimonial_column_content( $col, $post_id ) {
 	if ( 'bpbtb_rating' === $col ) {
-		$rating = (float) get_post_meta( $post_id, 'bpbtb_rating', true );
-		echo esc_html( str_repeat( '★', (int) max( 0, min( 5, $rating ) ) ) );
+		echo esc_html( str_repeat( '★', (int) bpbtb_get_rating( $post_id ) ) );
 	} elseif ( 'bpbtb_designation' === $col ) {
 		echo esc_html( (string) get_post_meta( $post_id, 'bpbtb_designation', true ) );
 	} elseif ( 'bpbtb_shortcode' === $col ) {
@@ -346,7 +357,7 @@ function bpbtb_get_testimonial_items( $q = [] ) {
 			'deg'        => (string) get_post_meta( $post->ID, 'bpbtb_designation', true ),
 			'company'    => (string) get_post_meta( $post->ID, 'bpbtb_company', true ),
 			'reviewText' => wp_kses_post( $post->post_content ),
-			'rating'     => (float) get_post_meta( $post->ID, 'bpbtb_rating', true ) ?: 5,
+			'rating'     => bpbtb_get_rating( $post->ID ) ?: null,
 			'categories' => is_array( $terms ) ? array_map(
 				static function ( $term ) {
 					return [

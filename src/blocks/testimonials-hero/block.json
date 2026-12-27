@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/testimonials-hero",
 	"title": "Hero Testimonial Spotlight",
-	"description": "High-impact banner layout featuring prominent customer quote, photo backdrop, and call-to-action details.",
+	"description": "One large testimonial above a grid of smaller ones.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"

@@ -32,6 +32,15 @@ The readme shows only the latest release. This file has every release.
 * The old `[testimonial]` and `[testimonials_block]` shortcodes no longer replace the same shortcode of another plugin.
 * The Testimonial Form and the poll work for logged-in visitors on a cached page.
 * Permanently deleting a testimonial also deletes the photo sent with it through the form, unless the site uses the photo elsewhere. Photos sent before this version stay in the Media Library.
+* A review that comes without a rating shows no stars instead of five, and is left out of averages and schema. Set the rating of a testimonial to 0 for the same.
+* CSV export has a status column, and import keeps drafts, pending and private testimonials that way.
+* The Testimonial Form works on pages cached for more than 12 hours.
+* Deleting the plugin with its data removes only photos sent through the form, and only when the site does not use them elsewhere.
+* Rating Summary schema is correct when the rating is out of a number other than 5.
+* The Case Study Card shows only the review of a saved testimonial, without sample challenge and result texts.
+* New Review Badge Widget, Verified Buyer Trust Seal and Trust Badges blocks keep their sample content off the live page until you add your own. Setting your rating in a new Rating Summary or Testimonial Stats block clears the other sample numbers. Blocks you already use do not change.
+* Facebook ratings and reviews use a current version of the Facebook API.
+* Block descriptions say what each block does.
 * Animated statistics also count up on slow devices.
 * Deleting the plugin with "delete data" on also removes its testimonial categories. Rate limit counters are always removed.
 * The Testimonials block works on the Widgets screen again.
@@ -239,7 +248,7 @@ The readme shows only the latest release. This file has every release.
 * **New:** Added **Customer Submissions Dashboard** (`Testimonials > Submissions`) with approve, reject, and bulk action workflow.
 * **New:** Added **Feedback & NPS Poll** admin dashboard for tracking Net Promoter Score responses.
 * **New:** Added modern React-based **Demo & Help** admin page under Testimonials menu with first-activation redirect.
-* **New:** Added **Block Switcher** - switch between any child block layout instantly from the sidebar without losing content.
+* **New:** Added **Block Switcher** - switch between any child block layout from the sidebar.
 * **New:** Added **Star Rating Bars**, **Rating Summary**, **Comparison Table**, **Case Study Card**, **FAQ Accordion**, **Social Proof Toast**, and **Testimonial Stats** blocks.
 * **New:** Introduced **Testimonials Custom Post Type (CPT)** for centralized testimonial management with dynamic block sourcing.
 * **Improvement:** Full responsive device controls - columns, column gap, and row gap adjustable independently for Desktop, Tablet, and Mobile.

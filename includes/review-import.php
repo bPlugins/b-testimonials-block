@@ -136,7 +136,7 @@ class BPBTB_Review_Import {
 					'limit'        => 100,
 					'access_token' => rawurlencode( $token ),
 				],
-				'https://graph.facebook.com/v21.0/' . rawurlencode( $page_id ) . '/ratings'
+				BPBTB_Review_Sources::FB_API . rawurlencode( $page_id ) . '/ratings'
 			),
 			[ 'timeout' => 15 ]
 		);

@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/comparison-testimonial-table",
 	"title": "Comparison Review Table",
-	"description": "Side-by-side customer comparison table.",
+	"description": "Customers, ratings and reviews in a table.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"

@@ -11,6 +11,7 @@ class BPBTB_Review_Sources {
 	const SEEN = 'bpbtb_review_sources_seen';
 	const SEEN_WINDOW = WEEK_IN_SECONDS;
 	const FB_PAGE_TOKEN = 'bpbtb_fb_page_token';
+	const FB_API = 'https://graph.facebook.com/v25.0/'; // Works until July 2028.
 	const LOCK_PREFIX = 'bpbtb_review_lock_';
 	const DEFAULT_CACHE_HOURS = 12;
 	const ERROR_TTL = 900;
@@ -636,7 +637,7 @@ class BPBTB_Review_Sources {
 					'fields'       => 'name,overall_star_rating,rating_count,link',
 					'access_token' => rawurlencode( $token ),
 				],
-				'https://graph.facebook.com/v21.0/' . rawurlencode( $page_id )
+				self::FB_API . rawurlencode( $page_id )
 			),
 			[ 'timeout' => 12 ]
 		);
@@ -730,7 +731,7 @@ class BPBTB_Review_Sources {
 					'limit'        => 250,
 					'access_token' => rawurlencode( $token ),
 				],
-				'https://graph.facebook.com/v21.0/me/accounts'
+				self::FB_API . 'me/accounts'
 			),
 			[ 'timeout' => 12 ]
 		);
@@ -767,7 +768,7 @@ class BPBTB_Review_Sources {
 					'limit'        => 100,
 					'access_token' => rawurlencode( $token ),
 				],
-				'https://graph.facebook.com/v21.0/' . rawurlencode( trim( (string) $page_id ) ) . '/ratings'
+				self::FB_API . rawurlencode( trim( (string) $page_id ) ) . '/ratings'
 			),
 			[ 'timeout' => 15 ]
 		);

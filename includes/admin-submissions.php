@@ -355,7 +355,7 @@ function bpbtb_render_admin_submissions_page() {
 									while ( $query->have_posts() ) :
 										$query->the_post();
 										$pid          = get_the_ID();
-										$rating       = (float) get_post_meta( $pid, 'bpbtb_rating', true ) ?: 5;
+										$rating       = bpbtb_get_rating( $pid );
 										$designation  = (string) get_post_meta( $pid, 'bpbtb_designation', true );
 										$company      = (string) get_post_meta( $pid, 'bpbtb_company', true );
 										$email        = (string) get_post_meta( $pid, 'bpbtb_email', true );
@@ -371,8 +371,9 @@ function bpbtb_render_admin_submissions_page() {
 												<?php if ( $thumb_url ) : ?>
 													<img src="<?php echo esc_url( $thumb_url ); ?>" class="bpbtb-avatar-box" alt="">
 												<?php else : ?>
+													<?php $initial = mb_substr( get_the_title(), 0, 1 ); ?>
 													<div class="bpbtb-avatar-placeholder">
-														<?php echo esc_html( mb_strtoupper( mb_substr( get_the_title(), 0, 1 ) ) ); ?>
+														<?php echo esc_html( function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $initial ) : strtoupper( $initial ) ); ?>
 													</div>
 												<?php endif; ?>
 											</td>
@@ -388,7 +389,7 @@ function bpbtb_render_admin_submissions_page() {
 											</td>
 											<td data-label="<?php esc_attr_e( 'Rating', 'b-testimonials-block' ); ?>">
 												<div class="bpbtb-stars-wrap">
-													<?php echo esc_html( str_repeat( '★', (int) max( 1, min( 5, $rating ) ) ) ); ?>
+													<?php echo esc_html( $rating > 0 ? str_repeat( '★', (int) max( 1, $rating ) ) : __( 'No rating', 'b-testimonials-block' ) ); ?>
 												</div>
 											</td>
 											<?php // No label when the row has neither, so the stacked card skips the cell entirely. ?>

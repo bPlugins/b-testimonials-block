@@ -5,9 +5,13 @@
 export const isNonceError = ( code ) =>
 	'rest_cookie_invalid_nonce' === code || 'bpbtb_invalid_nonce' === code;
 
-export const fetchFreshNonces = async ( submitUrl ) => {
+export const fetchFreshNonces = async ( submitUrl, token = '' ) => {
 	try {
-		const res = await fetch( submitUrl.replace( /submit(-nps)?$/, 'nonces' ), {
+		let url = submitUrl.replace( /submit(-nps)?(?=$|[?&#])/, 'nonces' );
+		if ( token ) {
+			url += `${ url.includes( '?' ) ? '&' : '?' }token=${ encodeURIComponent( token ) }`;
+		}
+		const res = await fetch( url, {
 			credentials: 'omit',
 			cache: 'no-store',
 		} );

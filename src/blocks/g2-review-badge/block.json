@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/g2-review-badge",
 	"title": "G2 Review Badge",
-	"description": "G2 / Capterra software review score badge.",
+	"description": "G2 rating and category badge.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"

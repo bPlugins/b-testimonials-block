@@ -27,10 +27,10 @@ class BPBTB_Form_Security {
 		);
 	}
 
-	public static function mint_token( $allow_image = false ) {
+	public static function mint_token( $allow_image = false, $age = 0 ) {
 		$payload = wp_json_encode(
 			[
-				't'   => time(),
+				't'   => time() - $age,
 				'img' => $allow_image ? 1 : 0,
 			]
 		);
@@ -65,6 +65,24 @@ class BPBTB_Form_Security {
 		$data = json_decode( $json, true );
 
 		return is_array( $data ) && isset( $data['t'] ) ? $data : false;
+	}
+
+
+	/**
+	 * A new token for a form on a page that was cached too long. The old one
+	 * must be ours, and the new one keeps its photo setting.
+	 *
+	 * @param mixed $token Token the page was served with.
+	 * @return string Empty when there is nothing to renew.
+	 */
+	public static function renew_token( $token ) {
+		$old = self::read_token( $token );
+
+		if ( ! $old || time() - (int) $old['t'] <= self::MAX_AGE ) {
+			return '';
+		}
+
+		return self::mint_token( ! empty( $old['img'] ), self::MIN_AGE );
 	}
 
 

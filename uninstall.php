@@ -13,6 +13,9 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// Deletes a photo sent through the form together with its testimonial.
+require_once __DIR__ . '/includes/form.php';
+
 /**
  * Whether a testimonial has this plugin's own fields. Other plugins use the
  * same post type name, and theirs must stay.
@@ -28,7 +31,7 @@ function bpbtb_uninstall_is_own_testimonial( $post_id ) {
  * Delete this plugin's posts of one type, trash included.
  *
  * @param string $post_type    Post type.
- * @param bool   $testimonials Testimonials: only our own, with their attached images.
+ * @param bool   $testimonials Testimonials: only our own, with the photos sent through the form.
  */
 function bpbtb_uninstall_posts( $post_type, $testimonials ) {
 	$ids = get_posts(
@@ -42,23 +45,8 @@ function bpbtb_uninstall_posts( $post_type, $testimonials ) {
 	);
 
 	foreach ( $ids as $post_id ) {
-		if ( $testimonials ) {
-			if ( ! bpbtb_uninstall_is_own_testimonial( $post_id ) ) {
-				continue;
-			}
-
-			$attached = get_posts(
-				[
-					'post_type'   => 'attachment',
-					'post_parent' => $post_id,
-					'numberposts' => -1,
-					'fields'      => 'ids',
-				]
-			);
-
-			foreach ( $attached as $attachment_id ) {
-				wp_delete_attachment( $attachment_id, true );
-			}
+		if ( $testimonials && ! bpbtb_uninstall_is_own_testimonial( $post_id ) ) {
+			continue;
 		}
 
 		// Force delete skips the trash and takes the post meta with it.

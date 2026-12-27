@@ -570,6 +570,8 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fix</strong> A new Customer Case Study block keeps its sample text off the live page.",
         "<strong>Fix</strong> A new Review Badge Widget no longer adds a review count you did not type.",
         "<strong>Fix</strong> CSV import turns ratings out of 10 or 100 into stars out of 5.",
+        "<strong>Fix</strong> CSV import accepts files with a link in a review on every PHP version.",
+        "<strong>Fix</strong> A review platform that answers in an unexpected format no longer breaks the page.",
         "<strong>Fix</strong> New trust, verified and review badge blocks stay off the live page until you add your own text or score.",
         "<strong>Tweak</strong> The help buttons on this page open the FAQ of the plugin.",
       ],

@@ -167,7 +167,7 @@ class BPBTB_Review_Import {
 		$rows = [];
 
 		foreach ( $entries as $entry ) {
-			$text = trim( (string) ( $entry['review_text'] ?? '' ) );
+			$text = trim( BPBTB_Review_Sources::text( $entry['review_text'] ?? '' ) );
 
 			if ( '' === $text ) {
 				continue;
@@ -181,17 +181,17 @@ class BPBTB_Review_Import {
 				$rating = 0.0;
 			}
 
-			$reviewer = $entry['reviewer'] ?? [];
+			$name = BPBTB_Review_Sources::text( $entry['reviewer']['name'] ?? '' );
 
 			$rows[] = [
-				'source_id' => sanitize_text_field( $entry['open_graph_story']['id'] ?? md5( $text . ( $reviewer['name'] ?? '' ) ) ),
-				'name'      => sanitize_text_field( (string) ( $reviewer['name'] ?? __( 'Facebook user', 'b-testimonials-block' ) ) ),
+				'source_id' => sanitize_text_field( $entry['open_graph_story']['id'] ?? md5( $text . $name ) ),
+				'name'      => sanitize_text_field( $name ? $name : __( 'Facebook user', 'b-testimonials-block' ) ),
 				'content'   => self::plain_text( $text ),
 				'job'       => '',
 				'company'   => '',
 				'rating'    => $rating,
 				'image_id'  => 0,
-				'date'      => self::to_mysql( $entry['created_time'] ?? '' ),
+				'date'      => self::to_mysql( BPBTB_Review_Sources::text( $entry['created_time'] ?? '' ) ),
 			];
 		}
 

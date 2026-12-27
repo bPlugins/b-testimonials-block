@@ -505,6 +505,21 @@ class BPBTB_Review_Sources {
 		return new WP_Error( 'bpbtb_unknown_platform', __( 'Unknown review platform.', 'b-testimonials-block' ) );
 	}
 
+	/**
+	 * Text from a platform's answer, or '' when it sent a list or an object.
+	 */
+	public static function text( $value ) {
+		return is_string( $value ) || is_numeric( $value ) ? (string) $value : '';
+	}
+
+	private static function number( $value ) {
+		return is_numeric( $value ) ? (float) $value : null;
+	}
+
+	private static function whole_number( $value ) {
+		return is_numeric( $value ) ? (int) $value : null;
+	}
+
 	private static function decode_json( $response, $label ) {
 		if ( is_wp_error( $response ) ) {
 			// translators: 1: service name, 2: error message.
@@ -585,16 +600,18 @@ class BPBTB_Review_Sources {
 			return $body;
 		}
 
-		if ( ! isset( $body['rating'] ) ) {
+		$score = self::number( $body['rating'] ?? null );
+
+		if ( null === $score ) {
 			return new WP_Error( 'bpbtb_no_rating', __( 'Google returned no rating for this Place ID: the listing may have no reviews yet.', 'b-testimonials-block' ) );
 		}
 
 		return [
-			'score'   => (float) $body['rating'],
-			'count'   => isset( $body['userRatingCount'] ) ? (int) $body['userRatingCount'] : null,
+			'score'   => $score,
+			'count'   => self::whole_number( $body['userRatingCount'] ?? null ),
 			'reviews' => self::parse_google_reviews( $body ),
 			'title'   => sanitize_text_field( $body['displayName']['text'] ?? '' ),
-			'url'     => esc_url_raw( $body['googleMapsUri'] ?? '' ),
+			'url'     => esc_url_raw( self::text( $body['googleMapsUri'] ?? '' ) ),
 			'live'    => true,
 		];
 	}
@@ -615,11 +632,11 @@ class BPBTB_Review_Sources {
 			$reviews[] = [
 				'id'         => sanitize_text_field( $review['name'] ?? '' ),
 				'author'     => sanitize_text_field( $review['authorAttribution']['displayName'] ?? '' ),
-				'rating'     => isset( $review['rating'] ) ? (float) $review['rating'] : null,
+				'rating'     => self::number( $review['rating'] ?? null ),
 				'text'       => $text,
 				'time'       => sanitize_text_field( $review['relativePublishTimeDescription'] ?? '' ),
-				'avatarUrl'  => esc_url_raw( $review['authorAttribution']['photoUri'] ?? '' ),
-				'authorUrl'  => esc_url_raw( $review['authorAttribution']['uri'] ?? '' ),
+				'avatarUrl'  => esc_url_raw( self::text( $review['authorAttribution']['photoUri'] ?? '' ) ),
+				'authorUrl'  => esc_url_raw( self::text( $review['authorAttribution']['uri'] ?? '' ) ),
 			];
 		}
 
@@ -652,7 +669,7 @@ class BPBTB_Review_Sources {
 		$entries = is_wp_error( $entries ) ? [] : $entries;
 		$page    = is_wp_error( $body ) ? [] : $body;
 
-		$score = isset( $page['overall_star_rating'] ) ? (float) $page['overall_star_rating'] : null;
+		$score = self::number( $page['overall_star_rating'] ?? null );
 
 		if ( null === $score && $entries ) {
 			$score = self::facebook_average( $entries );
@@ -661,7 +678,7 @@ class BPBTB_Review_Sources {
 		if ( null === $score ) {
 			return new WP_Error( 'bpbtb_no_rating', __( 'Facebook returned no star rating. The Page needs recommendations switched on, and at least one recommendation.', 'b-testimonials-block' ) );
 		}
-		$count = isset( $page['rating_count'] ) ? (int) $page['rating_count'] : null;
+		$count = self::whole_number( $page['rating_count'] ?? null );
 
 		if ( ! $count && $entries ) {
 			$count = count( $entries );
@@ -671,7 +688,7 @@ class BPBTB_Review_Sources {
 			'score'   => $score,
 			'count'   => $count,
 			'title'   => sanitize_text_field( $page['name'] ?? '' ),
-			'url'     => esc_url_raw( $page['link'] ?? 'https://www.facebook.com/' . rawurlencode( $page_id ) . '/reviews' ),
+			'url'     => esc_url_raw( self::text( $page['link'] ?? '' ) ?: 'https://www.facebook.com/' . rawurlencode( $page_id ) . '/reviews' ),
 			'live'    => true,
 			'reviews' => self::parse_facebook_reviews( $entries ),
 		];
@@ -694,7 +711,7 @@ class BPBTB_Review_Sources {
 	}
 
 	private static function facebook_entry_rating( $entry ) {
-		if ( isset( $entry['rating'] ) ) {
+		if ( is_numeric( $entry['rating'] ?? null ) ) {
 			return (int) $entry['rating'];
 		}
 
@@ -749,7 +766,7 @@ class BPBTB_Review_Sources {
 		$resolved = $token;
 
 		foreach ( ( isset( $body['data'] ) && is_array( $body['data'] ) ) ? $body['data'] : [] as $account ) {
-			if ( $page_id === (string) ( $account['id'] ?? '' ) && ! empty( $account['access_token'] ) ) {
+			if ( $page_id === self::text( $account['id'] ?? '' ) && '' !== self::text( $account['access_token'] ?? '' ) ) {
 				$resolved = self::clean_value( 'access_token', $account['access_token'] );
 				break;
 			}
@@ -792,21 +809,22 @@ class BPBTB_Review_Sources {
 			}
 
 			$rating = self::facebook_entry_rating( $entry );
+			$time   = strtotime( self::text( $entry['created_time'] ?? '' ) );
 
 			$reviews[] = [
 				'id'                 => 'fb-' . $index . '-' . substr( md5( $text ), 0, 8 ),
-				'author'             => sanitize_text_field( preg_replace( '/[\x{E000}-\x{F8FF}\x{F0000}-\x{FFFFD}\x{100000}-\x{10FFFD}]/u', '', (string) ( $entry['reviewer']['name'] ?? __( 'Facebook user', 'b-testimonials-block' ) ) ) ),
+				'author'             => sanitize_text_field( preg_replace( '/[\x{E000}-\x{F8FF}\x{F0000}-\x{FFFFD}\x{100000}-\x{10FFFD}]/u', '', self::text( $entry['reviewer']['name'] ?? '' ) ?: __( 'Facebook user', 'b-testimonials-block' ) ) ),
 				'rating'             => $rating,
 				'recommendationType' => isset( $entry['rating'] ) ? '' : sanitize_key( $entry['recommendation_type'] ?? '' ),
 				'text'               => $text,
-				'time'               => isset( $entry['created_time'] )
+				'time'               => $time
 					? sprintf(
 						/* translators: %s: time since the review, e.g. "3 days" */
 						__( '%s ago', 'b-testimonials-block' ),
-						human_time_diff( strtotime( $entry['created_time'] ) )
+						human_time_diff( $time )
 					)
 					: '',
-				'avatarUrl'          => esc_url_raw( $entry['reviewer']['picture']['data']['url'] ?? '' ),
+				'avatarUrl'          => esc_url_raw( self::text( $entry['reviewer']['picture']['data']['url'] ?? '' ) ),
 				'authorUrl'          => '',
 			];
 		}
@@ -848,7 +866,7 @@ class BPBTB_Review_Sources {
 			return self::api_fallback( $config, $body, $label );
 		}
 
-		$score = isset( $body['score']['trustScore'] ) ? (float) $body['score']['trustScore'] : null;
+		$score = self::number( $body['score']['trustScore'] ?? null );
 
 		if ( null === $score ) {
 			return self::api_fallback(
@@ -858,14 +876,9 @@ class BPBTB_Review_Sources {
 			);
 		}
 
-		$count = null;
-		if ( isset( $body['numberOfReviews']['total'] ) ) {
-			$count = (int) $body['numberOfReviews']['total'];
-		} elseif ( isset( $body['numberOfReviews'] ) && is_numeric( $body['numberOfReviews'] ) ) {
-			$count = (int) $body['numberOfReviews'];
-		}
+		$count = self::whole_number( $body['numberOfReviews']['total'] ?? $body['numberOfReviews'] ?? null );
 
-		$url = esc_url_raw( $body['profileUrl'] ?? '' );
+		$url = esc_url_raw( self::text( $body['profileUrl'] ?? '' ) );
 		if ( '' === $url ) {
 			$url = (string) $config['profile_url'];
 		}
@@ -930,7 +943,10 @@ class BPBTB_Review_Sources {
 
 		$attributes = $product['attributes'];
 
-		if ( ! isset( $attributes['star_rating'] ) || ! ( (float) $attributes['star_rating'] > 0 ) ) {
+		$score = self::number( $attributes['star_rating'] ?? null );
+		$url   = esc_url_raw( self::text( $attributes['g2_url'] ?? '' ) );
+
+		if ( ! $score || $score < 0 ) {
 			return self::api_fallback(
 				$config,
 				new WP_Error( 'bpbtb_no_rating', __( 'G2 returned no star rating for that product: it may have no reviews yet.', 'b-testimonials-block' ) ),
@@ -939,12 +955,10 @@ class BPBTB_Review_Sources {
 		}
 
 		return [
-			'score' => (float) $attributes['star_rating'],
-			'count' => isset( $attributes['review_count'] ) ? (int) $attributes['review_count'] : null,
+			'score' => $score,
+			'count' => self::whole_number( $attributes['review_count'] ?? null ),
 			'title' => sanitize_text_field( $attributes['name'] ?? '' ),
-			'url'   => ! empty( $attributes['g2_url'] )
-				? esc_url_raw( $attributes['g2_url'] )
-				: ( ! empty( $config['profile_url'] ) ? (string) $config['profile_url'] : '' ),
+			'url'   => $url ? $url : (string) ( $config['profile_url'] ?? '' ),
 			'live'  => true,
 			'note'  => __( 'Read live from the G2 API.', 'b-testimonials-block' ),
 		];

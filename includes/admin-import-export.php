@@ -101,16 +101,16 @@ class BPBTB_Import_Export_Page {
 			wp_safe_redirect( self::url( [ 'bpbtb_error' => 'too-big' ] ) );
 			exit;
 		}
-		$check = wp_check_filetype_and_ext(
-			$file['tmp_name'],
-			sanitize_file_name( (string) ( $file['name'] ?? '' ) ),
+		// By name only: PHP takes a CSV with a link in it for HTML. The file is read, never stored.
+		$check = wp_check_filetype(
+			sanitize_file_name( is_string( $file['name'] ?? null ) ? $file['name'] : '' ),
 			[
 				'csv' => 'text/csv',
 				'txt' => 'text/plain',
 			]
 		);
 
-		if ( empty( $check['ext'] ) || ! in_array( $check['ext'], [ 'csv', 'txt' ], true ) ) {
+		if ( ! $check['ext'] || false !== strpos( (string) file_get_contents( $file['tmp_name'] ), "\0" ) ) {
 			wp_safe_redirect( self::url( [ 'bpbtb_error' => 'not-csv' ] ) );
 			exit;
 		}

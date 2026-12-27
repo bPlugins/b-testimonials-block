@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class BPBTB_Import_Sources {
 	const SOURCE_META = '_bpbtb_import_source';
 	const SOURCE_ID_META = '_bpbtb_import_source_id';
+	const STATUSES = [ 'publish', 'future', 'draft', 'pending', 'private' ];
 
 
 	private static function post_type_sources() {
@@ -299,9 +300,43 @@ class BPBTB_Import_Sources {
 		];
 	}
 
+	/**
+	 * A testimonial without a name is titled with its first words.
+	 */
+	private static function title( $name, $content ) {
+		return '' !== $name ? $name : wp_trim_words( wp_strip_all_tags( $content ), 6, '...' );
+	}
+
+	/**
+	 * One name with one review, however it is spaced or encoded.
+	 */
+	private static function fingerprint( $title, $content ) {
+		$text = html_entity_decode( wp_strip_all_tags( $title . '|' . $content ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+		return md5( strtolower( (string) preg_replace( '/\s+/', '', $text ) ) );
+	}
+
+	/**
+	 * Fingerprints of the testimonials already here, trashed ones left out.
+	 */
+	private static function existing_fingerprints() {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- see count_posts().
+		$posts = $wpdb->get_results( "SELECT post_title, post_content FROM {$wpdb->posts} WHERE post_type = 'testimonial' AND post_status IN ( 'publish', 'future', 'draft', 'pending', 'private' )" );
+		$seen  = [];
+
+		foreach ( $posts as $post ) {
+			$seen[ self::fingerprint( $post->post_title, $post->post_content ) ] = true;
+		}
+
+		return $seen;
+	}
+
 	public static function create( $slug, $row ) {
 		$name    = sanitize_text_field( (string) ( $row['name'] ?? '' ) );
 		$content = wp_kses_post( (string) ( $row['content'] ?? '' ) );
+		$status  = $row['status'] ?? '';
 
 		if ( '' === trim( wp_strip_all_tags( $content ) ) && '' === $name ) {
 			return false;
@@ -309,15 +344,20 @@ class BPBTB_Import_Sources {
 
 		$time = ! empty( $row['date'] ) && is_string( $row['date'] ) ? strtotime( $row['date'] ) : false;
 
+		// Without a date there is nothing to schedule it for.
+		if ( 'future' === $status && ! $time ) {
+			$status = 'pending';
+		}
 
 		$post_id = wp_insert_post(
 			wp_slash(
 				[
-					'post_type'    => 'testimonial',
-					'post_title'   => '' !== $name ? $name : wp_trim_words( wp_strip_all_tags( $content ), 6, '...' ),
-					'post_content' => $content,
-					'post_status'  => in_array( $row['status'] ?? '', [ 'draft', 'pending', 'private' ], true ) ? $row['status'] : 'publish',
-					'post_date'    => $time ? gmdate( 'Y-m-d H:i:s', $time ) : '',
+					'post_type'     => 'testimonial',
+					'post_title'    => self::title( $name, $content ),
+					'post_content'  => $content,
+					'post_status'   => in_array( $status, self::STATUSES, true ) ? $status : 'publish',
+					'post_date'     => $time ? gmdate( 'Y-m-d H:i:s', $time ) : '',
+					'post_password' => 'private' === $status ? '' : substr( (string) ( $row['password'] ?? '' ), 0, 255 ),
 				]
 			),
 			true
@@ -357,7 +397,7 @@ class BPBTB_Import_Sources {
 	}
 
 	public static function csv_columns() {
-		return [ 'name', 'designation', 'company', 'rating', 'review', 'image_url', 'date', 'status' ];
+		return [ 'name', 'designation', 'company', 'rating', 'review', 'image_url', 'date', 'status', 'password' ];
 	}
 
 
@@ -365,7 +405,7 @@ class BPBTB_Import_Sources {
 		$posts = get_posts(
 			[
 				'post_type'      => 'testimonial',
-				'post_status'    => [ 'publish', 'draft', 'pending', 'private' ],
+				'post_status'    => self::STATUSES,
 				'posts_per_page' => -1,
 				'orderby'        => 'date',
 				'order'          => 'ASC',
@@ -384,6 +424,7 @@ class BPBTB_Import_Sources {
 				(string) get_the_post_thumbnail_url( $post->ID, 'full' ),
 				$post->post_date,
 				$post->post_status,
+				$post->post_password,
 			];
 		}
 
@@ -439,6 +480,8 @@ class BPBTB_Import_Sources {
 			'published'     => 'date',
 			'status'        => 'status',
 			'post_status'   => 'status',
+			'password'      => 'password',
+			'post_password' => 'password',
 		];
 
 		$map = [];
@@ -481,6 +524,7 @@ class BPBTB_Import_Sources {
 
 		$imported = 0;
 		$skipped  = 0;
+		$seen     = self::existing_fingerprints();
 
 		foreach ( $rows as $cells ) {
 			$row = [
@@ -508,6 +552,14 @@ class BPBTB_Import_Sources {
 			}
 
 			if ( '' === $row['name'] && '' === $row['content'] ) {
+				$skipped++;
+				continue;
+			}
+
+			$name    = sanitize_text_field( $row['name'] );
+			$content = wp_kses_post( $row['content'] );
+
+			if ( isset( $seen[ self::fingerprint( self::title( $name, $content ), $content ) ] ) ) {
 				$skipped++;
 				continue;
 			}
@@ -540,7 +592,11 @@ class BPBTB_Import_Sources {
 			return 'publish';
 		}
 
-		return in_array( $status, [ 'draft', 'private' ], true ) ? $status : 'pending';
+		if ( 'scheduled' === $status ) {
+			return 'future';
+		}
+
+		return in_array( $status, self::STATUSES, true ) ? $status : 'pending';
 	}
 
 	private static function attachment_id_from_url( $url ) {

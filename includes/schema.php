@@ -172,7 +172,8 @@ function bpbtb_schema_collect_block( $block_content, $block ) {
 		$query = isset( $attrs['query'] ) && is_array( $attrs['query'] ) ? $attrs['query'] : [];
 		$items = bpbtb_get_testimonial_items( $query );
 	} else {
-		$items = isset( $attrs['items'] ) && is_array( $attrs['items'] ) ? $attrs['items'] : [];
+		// A block that is all sample is not on the page.
+		$items = empty( $attrs['sample'] ) ? bpbtb_own_items( $attrs ) : [];
 	}
 
 	foreach ( $items as $item ) {

@@ -416,7 +416,13 @@ const Layout = ({
     };
   })();
 
-  const showsSample = isSampleData(attributes, computedStats.total);
+  const showsSample = isSampleData(
+    attributes,
+    // These two show testimonials, with or without a rating.
+    ["social-proof-toast", "comparison-testimonial-table"].includes(layout)
+      ? items?.length
+      : computedStats.total,
+  );
 
   if (showsSample && !isBackend) {
     return null;

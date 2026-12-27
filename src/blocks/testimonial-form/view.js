@@ -11,6 +11,10 @@ const setMessage = ( form, text, type ) => {
 	msg.className = `btb-tform-msg is-${ type }`;
 };
 
+// The same limit as in includes/form-security.php. Checked here as well, because
+// a server can drop the whole request when the photo is over its own limit.
+const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
+
 const submitForm = async ( form ) => {
 	const submitBtn = form.querySelector( '.btb-tform-submit' );
 	const endpoint = ownEndpoint( window.bpbtbFormEndpoint, form.dataset.endpoint, 'bptmb/v1/submit' );
@@ -23,6 +27,11 @@ const submitForm = async ( form ) => {
 	}
 
 	const data = new FormData( form );
+	if ( data.get( 'image' )?.size > MAX_PHOTO_BYTES ) {
+		setMessage( form, __( 'The photo is too large. Please choose one up to 2 MB, or send your review without it.', 'b-testimonials-block' ), 'error' );
+		return;
+	}
+
 	// WordPress also reads the route from a field with this name.
 	Array.from( data.keys() )
 		.filter( ( key ) => /^\s*rest.route/i.test( key ) )
@@ -67,7 +76,7 @@ const submitForm = async ( form ) => {
 		}
 
 		if ( res.ok && json.success ) {
-			setMessage( form, form.dataset.success || json.message, 'success' );
+			setMessage( form, ( ! json.photoLost && form.dataset.success ) || json.message, 'success' );
 			form.reset();
 		} else if ( 'rest_cookie_invalid_nonce' === json.code ) {
 			// A page cached long enough for the nonce to expire. WordPress's

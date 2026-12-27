@@ -190,10 +190,11 @@ const TestimonialForm = ( { attributes = {}, isBackend = false } ) => {
 				) }
 
 				{/* Nor here -- a file input renders the browser's own button and
-				    "no file selected" text, neither of which `placeholder` reaches. */}
+				    "no file selected" text, neither of which `placeholder` reaches.
+				    The types are listed so that an iPhone sends a JPEG, not HEIC. */}
 				{ fields?.image && field(
 					labelFor( 'image', __( 'Photo', 'b-testimonials-block' ) ),
-					<input type="file" name="image" accept="image/*" />
+					<input type="file" name="image" accept="image/jpeg,image/png,image/gif,image/webp" />
 				) }
 
 				{ field(

@@ -476,6 +476,38 @@
 }
 
 /* -------------------------------------------------------------------------
+ * Page links
+ * ---------------------------------------------------------------------- */
+
+.bpbtb-pages {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
+.bpbtb-pages .page-numbers {
+	padding: 6px 12px;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	color: var(--bpbtb-content);
+	background: var(--bpbtb-surface);
+	border: 1px solid var(--bpbtb-line);
+}
+
+.bpbtb-pages a.page-numbers:hover {
+	color: var(--bpbtb-title);
+	border-color: rgba(var(--bpbtb-primary-rgb), 0.4);
+}
+
+.bpbtb-pages .page-numbers.current {
+	color: #ffffff;
+	background: var(--bpbtb-title);
+	border-color: var(--bpbtb-title);
+}
+
+/* -------------------------------------------------------------------------
  * Cards and sections
  * ---------------------------------------------------------------------- */
 

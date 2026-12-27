@@ -42,6 +42,10 @@ The readme shows only the latest release. This file has every release.
 * A photo sent with a testimonial is also kept when it is used in a gallery, a widget, a category or the site settings.
 * A wrong character in a font or color setting no longer breaks the styles of the block.
 * The All Blocks page of the dashboard fits small screens.
+* Editing one item of a new Social Proof Toast, Comparison Review Table or Trust Badges block no longer puts the other sample items on the live page. Blocks you already use do not change.
+* CSV export and import keep scheduled testimonials and passwords, and importing the same file again adds nothing twice.
+* The Testimonial Form says when a photo is too large or of a type it cannot use, instead of leaving it out without a word.
+* The Submissions page has page links, and its select all box works.
 * The Case Study Card shows only the review of a saved testimonial, without sample challenge and result texts.
 * New Review Badge Widget, Verified Buyer Trust Seal and Trust Badges blocks keep their sample content off the live page until you add your own. Setting your rating in a new Rating Summary or Testimonial Stats block clears the other sample numbers. Blocks you already use do not change.
 * Facebook ratings and reviews use a current version of the Facebook API.

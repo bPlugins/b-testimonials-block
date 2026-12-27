@@ -84,7 +84,10 @@ function bpbtb_form_permission( $request ) {
 }
 
 function bpbtb_handle_form_submit( $request ) {
-	$params = $request->get_params();
+	$params     = $request->get_params();
+	$has_photo  = false;
+	$photo_lost = false;
+	$message    = __( 'Thank you! Your testimonial has been submitted and is awaiting review.', 'b-testimonials-block' );
 	$raw_name = $params['btb_name'] ?? $params['name'] ?? '';
 	$name   = sanitize_text_field( $raw_name );
 	$review = isset( $params['review'] ) ? sanitize_textarea_field( $params['review'] ) : '';
@@ -106,6 +109,21 @@ function bpbtb_handle_form_submit( $request ) {
 				[
 					'success' => false,
 					'message' => __( 'Please choose one photo.', 'b-testimonials-block' ),
+				],
+				400
+			);
+		}
+
+		// Before check(), which counts the attempt and remembers the text.
+		$has_photo   = BPBTB_Form_Security::has_photo( $request );
+		$photo_error = $has_photo ? BPBTB_Form_Security::photo_error( $files['image'] ) : '';
+
+		if ( $photo_error ) {
+			return new WP_REST_Response(
+				[
+					'success' => false,
+					'code'    => 'bpbtb_photo',
+					'message' => $photo_error,
 				],
 				400
 			);
@@ -172,23 +190,21 @@ function bpbtb_handle_form_submit( $request ) {
 		update_post_meta( $post_id, 'bpbtb_email', $bpbtb_cap( sanitize_email( $params['email'] ), 'email' ) );
 	}
 
-	if ( class_exists( 'BPBTB_Form_Security' ) && BPBTB_Form_Security::may_upload( $request ) ) {
+	if ( $has_photo ) {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 
 		$overrides = [
 			'test_form' => false,
-			'mimes'     => [
-				'jpg|jpeg' => 'image/jpeg',
-				'png'      => 'image/png',
-				'gif'      => 'image/gif',
-				'webp'     => 'image/webp',
-			],
+			'mimes'     => BPBTB_Form_Security::IMAGE_TYPES,
 		];
 
 		$attach_id = media_handle_upload( 'image', $post_id, [], $overrides );
-		if ( ! is_wp_error( $attach_id ) ) {
+		if ( is_wp_error( $attach_id ) ) {
+			$photo_lost = true;
+			$message    = __( 'Thank you! Your testimonial has been submitted, but the photo could not be saved.', 'b-testimonials-block' );
+		} else {
 			set_post_thumbnail( $post_id, $attach_id );
 			update_post_meta( $attach_id, '_bpbtb_form_photo', 1 );
 		}
@@ -197,8 +213,9 @@ function bpbtb_handle_form_submit( $request ) {
 
 	return new WP_REST_Response(
 		[
-			'success' => true,
-			'message' => __( 'Thank you! Your testimonial has been submitted and is awaiting review.', 'b-testimonials-block' ),
+			'success'   => true,
+			'photoLost' => $photo_lost,
+			'message'   => $message,
 		],
 		200
 	);

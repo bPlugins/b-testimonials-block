@@ -14,6 +14,12 @@ class BPBTB_Form_Security {
 	const MAX_LINKS = 2;
 	const MAX_IMAGE_BYTES = 2097152; // 2 MB.
 	const MAX_IMAGE_SIDE = 5000;
+	const IMAGE_TYPES = [
+		'jpg|jpeg' => 'image/jpeg',
+		'png'      => 'image/png',
+		'gif'      => 'image/gif',
+		'webp'     => 'image/webp',
+	];
 	public static function limits() {
 		return (array) apply_filters(
 			'bpbtb_form_field_limits',
@@ -265,41 +271,48 @@ class BPBTB_Form_Security {
 		return is_string( $file['name'] ?? null ) && is_string( $file['tmp_name'] ?? null );
 	}
 
-	public static function may_upload( $request ) {
+	/**
+	 * Whether the visitor sent a photo through a form that asks for one.
+	 */
+	public static function has_photo( $request ) {
 		$token = self::read_token( $request->get_param( 'bpbtb_token' ) );
-		if ( ! $token || empty( $token['img'] ) ) {
-			return false;
-		}
-
 		$files = $request->get_file_params();
 
-		if ( empty( $files['image']['name'] ) || empty( $files['image']['tmp_name'] ) || ! self::is_single_file( $files['image'] ) ) {
-			return false;
+		return $token && ! empty( $token['img'] ) && ! empty( $files['image']['name'] );
+	}
+
+	/**
+	 * What is wrong with a sent photo, in words for the visitor.
+	 *
+	 * @param array $file One uploaded file.
+	 * @return string Empty when the photo can be saved.
+	 */
+	public static function photo_error( $file ) {
+		$error = (int) ( $file['error'] ?? UPLOAD_ERR_OK );
+
+		if ( in_array( $error, [ UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE ], true ) || (int) ( $file['size'] ?? 0 ) > self::MAX_IMAGE_BYTES ) {
+			return __( 'The photo is too large. Please choose one up to 2 MB, or send your review without it.', 'b-testimonials-block' );
 		}
 
-		if ( (int) ( $files['image']['size'] ?? 0 ) > self::MAX_IMAGE_BYTES ) {
-			return false;
+		if ( UPLOAD_ERR_OK !== $error || empty( $file['tmp_name'] ) ) {
+			return __( 'The photo could not be uploaded. Please try again, or send your review without it.', 'b-testimonials-block' );
 		}
 
-		$check = wp_check_filetype_and_ext(
-			$files['image']['tmp_name'],
-			(string) $files['image']['name'],
-			[
-				'jpg|jpeg' => 'image/jpeg',
-				'png'      => 'image/png',
-				'gif'      => 'image/gif',
-				'webp'     => 'image/webp',
-			]
-		);
+		$check = wp_check_filetype_and_ext( $file['tmp_name'], (string) $file['name'], self::IMAGE_TYPES );
+		$size  = @getimagesize( $file['tmp_name'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- an unreadable file is simply refused.
 
-		if ( empty( $check['ext'] ) || empty( $check['type'] ) ) {
-			return false;
+		if ( empty( $check['ext'] ) || empty( $check['type'] ) || ! is_array( $size ) || $size[0] < 1 || $size[1] < 1 ) {
+			return __( 'This photo type is not supported. Please choose a JPG, PNG, GIF or WebP image.', 'b-testimonials-block' );
 		}
 
-		$size = @getimagesize( $files['image']['tmp_name'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- an unreadable file is simply refused.
+		if ( $size[0] > self::MAX_IMAGE_SIDE || $size[1] > self::MAX_IMAGE_SIDE ) {
+			return sprintf(
+				/* translators: %d: number of pixels. */
+				__( 'The photo is too large. Its width and height can be up to %d pixels.', 'b-testimonials-block' ),
+				self::MAX_IMAGE_SIDE
+			);
+		}
 
-		return is_array( $size )
-			&& $size[0] > 0 && $size[1] > 0
-			&& $size[0] <= self::MAX_IMAGE_SIDE && $size[1] <= self::MAX_IMAGE_SIDE;
+		return '';
 	}
 }

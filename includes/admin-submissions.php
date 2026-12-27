@@ -234,7 +234,17 @@ function bpbtb_render_admin_submissions_page() {
 		],
 	];
 
-	$btb_shown = $query->post_count;
+	$btb_found = (int) $query->found_posts;
+	$btb_pages = paginate_links(
+		[
+			'base'      => add_query_arg( 'paged', '%#%', admin_url( 'edit.php?post_type=testimonial&page=bpbtb-submissions&status=' . $status_filter ) ),
+			'format'    => '',
+			'current'   => $args['paged'],
+			'total'     => (int) $query->max_num_pages,
+			'prev_text' => __( 'Previous', 'b-testimonials-block' ),
+			'next_text' => __( 'Next', 'b-testimonials-block' ),
+		]
+	);
 	?>
 
 	<div class="bpbtb-admin-page">
@@ -327,9 +337,9 @@ function bpbtb_render_admin_submissions_page() {
 					<p class="bpbtb-count">
 						<?php
 						printf(
-							/* translators: 1: number of submissions on this page, 2: name of the active filter. */
-							esc_html( _n( '%1$s submission in %2$s', '%1$s submissions in %2$s', $btb_shown, 'b-testimonials-block' ) ),
-							'<strong>' . esc_html( number_format_i18n( $btb_shown ) ) . '</strong>',
+							/* translators: 1: number of submissions, 2: name of the active filter. */
+							esc_html( _n( '%1$s submission in %2$s', '%1$s submissions in %2$s', $btb_found, 'b-testimonials-block' ) ),
+							'<strong>' . esc_html( number_format_i18n( $btb_found ) ) . '</strong>',
 							esc_html( $btb_tabs[ $status_filter ]['label'] )
 						);
 						?>
@@ -339,7 +349,8 @@ function bpbtb_render_admin_submissions_page() {
 						<table class="bpbtb-modern-table">
 							<thead>
 								<tr>
-									<th style="width: 36px;"><input type="checkbox" id="cb-select-all-1"></th>
+									<?php // WordPress runs "select all" for cells with this class. ?>
+									<th class="check-column" style="width: 36px;"><input type="checkbox" id="cb-select-all-1" aria-label="<?php esc_attr_e( 'Select all', 'b-testimonials-block' ); ?>"></th>
 									<th style="width: 64px;"><?php esc_html_e( 'Photo', 'b-testimonials-block' ); ?></th>
 									<th><?php esc_html_e( 'Customer', 'b-testimonials-block' ); ?></th>
 									<th style="width: 120px;"><?php esc_html_e( 'Rating', 'b-testimonials-block' ); ?></th>
@@ -364,7 +375,7 @@ function bpbtb_render_admin_submissions_page() {
 										$action_nonce = wp_create_nonce( 'bpbtb_submission_action_' . $pid );
 										?>
 										<tr>
-											<td class="bpbtb-cell-check">
+											<td class="check-column bpbtb-cell-check">
 												<input type="checkbox" name="post_ids[]" value="<?php echo esc_attr( $pid ); ?>">
 											</td>
 											<td class="bpbtb-cell-photo">
@@ -445,6 +456,10 @@ function bpbtb_render_admin_submissions_page() {
 							</tbody>
 						</table>
 					</div>
+
+					<?php if ( $btb_pages ) : ?>
+						<nav class="bpbtb-pages" aria-label="<?php esc_attr_e( 'Submissions pages', 'b-testimonials-block' ); ?>"><?php echo wp_kses_post( $btb_pages ); ?></nav>
+					<?php endif; ?>
 				</form>
 			</div>
 		</div>

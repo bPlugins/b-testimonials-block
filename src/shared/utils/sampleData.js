@@ -1,19 +1,11 @@
 import { useCallback, useRef } from "react";
 
 const STARS = [5, 4, 3, 2, 1];
-
-// The figures block.json puts in a new block.
 const SAMPLE_RATING = 4.8;
 export const SAMPLE_COUNT = 1234;
 const SAMPLE_STATS = [5000, 4.9, 98];
 
 const has = (next, keys) => keys.some((key) => key in next);
-
-/**
- * What an edit adds to a new block once the author sets its main figure: the
- * sample ends, and the sample figures not edited yet are cleared, so they
- * cannot reach the page next to a real one. null keeps the sample.
- */
 const END_SAMPLE = {
   "rating-summary": (next, { rating, count }) =>
     has(next, ["rating", "badgeScore"])
@@ -40,7 +32,41 @@ const END_SAMPLE = {
       ? next
       : null,
 };
+
 const endOnItems = (next) => ("items" in next ? next : null);
+const withoutFlag = (item) => {
+  const copy = { ...item };
+  delete copy.sample;
+
+  return copy;
+};
+const isIn = (list, item) =>
+  list.some((other) => JSON.stringify(other) === JSON.stringify(withoutFlag(item)));
+
+/**
+ * Blocks with several sample items. An item the author has not touched keeps a
+ * `sample` flag: it stays in the editor and off the live page.
+ */
+const ITEM_SAMPLES = [
+  "social-proof-toast",
+  "comparison-testimonial-table",
+  "trust-badges",
+];
+
+const markSampleItems = (next, { sample, items = [] }) => {
+  const samples = items.filter((item) => sample || item.sample).map(withoutFlag);
+  if (!samples.length) {
+    return next;
+  }
+
+  const marked = next.items.map((item) =>
+    isIn(samples, item) ? { ...item, sample: true } : withoutFlag(item),
+  );
+
+  return marked.every((item) => item.sample)
+    ? { ...next, items: marked.map(withoutFlag), sample: true }
+    : { ...next, items: marked, sample: false };
+};
 
 // Rating or reviews read from a connected platform. Never saved in the block.
 const hasLiveReview = ({ liveScore, liveReviews }) =>
@@ -64,6 +90,16 @@ export const isSampleData = (attributes = {}, total = 0) => {
   return "cpt" === attributes.dataSource ? !total : !!attributes.sample;
 };
 
+// Whether some items are the author's own and others are still samples.
+export const hasSampleItems = ({ sample, items }) =>
+  false === sample && !!items?.some((item) => item?.sample);
+
+// The author keeps the samples as real content.
+export const keepSamples = (attributes) =>
+  hasSampleItems(attributes)
+    ? { sample: undefined, items: attributes.items.map(withoutFlag) }
+    : { sample: undefined };
+
 // setAttributes that ends the sample as soon as the author sets a figure.
 export const useOwnNumbers = (attributes, setAttributes) => {
   const latest = useRef(attributes);
@@ -72,6 +108,13 @@ export const useOwnNumbers = (attributes, setAttributes) => {
   return useCallback(
     (next) => {
       const { sample, layout } = latest.current;
+
+      if (ITEM_SAMPLES.includes(layout)) {
+        const mark = undefined !== sample && next.items && !("sample" in next);
+        setAttributes(mark ? markSampleItems(next, latest.current) : next);
+        return;
+      }
+
       const own = sample && (END_SAMPLE[layout] || endOnItems)(next, latest.current);
 
       setAttributes(own ? { ...next, ...own, sample: false } : next);

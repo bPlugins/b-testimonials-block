@@ -483,6 +483,30 @@ function bpbtb_block_json( $attributes ) {
 	);
 }
 
+/**
+ * The manual items of a block without the sample ones its author has not
+ * edited. Blocks saved before the `sample` attribute existed keep all items.
+ *
+ * @param array $attributes Block attributes.
+ * @return array
+ */
+function bpbtb_own_items( $attributes ) {
+	$items = isset( $attributes['items'] ) && is_array( $attributes['items'] ) ? $attributes['items'] : [];
+
+	if ( ! isset( $attributes['sample'] ) ) {
+		return $items;
+	}
+
+	return array_values(
+		array_filter(
+			$items,
+			static function ( $item ) {
+				return empty( $item['sample'] );
+			}
+		)
+	);
+}
+
 function bpbtb_prepare_block_items( $attributes ) {
 	$source = isset( $attributes['dataSource'] ) ? $attributes['dataSource'] : 'manual';
 
@@ -491,6 +515,10 @@ function bpbtb_prepare_block_items( $attributes ) {
 		$attributes['items'] = bpbtb_get_testimonial_items( $query );
 	} else {
 		$attributes = bpbtb_clean_item_urls( $attributes );
+
+		if ( isset( $attributes['items'] ) ) {
+			$attributes['items'] = bpbtb_own_items( $attributes );
+		}
 	}
 
 	if ( function_exists( 'bpbtb_apply_live_review_data' ) ) {

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T08:39:52+00:00\n"
+"POT-Creation-Date: 2026-12-27T09:07:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -552,8 +552,8 @@ msgstr ""
 
 #: includes/admin-nps-poll.php:615
 #: includes/admin-nps-poll.php:659
-#: includes/admin-submissions.php:360
-#: includes/admin-submissions.php:426
+#: includes/admin-submissions.php:367
+#: includes/admin-submissions.php:433
 msgid "Actions"
 msgstr ""
 
@@ -789,7 +789,7 @@ msgid "User Submissions"
 msgstr ""
 
 #: includes/admin-submissions.php:26
-#: includes/admin-submissions.php:281
+#: includes/admin-submissions.php:288
 msgid "Submissions"
 msgstr ""
 
@@ -812,114 +812,114 @@ msgstr ""
 msgid "Security check failed."
 msgstr ""
 
-#: includes/admin-submissions.php:216
-#: includes/admin-submissions.php:396
+#: includes/admin-submissions.php:223
+#: includes/admin-submissions.php:403
 msgid "Pending Review"
 msgstr ""
 
-#: includes/admin-submissions.php:221
-#: includes/admin-submissions.php:293
-#: includes/admin-submissions.php:398
+#: includes/admin-submissions.php:228
+#: includes/admin-submissions.php:300
+#: includes/admin-submissions.php:405
 msgid "Approved"
 msgstr ""
 
-#: includes/admin-submissions.php:226
+#: includes/admin-submissions.php:233
 msgid "All Submissions"
 msgstr ""
 
-#: includes/admin-submissions.php:231
+#: includes/admin-submissions.php:238
 msgid "Trash"
 msgstr ""
 
-#: includes/admin-submissions.php:244
+#: includes/admin-submissions.php:251
 msgid "Previous"
 msgstr ""
 
-#: includes/admin-submissions.php:245
+#: includes/admin-submissions.php:252
 msgid "Next"
 msgstr ""
 
-#: includes/admin-submissions.php:267
+#: includes/admin-submissions.php:274
 msgid "Testimonial submission approved and published successfully!"
 msgstr ""
 
-#: includes/admin-submissions.php:269
+#: includes/admin-submissions.php:276
 msgid "Submission moved to trash."
 msgstr ""
 
-#: includes/admin-submissions.php:271
+#: includes/admin-submissions.php:278
 msgid "Submission permanently deleted."
 msgstr ""
 
-#: includes/admin-submissions.php:273
+#: includes/admin-submissions.php:280
 msgid "Bulk action completed successfully."
 msgstr ""
 
-#: includes/admin-submissions.php:282
+#: includes/admin-submissions.php:289
 msgid "Customer submissions & feedback"
 msgstr ""
 
-#: includes/admin-submissions.php:283
+#: includes/admin-submissions.php:290
 msgid "Review, approve, and manage customer reviews submitted from your website frontend."
 msgstr ""
 
-#: includes/admin-submissions.php:289
+#: includes/admin-submissions.php:296
 msgid "Pending"
 msgstr ""
 
-#: includes/admin-submissions.php:297
+#: includes/admin-submissions.php:304
 msgid "In Trash"
 msgstr ""
 
-#: includes/admin-submissions.php:301
+#: includes/admin-submissions.php:308
 msgid "Total"
 msgstr ""
 
-#: includes/admin-submissions.php:324
+#: includes/admin-submissions.php:331
 msgid "Bulk Actions"
 msgstr ""
 
-#: includes/admin-submissions.php:326
+#: includes/admin-submissions.php:333
 msgid "Approve & Publish"
 msgstr ""
 
-#: includes/admin-submissions.php:327
+#: includes/admin-submissions.php:334
 msgid "Move to Trash"
 msgstr ""
 
-#: includes/admin-submissions.php:329
-#: includes/admin-submissions.php:436
+#: includes/admin-submissions.php:336
+#: includes/admin-submissions.php:443
 msgid "Delete Permanently"
 msgstr ""
 
-#: includes/admin-submissions.php:332
+#: includes/admin-submissions.php:339
 msgid "Apply"
 msgstr ""
 
 #. translators: 1: number of submissions, 2: name of the active filter.
-#: includes/admin-submissions.php:341
+#: includes/admin-submissions.php:348
 msgid "%1$s submission in %2$s"
 msgid_plural "%1$s submissions in %2$s"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-submissions.php:353
+#: includes/admin-submissions.php:360
 msgid "Select all"
 msgstr ""
 
-#: includes/admin-submissions.php:354
+#: includes/admin-submissions.php:361
 #: includes/privacy.php:77
 #: build/blocks/index.js build/blocks/view.js
 msgid "Photo"
 msgstr ""
 
-#: includes/admin-submissions.php:355
+#: includes/admin-submissions.php:362
 #: build/blocks/index.js build/blocks/view.js
 msgid "Customer"
 msgstr ""
 
-#: includes/admin-submissions.php:356
-#: includes/admin-submissions.php:401
+#: includes/admin-submissions.php:363
+#: includes/admin-submissions.php:408
 #: includes/cpt.php:211
 #: includes/privacy.php:75
 #: includes/review-sources.php:57
@@ -929,47 +929,47 @@ msgstr ""
 msgid "Rating"
 msgstr ""
 
-#: includes/admin-submissions.php:357
-#: includes/admin-submissions.php:407
+#: includes/admin-submissions.php:364
+#: includes/admin-submissions.php:414
 msgid "Designation / Email"
 msgstr ""
 
-#: includes/admin-submissions.php:358
-#: includes/admin-submissions.php:415
+#: includes/admin-submissions.php:365
+#: includes/admin-submissions.php:422
 msgid "Feedback Content"
 msgstr ""
 
-#: includes/admin-submissions.php:359
-#: includes/admin-submissions.php:422
+#: includes/admin-submissions.php:366
+#: includes/admin-submissions.php:429
 #: build/blocks/index.js
 msgid "Date"
 msgstr ""
 
-#: includes/admin-submissions.php:403
+#: includes/admin-submissions.php:410
 msgid "No rating"
 msgstr ""
 
-#: includes/admin-submissions.php:429
+#: includes/admin-submissions.php:436
 msgid "Approve"
 msgstr ""
 
-#: includes/admin-submissions.php:432
+#: includes/admin-submissions.php:439
 msgid "Reject"
 msgstr ""
 
-#: includes/admin-submissions.php:439
+#: includes/admin-submissions.php:446
 msgid "Published"
 msgstr ""
 
-#: includes/admin-submissions.php:450
+#: includes/admin-submissions.php:457
 msgid "No customer submissions found."
 msgstr ""
 
-#: includes/admin-submissions.php:451
+#: includes/admin-submissions.php:458
 msgid "Submissions received from frontend form blocks will show up here."
 msgstr ""
 
-#: includes/admin-submissions.php:461
+#: includes/admin-submissions.php:468
 msgid "Submissions pages"
 msgstr ""
 
@@ -1163,22 +1163,26 @@ msgstr ""
 msgid "That review has already been submitted. Thank you."
 msgstr ""
 
-#: includes/form-security.php:294
+#: includes/form-security.php:318
 #: build/blocks/testimonial-form/view.js
 msgid "The photo is too large. Please choose one up to 2 MB, or send your review without it."
 msgstr ""
 
-#: includes/form-security.php:298
+#: includes/form-security.php:322
 msgid "The photo could not be uploaded. Please try again, or send your review without it."
 msgstr ""
 
-#: includes/form-security.php:305
+#: includes/form-security.php:329
 msgid "This photo type is not supported. Please choose a JPG, PNG, GIF or WebP image."
 msgstr ""
 
 #. translators: %d: number of pixels.
-#: includes/form-security.php:311
+#: includes/form-security.php:335
 msgid "The photo is too large. Its width and height can be up to %d pixels."
+msgstr ""
+
+#: includes/form-security.php:341
+msgid "The photo file is damaged or incomplete. Please choose another one, or send your review without it."
 msgstr ""
 
 #: includes/form.php:81

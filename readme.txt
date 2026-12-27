@@ -239,6 +239,9 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * A block that is on a page twice, such as a synced pattern, gets its own id each time.
 * CSV import accepts files with a link in a review on every PHP version. Some servers called them not a CSV.
 * A review platform that answers in an unexpected format no longer breaks the page with the badge.
+* The Testimonial Form refuses a PNG photo that is cut off, and says so.
+* An old link past the last page of Submissions opens the last page.
+* The Masonry layout no longer stops with an error when a column number was saved as text.
 * The Case Study Card shows only the review of a saved testimonial, without sample challenge and result texts.
 * New Review Badge Widget, Verified Buyer Trust Seal and Trust Badges blocks keep their sample content off the live page until you add your own. Setting your rating in a new Rating Summary or Testimonial Stats block clears the other sample numbers. Blocks you already use do not change.
 * Facebook ratings and reviews use a current version of the Facebook API.

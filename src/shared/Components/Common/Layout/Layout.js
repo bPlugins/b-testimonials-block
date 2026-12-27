@@ -1958,10 +1958,13 @@ const Layout = ({
             // Columns share the row, also when there are fewer cards than
             // columns. The library's own width breaks on a two value gutter.
             const masonryColumn = { flex: 1, width: 0 };
+            // The library never stops rendering when a count is not a number.
+            const masonryCols = (value, rest) =>
+              Math.min(Math.max(parseInt(value, 10) || rest, 1), 12);
             if (isBackend) {
               return (
                 <Masonry
-                  columnsCount={previewCols}
+                  columnsCount={masonryCols(previewCols, 3)}
                   gutter={`${rowGap} ${columnGap}`}
                   itemStyle={masonryColumn}>
                   {masonryItems}
@@ -1972,12 +1975,12 @@ const Layout = ({
             return (
               <ResponsiveMasonry
                 columnsCountBreakPoints={{
-                  0: mobile,
-                  641: tablet,
-                  1025: desktop,
+                  0: masonryCols(mobile, 1),
+                  641: masonryCols(tablet, 2),
+                  1025: masonryCols(desktop, 3),
                 }}>
                 <Masonry
-                  columnsCount={desktop}
+                  columnsCount={masonryCols(desktop, 3)}
                   gutter={`${rowGap} ${columnGap}`}
                   itemStyle={masonryColumn}>
                   {masonryItems}

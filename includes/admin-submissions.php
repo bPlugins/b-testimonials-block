@@ -206,6 +206,13 @@ function bpbtb_render_admin_submissions_page() {
 
 	$query = new WP_Query( $args );
 
+	// Past the last page, such as an old link: show the last page instead.
+	if ( $args['paged'] > 1 && ! $query->have_posts() ) {
+		$first         = new WP_Query( array_merge( $args, [ 'paged' => 1, 'fields' => 'ids' ] ) );
+		$args['paged'] = max( 1, (int) $first->max_num_pages );
+		$query         = new WP_Query( $args );
+	}
+
 	$counts        = wp_count_posts( 'testimonial' );
 	$pending_num   = isset( $counts->pending ) ? (int) $counts->pending : 0;
 	$approved_num  = isset( $counts->publish ) ? (int) $counts->publish : 0;

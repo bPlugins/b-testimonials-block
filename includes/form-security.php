@@ -282,6 +282,30 @@ class BPBTB_Form_Security {
 	}
 
 	/**
+	 * Whether a PNG has all its parts, up to the closing one. A file cut off
+	 * during the upload still has a valid size at its start.
+	 *
+	 * @param string $path Path of the PNG.
+	 * @return bool
+	 */
+	private static function is_whole_png( $path ) {
+		$data   = (string) file_get_contents( $path );
+		$length = strlen( $data );
+		$pos    = 8; // After the PNG signature.
+
+		// Each part: 4 bytes length, 4 bytes name, the data, 4 bytes checksum.
+		while ( $pos + 12 <= $length ) {
+			if ( 'IEND' === substr( $data, $pos + 4, 4 ) ) {
+				return true;
+			}
+
+			$pos += 12 + max( 0, unpack( 'N', substr( $data, $pos, 4 ) )[1] );
+		}
+
+		return false;
+	}
+
+	/**
 	 * What is wrong with a sent photo, in words for the visitor.
 	 *
 	 * @param array $file One uploaded file.
@@ -311,6 +335,10 @@ class BPBTB_Form_Security {
 				__( 'The photo is too large. Its width and height can be up to %d pixels.', 'b-testimonials-block' ),
 				self::MAX_IMAGE_SIDE
 			);
+		}
+
+		if ( IMAGETYPE_PNG === $size[2] && ! self::is_whole_png( $file['tmp_name'] ) ) {
+			return __( 'The photo file is damaged or incomplete. Please choose another one, or send your review without it.', 'b-testimonials-block' );
 		}
 
 		return '';

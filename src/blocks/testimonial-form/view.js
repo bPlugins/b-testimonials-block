@@ -35,13 +35,13 @@ const submitForm = async ( form ) => {
 	// anyone logged in. Anonymous visitors are unaffected either way.
 	const restNonce = form.dataset.restNonce || '';
 
-	const send = async ( nonce, rest ) => {
+	const send = async ( nonce, rest, credentials = 'same-origin' ) => {
 		data.set( 'nonce', nonce );
 		const res = await fetch( endpoint, {
 			method: 'POST',
 			body: data,
 			headers: rest ? { 'X-WP-Nonce': rest } : {},
-			credentials: 'same-origin',
+			credentials,
 		} );
 		return { res, json: await res.json() };
 	};
@@ -58,7 +58,7 @@ const submitForm = async ( form ) => {
 		if ( isNonceError( json.code ) ) {
 			const fresh = await fetchFreshNonces( endpoint );
 			if ( fresh ) {
-				( { res, json } = await send( fresh.form, fresh.rest ) );
+				( { res, json } = await send( fresh.form, fresh.rest, 'omit' ) );
 			}
 		}
 

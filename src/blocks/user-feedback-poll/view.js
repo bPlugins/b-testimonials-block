@@ -68,7 +68,7 @@ document.addEventListener('click', (e) => {
 	// with a 403, which is what stopped every vote from this block reaching the
 	// endpoint.
 	const restNonce = pollWrapper.dataset.restNonce || '';
-	const send = (rest) => {
+	const send = (rest, credentials = 'same-origin') => {
 		const headers = { 'Content-Type': 'application/json' };
 		if (rest) {
 			headers['X-WP-Nonce'] = rest;
@@ -76,7 +76,7 @@ document.addEventListener('click', (e) => {
 		return fetch(restUrl, {
 			method: 'POST',
 			headers,
-			credentials: 'same-origin',
+			credentials,
 			body: JSON.stringify({
 				mark: parseInt(mark, 10),
 				page_url: window.location.href,
@@ -89,7 +89,7 @@ document.addEventListener('click', (e) => {
 	send(restNonce)
 		.then((data) =>
 			isNonceError(data && data.code)
-				? fetchFreshNonces(restUrl).then((fresh) => (fresh ? send(fresh.rest) : data))
+				? fetchFreshNonces(restUrl).then((fresh) => (fresh ? send(fresh.rest, 'omit') : data))
 				: data
 		)
 		.then((data) => {

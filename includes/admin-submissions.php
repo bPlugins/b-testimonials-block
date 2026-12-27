@@ -88,11 +88,11 @@ function bpbtb_ajax_dismiss_submissions_notice() {
 	$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 
 	if ( ! wp_verify_nonce( $nonce, 'bpbtb_dismiss_submissions_notice' ) ) {
-		wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'b-testimonials-block' ) ] );
+		wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'b-testimonials-block' ) ], 403 );
 	}
 
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'b-testimonials-block' ) ] );
+		wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'b-testimonials-block' ) ], 403 );
 	}
 
 	$count = isset( $_POST['count'] ) ? absint( wp_unslash( $_POST['count'] ) ) : 0;

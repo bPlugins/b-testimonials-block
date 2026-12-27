@@ -188,6 +188,7 @@ function bpbtb_handle_form_submit( $request ) {
 		$attach_id = media_handle_upload( 'image', $post_id, [], $overrides );
 		if ( ! is_wp_error( $attach_id ) ) {
 			set_post_thumbnail( $post_id, $attach_id );
+			update_post_meta( $attach_id, '_bpbtb_form_photo', 1 );
 		}
 	}
 	do_action( 'bpbtb_testimonial_submitted', $post_id );
@@ -200,6 +201,70 @@ function bpbtb_handle_form_submit( $request ) {
 		200
 	);
 }
+
+/**
+ * Whether an image is used by anything other than the given testimonial.
+ *
+ * @param int $photo_id Attachment ID.
+ * @param int $post_id  Testimonial ID.
+ * @return bool
+ */
+function bpbtb_photo_used_elsewhere( $photo_id, $post_id ) {
+	global $wpdb;
+
+	$stem = pathinfo( (string) get_post_meta( $photo_id, '_wp_attached_file', true ), PATHINFO_FILENAME );
+	$stem = preg_replace( '/-scaled$/', '', $stem );
+
+	if ( '' === $stem ) {
+		return true;
+	}
+
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery -- runs once, when a testimonial with a form photo is deleted.
+	$thumbnail = $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_thumbnail_id' AND meta_value = %s AND post_id <> %d LIMIT 1",
+			(string) $photo_id,
+			$post_id
+		)
+	);
+
+	// The file name finds every size of the image, in block settings too.
+	$content = $thumbnail ? null : $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT ID FROM {$wpdb->posts} WHERE ID NOT IN ( %d, %d ) AND post_parent <> %d AND post_content LIKE %s LIMIT 1",
+			$photo_id,
+			$post_id,
+			$post_id,
+			'%' . $wpdb->esc_like( $stem ) . '%'
+		)
+	);
+	// phpcs:enable
+
+	return $thumbnail || $content || false !== strpos( (string) maybe_serialize( get_option( 'widget_block', [] ) ), $stem );
+}
+
+/**
+ * Permanently deleting a testimonial sent through the form also deletes the
+ * photo sent with it, unless the site uses that photo somewhere else.
+ *
+ * @param int $post_id Post ID.
+ */
+function bpbtb_delete_form_photo( $post_id ) {
+	if ( 'testimonial' !== get_post_type( $post_id ) ) {
+		return;
+	}
+
+	$photo_id = (int) get_post_thumbnail_id( $post_id );
+
+	if ( $photo_id
+		&& get_post_meta( $photo_id, '_bpbtb_form_photo', true )
+		&& (int) wp_get_post_parent_id( $photo_id ) === (int) $post_id
+		&& ! bpbtb_photo_used_elsewhere( $photo_id, $post_id )
+	) {
+		wp_delete_attachment( $photo_id, true );
+	}
+}
+add_action( 'before_delete_post', 'bpbtb_delete_form_photo' );
 
 function bpbtb_print_form_endpoint() {
 	wp_print_inline_script_tag( 'window.bpbtbFormEndpoint = ' . wp_json_encode( rest_url( 'bptmb/v1/submit' ), JSON_HEX_TAG ) . ';' );

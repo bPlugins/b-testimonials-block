@@ -554,6 +554,8 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fix</strong> Copying a shortcode copies all of it. The closing bracket was cut off for longer post IDs.",
         "<strong>Fix</strong> The NPS Poll settings and the review warning no longer stop with an error when they get data in an unexpected format.",
         "<strong>Fix</strong> The old [testimonial] and [testimonials_block] shortcodes no longer replace the same shortcode of another plugin.",
+        "<strong>Fix</strong> The Testimonial Form and the poll work for logged-in visitors on a cached page.",
+        "<strong>Fix</strong> Permanently deleting a testimonial also deletes the photo sent with it, unless the site uses the photo elsewhere.",
         "<strong>Tweak</strong> The help buttons on this page open the FAQ of the plugin.",
       ],
     },

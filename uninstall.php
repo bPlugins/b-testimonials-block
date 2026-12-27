@@ -2,9 +2,9 @@
 /**
  * Uninstall routine.
  *
- * Runs only when the plugin is deleted, and only when the Settings page's
- * "delete data on uninstall" toggle was switched on. Deactivating changes
- * nothing, which is what the toggle's copy promises.
+ * Runs when the plugin is deleted, never on deactivation. API keys, tokens and
+ * temporary data are always removed. Testimonials, votes and settings are
+ * removed only when "delete data on uninstall" was switched on.
  *
  * @package b-testimonials-block
  */
@@ -67,13 +67,52 @@ function bpbtb_uninstall_posts( $post_type, $testimonials ) {
 }
 
 /**
- * Remove every trace of the plugin from one site.
+ * Delete this plugin's testimonials, then the categories only they used.
+ */
+function bpbtb_uninstall_testimonials() {
+	$taxonomy = 'testimonial_category';
+
+	// Someone else's taxonomy: the testimonials go, its terms stay.
+	if ( taxonomy_exists( $taxonomy ) ) {
+		bpbtb_uninstall_posts( 'testimonial', true );
+		return;
+	}
+
+	// WordPress cleans up the terms of a deleted post only in a registered taxonomy.
+	register_taxonomy( $taxonomy, 'testimonial', [ 'public' => false ] );
+
+	$used  = [];
+	$terms = get_terms( [ 'taxonomy' => $taxonomy, 'hide_empty' => false, 'fields' => 'ids' ] );
+	$terms = is_array( $terms ) ? $terms : [];
+
+	foreach ( $terms as $term_id ) {
+		foreach ( (array) get_objects_in_term( $term_id, $taxonomy ) as $post_id ) {
+			if ( bpbtb_uninstall_is_own_testimonial( $post_id ) ) {
+				$used[] = $term_id;
+				break;
+			}
+		}
+	}
+
+	bpbtb_uninstall_posts( 'testimonial', true );
+
+	foreach ( $used as $term_id ) {
+		if ( [] === get_objects_in_term( $term_id, $taxonomy ) ) {
+			wp_delete_term( $term_id, $taxonomy );
+		}
+	}
+
+	unregister_taxonomy( $taxonomy );
+}
+
+/**
+ * Remove the testimonials, votes and settings from one site.
  */
 function bpbtb_uninstall_site_data() {
 	// This plugin is inactive by now, so if a post type is still registered,
 	// a theme or another plugin owns it too. Its posts are left alone.
 	if ( ! post_type_exists( 'testimonial' ) ) {
-		bpbtb_uninstall_posts( 'testimonial', true );
+		bpbtb_uninstall_testimonials();
 	}
 
 	if ( ! post_type_exists( 'testimonials-block' ) ) {
@@ -93,8 +132,12 @@ function bpbtb_uninstall_site_data() {
 	delete_option( 'bpbtb_review_schema' );
 }
 
-
+/**
+ * Remove API keys, tokens, caches and temporary data from one site.
+ */
 function bpbtb_uninstall_credentials() {
+	global $wpdb;
+
 	delete_option( 'bpbtb_review_sources' );
 	delete_option( 'bpbtb_review_sources_cache' );
 	delete_option( 'bpbtb_review_sources_seen' );
@@ -113,6 +156,18 @@ function bpbtb_uninstall_credentials() {
 
 	foreach ( [ 'google', 'facebook' ] as $bpbtb_platform ) {
 		delete_transient( 'bpbtb_imported_reviews_' . $bpbtb_platform );
+	}
+
+	// Rate limit counters and Facebook login keys have a visitor or a random key in their names.
+	foreach ( [ 'bpbtb_fs_', 'bpbtb_nps_site_rate_', 'bpbtb_fb_state_' ] as $bpbtb_prefix ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- no API deletes transients by prefix.
+		$wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s",
+				$wpdb->esc_like( '_transient_' . $bpbtb_prefix ) . '%',
+				$wpdb->esc_like( '_transient_timeout_' . $bpbtb_prefix ) . '%'
+			)
+		);
 	}
 }
 

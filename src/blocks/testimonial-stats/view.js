@@ -51,14 +51,23 @@ const initStats = () => {
 	numbers.forEach( ( el ) => io.observe( el ) );
 };
 
-// The stats grid is rendered by React (shared/view), and createRoot().render()
-// commits asynchronously, so the numbers are not always in the DOM on
-// DOMContentLoaded. The retries catch that; `dataset.bound` above keeps a number
-// from being observed -- and counted up -- twice.
+// The stats grid is rendered by React (shared/view) at its own pace, so wait for
+// each block's numbers instead of guessing how long a slow device needs.
 const bindStats = () => {
 	initStats();
-	setTimeout( initStats, 100 );
-	setTimeout( initStats, 500 );
+
+	document.querySelectorAll( '.wp-block-bptmb-testimonial-stats' ).forEach( ( block ) => {
+		if ( block.querySelector( '.btb-ts-number' ) ) {
+			return;
+		}
+
+		new MutationObserver( ( changes, observer ) => {
+			if ( block.querySelector( '.btb-ts-number' ) ) {
+				observer.disconnect();
+				initStats();
+			}
+		} ).observe( block, { childList: true, subtree: true } );
+	} );
 };
 
 if ( 'loading' === document.readyState ) {

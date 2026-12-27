@@ -26,9 +26,10 @@ const dropGoogleFontImports = {
 };
 
 // bpl-tools' shared styles carry rules for parts this plugin never renders: plan badge,
-// upgrade button, demo gallery, calendar, icon colour, and the media, url and colour popover controls.
+// upgrade button, demo gallery, calendar, icon colour, the media, url and colour popover controls,
+// and the dashboard's extra button styles, header links, chips and video banner caption.
 const unusedPart =
-  /\.(planBadge|upgrade|bPlNowEditing|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon|rateUs|bPlMediaArea\w*|bPlUrlInput|bPlColorPopover|bPlCustomPopover\w*|bPlInspectorInfo)\b/;
+  /\.(planBadge|upgrade|bPlNowEditing|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon|rateUs|bPlMediaArea\w*|bPlUrlInput|bPlColorPopover|bPlCustomPopover\w*|bPlInspectorInfo|bPlDashboardContainer|bPlDashboardButtons|navButtons|playBtn|bannerCaption|formatChip|ghostBtn|variant-secondary|variant-danger|size-medium|size-small)\b/;
 const dropUnusedRules = {
   postcssPlugin: "drop-unused-rules",
   Rule: (rule) => {
@@ -51,7 +52,16 @@ const withLoaderTweaks = (loader) => {
     return loader;
   }
   if (loader.loader?.includes("sass-loader")) {
-    return { ...loader, options: { ...loader.options, api: "modern" } };
+    // Without charset: false every file with a special character starts with a
+    // byte-order mark, which breaks the first selector once files are joined.
+    return {
+      ...loader,
+      options: {
+        ...loader.options,
+        api: "modern",
+        sassOptions: { ...loader.options?.sassOptions, charset: false },
+      },
+    };
   }
   if (loader.loader?.includes("postcss-loader")) {
     const postcssOptions = loader.options?.postcssOptions || {};

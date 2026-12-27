@@ -75,7 +75,7 @@ const VideoCard = ({
    * file rendered at its intrinsic size in the corner of the card while the
    * published page, which never had SandBox, looked right.
    */
-  const isIframeEmbed = /^s*<iframe/i.test(embedHtml);
+  const isIframeEmbed = /^\s*<iframe/i.test(embedHtml);
   const useSandbox = Boolean(SandBox) && isIframeEmbed;
 
   const fillStyle = {

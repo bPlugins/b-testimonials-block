@@ -16,7 +16,6 @@ import SampleNote from '../../shared/Components/Backend/SampleNote';
 import { useOwnNumbers } from '../../shared/utils/sampleData';
 import { ColorControl } from '../../../../bpl-tools/Components/ColorControl/ColorControl';
 
-import './edit.scss';
 import '../../shared/styles/stats.scss';
 
 const COLUMN_MAX = { desktop: 6, tablet: 4, mobile: 2 };

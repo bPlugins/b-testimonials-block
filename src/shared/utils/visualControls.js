@@ -260,9 +260,8 @@ export const PALETTE_ALIASES = {
 	// avoid.
 	//
 	// The alias stays regardless. `accentColor` is still the button's fallback,
-	// so a form saved with an accent and no button background keeps its colour,
-	// and `--btb-accent` still reaches the `.btb-form-wrapper` rules that a page
-	// cached before the markup changed is still using. Keeping the role aliased
+	// so a form saved with an accent and no button background keeps its colour.
+	// Keeping the role aliased
 	// is also what keeps the Colors panel from offering an Accent control that
 	// paints nothing in the current markup.
 	'testimonial-form': { brandColor: 'accentColor' },

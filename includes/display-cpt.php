@@ -82,7 +82,10 @@ function bpbtb_display_shortcode( $atts ) {
 }
 add_shortcode( 'bpbtb_testimonials_block', 'bpbtb_display_shortcode' );
 // Kept for posts made before 1.0.7. New content uses [bpbtb_testimonials_block].
-add_shortcode( 'testimonials_block', 'bpbtb_display_shortcode' );
+// Skipped when another plugin has already taken the tag.
+if ( ! shortcode_exists( 'testimonials_block' ) ) {
+	add_shortcode( 'testimonials_block', 'bpbtb_display_shortcode' );
+}
 
 function bpbtb_display_content( $post ) {
 	$blocks = parse_blocks( $post->post_content );

@@ -16,7 +16,6 @@ import Style from '../../shared/Components/Common/Style';
 import { safeHttpUrl } from '../../shared/utils/functions';
 import { DEFAULT_AVATAR } from '../../shared/utils/defaultAvatar';
 
-import './edit.scss';
 import '../../shared/styles/logos.scss';
 
 const COLUMN_MAX = { desktop: 8, tablet: 6, mobile: 4 };

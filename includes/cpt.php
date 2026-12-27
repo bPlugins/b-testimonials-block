@@ -293,7 +293,7 @@ function bpbtb_clean_item_urls( $attributes ) {
 }
 
 function bpbtb_get_testimonial_items( $q = [] ) {
-	$number   = isset( $q['number'] ) ? min( absint( $q['number'] ), 100 ) : 6;
+	$number   = isset( $q['number'] ) && is_scalar( $q['number'] ) ? min( absint( $q['number'] ), 100 ) : 6;
 	$order_by = isset( $q['orderBy'] ) && is_string( $q['orderBy'] ) ? sanitize_key( $q['orderBy'] ) : 'date';
 	$order    = isset( $q['order'] ) && is_string( $q['order'] ) && 'asc' === strtolower( $q['order'] ) ? 'ASC' : 'DESC';
 
@@ -322,7 +322,7 @@ function bpbtb_get_testimonial_items( $q = [] ) {
 		}
 	}
 
-	$category = isset( $q['category'] ) ? sanitize_title( (string) $q['category'] ) : '';
+	$category = isset( $q['category'] ) && is_scalar( $q['category'] ) ? sanitize_title( (string) $q['category'] ) : '';
 
 	if ( '' !== $category ) {
 		$args['tax_query'] = [
@@ -422,7 +422,10 @@ function bpbtb_testimonial_shortcode( $atts ) {
 }
 add_shortcode( 'bpbtb_testimonial', 'bpbtb_testimonial_shortcode' );
 // Kept for posts made before 1.0.7. New content uses [bpbtb_testimonial].
-add_shortcode( 'testimonial', 'bpbtb_testimonial_shortcode' );
+// Skipped when another plugin has already taken the tag.
+if ( ! shortcode_exists( 'testimonial' ) ) {
+	add_shortcode( 'testimonial', 'bpbtb_testimonial_shortcode' );
+}
 
 function bpbtb_decode_entities( $value ) {
 	if ( is_array( $value ) ) {

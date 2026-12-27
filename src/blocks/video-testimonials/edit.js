@@ -37,7 +37,6 @@ import { ColorControl } from "../../../../bpl-tools/Components/ColorControl/Colo
 import IconSettings from "../../shared/Components/Backend/Settings/IconSettings";
 import { getIcon } from "../../shared/utils/blockIcons";
 
-import "./edit.scss";
 import "../../shared/styles/video.scss";
 
 const COLUMN_MAX = { desktop: 5, tablet: 4, mobile: 2 };

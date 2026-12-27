@@ -468,10 +468,6 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     ".btb-case-study",
     ".btb-comparison-table",
     ".btb-rating-summary",
-    // `.btb-form-wrapper` was the form's old front-end-only markup; the form is
-    // one component now and renders `.btb-tform` in both places. The old name
-    // stays listed so a page served from cache before the change still moves.
-    ".btb-form-wrapper",
     ".btb-tform",
     ".btb-stacked-card",
     ".btb-poll-wrapper",

@@ -27,6 +27,9 @@ The readme shows only the latest release. This file has every release.
 **Fix**
 * A page with several blocks loads their shared styles and scripts once instead of once per block.
 * The front end no longer loads the block editor styles.
+* Copying a shortcode copies all of it. The closing bracket was cut off for longer post IDs.
+* The NPS Poll settings and the review warning no longer stop with an error when they get data in an unexpected format.
+* The old `[testimonial]` and `[testimonials_block]` shortcodes no longer replace the same shortcode of another plugin.
 * The Testimonials block works on the Widgets screen again.
 * The block icons of other plugins keep their own colour, and the Testimonials category comes after the WordPress ones in the block list.
 * One damaged block no longer stops the other testimonial blocks on the page.

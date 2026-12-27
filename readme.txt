@@ -213,6 +213,9 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * Every text in the plugin can be translated.
 * The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.
 * The help buttons on the Welcome page open the FAQ of this plugin.
+* Copying a shortcode copies all of it. The closing bracket was cut off for longer post IDs.
+* The NPS Poll settings and the review warning no longer stop with an error when they get data in an unexpected format.
+* The old `[testimonial]` and `[testimonials_block]` shortcodes no longer replace the same shortcode of another plugin.
 * Swiper and Immer are updated, and several small fixes.
 
 The full list for this release and every earlier release is in changelog.txt in the plugin folder.

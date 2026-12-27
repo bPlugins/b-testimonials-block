@@ -28,7 +28,6 @@ import BlockIcon from "../../shared/Components/Common/BlockIcon";
 import { getIcon } from "../../shared/utils/blockIcons";
 import { getTrustBadgeArt } from "../../shared/utils/trustBadgeArt";
 
-import "./edit.scss";
 import "../../shared/styles/trust-badges.scss";
 
 const COLUMN_MAX = { desktop: 6, tablet: 4, mobile: 2 };

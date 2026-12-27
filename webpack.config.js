@@ -26,9 +26,9 @@ const dropGoogleFontImports = {
 };
 
 // bpl-tools' shared styles carry rules for parts this plugin never renders: plan badge,
-// upgrade button, demo gallery, calendar and icon colour.
+// upgrade button, demo gallery, calendar, icon colour, and the media, url and colour popover controls.
 const unusedPart =
-  /\.(planBadge|upgrade|bPlNowEditing|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon)\b/;
+  /\.(planBadge|upgrade|bPlNowEditing|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon|rateUs|bPlMediaArea\w*|bPlUrlInput|bPlColorPopover|bPlCustomPopover\w*|bPlInspectorInfo)\b/;
 const dropUnusedRules = {
   postcssPlugin: "drop-unused-rules",
   Rule: (rule) => {

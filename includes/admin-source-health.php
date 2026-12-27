@@ -218,7 +218,7 @@ class BPBTB_Source_Health {
 			update_user_meta( get_current_user_id(), self::DISMISSED, array_slice( array_unique( $dismissed ), -10 ) );
 		}
 
-		$redirect = isset( $_GET['redirect'] ) ? sanitize_url( wp_unslash( $_GET['redirect'] ) ) : '';
+		$redirect = isset( $_GET['redirect'] ) && is_string( $_GET['redirect'] ) ? sanitize_url( wp_unslash( $_GET['redirect'] ) ) : '';
 
 		wp_safe_redirect( $redirect ? $redirect : admin_url() );
 		exit;

@@ -1467,10 +1467,13 @@ const Settings = ({
                                       fontSize: "12px",
                                       color: "#334155",
                                     }}>
-                                    {__(
-                                      `Row ${rowIdx + 1}`,
-                                      "b-testimonials-block",
-                                    )}
+                                    {
+                                      /* translators: %d: row number */
+                                      sprintf(
+                                        __("Row %d", "b-testimonials-block"),
+                                        rowIdx + 1,
+                                      )
+                                    }
                                   </strong>
                                   <div
                                     style={{
@@ -1931,10 +1934,13 @@ const Settings = ({
                                                 fontSize: "12px",
                                                 color: "#475569",
                                               }}>
-                                              {__(
-                                                `Section ${secIdx + 1}`,
-                                                "b-testimonials-block",
-                                              )}
+                                              {
+                                                /* translators: %d: section number */
+                                                sprintf(
+                                                  __("Section %d", "b-testimonials-block"),
+                                                  secIdx + 1,
+                                                )
+                                              }
                                             </strong>
                                             {sections.length > 1 && (
                                               <Button

@@ -9,7 +9,6 @@
 
 import '../shared/styles/frontend.scss';
 import '../shared/styles/logos.scss';
-import '../shared/styles/rating-summary.scss';
 import '../shared/styles/form.scss';
 import '../shared/styles/stats.scss';
 import '../shared/styles/trust-badges.scss';

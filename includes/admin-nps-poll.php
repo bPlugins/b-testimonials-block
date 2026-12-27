@@ -328,17 +328,17 @@ function bpbtb_handle_nps_poll_admin_actions() {
 	if ( isset( $_POST['bpbtb_save_nps_categories'] ) ) {
 		check_admin_referer( 'bpbtb_save_nps_categories', 'bpbtb_categories_nonce' );
 
-		$promoter_min = isset( $_POST['promoter_min'] ) ? absint( wp_unslash( $_POST['promoter_min'] ) ) : 9;
-		$passive_min  = isset( $_POST['passive_min'] ) ? absint( wp_unslash( $_POST['passive_min'] ) ) : 7;
+		$promoter_min = isset( $_POST['promoter_min'] ) && is_scalar( $_POST['promoter_min'] ) ? absint( wp_unslash( $_POST['promoter_min'] ) ) : 9;
+		$passive_min  = isset( $_POST['passive_min'] ) && is_scalar( $_POST['passive_min'] ) ? absint( wp_unslash( $_POST['passive_min'] ) ) : 7;
 		$promoter_min = max( 1, min( 10, $promoter_min ) );
 		$passive_min = max( 0, min( $promoter_min - 1, $passive_min ) );
 		$labels = [];
 		$colors = [];
 		foreach ( [ 'promoter', 'passive', 'detractor' ] as $key ) {
-			if ( ! empty( $_POST[ 'label_' . $key ] ) ) {
+			if ( ! empty( $_POST[ 'label_' . $key ] ) && is_string( $_POST[ 'label_' . $key ] ) ) {
 				$labels[ $key ] = sanitize_text_field( wp_unslash( $_POST[ 'label_' . $key ] ) );
 			}
-			if ( ! empty( $_POST[ 'color_' . $key ] ) ) {
+			if ( ! empty( $_POST[ 'color_' . $key ] ) && is_string( $_POST[ 'color_' . $key ] ) ) {
 				$color = sanitize_hex_color( wp_unslash( $_POST[ 'color_' . $key ] ) );
 				if ( $color ) {
 					$colors[ $key ] = $color;

@@ -525,6 +525,7 @@ class BPBTB_Import_Sources {
 		$imported = 0;
 		$skipped  = 0;
 		$seen     = self::existing_fingerprints();
+		$out_of   = self::rating_scale( $rows, $map );
 
 		foreach ( $rows as $cells ) {
 			$row = [
@@ -556,6 +557,10 @@ class BPBTB_Import_Sources {
 				continue;
 			}
 
+			if ( is_numeric( $row['rating'] ) ) {
+				$row['rating'] = (float) $row['rating'] * 5 / $out_of;
+			}
+
 			$name    = sanitize_text_field( $row['name'] );
 			$content = wp_kses_post( $row['content'] );
 
@@ -575,7 +580,39 @@ class BPBTB_Import_Sources {
 			'imported' => $imported,
 			'skipped'  => $skipped,
 			'error'    => '',
+			'out_of'   => $out_of,
 		];
+	}
+
+	/**
+	 * The scale the ratings of a CSV file use: 5, 10 or 100. A file reads as
+	 * out of 100 only when every rating is above 5, so one typing mistake in a
+	 * file of stars does not shrink the others.
+	 *
+	 * @param array $rows Data rows.
+	 * @param array $map  Column number to field name.
+	 * @return int
+	 */
+	private static function rating_scale( $rows, $map ) {
+		$ratings = [];
+
+		foreach ( array_keys( $map, 'rating', true ) as $column ) {
+			foreach ( $rows as $cells ) {
+				$value = trim( (string) ( $cells[ $column ] ?? '' ) );
+
+				if ( is_numeric( $value ) && $value > 0 ) {
+					$ratings[] = (float) $value;
+				}
+			}
+		}
+
+		$highest = $ratings ? max( $ratings ) : 0;
+
+		if ( $highest > 5 && $highest <= 10 ) {
+			return 10;
+		}
+
+		return $highest > 10 && $highest <= 100 && min( $ratings ) > 5 ? 100 : 5;
 	}
 
 	/**

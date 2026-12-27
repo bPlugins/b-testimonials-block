@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-27T06:37:42+00:00\n"
+"POT-Creation-Date: 2026-12-27T08:08:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -131,155 +131,160 @@ msgstr ""
 msgid "You are not allowed to import or export testimonials."
 msgstr ""
 
-#: includes/admin-import-export.php:204
+#: includes/admin-import-export.php:205
 msgid "Fetched again from the platform."
 msgstr ""
 
 #. translators: %s: number of testimonials imported.
-#: includes/admin-import-export.php:216
+#: includes/admin-import-export.php:217
 msgid "%s testimonial imported."
 msgid_plural "%s testimonials imported."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of rows skipped.
-#: includes/admin-import-export.php:223
+#: includes/admin-import-export.php:224
 msgid "%s was left out: it is already here or empty."
 msgid_plural "%s were left out: they are already here or empty."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-import-export.php:229
-msgid "Nothing to import: no usable rows were found."
+#. translators: %s: the highest rating of the scale, 10 or 100.
+#: includes/admin-import-export.php:234
+msgid "The ratings in this file were read as out of %s and turned into stars out of 5."
 msgstr ""
 
 #: includes/admin-import-export.php:240
+msgid "Nothing to import: no usable rows were found."
+msgstr ""
+
+#: includes/admin-import-export.php:251
 msgid "That import source is not available."
 msgstr ""
 
-#: includes/admin-import-export.php:241
+#: includes/admin-import-export.php:252
 msgid "Choose a CSV file first."
 msgstr ""
 
-#: includes/admin-import-export.php:242
+#: includes/admin-import-export.php:253
 msgid "That file is larger than 5 MB. Split it and try again."
 msgstr ""
 
-#: includes/admin-import-export.php:243
+#: includes/admin-import-export.php:254
 msgid "That does not look like a CSV file."
 msgstr ""
 
-#: includes/admin-import-export.php:244
+#: includes/admin-import-export.php:255
 msgid "That file could not be read."
 msgstr ""
 
-#: includes/admin-import-export.php:245
+#: includes/admin-import-export.php:256
 msgid "That file has no rows under its header."
 msgstr ""
 
-#: includes/admin-import-export.php:246
+#: includes/admin-import-export.php:257
 msgid "No column in that file looks like a name or a review. Expected a header row with columns such as Name, Review and Rating."
 msgstr ""
 
-#: includes/admin-import-export.php:249
+#: includes/admin-import-export.php:260
 msgid "Something went wrong."
 msgstr ""
 
-#: includes/admin-import-export.php:281
+#: includes/admin-import-export.php:292
 msgid "Import / Export Testimonials"
 msgstr ""
 
-#: includes/admin-import-export.php:284
+#: includes/admin-import-export.php:295
 msgid "Import from another plugin"
 msgstr ""
 
-#: includes/admin-import-export.php:288
+#: includes/admin-import-export.php:299
 msgid "No testimonials from another plugin were found on this site. Strong Testimonials, Real Testimonials, Site Reviews and WooCommerce product reviews are detected automatically, including when the other plugin has been deactivated."
 msgstr ""
 
-#: includes/admin-import-export.php:292
+#: includes/admin-import-export.php:303
 msgid "Nothing is changed or removed in the other plugin. You can run an import again later to pick up anything added since. Testimonials already imported are left alone rather than duplicated."
 msgstr ""
 
-#: includes/admin-import-export.php:298
+#: includes/admin-import-export.php:309
 #: build/blocks/index.js
 msgid "Source"
 msgstr ""
 
-#: includes/admin-import-export.php:299
+#: includes/admin-import-export.php:310
 msgid "Found"
 msgstr ""
 
-#: includes/admin-import-export.php:300
+#: includes/admin-import-export.php:311
 msgid "Already imported"
 msgstr ""
 
-#: includes/admin-import-export.php:316
+#: includes/admin-import-export.php:327
 msgid "Fetch again from the platform instead of using the cached copy."
 msgstr ""
 
-#: includes/admin-import-export.php:317
+#: includes/admin-import-export.php:328
 msgid "Refresh"
 msgstr ""
 
-#: includes/admin-import-export.php:329
+#: includes/admin-import-export.php:340
 msgid "Check for new"
 msgstr ""
 
-#: includes/admin-import-export.php:330
+#: includes/admin-import-export.php:341
 msgid "Import"
 msgstr ""
 
-#: includes/admin-import-export.php:343
+#: includes/admin-import-export.php:354
 msgid "Import from Facebook"
 msgstr ""
 
-#: includes/admin-import-export.php:355
+#: includes/admin-import-export.php:366
 msgid "Not connected."
 msgstr ""
 
-#: includes/admin-import-export.php:357
+#: includes/admin-import-export.php:368
 msgid "Add your credentials on the Review Sources screen"
 msgstr ""
 
-#: includes/admin-import-export.php:359
+#: includes/admin-import-export.php:370
 msgid "These are the same ones the rating badges use."
 msgstr ""
 
-#: includes/admin-import-export.php:363
+#: includes/admin-import-export.php:374
 msgid "Connected. Reviews appear in the table above when there are any to import."
 msgstr ""
 
-#: includes/admin-import-export.php:372
+#: includes/admin-import-export.php:383
 msgid "Facebook returns recommendations for a Page you administer; those with no written text are skipped, because a bare thumbs-up is not a testimonial."
 msgstr ""
 
-#: includes/admin-import-export.php:382
+#: includes/admin-import-export.php:393
 msgid "Import a CSV"
 msgstr ""
 
-#: includes/admin-import-export.php:384
+#: includes/admin-import-export.php:395
 msgid "The first row must be a header. Columns are matched by name, so Name, Author, Client or Reviewer all work, as do Review, Text, Testimonial or Feedback, and Rating, Stars or Score. Anything unrecognised is ignored."
 msgstr ""
 
 #. translators: %s: comma-separated list of column names.
-#: includes/admin-import-export.php:390
+#: includes/admin-import-export.php:401
 msgid "Recognised columns: %s"
 msgstr ""
 
-#: includes/admin-import-export.php:399
+#: includes/admin-import-export.php:410
 msgid "Import CSV"
 msgstr ""
 
-#: includes/admin-import-export.php:404
+#: includes/admin-import-export.php:415
 msgid "Export"
 msgstr ""
 
-#: includes/admin-import-export.php:405
+#: includes/admin-import-export.php:416
 msgid "Download every testimonial as a CSV: for a backup, for a spreadsheet, or to move to another site."
 msgstr ""
 
-#: includes/admin-import-export.php:408
+#: includes/admin-import-export.php:419
 msgid "Export CSV"
 msgstr ""
 
@@ -1584,7 +1589,7 @@ msgid "Today's Google request limit is used up. It resets at midnight UTC."
 msgstr ""
 
 #: includes/review-sources.php:505
-#: includes/review-sources.php:1281
+#: includes/review-sources.php:1294
 msgid "Unknown review platform."
 msgstr ""
 
@@ -1685,11 +1690,11 @@ msgstr ""
 msgid "Entered by hand on the Review Sources screen."
 msgstr ""
 
-#: includes/review-sources.php:1086
+#: includes/review-sources.php:1103
 msgid "This platform is not connected properly. An administrator can check Testimonials > Review Sources."
 msgstr ""
 
-#: includes/review-sources.php:1087
+#: includes/review-sources.php:1104
 msgid "See Testimonials > Review Sources for details."
 msgstr ""
 
@@ -4826,23 +4831,11 @@ msgid "Challenge"
 msgstr ""
 
 #: build/blocks/index.js build/blocks/view.js
-msgid "The customer needed a reliable solution to improve their workflow."
-msgstr ""
-
-#: build/blocks/index.js build/blocks/view.js
 msgid "Solution"
 msgstr ""
 
 #: build/blocks/index.js build/blocks/view.js
-msgid "It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout"
-msgstr ""
-
-#: build/blocks/index.js build/blocks/view.js
 msgid "Result"
-msgstr ""
-
-#: build/blocks/index.js build/blocks/view.js
-msgid "95% improvement in efficiency and customer satisfaction."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js build/blocks/view.js
@@ -5404,6 +5397,18 @@ msgstr[1] ""
 #. translators: %s: rating, e.g. 4.9 — the "/ 5" says which scale it is on
 #: build/blocks/index.js build/blocks/view.js
 msgid "%s / 5"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/view.js
+msgid "The customer needed a reliable solution to improve their workflow."
+msgstr ""
+
+#: build/blocks/index.js build/blocks/view.js
+msgid "It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout"
+msgstr ""
+
+#: build/blocks/index.js build/blocks/view.js
+msgid "95% improvement in efficiency and customer satisfaction."
 msgstr ""
 
 #: build/blocks/index.js build/blocks/view.js

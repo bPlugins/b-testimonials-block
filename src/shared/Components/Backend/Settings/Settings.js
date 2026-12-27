@@ -79,6 +79,7 @@ import {
 import { getVisualControls, ROLE_LABELS } from "../../../utils/visualControls";
 import { boxForDevice, setBoxForDevice } from "../../../utils/responsiveBox";
 import { DEFAULT_AVATAR } from "../../../utils/defaultAvatar";
+import { newItemFlag } from "../../../utils/sampleData";
 import {
   arrangementOpt,
   generalStyleTabs,
@@ -598,6 +599,7 @@ const Settings = ({
           reviewText:
             "It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout",
           rating: 4,
+          ...newItemFlag(attributes),
         },
       ],
     });

@@ -1076,8 +1076,25 @@ class BPBTB_Review_Sources {
 		}
 	}
 
+	/**
+	 * Whether this person may read the platform now. Google allows few requests
+	 * a day, so nobody but an administrator can use them all up.
+	 *
+	 * @param string $platform Platform slug.
+	 * @return bool
+	 */
+	public static function may_read( $platform ) {
+		if ( 'google' !== $platform || ! self::is_live_source( $platform ) || current_user_can( 'manage_options' ) ) {
+			return true;
+		}
+
+		$user = get_current_user_id();
+
+		return BPBTB_Form_Security::throttle( $user ? 'google_' . $user : 'google', 10, DAY_IN_SECONDS );
+	}
+
 	public static function get_public_state( $platform, $force = false ) {
-		$data = self::get_data( $platform, $force );
+		$data = self::may_read( $platform ) ? self::get_data( $platform, $force ) : self::typed_data( $platform );
 		$can_manage = current_user_can( 'manage_options' );
 		$error      = (string) $data['error'];
 		$detail     = (string) $data['detail'];
@@ -1252,11 +1269,7 @@ function bpbtb_register_review_source_routes() {
 add_action( 'rest_api_init', 'bpbtb_register_review_source_routes' );
 
 function bpbtb_rest_google_rating() {
-	// One visitor cannot use up the day's requests for everyone.
-	$allowed = ! BPBTB_Review_Sources::is_live_source( 'google' )
-		|| current_user_can( 'manage_options' )
-		|| BPBTB_Form_Security::throttle( 'google', 10, DAY_IN_SECONDS );
-	$data    = $allowed ? BPBTB_Review_Sources::get_data( 'google' ) : BPBTB_Review_Sources::typed_data( 'google' );
+	$data = BPBTB_Review_Sources::may_read( 'google' ) ? BPBTB_Review_Sources::get_data( 'google' ) : BPBTB_Review_Sources::typed_data( 'google' );
 
 	$response = rest_ensure_response( (object) bpbtb_live_review_attributes( $data ) );
 	$response->header( 'Cache-Control', 'no-store' );

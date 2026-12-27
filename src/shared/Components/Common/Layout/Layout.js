@@ -43,7 +43,12 @@ import {
   resolveQuotes,
 } from "../../../utils/reviewSources";
 import { DEFAULT_AVATAR } from "../../../utils/defaultAvatar";
-import { isSampleData, SAMPLE_COUNT } from "../../../utils/sampleData";
+import {
+  caseSampleTexts,
+  isSampleData,
+  isSampleSection,
+  SAMPLE_COUNT,
+} from "../../../utils/sampleData";
 
 
 // Whole stars from 0 to 5, whatever the saved value is.
@@ -418,8 +423,8 @@ const Layout = ({
 
   const showsSample = isSampleData(
     attributes,
-    // These two show testimonials, with or without a rating.
-    ["social-proof-toast", "comparison-testimonial-table"].includes(layout)
+    // These show testimonials, with or without a rating.
+    ["social-proof-toast", "comparison-testimonial-table", "case-study-card"].includes(layout)
       ? items?.length
       : computedStats.total,
   );
@@ -1544,6 +1549,10 @@ const Layout = ({
   }
 
   if (layout === "case-study-card") {
+    const [challengeText, solutionText, resultText] = caseSampleTexts();
+    // A new block never puts a sample challenge or result on the live page.
+    const hideSamples = !isBackend && undefined !== attributes.sample;
+
     return (
       <div
         className={`btb-case-study-grid btb-columns-${previewCols} btb-columns-tablet-${tablet} btb-columns-mobile-${mobile}`}>
@@ -1552,27 +1561,31 @@ const Layout = ({
           const cptSections = "cpt" === attributes.dataSource && [
             { content: htmlTagsStrip(item.reviewText) },
           ];
-          const sections = cptSections || item.sections || [
+          const allSections = cptSections || item.sections || [
             {
               title: item.challengeTitle ?? item.challengeLabel ?? __("Challenge", "b-testimonials-block"),
               content:
                 item.challenge ??
-                __("The customer needed a reliable solution to improve their workflow.", "b-testimonials-block"),
+                challengeText,
             },
             {
               title: item.solutionTitle ?? item.solutionLabel ?? __("Solution", "b-testimonials-block"),
               content:
                 item.solution ??
                 item.reviewText ??
-                __("It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout", "b-testimonials-block"),
+                solutionText,
             },
             {
               title: item.resultTitle ?? item.resultLabel ?? __("Result", "b-testimonials-block"),
               content:
                 item.result ??
-                __("95% improvement in efficiency and customer satisfaction.", "b-testimonials-block"),
+                resultText,
             },
           ];
+          const sections =
+            hideSamples && !cptSections
+              ? allSections.filter((sec) => !isSampleSection(sec))
+              : allSections;
 
           return (
             <div key={index} className="btb-case-study">

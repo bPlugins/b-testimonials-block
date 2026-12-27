@@ -15,6 +15,22 @@ const loadGoogleRating = () => {
   return googleRating;
 };
 
+// A synced pattern or shortcode used twice prints the same id twice. The first
+// block keeps it, the others get a number, so labels and styles stay their own.
+const withOwnId = (el, attributes) => {
+  if (!attributes.cId || document.getElementById(el.id) === el) {
+    return attributes;
+  }
+
+  let number = 2;
+  while (document.getElementById(`${el.id}-${number}`)) {
+    number++;
+  }
+  el.id += `-${number}`;
+
+  return { ...attributes, cId: `${attributes.cId}-${number}` };
+};
+
 /**
  * Shared frontend renderer for every testimonials block.
  *
@@ -31,7 +47,7 @@ export const initTestimonials = (selector = ".bTestimonials") => {
 
     let attributes;
     try {
-      attributes = withoutStyleRequests(JSON.parse(el.dataset.attributes));
+      attributes = withOwnId(el, withoutStyleRequests(JSON.parse(el.dataset.attributes)));
     } catch (err) {
       // One damaged block must not stop the others on the page.
       return;

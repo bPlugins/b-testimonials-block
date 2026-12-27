@@ -1,4 +1,5 @@
 import { useCallback, useRef } from "react";
+import { __ } from "@wordpress/i18n";
 
 const STARS = [5, 4, 3, 2, 1];
 const SAMPLE_RATING = 4.8;
@@ -51,16 +52,43 @@ const ITEM_SAMPLES = [
   "social-proof-toast",
   "comparison-testimonial-table",
   "trust-badges",
+  "case-study-card",
 ];
+
+// The texts a new case study comes with, as saved and as translated.
+const CASE_TEXTS = [
+  "The customer needed a reliable solution to improve their workflow.",
+  "It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout",
+  "95% improvement in efficiency and customer satisfaction.",
+];
+export const caseSampleTexts = () => [
+  __("The customer needed a reliable solution to improve their workflow.", "b-testimonials-block"),
+  __("It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout", "b-testimonials-block"),
+  __("95% improvement in efficiency and customer satisfaction.", "b-testimonials-block"),
+];
+export const isSampleSection = ({ content } = {}) =>
+  [...CASE_TEXTS, ...caseSampleTexts()].includes(content);
+
+const isSampleItem = (layout, item) =>
+  !!item?.sample ||
+  ("case-study-card" === layout &&
+    (!item?.sections || item.sections.some(isSampleSection)));
+
+// A new item is a sample too, in blocks that keep samples off the live page.
+export const newItemFlag = ({ sample, layout }) =>
+  undefined !== sample && ITEM_SAMPLES.includes(layout) ? { sample: true } : {};
 
 const markSampleItems = (next, { sample, items = [] }) => {
   const samples = items.filter((item) => sample || item.sample).map(withoutFlag);
-  if (!samples.length) {
+  const added = next.items.length > items.length;
+  if (!samples.length && !added) {
     return next;
   }
 
   const marked = next.items.map((item) =>
-    isIn(samples, item) ? { ...item, sample: true } : withoutFlag(item),
+    (added && item.sample) || isIn(samples, item)
+      ? { ...item, sample: true }
+      : withoutFlag(item),
   );
 
   return marked.every((item) => item.sample)
@@ -91,8 +119,8 @@ export const isSampleData = (attributes = {}, total = 0) => {
 };
 
 // Whether some items are the author's own and others are still samples.
-export const hasSampleItems = ({ sample, items }) =>
-  false === sample && !!items?.some((item) => item?.sample);
+export const hasSampleItems = ({ sample, items, layout }) =>
+  false === sample && !!items?.some((item) => isSampleItem(layout, item));
 
 // The author keeps the samples as real content.
 export const keepSamples = (attributes) =>

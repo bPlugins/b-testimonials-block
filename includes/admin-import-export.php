@@ -158,6 +158,7 @@ class BPBTB_Import_Export_Page {
 					'bpbtb_done'     => 'csv',
 					'bpbtb_imported' => (int) $result['imported'],
 					'bpbtb_skipped'  => (int) $result['skipped'],
+					'bpbtb_out_of'   => (int) ( $result['out_of'] ?? 5 ),
 				]
 			)
 		);
@@ -222,6 +223,16 @@ class BPBTB_Import_Export_Page {
 					/* translators: %s: number of rows skipped. */
 					_n( '%s was left out: it is already here or empty.', '%s were left out: they are already here or empty.', $skipped, 'b-testimonials-block' ),
 					number_format_i18n( $skipped )
+				);
+			}
+
+			$out_of = isset( $_GET['bpbtb_out_of'] ) ? absint( $_GET['bpbtb_out_of'] ) : 5;
+
+			if ( $imported && in_array( $out_of, [ 10, 100 ], true ) ) {
+				$message .= ' ' . sprintf(
+					/* translators: %s: the highest rating of the scale, 10 or 100. */
+					__( 'The ratings in this file were read as out of %s and turned into stars out of 5.', 'b-testimonials-block' ),
+					number_format_i18n( $out_of )
 				);
 			}
 

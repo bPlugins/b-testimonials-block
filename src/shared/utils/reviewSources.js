@@ -339,7 +339,11 @@ export const resolveBadge = (layout, attributes = {}, stats = {}) => {
   const manualScore = attributes.badgeScore || "";
   const manualCount = attributes.badgeCount || "";
 
-  const total = preset.thirdParty ? 0 : Number(stats.total) || 0;
+  // A new badge counts saved testimonials only: its own item is a sample.
+  const noOwnTotal =
+    preset.thirdParty ||
+    (undefined !== attributes.sample && "cpt" !== attributes.dataSource);
+  const total = noOwnTotal ? 0 : Number(stats.total) || 0;
   const localAvg = stats.avg;
 
   // Live only when the block asked for it. `ratingSource` defaults to "live",

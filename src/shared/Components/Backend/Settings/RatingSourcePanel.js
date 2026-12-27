@@ -133,6 +133,7 @@ const RatingSourcePanel = ({
   // is a figure from the platform.
   const nothingTyped = isGeneric && !attributes.badgeScore;
   const hasOwnItems =
+    (undefined === attributes.sample || "cpt" === attributes.dataSource) &&
     Array.isArray(attributes.items) && attributes.items.length > 0;
 
   const status = () => {

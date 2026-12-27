@@ -232,6 +232,11 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * CSV export and import keep scheduled testimonials and passwords, and importing the same file again adds nothing twice.
 * The Testimonial Form says when a photo is too large or of a type it cannot use, instead of leaving it out without a word.
 * The Submissions page has page links, and its select all box works.
+* A new Customer Case Study block keeps its sample text off the live page until you change it. Blocks you already use do not change.
+* A new Review Badge Widget with only a typed score no longer adds "Based on 1 review".
+* CSV import turns ratings out of 10 or 100 into stars out of 5, and says so.
+* One editor can no longer use up the Google requests of the day for the whole site.
+* A block that is on a page twice, such as a synced pattern, gets its own id each time.
 * The Case Study Card shows only the review of a saved testimonial, without sample challenge and result texts.
 * New Review Badge Widget, Verified Buyer Trust Seal and Trust Badges blocks keep their sample content off the live page until you add your own. Setting your rating in a new Rating Summary or Testimonial Stats block clears the other sample numbers. Blocks you already use do not change.
 * Facebook ratings and reviews use a current version of the Facebook API.

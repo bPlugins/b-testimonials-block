@@ -134,7 +134,9 @@ function bpbtb_block_shows_samples( $block ) {
 	}
 
 	if ( 'testimonial-stats' === $layout ) {
-		return $items && ! array_diff( array_map( 'strval', array_column( $items, 'number' ) ), array_map( 'strval', $samples['stats'] ) );
+		$numbers = array_column( $items, 'number' );
+
+		return $items && $numbers === array_filter( $numbers, 'is_scalar' ) && ! array_diff( array_map( 'strval', $numbers ), array_map( 'strval', $samples['stats'] ) );
 	}
 
 	if ( in_array( $attributes['badgeCount'] ?? '', $samples['badges'], true ) ) {

@@ -638,7 +638,7 @@ class BPBTB_Import_Sources {
 	 * @return string The cell itself when it is something else.
 	 */
 	private static function csv_number( $value ) {
-		if ( ! preg_match( '~^(\d+(?:[.,]\d+)?)\s*(?:(?:/|out of)\s*(\d+)|stars?)?$~i', $value, $part ) ) {
+		if ( ! preg_match( '~^(\d+(?:[.,]\d+)?)\s*(?:(?:/|out of)\s*(\d+))?\s*(?:stars?)?$~i', $value, $part ) ) {
 			return $value;
 		}
 

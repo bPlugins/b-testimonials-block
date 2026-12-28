@@ -197,7 +197,7 @@ The readme shows only the latest release. This file has every release.
 * **A Connect with Facebook button on the Review Sources screen.** No Page access token to find, no Graph API Explorer, no Facebook app to register. Log in, choose your Page, done.
 * This is the other half of the problem above. Graph API Explorer hands out a **short-lived** token by default, and a long-lived Page token takes three steps nobody should have to know about - a user token with the right permissions, exchanged for a long-lived one, then traded at /me/accounts for the Page's own. A Page token obtained properly does not expire; a pasted one usually dies within hours.
 * A connection that has stopped working offers **Reconnect** rather than only Disconnect, so fixing an expired token is one click and not two.
-* **Your access token never passes through your browser.** The exchange happens entirely in PHP and the page is told the Page name and nothing else.
+* **Your site collects the Page access token in PHP.** The Review Sources screen itself is never given the token. The login popup, which runs on api.bplugins.com, does handle it.
 * Each login attempt uses a single-use key issued by your own site, tied to the administrator who pressed the button and valid for fifteen minutes. A request carrying anything else is refused before any outbound call is made.
 * The plugin ships no Facebook app id and no app secret. The login is handled by the authorisation service bPlugins already runs, at api.bplugins.com - the same one Business Reviews uses. See the Privacy section below.
 * Pasting a token by hand still works exactly as before, for anyone who prefers it.

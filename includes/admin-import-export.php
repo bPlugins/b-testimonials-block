@@ -129,9 +129,8 @@ class BPBTB_Import_Export_Page {
 			}
 
 			foreach ( $cells as $c => $cell ) {
-				if ( is_string( $cell ) && preg_match( "/^''?[=+\\-@\t\r]/", $cell ) ) {
-					$cells[ $c ] = substr( $cell, 1 );
-				}
+				$cell        = BPBTB_Import_Sources::utf8( (string) $cell );
+				$cells[ $c ] = preg_match( "/^''?[=+\\-@\t\r]/", $cell ) ? substr( $cell, 1 ) : $cell;
 			}
 
 			$rows[] = $cells;

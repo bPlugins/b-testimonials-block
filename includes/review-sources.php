@@ -386,6 +386,12 @@ class BPBTB_Review_Sources {
 
 		delete_transient( $lock );
 
+		// A platform that cannot be read for a while keeps its last live rating, not the typed one.
+		$has_live = $stored && null !== $stored['score'] && ( $stored['live'] || '' !== $stored['error'] );
+		if ( $has_live && ! is_wp_error( $result ) && ! empty( $result['detail'] ) ) {
+			$result = new WP_Error( 'bpbtb_api_error', $result['detail'] );
+		}
+
 		if ( ! is_wp_error( $result ) && null !== $result['score'] ) {
 			$result['score'] = max( 0, min( 5, (float) $result['score'] ) );
 		}

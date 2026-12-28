@@ -131,13 +131,19 @@ function bpbtb_schema_declared_aggregate( $set = null ) {
 }
 
 
+// Plain text for search engines, where "&amp;" would be read as written.
+function bpbtb_schema_text( $value ) {
+	return html_entity_decode( wp_strip_all_tags( $value ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+}
+
+
 function bpbtb_schema_normalise_item( $item ) {
 	if ( ! is_array( $item ) ) {
 		return null;
 	}
 
 	$str = static function ( $value ) {
-		return is_scalar( $value ) ? wp_strip_all_tags( (string) $value ) : '';
+		return is_scalar( $value ) ? bpbtb_schema_text( (string) $value ) : '';
 	};
 	$body = trim( $str( $item['reviewText'] ?? '' ) );
 	$name = trim( $str( $item['name'] ?? '' ) );
@@ -179,7 +185,7 @@ function bpbtb_schema_collect_block( $block_content, $block ) {
 
 	$attrs = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : [];
 
-	if ( 'bptmb/rating-summary' === $name ) {
+	if ( 'bptmb/rating-summary' === $name && empty( $attrs['sample'] ) ) {
 		$declared_rating = isset( $attrs['rating'] ) && is_numeric( $attrs['rating'] ) ? (float) $attrs['rating'] : 0;
 		$declared_count  = isset( $attrs['count'] ) && is_numeric( $attrs['count'] ) ? (int) $attrs['count'] : 0;
 
@@ -218,6 +224,11 @@ function bpbtb_schema_build( $reviews ) {
 	$seen      = [];
 	$deduped   = [];
 	foreach ( $reviews as $review ) {
+		// Google does not accept a review without a rating.
+		if ( $review['rating'] <= 0 || $review['rating'] > 5 ) {
+			continue;
+		}
+
 		$key = md5( strtolower( $review['name'] . '|' . $review['body'] ) );
 
 		if ( isset( $seen[ $key ] ) ) {
@@ -231,12 +242,13 @@ function bpbtb_schema_build( $reviews ) {
 	$max     = (int) apply_filters( 'bpbtb_schema_max_reviews', 50 );
 	$deduped = $max > 0 ? array_slice( $deduped, 0, $max ) : $deduped;
 
-	if ( empty( $deduped ) ) {
+	$declared = bpbtb_schema_declared_aggregate();
+
+	if ( ! $reviews || ( ! $deduped && ! $declared ) ) {
 		return null;
 	}
 
 	$structured = [];
-	$rated      = [];
 
 	foreach ( $deduped as $review ) {
 		$author = [
@@ -272,20 +284,17 @@ function bpbtb_schema_build( $reviews ) {
 			}
 		}
 
-		if ( $review['rating'] > 0 && $review['rating'] <= 5 ) {
-			$rated[]               = $review['rating'];
-			$entry['reviewRating'] = [
-				'@type'       => 'Rating',
-				'ratingValue' => round( $review['rating'], 1 ),
-				'bestRating'  => 5,
-				'worstRating' => 1,
-			];
-		}
+		$entry['reviewRating'] = [
+			'@type'       => 'Rating',
+			'ratingValue' => round( $review['rating'], 1 ),
+			'bestRating'  => 5,
+			'worstRating' => 1,
+		];
 
 		$structured[] = $entry;
 	}
 
-	$item_name = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
+	$item_name = bpbtb_schema_text( (string) get_bloginfo( 'name' ) );
 	$item_name = (string) apply_filters( 'bpbtb_schema_item_name', $item_name );
 	$type = (string) apply_filters( 'bpbtb_schema_item_type', 'Product' );
 
@@ -293,10 +302,11 @@ function bpbtb_schema_build( $reviews ) {
 		'@context' => 'https://schema.org',
 		'@type'    => $type,
 		'name'     => '' !== $item_name ? $item_name : __( 'Our service', 'b-testimonials-block' ),
-		'review'   => $structured,
 	];
 
-	$declared = bpbtb_schema_declared_aggregate();
+	if ( $structured ) {
+		$data['review'] = $structured;
+	}
 
 	if ( $declared ) {
 		$data['aggregateRating'] = [
@@ -306,7 +316,9 @@ function bpbtb_schema_build( $reviews ) {
 			'bestRating'  => 5,
 			'worstRating' => 1,
 		];
-	} elseif ( ! empty( $rated ) ) {
+	} else {
+		$rated = array_column( $deduped, 'rating' );
+
 		$data['aggregateRating'] = [
 			'@type'       => 'AggregateRating',
 			'ratingValue' => round( array_sum( $rated ) / count( $rated ), 1 ),

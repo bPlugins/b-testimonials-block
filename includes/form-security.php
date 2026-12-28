@@ -294,8 +294,7 @@ class BPBTB_Form_Security {
 	}
 
 	/**
-	 * Whether a PNG has all its parts, up to the closing one. A file cut off
-	 * during the upload still has a valid size at its start.
+	 * Whether a PNG has all its parts, up to the closing one.
 	 *
 	 * @param string $path Path of the PNG.
 	 * @return bool
@@ -330,6 +329,53 @@ class BPBTB_Form_Security {
 	}
 
 	/**
+	 * Whether a JPG has its end mark after the picture data. The small preview
+	 * inside a photo has an end mark too, so the parts before it are skipped.
+	 *
+	 * @param string $path Path of the JPG.
+	 * @return bool
+	 */
+	private static function is_whole_jpeg( $path ) {
+		$data   = (string) file_get_contents( $path );
+		$length = strlen( $data );
+		$pos    = 2; // After the start mark.
+
+		// Each part: 0xFF, 1 byte name, 2 bytes length, the data. 0xDA is the picture.
+		while ( $pos + 4 <= $length && "\xFF" === $data[ $pos ] ) {
+			if ( "\xDA" === $data[ $pos + 1 ] ) {
+				return false !== strpos( $data, "\xFF\xD9", $pos );
+			}
+
+			$pos += "\xFF" === $data[ $pos + 1 ] ? 1 : 2 + unpack( 'n', substr( $data, $pos + 2, 2 ) )[1];
+		}
+
+		return false;
+	}
+
+	/**
+	 * Whether a photo is complete. A file cut off during the upload still has
+	 * a valid size at its start.
+	 *
+	 * @param string $path Path of the photo.
+	 * @param int    $type One of the IMAGETYPE constants.
+	 * @return bool
+	 */
+	private static function is_whole_photo( $path, $type ) {
+		switch ( $type ) {
+			case IMAGETYPE_PNG:
+				return self::is_whole_png( $path );
+			case IMAGETYPE_WEBP:
+				return self::is_whole_webp( $path );
+			case IMAGETYPE_JPEG:
+				return self::is_whole_jpeg( $path );
+			case IMAGETYPE_GIF:
+				return ';' === substr( rtrim( (string) file_get_contents( $path ), "\0" ), -1 );
+		}
+
+		return true;
+	}
+
+	/**
 	 * What is wrong with a sent photo, in words for the visitor.
 	 *
 	 * @param array $file One uploaded file.
@@ -361,9 +407,7 @@ class BPBTB_Form_Security {
 			);
 		}
 
-		if ( ( IMAGETYPE_PNG === $size[2] && ! self::is_whole_png( $file['tmp_name'] ) )
-			|| ( IMAGETYPE_WEBP === $size[2] && ! self::is_whole_webp( $file['tmp_name'] ) )
-		) {
+		if ( ! self::is_whole_photo( $file['tmp_name'], $size[2] ) ) {
 			return __( 'The photo file is damaged or incomplete. Please choose another one, or send your review without it.', 'b-testimonials-block' );
 		}
 

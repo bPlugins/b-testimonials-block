@@ -627,9 +627,39 @@ class BPBTB_Import_Sources {
 		return $highest > 10 && $highest <= 100 && min( $ratings ) > 5 ? 100 : 5;
 	}
 
-	// "4,5" is how many languages write 4.5.
+	/**
+	 * A rating cell as a number: "4,5" is 4.5, "4 stars" is 4, and "8/10" or
+	 * "8 out of 10" is 4, as such a cell names its own scale.
+	 *
+	 * @param string $value Cell value.
+	 * @return string The cell itself when it is something else.
+	 */
 	private static function csv_number( $value ) {
-		return preg_match( '/^\d+,\d+$/', $value ) ? str_replace( ',', '.', $value ) : $value;
+		if ( ! preg_match( '~^(\d+(?:[.,]\d+)?)\s*(?:(?:/|out of)\s*(\d+)|stars?)?$~i', $value, $part ) ) {
+			return $value;
+		}
+
+		$number = str_replace( ',', '.', $part[1] );
+
+		return empty( $part[2] ) ? $number : (string) ( (float) $number * 5 / (int) $part[2] );
+	}
+
+	/**
+	 * Text as UTF-8. Excel on Windows saves a plain CSV in Windows-1252.
+	 *
+	 * @param string $text Cell value.
+	 * @return string
+	 */
+	public static function utf8( $text ) {
+		if ( preg_match( '//u', $text ) ) {
+			return $text;
+		}
+
+		if ( function_exists( 'mb_convert_encoding' ) ) {
+			return (string) mb_convert_encoding( $text, 'UTF-8', 'Windows-1252' );
+		}
+
+		return function_exists( 'iconv' ) ? (string) iconv( 'Windows-1252', 'UTF-8//IGNORE', $text ) : $text;
 	}
 
 	/**

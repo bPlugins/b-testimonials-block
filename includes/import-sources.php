@@ -435,7 +435,7 @@ class BPBTB_Import_Sources {
 		foreach ( $rows as $r => $row ) {
 			foreach ( $row as $c => $cell ) {
 				// A cell that already starts with the guard gets one more, as import takes one off.
-				if ( is_string( $cell ) && preg_match( "/^'?[=+\\-@\t\r]/", $cell ) ) {
+				if ( is_string( $cell ) && preg_match( "/^'*[=+\\-@\t\r]/", $cell ) ) {
 					$rows[ $r ][ $c ] = "'" . $cell;
 				}
 			}

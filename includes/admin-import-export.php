@@ -130,7 +130,7 @@ class BPBTB_Import_Export_Page {
 
 			foreach ( $cells as $c => $cell ) {
 				$cell        = BPBTB_Import_Sources::utf8( (string) $cell );
-				$cells[ $c ] = preg_match( "/^''?[=+\\-@\t\r]/", $cell ) ? substr( $cell, 1 ) : $cell;
+				$cells[ $c ] = preg_match( "/^'+[=+\\-@\t\r]/", $cell ) ? substr( $cell, 1 ) : $cell;
 			}
 
 			$rows[] = $cells;

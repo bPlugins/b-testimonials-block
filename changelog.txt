@@ -58,6 +58,15 @@ The readme shows only the latest release. This file has every release.
 * The Masonry layout no longer stops with an error when a column number was saved as text.
 * A review count below zero or far too large from a platform is ignored, and a Facebook recommendation of an unknown kind gets no stars instead of one.
 * Review schema is also off on the sites of a multisite network when the plugin is new there.
+* The Ask for a Review pattern lists the reviews you approve instead of sample ones.
+* A space or Enter typed into a review in the editor is no longer lost.
+* Erasing personal data keeps a photo the site also uses elsewhere, and says so.
+* Importing from another plugin keeps the password of a protected testimonial, and WooCommerce reviews of products that are not public wait for approval.
+* CSV import adds a row that is twice in the same file once, and reads 4,5 as 4.5 stars.
+* The styles of the sliders and the editor panels no longer reach other plugins.
+* The slider layouts work when a column number was saved as text.
+* The Testimonial Form also refuses a WebP photo that is cut off.
+* Activating the plugin for a whole network no longer leaves Network Admin.
 * The Case Study Card shows only the review of a saved testimonial, without sample challenge and result texts.
 * New Review Badge Widget, Verified Buyer Trust Seal and Trust Badges blocks keep their sample content off the live page until you add your own. Setting your rating in a new Rating Summary or Testimonial Stats block clears the other sample numbers. Blocks you already use do not change.
 * Facebook ratings and reviews use a current version of the Facebook API.
@@ -75,7 +84,7 @@ The readme shows only the latest release. This file has every release.
 * Deleting the plugin with "delete data" on removes only testimonials made with this plugin. Those of another plugin or theme that uses the same post type stay.
 * New Rating Summary, Testimonial Stats, Star Rating Bars and Social Proof Toast blocks keep their sample content off the live page until you edit it or choose to show it. Blocks you already use do not change.
 * The Review Platform Trust Bar and SaaS Hero with Rating patterns no longer come with sample scores.
-* The sample reviews in the block patterns stay off the live page until you change them. Patterns already on your pages do not change.
+* The sample reviews in the block patterns stay off the live page until you change them. Patterns already on your pages do not change: if you left their sample reviews and scores in, visitors still see them, so replace them with your own.
 * One visitor can use at most 10 of the day's Google rating requests.
 * The dashboard opens only after the first activation, not every time.
 * Review quote cards show the reviewer initial when a Google or Facebook photo can no longer be loaded.

@@ -28,11 +28,6 @@ class BPBTB_Review_Sources {
 
 	const GENERIC_LAYOUT = 'review-badge-widget';
 
-	const PLATFORMS_WITH_REVIEWS = [ 'google', 'facebook' ];
-
-	public static function supports_reviews( $platform ) {
-		return in_array( $platform, self::PLATFORMS_WITH_REVIEWS, true );
-	}
 	public static function platforms() {
 		return [
 			'google'     => [
@@ -1109,7 +1104,7 @@ class BPBTB_Review_Sources {
 
 		$user = get_current_user_id();
 
-		return BPBTB_Form_Security::throttle( $user ? 'google_' . $user : 'google', 10, DAY_IN_SECONDS );
+		return BPBTB_Form_Security::throttle( 'google', 10, DAY_IN_SECONDS, $user );
 	}
 
 	public static function get_public_state( $platform, $force = false ) {

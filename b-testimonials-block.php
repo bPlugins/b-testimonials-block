@@ -38,8 +38,8 @@ class BPBTB_Testimonials_Block{
      * Set a flag so we know a redirect is needed on the next admin page load.
      */
     public function on_activation( $network_wide = false ) {
-        // First activation only. WP-CLI has no screen to redirect.
-        if ( ! get_option( BPBTB_Review_Request::INSTALLED_OPTION ) && ( ! defined( 'WP_CLI' ) || ! WP_CLI ) ) {
+        // First activation only. WP-CLI has no screen to redirect, and a network admin stays in Network Admin.
+        if ( ! $network_wide && ! get_option( BPBTB_Review_Request::INSTALLED_OPTION ) && ( ! defined( 'WP_CLI' ) || ! WP_CLI ) ) {
             update_option( 'bpbtb_activation_redirect', true );
         }
         if ( $network_wide && is_multisite() ) {

@@ -19,6 +19,10 @@ export const clickable = ( onActivate, label ) => ( {
 	tabIndex: 0,
 	onClick: onActivate,
 	onKeyDown: ( e ) => {
+		// Keys typed into a text field or link inside belong to it.
+		if ( e.target !== e.currentTarget ) {
+			return;
+		}
 		if ( 'Enter' === e.key || ' ' === e.key ) {
 			e.preventDefault();
 			onActivate( e );

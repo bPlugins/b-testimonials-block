@@ -187,7 +187,7 @@ class BPBTB_Import_Sources {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- see count_posts().
 		$posts = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT ID, post_title, post_content, post_excerpt, post_date, post_status FROM {$wpdb->posts}
+				"SELECT ID, post_title, post_content, post_excerpt, post_date, post_status, post_password FROM {$wpdb->posts}
 				 WHERE post_type = %s AND post_status IN ( 'publish', 'draft', 'pending', 'private' )
 				 ORDER BY post_date ASC",
 				$source['post_type']
@@ -228,6 +228,7 @@ class BPBTB_Import_Sources {
 				'date'      => (string) $post->post_date,
 				// Kept so an unmoderated review stays unmoderated here.
 				'status'    => 'publish' === $post->post_status ? 'publish' : ( 'private' === $post->post_status ? 'private' : 'pending' ),
+				'password'  => (string) $post->post_password,
 			];
 		}
 
@@ -257,18 +258,21 @@ class BPBTB_Import_Sources {
 
 			$rating   = get_comment_meta( $comment->comment_ID, 'rating', true );
 			$verified = get_comment_meta( $comment->comment_ID, 'verified', true );
-			$product  = get_the_title( $comment->comment_post_ID );
+			$product  = get_post( $comment->comment_post_ID );
+			$public   = $product && 'publish' === $product->post_status && '' === $product->post_password;
 
 			$rows[] = [
 				'source_id' => (string) $comment->comment_ID,
 				'name'      => trim( (string) $comment->comment_author ),
 				'content'   => $content,
 				'job'       => $verified ? __( 'Verified buyer', 'b-testimonials-block' ) : '',
-				'company'   => (string) $product,
+				'company'   => $product ? $product->post_title : '',
 				'rating'    => is_numeric( $rating ) ? (float) $rating : 0,
 				// Product reviews carry no photo of the reviewer.
 				'image_id'  => 0,
 				'date'      => (string) $comment->comment_date,
+				// A review of a product visitors cannot open waits for approval.
+				'status'    => $public ? 'publish' : 'pending',
 			];
 		}
 
@@ -430,7 +434,8 @@ class BPBTB_Import_Sources {
 
 		foreach ( $rows as $r => $row ) {
 			foreach ( $row as $c => $cell ) {
-				if ( is_string( $cell ) && '' !== $cell && false !== strpos( "=+-@\t\r", $cell[0] ) ) {
+				// A cell that already starts with the guard gets one more, as import takes one off.
+				if ( is_string( $cell ) && preg_match( "/^'?[=+\\-@\t\r]/", $cell ) ) {
 					$rows[ $r ][ $c ] = "'" . $cell;
 				}
 			}
@@ -549,6 +554,10 @@ class BPBTB_Import_Sources {
 					continue;
 				}
 
+				if ( 'rating' === $field ) {
+					$value = self::csv_number( $value );
+				}
+
 				$row[ $field ] = 'status' === $field ? self::csv_status( $value ) : $value;
 			}
 
@@ -564,12 +573,15 @@ class BPBTB_Import_Sources {
 			$name    = sanitize_text_field( $row['name'] );
 			$content = wp_kses_post( $row['content'] );
 
-			if ( isset( $seen[ self::fingerprint( self::title( $name, $content ), $content ) ] ) ) {
+			$print   = self::fingerprint( self::title( $name, $content ), $content );
+
+			if ( isset( $seen[ $print ] ) ) {
 				$skipped++;
 				continue;
 			}
 
 			if ( self::create( '', $row ) ) {
+				$seen[ $print ] = true;
 				$imported++;
 			} else {
 				$skipped++;
@@ -598,7 +610,7 @@ class BPBTB_Import_Sources {
 
 		foreach ( array_keys( $map, 'rating', true ) as $column ) {
 			foreach ( $rows as $cells ) {
-				$value = trim( (string) ( $cells[ $column ] ?? '' ) );
+				$value = self::csv_number( trim( (string) ( $cells[ $column ] ?? '' ) ) );
 
 				if ( is_numeric( $value ) && $value > 0 ) {
 					$ratings[] = (float) $value;
@@ -613,6 +625,11 @@ class BPBTB_Import_Sources {
 		}
 
 		return $highest > 10 && $highest <= 100 && min( $ratings ) > 5 ? 100 : 5;
+	}
+
+	// "4,5" is how many languages write 4.5.
+	private static function csv_number( $value ) {
+		return preg_match( '/^\d+,\d+$/', $value ) ? str_replace( ',', '.', $value ) : $value;
 	}
 
 	/**

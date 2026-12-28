@@ -43,7 +43,7 @@ export const GENERIC_BADGE_LAYOUT = "review-badge-widget";
 /**
  * Platforms whose fetch also returns individual review text.
  *
- * Mirror of BPBTB_Review_Sources::PLATFORMS_WITH_REVIEWS. Facebook's own
+ * The platforms whose reviews can be shown. Facebook's own
  * `/ratings` edge hands over real reviews the same way Google does, once the
  * stored token has been traded for a Page token (PHP's
  * facebook_page_token()). Trustpilot and G2's badge scope never exposes
@@ -464,7 +464,7 @@ export const resolveBadge = (layout, attributes = {}, stats = {}) => {
  * saved attribute, since there is no live fetch to inject it on every request.
  * It is a flat list, typed in by hand for a platform whose API never hands
  * over review text (Facebook, Trustpilot, G2, Capterra -- see
- * PLATFORMS_WITH_REVIEWS), so there is nothing to curate or cap: every quote
+ * PLATFORMS_WITH_QUOTES), so there is nothing to curate or cap: every quote
  * with text is shown, in the order the author put them in.
  *
  * @param {Object} attributes Block attributes, with `liveReviews` merged in.

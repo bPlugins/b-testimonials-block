@@ -170,16 +170,20 @@ class BPBTB_Facebook_Connect {
 			);
 		}
 
+		$text = static function ( $value ) {
+			return is_scalar( $value ) ? sanitize_text_field( (string) $value ) : '';
+		};
+
 		if ( isset( $body['error'] ) ) {
-			$message = is_array( $body['error'] ) && ! empty( $body['error']['message'] )
-				? sanitize_text_field( (string) $body['error']['message'] )
+			$message = is_array( $body['error'] ) && '' !== $text( $body['error']['message'] ?? '' )
+				? $text( $body['error']['message'] )
 				: __( 'Facebook rejected the request.', 'b-testimonials-block' );
 
 			wp_send_json_error( [ 'message' => $message ], 400 );
 		}
 
-		$token = sanitize_text_field( (string) ( $body['page_access_token'] ?? '' ) );
-		$page  = sanitize_text_field( (string) ( $body['page_id'] ?? '' ) );
+		$token = $text( $body['page_access_token'] ?? '' );
+		$page  = $text( $body['page_id'] ?? '' );
 
 		if ( '' === $token || '' === $page ) {
 			wp_send_json_error(
@@ -193,7 +197,7 @@ class BPBTB_Facebook_Connect {
 		self::store( $page, $token );
 
 		wp_send_json_success(
-			[ 'page' => sanitize_text_field( (string) ( $body['page_name'] ?? '' ) ) ]
+			[ 'page' => $text( $body['page_name'] ?? '' ) ]
 		);
 	}
 

@@ -129,7 +129,7 @@ class BPBTB_Import_Export_Page {
 			}
 
 			foreach ( $cells as $c => $cell ) {
-				if ( is_string( $cell ) && strlen( $cell ) > 1 && "'" === $cell[0] && false !== strpos( "=+-@\t\r", $cell[1] ) ) {
+				if ( is_string( $cell ) && preg_match( "/^''?[=+\\-@\t\r]/", $cell ) ) {
 					$cells[ $c ] = substr( $cell, 1 );
 				}
 			}

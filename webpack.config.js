@@ -2,7 +2,7 @@ const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
 const path = require("path");
 const postcssNesting = require("postcss-nesting");
-const { NAMES: LIBRARY_NAMES } = require("./scripts/library-names");
+const { NAMES: LIBRARY_NAMES, SHARED: SHARED_NAMES } = require("./scripts/library-names");
 const plugins = defaultConfig.plugins.filter((p) => {
   if (
     Object.values(p).length === 2 &&
@@ -30,7 +30,7 @@ const dropGoogleFontImports = {
 // upgrade button, demo gallery, calendar, icon colour, the media, url and colour popover controls,
 // and the dashboard's extra button styles, header links, chips and video banner caption.
 const unusedPart =
-  /\.(planBadge|upgrade|bPlNowEditing|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon|rateUs|bPlMediaArea\w*|bPlUrlInput|bPlColorPopover|bPlCustomPopover\w*|bPlInspectorInfo|bPlDashboardContainer|bPlDashboardButtons|navButtons|playBtn|bannerCaption|formatChip|ghostBtn|variant-secondary|variant-danger|size-medium|size-small|css-\w+-(BeforeIconWrapper|ThumbWrapper|Wrapper))\b/;
+  /\.(planBadge|upgrade|bPlNowEditing|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon|rateUs|bPlMediaArea\w*|bPlUrlInput|bPlColorPopover|bPlCustomPopover\w*|bPlInspectorInfo|bPlDashboardContainer|bPlDashboardButtons|bPlMediaPlaceholder|flex[1-6]|navButtons|playBtn|bannerCaption|formatChip|ghostBtn|variant-secondary|variant-danger|size-medium|size-small|css-\w+-(BeforeIconWrapper|ThumbWrapper|Wrapper))\b/;
 const dropUnusedRules = {
   postcssPlugin: "drop-unused-rules",
   Rule: (rule) => {
@@ -82,6 +82,50 @@ const scopeLibraryStyles = {
   },
 };
 
+const nameLibraryStyles = {
+  postcssPlugin: "name-library-styles",
+  OnceExit(root) {
+    root.walkRules((rule) => {
+      rule.selector = rule.selector.replace(SHARED_NAMES, "bpbtb-bPl");
+    });
+  },
+};
+
+// Swiper's styles are written for the whole page. Keep them inside this plugin's blocks, so
+// another plugin's slider keeps its look. :where() adds no weight, so overrides work as before.
+const SWIPER_DEFAULTS = { "--swiper-theme-color": "#007aff", "--swiper-navigation-size": "44px" };
+const scopeSwiperStyles = {
+  postcssPlugin: "scope-swiper-styles",
+  OnceExit(root, { result }) {
+    const file = String(root.source?.input?.file || result.opts?.from || "");
+    if (!/node_modules[\\/]swiper[\\/]/.test(file)) {
+      return;
+    }
+    root.walkRules((rule) => {
+      if (rule.parent.type === "atrule" && /keyframes$/.test(rule.parent.name)) {
+        return;
+      }
+      if (rule.selector === ":root") {
+        rule.walkDecls((decl) => {
+          if (decl.value === SWIPER_DEFAULTS[decl.prop]) {
+            decl.remove();
+          }
+        });
+        if (!rule.nodes.some((node) => node.type === "decl")) {
+          rule.remove();
+        }
+        return;
+      }
+      rule.selectors = rule.selectors.map((selector) => `:where(.bTestimonials) ${selector}`);
+    });
+    root.walkDecls((decl) => {
+      decl.value = decl.value.replace(/var\((--swiper-[\w-]+)\)/g, (all, name) =>
+        SWIPER_DEFAULTS[name] ? `var(${name}, ${SWIPER_DEFAULTS[name]})` : all,
+      );
+    });
+  },
+};
+
 // Swiper ships nested CSS, which iOS before 16.5 and other older browsers
 // ignore. Flatten it at build time.
 const withLoaderTweaks = (loader) => {
@@ -114,6 +158,8 @@ const withLoaderTweaks = (loader) => {
             dropGoogleFontImports,
             dropUnusedRules,
             scopeLibraryStyles,
+            nameLibraryStyles,
+            scopeSwiperStyles,
           ],
         },
       },
@@ -136,7 +182,8 @@ const wording = {
 };
 
 const libraryNames = {
-  test: /bpl-tools[\\/]Components[\\/].*\.js$/,
+  test: /\.js$/,
+  include: [/bpl-tools[\\/]/, path.resolve(__dirname, "src")],
   enforce: "pre",
   loader: path.resolve(__dirname, "scripts/library-names.js"),
 };

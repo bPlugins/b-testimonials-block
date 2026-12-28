@@ -8,6 +8,7 @@ import {
 } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
+import { columnCount } from "../../../utils/columnCount";
 import Default from "../Themes/Default";
 import ThemeOne from "../Themes/ThemeOne";
 import ThemeTwo from "../Themes/ThemeTwo";
@@ -34,13 +35,9 @@ const Slider = ({
     layout,
     pauseInEditor = false,
   } = attributes || {};
-  const {
-    desktop = 3,
-    tablet = 2,
-    mobile = 1,
-  } = columns && typeof columns === "object"
-    ? columns
-    : { desktop: 3, tablet: 2, mobile: 1 };
+  const desktop = columnCount(columns?.desktop, 3);
+  const tablet = columnCount(columns?.tablet, 2);
+  const mobile = columnCount(columns?.mobile, 1);
   const {
     autoPlay = true,
     autoPlayDelay = 3,
@@ -152,7 +149,7 @@ const Slider = ({
 
   const maxPerView = isCoverflow
     ? coverPerView
-    : Math.max(Number(previewCols) || 0, desktop, 1);
+    : Math.max(columnCount(previewCols, 1), desktop);
   // Loop needs enough real slides to fill BOTH sides of the centred one --
   // Swiper reorders the slides it has rather than cloning without limit, so
   // short of that it can only pad one side, which left several cards to the
@@ -313,7 +310,7 @@ const Slider = ({
             ? "auto"
             : coverPerViewNow
           : isBackend
-          ? previewCols || desktop
+          ? columnCount(previewCols, desktop)
           : mobile
       }
       // min-width breakpoints, so these are the CSS max-widths in

@@ -106,11 +106,16 @@ class BPBTB_Privacy {
 	public static function erase( $email, $page = 1 ) {
 		$ids     = self::find( $email, 1 );
 		$removed = false;
+		$kept    = false;
 
 		foreach ( $ids as $id ) {
 			$photo = (int) get_post_thumbnail_id( $id );
 			if ( $photo && (int) wp_get_post_parent_id( $photo ) === (int) $id ) {
-				wp_delete_attachment( $photo, true );
+				if ( bpbtb_photo_used_elsewhere( $photo, $id ) ) {
+					$kept = true;
+				} else {
+					wp_delete_attachment( $photo, true );
+				}
 			}
 			delete_post_thumbnail( $id );
 
@@ -131,10 +136,15 @@ class BPBTB_Privacy {
 			$removed = true;
 		}
 
+		$messages = $removed ? [ __( 'Testimonials: the review text was kept without the sender\'s name.', 'b-testimonials-block' ) ] : [];
+		if ( $kept ) {
+			$messages[] = __( 'Testimonials: a photo was kept because the site also uses it elsewhere. Delete it in the Media Library if it shows this person.', 'b-testimonials-block' );
+		}
+
 		return [
 			'items_removed'  => $removed,
-			'items_retained' => false,
-			'messages'       => $removed ? [ __( 'Testimonials: the review text was kept without the sender\'s name.', 'b-testimonials-block' ) ] : [],
+			'items_retained' => $kept,
+			'messages'       => $messages,
 			'done'           => count( $ids ) < self::PER_PAGE,
 		];
 	}

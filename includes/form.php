@@ -168,7 +168,7 @@ function bpbtb_handle_form_submit( $request ) {
 		);
 	}
 
-	$rating = isset( $params['rating'] ) ? min( 5, max( 1, absint( $params['rating'] ) ) ) : 0;
+	$rating = isset( $params['rating'] ) && is_scalar( $params['rating'] ) ? min( 5, max( 1, absint( $params['rating'] ) ) ) : 0;
 	update_post_meta( $post_id, 'bpbtb_rating', $rating );
 
 	$bpbtb_limits = class_exists( 'BPBTB_Form_Security' ) ? BPBTB_Form_Security::limits() : [];

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
+import { columnCount } from "../../../utils/columnCount";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -1957,8 +1958,7 @@ const Layout = ({
             // columns. The library's own width breaks on a two value gutter.
             const masonryColumn = { flex: 1, width: 0 };
             // The library never stops rendering when a count is not a number.
-            const masonryCols = (value, rest) =>
-              Math.min(Math.max(parseInt(value, 10) || rest, 1), 12);
+            const masonryCols = (value, rest) => Math.floor(columnCount(value, rest));
             if (isBackend) {
               return (
                 <Masonry

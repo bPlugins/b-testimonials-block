@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function bpbtb_pattern_block( $name, $attrs = [] ) {
-	$json = $attrs ? ' ' . wp_json_encode( $attrs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) : '';
+	$json = $attrs ? ' ' . serialize_block_attributes( $attrs ) : '';
 	$child = '<!-- wp:bptmb/' . $name . $json . ' /-->';
 	return '<!-- wp:bptmb/b-testimonials -->' . $child . '<!-- /wp:bptmb/b-testimonials -->';
 }
@@ -201,8 +201,8 @@ function bpbtb_register_patterns() {
 			. bpbtb_pattern_block(
 				'testimonials-list',
 				[
-					'items' => bpbtb_pattern_items( 4 ),
-					'sample' => true,
+					'dataSource' => 'cpt',
+					'sample'     => true,
 				]
 			)
 			. '</div><!-- /wp:column -->'

@@ -99,8 +99,10 @@ class BPBTB_Form_Security {
 	}
 
 
-	private static function bucket( $suffix ) {
-		return 'bpbtb_fs_' . $suffix . '_' . substr( md5( self::client_network() . wp_salt() ), 0, 16 );
+	private static function bucket( $suffix, $user_id = 0 ) {
+		$who = $user_id ? 'user_' . $user_id : self::client_network();
+
+		return 'bpbtb_fs_' . $suffix . '_' . substr( md5( $who . wp_salt() ), 0, 16 );
 	}
 
 
@@ -150,8 +152,17 @@ class BPBTB_Form_Security {
 		return substr( $value, 0, $limit );
 	}
 
-	public static function throttle( $name, $max, $window = HOUR_IN_SECONDS ) {
-		$key   = self::bucket( sanitize_key( $name ) );
+	/**
+	 * Count one use, by user when an ID is given and by network otherwise.
+	 *
+	 * @param string $name    What is counted.
+	 * @param int    $max     Uses allowed in the window.
+	 * @param int    $window  Seconds.
+	 * @param int    $user_id User ID, 0 for a visitor.
+	 * @return bool False when the limit is reached.
+	 */
+	public static function throttle( $name, $max, $window = HOUR_IN_SECONDS, $user_id = 0 ) {
+		$key   = self::bucket( sanitize_key( $name ), $user_id );
 		$count = (int) get_transient( $key );
 
 		if ( $count >= (int) $max ) {
@@ -306,6 +317,18 @@ class BPBTB_Form_Security {
 	}
 
 	/**
+	 * Whether a WebP is as long as its own header says.
+	 *
+	 * @param string $path Path of the WebP.
+	 * @return bool
+	 */
+	private static function is_whole_webp( $path ) {
+		$head = (string) file_get_contents( $path, false, null, 0, 8 );
+
+		return 8 === strlen( $head ) && filesize( $path ) >= 8 + unpack( 'V', substr( $head, 4 ) )[1];
+	}
+
+	/**
 	 * What is wrong with a sent photo, in words for the visitor.
 	 *
 	 * @param array $file One uploaded file.
@@ -337,7 +360,9 @@ class BPBTB_Form_Security {
 			);
 		}
 
-		if ( IMAGETYPE_PNG === $size[2] && ! self::is_whole_png( $file['tmp_name'] ) ) {
+		if ( ( IMAGETYPE_PNG === $size[2] && ! self::is_whole_png( $file['tmp_name'] ) )
+			|| ( IMAGETYPE_WEBP === $size[2] && ! self::is_whole_webp( $file['tmp_name'] ) )
+		) {
 			return __( 'The photo file is damaged or incomplete. Please choose another one, or send your review without it.', 'b-testimonials-block' );
 		}
 

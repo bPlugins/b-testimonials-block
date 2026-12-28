@@ -326,6 +326,19 @@ class BPBTB_Review_Sources {
 		update_option( self::CACHE, $cache, false );
 	}
 
+	/**
+	 * Whether a platform was read and never gave a rating, so its badges show
+	 * their own figures. Google is not saved, so it cannot be known there.
+	 *
+	 * @param string $platform Platform slug.
+	 * @return bool
+	 */
+	public static function has_no_rating( $platform ) {
+		$stored = self::read_cache()[ $platform ] ?? null;
+
+		return 'google' !== $platform && is_array( $stored ) && (float) ( $stored['score'] ?? 0 ) <= 0;
+	}
+
 	public static function get_data( $platform, $force = false ) {
 		if ( ! self::is_platform( $platform ) ) {
 			return self::blank();
@@ -464,19 +477,46 @@ class BPBTB_Review_Sources {
 		return is_wp_error( $typed ) ? self::blank() : array_merge( self::blank(), $typed );
 	}
 
+	/**
+	 * Count one Google request, which the site owner may pay for. Visitors can
+	 * come at the same moment, so the count is saved only when nobody else has
+	 * changed it since it was read, and is read again otherwise.
+	 *
+	 * @return bool False when today's limit is reached.
+	 */
 	private static function take_google_call() {
+		global $wpdb;
+
 		$limit = (int) apply_filters( 'bpbtb_google_daily_limit', self::GOOGLE_DAILY_LIMIT );
 		$today = gmdate( 'Y-m-d' );
-		$used  = get_option( self::GOOGLE_CALLS, [] );
-		$count = isset( $used['day'], $used['count'] ) && $today === $used['day'] ? (int) $used['count'] : 0;
 
-		if ( $count >= $limit ) {
-			return false;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- get_option() may be cached, and update_option() cannot compare.
+		for ( $try = 0; $try < 20; $try++ ) {
+			$row   = $wpdb->get_row( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::GOOGLE_CALLS ) );
+			$saved = $row ? $row->option_value : maybe_serialize( [] );
+
+			if ( ! $row ) {
+				$wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} ( option_name, option_value, autoload ) VALUES ( %s, %s, 'no' )", self::GOOGLE_CALLS, $saved ) );
+			}
+
+			$used  = maybe_unserialize( $saved );
+			$count = is_array( $used ) && isset( $used['day'], $used['count'] ) && $today === $used['day'] ? (int) $used['count'] : 0;
+
+			if ( $count >= $limit ) {
+				return false;
+			}
+
+			$new = maybe_serialize( [ 'day' => $today, 'count' => $count + 1 ] );
+
+			if ( $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = %s WHERE option_name = %s AND option_value = %s", $new, self::GOOGLE_CALLS, $saved ) ) ) {
+				wp_cache_delete( self::GOOGLE_CALLS, 'options' );
+
+				return true;
+			}
 		}
+		// phpcs:enable
 
-		update_option( self::GOOGLE_CALLS, [ 'day' => $today, 'count' => $count + 1 ], false );
-
-		return true;
+		return false;
 	}
 
 	private static function forget_google() {

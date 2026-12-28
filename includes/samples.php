@@ -94,7 +94,20 @@ function bpbtb_old_samples() {
 		'summary' => [ [ 4.8, 1234 ], [ 4.9, 1240 ] ],
 		'stats'   => [ 5000, 4.9, 98 ],
 		'badges'  => [ '312 reviews', '1,204 reviews', '486 reviews' ],
+		'saved'   => ! empty( wp_count_posts( 'testimonial' )->publish ),
 	];
+}
+
+/**
+ * Whether a badge shows the figures of a connected platform instead of its own.
+ *
+ * @param array $attributes Block attributes.
+ * @return bool
+ */
+function bpbtb_block_is_connected( $attributes ) {
+	$platform = 'manual' === ( $attributes['ratingSource'] ?? 'live' ) ? '' : BPBTB_Review_Sources::platform_for_attributes( $attributes );
+
+	return $platform && BPBTB_Review_Sources::is_connected( $platform ) && ! BPBTB_Review_Sources::has_no_rating( $platform );
 }
 
 /**
@@ -121,13 +134,30 @@ function bpbtb_block_shows_samples( $block ) {
 
 	$attributes = $type->prepare_attributes_for_render( (array) $block['attrs'] );
 
-	if ( isset( $attributes['sample'] ) || 'cpt' === ( $attributes['dataSource'] ?? '' ) ) {
+	if ( isset( $attributes['sample'] ) ) {
 		return false;
 	}
 
 	$samples = bpbtb_old_samples();
 	$layout  = $attributes['layout'] ?? '';
 	$items   = array_filter( (array) ( $attributes['items'] ?? [] ), 'is_array' );
+
+	// With no saved testimonial yet, these fill in sample figures.
+	if ( 'cpt' === ( $attributes['dataSource'] ?? '' ) ) {
+		if ( $samples['saved'] || ( 'star-rating-bars' !== $layout && '' !== ( $attributes['badgeScore'] ?? '' ) ) ) {
+			return false;
+		}
+
+		if ( 'review-badge-widget' === $layout ) {
+			return ! bpbtb_block_is_connected( $attributes );
+		}
+
+		if ( 'rating-summary' !== $layout ) {
+			return 'star-rating-bars' === $layout && ! array_filter( [ 1, 2, 3, 4, 5 ], static function ( $star ) use ( $attributes ) {
+				return '' !== ( $attributes[ "star{$star}Count" ] ?? '' );
+			} );
+		}
+	}
 
 	if ( 'rating-summary' === $layout ) {
 		return in_array( [ (float) ( $attributes['rating'] ?? 0 ), (int) ( $attributes['count'] ?? 0 ) ], $samples['summary'], true );
@@ -140,10 +170,7 @@ function bpbtb_block_shows_samples( $block ) {
 	}
 
 	if ( in_array( $attributes['badgeCount'] ?? '', $samples['badges'], true ) ) {
-		$platform = 'manual' === ( $attributes['ratingSource'] ?? 'live' ) ? '' : BPBTB_Review_Sources::platform_for_attributes( $attributes );
-
-		// A connected platform shows its own figures instead.
-		return ! $platform || ! BPBTB_Review_Sources::is_connected( $platform );
+		return ! bpbtb_block_is_connected( $attributes );
 	}
 
 	if ( in_array( $layout, $samples['noTexts'], true ) ) {

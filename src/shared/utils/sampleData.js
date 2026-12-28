@@ -135,12 +135,27 @@ export const hasSampleItems = ({ sample, items, layout }) =>
 // A block saved before 1.0.8 that shows visitors a sample review or figure.
 // The same check as bpbtb_block_shows_samples() in PHP.
 export const showsOldSamples = (attributes = {}) => {
-  const { texts = [], noTexts = [], summary = [], stats = [], badges = [] } = window.bpbtbSamples || {};
+  const { texts = [], noTexts = [], summary = [], stats = [], badges = [], saved } = window.bpbtbSamples || {};
   const { sample, dataSource, layout, items = [], rating, count, badgeCount } = attributes;
 
-  if (undefined !== sample || "cpt" === dataSource) {
+  if (undefined !== sample) {
     return false;
   }
+
+  // With no saved testimonial yet, these fill in sample figures.
+  if ("cpt" === dataSource) {
+    if (saved || ("star-rating-bars" !== layout && attributes.badgeScore)) {
+      return false;
+    }
+    if ("rating-summary" !== layout) {
+      return (
+        ("review-badge-widget" === layout && !Number(attributes.liveScore)) ||
+        ("star-rating-bars" === layout &&
+          ![1, 2, 3, 4, 5].some((star) => attributes[`star${star}Count`]))
+      );
+    }
+  }
+
   if ("rating-summary" === layout) {
     return summary.some((pair) => pair[0] === Number(rating) && pair[1] === Number(count));
   }

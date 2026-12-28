@@ -531,7 +531,7 @@ export const welcomeInfo = (adminUrl) => ({
   },
   changelogs: [
     {
-      version: "1.0.8 - 23 December 2026",
+      version: "1.0.8 - 28 December 2026",
       type: "fix",
       list: [
         "<strong>Security</strong> Sanitized testimonial text, icons, poster image URLs and data from review platforms.",
@@ -581,6 +581,9 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fix</strong> A space or Enter typed into a review in the editor is no longer lost.",
         "<strong>Fix</strong> Erasing personal data keeps a photo the site also uses elsewhere.",
         "<strong>Fix</strong> CSV import adds a row that is twice in the same file once, and reads 4,5, 8/10 and 4 stars.",
+        "<strong>Fix</strong> Sliders, the marquee, the card stack and the floating bubbles stand still for visitors whose device asks for less motion.",
+        "<strong>Fix</strong> The daily Google request limit also holds when many visitors come at the same moment.",
+        "<strong>Fix</strong> The slider arrows sit on both sides on right to left sites.",
         "<strong>Fix</strong> A Trustpilot or G2 badge keeps its last live rating when the platform cannot be read for a while.",
         "<strong>Fix</strong> The styles of the sliders, the editor panels and the dashboard no longer reach other plugins.",
         "<strong>Fix</strong> The lists of pages and posts mark a page that still shows sample reviews, and the block says so in the editor.",

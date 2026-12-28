@@ -545,17 +545,22 @@ const Edit = (props) => {
               />
             </div>
           ) : (
-            <p className="bpbtbCptNotice">
-              {cptUpdating ? (
-                <>
-                  <Spinner />
-                  {__("Loading testimonials", "b-testimonials-block")}
-                </>
-              ) : __(
-                    "No testimonials found. Add some under the Testimonials menu, or switch Content Source to Manual.",
-                    "b-testimonials-block",
-                  )}
-            </p>
+            <>
+              {!cptUpdating && (
+                <SampleNote attributes={previewAttributes} setAttributes={setAttributes} />
+              )}
+              <p className="bpbtbCptNotice">
+                {cptUpdating ? (
+                  <>
+                    <Spinner />
+                    {__("Loading testimonials", "b-testimonials-block")}
+                  </>
+                ) : __(
+                      "No testimonials found. Add some under the Testimonials menu, or switch Content Source to Manual.",
+                      "b-testimonials-block",
+                    )}
+              </p>
+            </>
           )
         ) : (
           <>

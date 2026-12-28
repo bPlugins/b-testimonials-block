@@ -9,6 +9,7 @@ import {
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import { columnCount } from "../../../utils/columnCount";
+import { reducedMotion } from "../../../utils/reducedMotion";
 import Default from "../Themes/Default";
 import ThemeOne from "../Themes/ThemeOne";
 import ThemeTwo from "../Themes/ThemeTwo";
@@ -58,7 +59,7 @@ const Slider = ({
   // The editor-only pause, so cards hold still while they are being styled.
   // Deliberately not folded into `autoPlay`: that one is a real setting and
   // would switch autoplay off on the published site too.
-  const isPaused = isBackend && pauseInEditor;
+  const isPaused = isBackend ? pauseInEditor : reducedMotion();
 
   // Read from the arrangement, so a slider-3d block set to a plain slider gets
   // a plain slider instead of keeping the coverflow effect from its layout.

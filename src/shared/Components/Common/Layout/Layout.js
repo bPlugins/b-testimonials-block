@@ -1,6 +1,7 @@
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { columnCount } from "../../../utils/columnCount";
+import { reducedMotion } from "../../../utils/reducedMotion";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -332,7 +333,7 @@ const Layout = ({
 
   useEffect(() => {
     if ("testimonials-card-stack" !== layout) return;
-    if (isBackend || !stackAutoPlay || stackCount <= 1) return;
+    if (isBackend || !stackAutoPlay || stackCount <= 1 || reducedMotion()) return;
     if (stackHovered) return;
 
     const timer = setInterval(() => {

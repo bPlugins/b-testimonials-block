@@ -186,7 +186,7 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 
 == Changelog ==
 
-= 1.0.8 - 23 December 2026 =
+= 1.0.8 - 28 December 2026 =
 * Security: A testimonial form typed into block markup can no longer send visitors' details to another site.
 * The copy shortcode button in the editor works on sites without https.
 * Testimonial text, icons and poster image URLs are sanitized.
@@ -255,6 +255,9 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * Class names on the page start with `bpbtb`. The old names stay beside them, so your own CSS keeps working.
 * The slider and grid layouts work when a column number was saved as text.
 * The Testimonial Form also refuses a JPG, WebP or GIF photo that is cut off.
+* Sliders, the marquee, the card stack and the floating bubbles stand still for visitors whose device asks for less motion.
+* The daily Google request limit also holds when many visitors come at the same moment.
+* The slider arrows sit on both sides on right to left sites.
 * A Trustpilot or G2 badge keeps its last live rating when the platform cannot be read for a while.
 * Review schema leaves out reviews without stars and sample numbers, and shows the & sign correctly.
 * Activating the plugin for a whole network no longer leaves Network Admin.

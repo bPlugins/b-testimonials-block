@@ -853,6 +853,21 @@ $brandColor: #146ef5;
 					width: 320px;
 				}
 
+				// Less movement asked for: the cards stand still and scroll by hand.
+				@media (prefers-reduced-motion: reduce) {
+					&:not(.is-editing) {
+						overflow-x: auto;
+
+						.bpbtb-marquee-track {
+							animation: none;
+						}
+
+						.bpbtb-marquee-group-dupe {
+							display: none;
+						}
+					}
+				}
+
 				// The editor runs the same animation as the frontend. Hovering
 				// pauses it (rule above), and that is what keeps cards clickable --
 				// freezing the track outright meant the editor never showed what
@@ -938,6 +953,16 @@ $brandColor: #146ef5;
 
 					.swiper-button-next {
 						right: var(--swiper-navigation-sides-offset, 0px);
+					}
+
+					&.swiper-rtl .swiper-button-prev {
+						left: auto;
+						right: var(--swiper-navigation-sides-offset, 0px);
+					}
+
+					&.swiper-rtl .swiper-button-next {
+						left: var(--swiper-navigation-sides-offset, 0px);
+						right: auto;
 					}
 
 					// Dots, matched to `.bpbtb-stack-dot` in the card-stack layout:
@@ -1803,6 +1828,7 @@ $brandColor: #146ef5;
 	.bpbtb-bubble-item {
 		display: flex; gap: 12px; max-width: 340px;
 		animation: bpbtbBubbleFloat 3s ease-in-out infinite alternate;
+		@media (prefers-reduced-motion: reduce) { animation: none; }
 		// Avatar size is the Image panel's, the two text sizes the Review Text and
 		// Name panels'. The bubble itself keeps its background and shape: it is
 		// painted with the track colour rather than the surface colour, so folding

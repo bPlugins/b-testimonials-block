@@ -1,3 +1,5 @@
+import { ROLES } from "./visualControls";
+
 // Names from before 1.0.8. A site that had the plugin by then may use them in its own CSS,
 // so there every element keeps its old name beside the new one. Our own styles use the new
 // names only, and a new site gets nothing else.
@@ -92,6 +94,22 @@ export const keepOldClasses = (root) => {
 
   return () => observer.disconnect();
 };
+
+/**
+ * The colors and widths a site may set in its own CSS, for withOldVariables() to give
+ * their old names. One that is not set keeps the value around it.
+ *
+ * @param {string} idPrefix Start of the block's id.
+ * @param {string} blockEl  Selector of the block.
+ * @return {string} Block styles, empty on a new site.
+ */
+export const roleVariables = (idPrefix, blockEl) =>
+  OLD_ID_PREFIX === idPrefix
+    ? `${blockEl}, ${blockEl} * { ${Object.values(ROLES)
+        .map(({ cssVar }) => `${cssVar}: inherit;`)
+        .join(" ")} }
+		${blockEl} { --bpbtb-accent: #146ef5; }`
+    : "";
 
 /**
  * On a site with the old names, a CSS variable set under its old name still counts.

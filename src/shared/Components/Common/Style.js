@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { cssSafeAttributes, cssSafeId } from "../../utils/cssSafe";
-import { ID_PREFIX, withOldVariables } from "../../utils/oldClasses";
+import { ID_PREFIX, roleVariables, withOldVariables } from "../../utils/oldClasses";
 import { getBoxValue } from "../../../../../bpl-tools/utils/functions";
 import {
   getBorderCSS,
@@ -1990,6 +1990,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId, idPref
       dangerouslySetInnerHTML={{
         __html: withOldVariables(`
 		${fontImports}
+		${roleVariables(idPrefix, mainEl)}
 
 	
 		

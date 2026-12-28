@@ -318,7 +318,7 @@ function bpbtb_render_admin_submissions_page() {
 								<a
 									href="<?php echo esc_url( admin_url( 'edit.php?post_type=testimonial&page=bpbtb-submissions&status=' . $btb_slug ) ); ?>"
 									class="bpbtb-tab-link<?php echo $btb_slug === $status_filter ? ' is-active' : ''; ?>"
-									style="--accent: <?php echo esc_attr( $btb_tab['accent'] ); ?>;"
+									style="--bpbtb-accent: <?php echo esc_attr( $btb_tab['accent'] ); ?>;"
 								>
 									<?php echo esc_html( $btb_tab['label'] ); ?>
 									<span class="bpbtb-tab-count"><?php echo (int) $btb_tab['count']; ?></span>

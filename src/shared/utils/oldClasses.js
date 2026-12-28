@@ -95,6 +95,46 @@ export const keepOldClasses = (root) => {
   return () => observer.disconnect();
 };
 
+// Variables that had no prefix at all.
+const PLAIN_VARIABLES = {
+  "--bpbtb-item-accent": "--accent",
+  "--bpbtb-ba-grip-size": "--ba-grip",
+  ...Object.fromEntries(
+    "ba-divider-w ba-label-gap ba-label-size ba-radius col-gap row-gap cols-d cols-t cols-m grid-width-d grid-width-t grid-width-m grid-margin-left grid-margin-right logo-h pos"
+      .split(" ")
+      .map((name) => [`--bpbtb-${name}`, `--${name}`]),
+  ),
+};
+// For an element inside the block that the site's own CSS gives a value.
+const PLAIN_INSIDE = `:where([id^="${OLD_ID_PREFIX}"]) * { ${Object.entries(PLAIN_VARIABLES)
+  .map(([name, old]) => `${name}: var(${old}, inherit);`)
+  .join(" ")} }`;
+// The stylesheet sets this one itself, so it has to win over a value set around the block.
+const LABEL_GAP = `.bpbtb-before-after .bpbtb-ba-wrap { --ba-label-gap: 12px; }
+	[id^="${OLD_ID_PREFIX}"] .bpbtb-ba-wrap.bpbtb-ba-wrap { --bpbtb-ba-label-gap: var(--ba-label-gap); }
+	@media (max-width: 480px) { .bpbtb-before-after .bpbtb-ba-wrap { --ba-label-gap: 8px; } }`;
+
+/**
+ * On a site with the old names, set the variables of an element under their old names and
+ * read them from there, as withOldVariables() does for the styles.
+ *
+ * @param {Object} style Variables of the element.
+ * @return {Object} Style for the element.
+ */
+export const withOldStyle = (style) =>
+  window.bpbtbOldNames || document.querySelector(".bTestimonials")
+    ? Object.fromEntries(
+        Object.entries(style).flatMap(([name, value]) => {
+          const old = PLAIN_VARIABLES[name];
+
+          return [
+            [old, value],
+            [name, `var(${old})`],
+          ];
+        }),
+      )
+    : style;
+
 /**
  * The colors and widths a site may set in its own CSS, for withOldVariables() to give
  * their old names. One that is not set keeps the value around it.
@@ -125,5 +165,5 @@ export const withOldVariables = (css, idPrefix) =>
         "inherit" === value
           ? `--bpbtb-${name}: var(--btb-${name}, inherit)`
           : `--btb-${name}: ${value}; --bpbtb-${name}: var(--btb-${name})`,
-      )
+      ) + PLAIN_INSIDE + LABEL_GAP
     : css;

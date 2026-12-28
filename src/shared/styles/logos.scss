@@ -2,8 +2,8 @@
 .bpbtb-client-logos {
 	.bpbtb-logos-grid {
 		display: grid;
-		gap: var(--row-gap, 30px) var(--col-gap, 30px);
-		grid-template-columns: repeat(var(--cols-d, 4), 1fr);
+		gap: var(--bpbtb-row-gap, 30px) var(--bpbtb-col-gap, 30px);
+		grid-template-columns: repeat(var(--bpbtb-cols-d, 4), 1fr);
 		align-items: center;
 	}
 
@@ -19,7 +19,7 @@
 		border: var(--bpbtb-border-width, 0px) solid var(--bpbtb-border, transparent);
 
 		img {
-			height: var(--logo-h, 60px);
+			height: var(--bpbtb-logo-h, 60px);
 			width: auto;
 			max-width: 100%;
 			object-fit: contain;
@@ -57,13 +57,13 @@
 
 	@media ( max-width: $tablet-max ) {
 		.bpbtb-logos-grid {
-			grid-template-columns: repeat(var(--cols-t, 3), 1fr);
+			grid-template-columns: repeat(var(--bpbtb-cols-t, 3), 1fr);
 		}
 	}
 
 	@media ( max-width: $mobile-max ) {
 		.bpbtb-logos-grid {
-			grid-template-columns: repeat(var(--cols-m, 2), 1fr);
+			grid-template-columns: repeat(var(--bpbtb-cols-m, 2), 1fr);
 		}
 	}
 }

@@ -487,7 +487,9 @@ function bpbtb_block_classes( $attributes, $names ) {
 }
 
 function bpbtb_block_id( $id ) {
-	return ( bpbtb_keeps_old_names() ? 'btbTestimonialsDir-' : 'bpbtbTestimonialsDir-' ) . $id;
+	$prefix = bpbtb_keeps_old_names() ? 'btbTestimonialsDir-' : 'bpbtbTestimonialsDir-';
+
+	return $id ? $prefix . $id : wp_unique_id( $prefix );
 }
 
 function bpbtb_block_json( $attributes ) {

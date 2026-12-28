@@ -82,7 +82,8 @@ const scopeLibraryStyles = {
   },
 };
 
-const sharedVariables = /--bpl-dashboard-/g;
+const nameVariables = (css) =>
+  css.replace(/--bpl-dashboard-/g, "--bpbtb-dashboard-").replace(/--accent\b/g, "--bpbtb-accent");
 const nameLibraryStyles = {
   postcssPlugin: "name-library-styles",
   OnceExit(root) {
@@ -90,8 +91,8 @@ const nameLibraryStyles = {
       rule.selector = rule.selector.replace(SHARED_NAMES, "bpbtb-");
     });
     root.walkDecls((decl) => {
-      decl.prop = decl.prop.replace(sharedVariables, "--bpbtb-dashboard-");
-      decl.value = decl.value.replace(sharedVariables, "--bpbtb-dashboard-");
+      decl.prop = nameVariables(decl.prop);
+      decl.value = nameVariables(decl.value);
     });
   },
 };

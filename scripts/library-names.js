@@ -8,7 +8,11 @@ const SHARED = /(?<![\w-])(?=bPl[A-Z"\]]|bplHamburger)/g;
 module.exports = function (source) {
   const isLibraryControl = /bpl-tools[\\/]Components[\\/]/.test(this.resourcePath);
   const own = isLibraryControl ? source.replace(inClass, "$1bpbtb-$2") : source;
-  return own.replace(SHARED, "bpbtb-");
+  const named = own.replace(SHARED, "bpbtb-");
+  // The color of the dashboard's demo cards.
+  return /bpl-tools[\\/]/.test(this.resourcePath)
+    ? named.replace(/(["'`])--accent\b/g, "$1--bpbtb-accent")
+    : named;
 };
 module.exports.NAMES = NAMES;
 module.exports.SHARED = SHARED;

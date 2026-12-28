@@ -21,7 +21,7 @@
  *
  * The route already assigns every category an accent -- blue for Grids & Lists,
  * amber for Marquee & Toasts, teal for Badges & Trust and so on -- and hands it
- * to each card as `--accent`. Until now that accent only reached the little icon
+ * to each card as `--bpbtb-accent`. Until now that accent only reached the little icon
  * tile and the category chip: all 40 cards sat on flat white, so a wall of them
  * read as one undifferentiated grid, and the tint the component does paint over
  * the whole card was set to `opacity: 0` and only faded in on hover.
@@ -43,13 +43,13 @@
     background:
         linear-gradient(
             150deg,
-            color-mix(in srgb, var(--accent) 16%, transparent) 0%,
-            color-mix(in srgb, var(--accent) 5%, transparent) 46%,
+            color-mix(in srgb, var(--bpbtb-accent) 16%, transparent) 0%,
+            color-mix(in srgb, var(--bpbtb-accent) 5%, transparent) 46%,
             transparent 78%
         ),
         #ffffff;
     border-color: rgba(27, 46, 75, 0.1);
-    border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+    border-color: color-mix(in srgb, var(--bpbtb-accent) 24%, transparent);
 
     /*
      * The icon tile and category chip are accent-at-14% over whatever is behind
@@ -60,7 +60,7 @@
      */
     .cardIcon,
     .cardCat {
-        background: color-mix(in srgb, var(--accent) 20%, #ffffff);
+        background: color-mix(in srgb, var(--bpbtb-accent) 20%, #ffffff);
     }
 
     /*
@@ -85,7 +85,7 @@
     &:hover {
         /* The component's own hover wash sits on top of this, so the card still
            deepens on hover rather than only lifting. */
-        border-color: var(--accent);
+        border-color: var(--bpbtb-accent);
     }
 }
 

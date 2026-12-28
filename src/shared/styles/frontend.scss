@@ -1468,8 +1468,8 @@ $brandColor: #146ef5;
 /* --- Trust Badges Grid --- */
 .bpbtb-trust-badges-grid {
 	display: grid;
-	grid-template-columns: repeat(var(--cols-d, 4), 1fr);
-	gap: var(--row-gap, 16px) var(--col-gap, 16px);
+	grid-template-columns: repeat(var(--bpbtb-cols-d, 4), 1fr);
+	gap: var(--bpbtb-row-gap, 16px) var(--bpbtb-col-gap, 16px);
 
 	.bpbtb-trust-item {
 		display: flex;
@@ -1501,8 +1501,8 @@ $brandColor: #146ef5;
 		}
 	}
 
-	@media (max-width: $tablet-max) { grid-template-columns: repeat(var(--cols-t, 2), 1fr); }
-	@media (max-width: $mobile-max) { grid-template-columns: repeat(var(--cols-m, 1), 1fr); }
+	@media (max-width: $tablet-max) { grid-template-columns: repeat(var(--bpbtb-cols-t, 2), 1fr); }
+	@media (max-width: $mobile-max) { grid-template-columns: repeat(var(--bpbtb-cols-m, 1), 1fr); }
 }
 
 /* --- NPS Poll (Category E) --- */
@@ -1593,7 +1593,7 @@ $brandColor: #146ef5;
 
 /* --- Testimonial Stats (Category E) --- */
 .bpbtb-stats-grid {
-	display: grid; grid-template-columns: repeat(var(--cols-d, 4), 1fr); gap: var(--row-gap, 16px) var(--col-gap, 16px);
+	display: grid; grid-template-columns: repeat(var(--bpbtb-cols-d, 4), 1fr); gap: var(--bpbtb-row-gap, 16px) var(--bpbtb-col-gap, 16px);
 
 	.bpbtb-stat-card {
 		background: var(--bpbtb-surface, #fff); border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0); border-radius: 14px;
@@ -1601,8 +1601,8 @@ $brandColor: #146ef5;
 		.bpbtb-stat-number { font-size: 32px; font-weight: 800; color: var(--bpbtb-accent, #{$brandColor}); display: block; }
 		.bpbtb-stat-label { font-size: 13px; color: var(--bpbtb-muted, #64748b); margin-top: 4px; }
 	}
-	@media (max-width: $tablet-max) { grid-template-columns: repeat(var(--cols-t, 2), 1fr); }
-	@media (max-width: $mobile-max) { grid-template-columns: repeat(var(--cols-m, 1), 1fr); }
+	@media (max-width: $tablet-max) { grid-template-columns: repeat(var(--bpbtb-cols-t, 2), 1fr); }
+	@media (max-width: $mobile-max) { grid-template-columns: repeat(var(--bpbtb-cols-m, 1), 1fr); }
 }
 
 /* --- Social Proof Toast (Category E) --- */

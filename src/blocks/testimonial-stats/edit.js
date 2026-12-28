@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, TextControl, ToggleControl, PanelRow, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { withOldStyle } from '../../shared/utils/oldClasses';
 import { useOldClasses } from '../../shared/utils/useOldClasses';
 import { columnCount } from '../../shared/utils/columnCount';
 import BlockSwitcher from '../../shared/Components/Common/BlockSwitcher';
@@ -23,12 +24,12 @@ import '../../shared/styles/stats.scss';
 const COLUMN_MAX = { desktop: 6, tablet: 4, mobile: 2 };
 
 const gridVars = ( { columns, columnGap, rowGap, accentColor } ) => ( {
-	'--cols-d': columnCount(columns?.desktop, 3),
-	'--cols-t': columnCount(columns?.tablet, 3),
-	'--cols-m': columnCount(columns?.mobile, 1),
-	'--col-gap': columnGap,
-	'--row-gap': rowGap,
-	'--accent': accentColor,
+	'--bpbtb-cols-d': columnCount(columns?.desktop, 3),
+	'--bpbtb-cols-t': columnCount(columns?.tablet, 3),
+	'--bpbtb-cols-m': columnCount(columns?.mobile, 1),
+	'--bpbtb-col-gap': columnGap,
+	'--bpbtb-row-gap': rowGap,
+	'--bpbtb-item-accent': accentColor,
 } );
 
 const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
@@ -111,7 +112,7 @@ const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
 			<div { ...useBlockProps( { ref: useOldClasses(), className: 'bpbtb-testimonial-stats' } ) } id={ `bpbtbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
 				<SampleNote attributes={ attributes } setAttributes={ setAttributes } />
-				<div className={ `bpbtb-ts-grid ${ attributes.surfaceColor || attributes.borderColor ? 'bpbtb-has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 3 ) } }>
+				<div className={ `bpbtb-ts-grid ${ attributes.surfaceColor || attributes.borderColor ? 'bpbtb-has-surface' : '' }` } style={ withOldStyle( { ...gridVars( attributes ), '--bpbtb-cols-d': colsForDevice( attributes.columns, previewDevice, 3 ) } ) }>
 					{ items.map( ( item, i ) => (
 						<div className="bpbtb-ts-item" key={ i }>
 							<div className="bpbtb-ts-value" style={ { color: accentColor } }>

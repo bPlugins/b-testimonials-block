@@ -439,22 +439,22 @@ svg.bpbtb-inserter-icon[fill="none"] * {
 .bpbtb-my-testimonials-feeds {
   .bpbtb-layouts-item,
   .bpbtb-cat-chip.is-layouts {
-    --accent: #3b82f6;
+    --bpbtb-accent: #3b82f6;
   }
 
   .bpbtb-social-item,
   .bpbtb-cat-chip.is-social {
-    --accent: #10b981;
+    --bpbtb-accent: #10b981;
   }
 
   .bpbtb-media-item,
   .bpbtb-cat-chip.is-media {
-    --accent: #8b5cf6;
+    --bpbtb-accent: #8b5cf6;
   }
 
   .bpbtb-interactive-item,
   .bpbtb-cat-chip.is-interactive {
-    --accent: #f59e0b;
+    --bpbtb-accent: #f59e0b;
   }
 }
 
@@ -616,7 +616,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
 /* The dashboard's filter chip: a dot in the category's colour, a label, and the
    dark-navy active state -- not a rounded pill that turns solid brand blue. */
 .bpbtb-cat-chip {
-  --accent: rgba(27, 46, 75, 0.4);
+  --bpbtb-accent: rgba(27, 46, 75, 0.4);
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -635,7 +635,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
     width: 8px;
     height: 8px;
     flex-shrink: 0;
-    background: var(--accent);
+    background: var(--bpbtb-accent);
   }
 
   &:hover {
@@ -750,7 +750,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
 }
 
 .bpbtb-modern-card {
-  --accent: #0b81ee;
+  --bpbtb-accent: #0b81ee;
   position: relative;
   /*
    * No `overflow: hidden` here, unlike the canvas placeholder's cards.
@@ -775,18 +775,18 @@ svg.bpbtb-inserter-icon[fill="none"] * {
   background:
     linear-gradient(
       150deg,
-      color-mix(in srgb, var(--accent) 16%, transparent) 0%,
-      color-mix(in srgb, var(--accent) 5%, transparent) 46%,
+      color-mix(in srgb, var(--bpbtb-accent) 16%, transparent) 0%,
+      color-mix(in srgb, var(--bpbtb-accent) 5%, transparent) 46%,
       transparent 78%
     ),
     #ffffff;
   border: 1px solid rgba(27, 46, 75, 0.1);
-  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+  border-color: color-mix(in srgb, var(--bpbtb-accent) 24%, transparent);
   border-radius: 0;
 
   &:hover {
     transform: translateY(-3px);
-    border-color: var(--accent);
+    border-color: var(--bpbtb-accent);
     box-shadow: 0 10px 24px rgba(9, 30, 66, 0.08);
   }
 
@@ -794,8 +794,8 @@ svg.bpbtb-inserter-icon[fill="none"] * {
      than a second border colour plus a tinted background, so "this is the one you
      have" reads at a glance without competing with the hover state. */
   &.is-active {
-    border-color: var(--accent);
-    box-shadow: inset 0 0 0 2px var(--accent);
+    border-color: var(--bpbtb-accent);
+    box-shadow: inset 0 0 0 2px var(--bpbtb-accent);
   }
 }
 
@@ -818,8 +818,8 @@ svg.bpbtb-inserter-icon[fill="none"] * {
   /* Mixed against white rather than transparent: the card behind it already
      carries the same colour. */
   background: rgba(11, 129, 238, 0.12);
-  background: color-mix(in srgb, var(--accent) 20%, #ffffff);
-  color: var(--accent);
+  background: color-mix(in srgb, var(--bpbtb-accent) 20%, #ffffff);
+  color: var(--bpbtb-accent);
 
   svg {
     display: block;
@@ -839,7 +839,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
   letter-spacing: 0.6px;
   text-transform: uppercase;
   color: #ffffff;
-  background: var(--accent);
+  background: var(--bpbtb-accent);
   border-radius: 0;
 }
 
@@ -872,8 +872,8 @@ svg.bpbtb-inserter-icon[fill="none"] * {
   letter-spacing: 0.6px;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 20%, #ffffff);
+  color: var(--bpbtb-accent);
+  background: color-mix(in srgb, var(--bpbtb-accent) 20%, #ffffff);
 }
 
 .bpbtb-custom-modal-dialog .bpbtb-modern-card-desc {
@@ -929,8 +929,8 @@ svg.bpbtb-inserter-icon[fill="none"] * {
   }
 
   &:hover {
-    color: var(--accent);
-    border-color: var(--accent);
+    color: var(--bpbtb-accent);
+    border-color: var(--bpbtb-accent);
     text-decoration: none;
   }
 
@@ -940,7 +940,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--bpbtb-accent);
     outline-offset: 1px;
   }
 }
@@ -959,19 +959,19 @@ svg.bpbtb-inserter-icon[fill="none"] * {
 
   &:hover {
     color: #ffffff;
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--bpbtb-accent);
+    border-color: var(--bpbtb-accent);
   }
 
   &.is-selected {
-    color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 14%, #ffffff);
-    border-color: color-mix(in srgb, var(--accent) 40%, #ffffff);
+    color: var(--bpbtb-accent);
+    background: color-mix(in srgb, var(--bpbtb-accent) 14%, #ffffff);
+    border-color: color-mix(in srgb, var(--bpbtb-accent) 40%, #ffffff);
 
     &:hover {
       color: #ffffff;
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--bpbtb-accent);
+      border-color: var(--bpbtb-accent);
     }
   }
 }
@@ -1127,7 +1127,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
   --bpbtb-pick-primary: #0b81ee;
   --bpbtb-pick-title: #001737;
   --bpbtb-pick-content: #1b2e4b;
-  --accent: var(--bpbtb-pick-primary);
+  --bpbtb-accent: var(--bpbtb-pick-primary);
 
   background: #f6f8fa;
   border: 1px dashed rgba(27, 46, 75, 0.16);
@@ -1237,13 +1237,13 @@ svg.bpbtb-inserter-icon[fill="none"] * {
       background:
         linear-gradient(
           150deg,
-          color-mix(in srgb, var(--accent) 16%, transparent) 0%,
-          color-mix(in srgb, var(--accent) 5%, transparent) 46%,
+          color-mix(in srgb, var(--bpbtb-accent) 16%, transparent) 0%,
+          color-mix(in srgb, var(--bpbtb-accent) 5%, transparent) 46%,
           transparent 78%
         ),
         #ffffff;
       border: 1px solid rgba(27, 46, 75, 0.1);
-      border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+      border-color: color-mix(in srgb, var(--bpbtb-accent) 24%, transparent);
       border-radius: 0;
 
       &::before {
@@ -1251,7 +1251,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
         position: absolute;
         inset: 0;
         background: linear-gradient(135deg, rgba(11, 129, 238, 0.08), transparent 60%);
-        background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent 60%);
+        background: linear-gradient(135deg, color-mix(in srgb, var(--bpbtb-accent) 8%, transparent), transparent 60%);
         opacity: 0;
         transition: opacity 0.2s ease;
         pointer-events: none;
@@ -1259,7 +1259,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
 
       &:hover {
         transform: translateY(-3px);
-        border-color: var(--accent);
+        border-color: var(--bpbtb-accent);
         box-shadow: 0 10px 24px rgba(9, 30, 66, 0.08);
 
         &::before {
@@ -1279,8 +1279,8 @@ svg.bpbtb-inserter-icon[fill="none"] * {
         justify-content: center;
         border-radius: 0;
         background: rgba(11, 129, 238, 0.12);
-        background: color-mix(in srgb, var(--accent) 20%, #ffffff);
-        color: var(--accent);
+        background: color-mix(in srgb, var(--bpbtb-accent) 20%, #ffffff);
+        color: var(--bpbtb-accent);
         transition: none;
       }
 
@@ -1292,9 +1292,9 @@ svg.bpbtb-inserter-icon[fill="none"] * {
         text-transform: uppercase;
         letter-spacing: 0.8px;
         line-height: 1.4;
-        color: var(--accent);
+        color: var(--bpbtb-accent);
         background: rgba(11, 129, 238, 0.12);
-        background: color-mix(in srgb, var(--accent) 20%, #ffffff);
+        background: color-mix(in srgb, var(--bpbtb-accent) 20%, #ffffff);
       }
 
       h3 {
@@ -1331,7 +1331,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
         letter-spacing: 0.6px;
         text-transform: uppercase;
         color: #ffffff;
-        background: var(--accent);
+        background: var(--bpbtb-accent);
         border-radius: 0;
       }
 
@@ -1364,7 +1364,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
         }
 
         &:focus-visible {
-          outline: 2px solid var(--accent);
+          outline: 2px solid var(--bpbtb-accent);
           outline-offset: 2px;
         }
       }
@@ -1374,7 +1374,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
       &:hover .bpbtbDemoLink,
       .bpbtbDemoLink:hover,
       .bpbtbDemoLink:focus-visible {
-        color: var(--accent);
+        color: var(--bpbtb-accent);
       }
 
       .bpbtbDemoLink:hover {

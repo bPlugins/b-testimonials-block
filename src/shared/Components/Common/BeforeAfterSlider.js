@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { __ } from "@wordpress/i18n";
 import { safeColor } from "../../utils/cssSafe";
 import { DEFAULT_AVATAR } from "../../utils/defaultAvatar";
+import { withOldStyle } from "../../utils/oldClasses";
 
 const BeforeAfterSlider = ({ attributes = {} }) => {
   const {
@@ -113,13 +114,13 @@ const BeforeAfterSlider = ({ attributes = {} }) => {
     .filter(Boolean)
     .join(" ");
 
-  const wrapStyle = {
-    "--pos": `${pos}%`,
-    "--ba-radius": mediaRadius || "0px",
-    "--ba-divider-w": `${dividerWidth}px`,
-    "--ba-grip": `${gripSize}px`,
-    "--ba-label-size": `${labelFontSize}px`,
-  };
+  const wrapStyle = withOldStyle({
+    "--bpbtb-pos": `${pos}%`,
+    "--bpbtb-ba-radius": mediaRadius || "0px",
+    "--bpbtb-ba-divider-w": `${dividerWidth}px`,
+    "--bpbtb-ba-grip-size": `${gripSize}px`,
+    "--bpbtb-ba-label-size": `${labelFontSize}px`,
+  });
 
   if ("auto" !== aspectRatio) {
     wrapStyle.aspectRatio = aspectRatio.replace(":", " / ");

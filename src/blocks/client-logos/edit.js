@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, ToggleControl, TextControl, PanelRow, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { withOldStyle } from '../../shared/utils/oldClasses';
 import { useOldClasses } from '../../shared/utils/useOldClasses';
 import { columnCount } from '../../shared/utils/columnCount';
 import BlockSwitcher from '../../shared/Components/Common/BlockSwitcher';
@@ -23,12 +24,12 @@ import '../../shared/styles/logos.scss';
 const COLUMN_MAX = { desktop: 8, tablet: 6, mobile: 4 };
 
 const gridVars = ( { columns, columnGap, rowGap, logoHeight } ) => ( {
-	'--cols-d': columnCount(columns?.desktop, 4),
-	'--cols-t': columnCount(columns?.tablet, 3),
-	'--cols-m': columnCount(columns?.mobile, 2),
-	'--col-gap': columnGap,
-	'--row-gap': rowGap,
-	'--logo-h': `${ logoHeight }px`,
+	'--bpbtb-cols-d': columnCount(columns?.desktop, 4),
+	'--bpbtb-cols-t': columnCount(columns?.tablet, 3),
+	'--bpbtb-cols-m': columnCount(columns?.mobile, 2),
+	'--bpbtb-col-gap': columnGap,
+	'--bpbtb-row-gap': rowGap,
+	'--bpbtb-logo-h': `${ logoHeight }px`,
 } );
 
 const Edit = ( { attributes, setAttributes, clientId } ) => {
@@ -113,7 +114,7 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 
 			<div { ...useBlockProps( { ref: useOldClasses(), className: 'bpbtb-client-logos' } ) } id={ `bpbtbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
-				<div className={ `bpbtb-logos-grid ${ grayscale ? 'is-grayscale' : '' } ${ attributes.trackColor || attributes.borderColor ? 'bpbtb-has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 4 ) } }>
+				<div className={ `bpbtb-logos-grid ${ grayscale ? 'is-grayscale' : '' } ${ attributes.trackColor || attributes.borderColor ? 'bpbtb-has-surface' : '' }` } style={ withOldStyle( { ...gridVars( attributes ), '--bpbtb-cols-d': colsForDevice( attributes.columns, previewDevice, 4 ) } ) }>
 					{ logos.map( ( logo, index ) => {
 						/*
 						 * The same markup the front end builds -- see the `client-logos`

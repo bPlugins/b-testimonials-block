@@ -8,6 +8,7 @@ import {
   PanelRow,
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
+import { withOldStyle } from "../../shared/utils/oldClasses";
 import { useOldClasses } from "../../shared/utils/useOldClasses";
 import { columnCount } from "../../shared/utils/columnCount";
 import BlockSwitcher from "../../shared/Components/Common/BlockSwitcher";
@@ -37,11 +38,11 @@ import "../../shared/styles/trust-badges.scss";
 const COLUMN_MAX = { desktop: 6, tablet: 4, mobile: 2 };
 
 const gridVars = ({ columns, columnGap, rowGap }) => ({
-  "--cols-d": columnCount(columns?.desktop, 3),
-  "--cols-t": columnCount(columns?.tablet, 3),
-  "--cols-m": columnCount(columns?.mobile, 1),
-  "--col-gap": columnGap,
-  "--row-gap": rowGap,
+  "--bpbtb-cols-d": columnCount(columns?.desktop, 3),
+  "--bpbtb-cols-t": columnCount(columns?.tablet, 3),
+  "--bpbtb-cols-m": columnCount(columns?.mobile, 1),
+  "--bpbtb-col-gap": columnGap,
+  "--bpbtb-row-gap": rowGap,
 });
 
 const Edit = ({ attributes, setAttributes: saveAttributes, clientId }) => {
@@ -190,10 +191,10 @@ const Edit = ({ attributes, setAttributes: saveAttributes, clientId }) => {
         <SampleNote attributes={attributes} setAttributes={setAttributes} />
         <div
           className="bpbtb-badges-grid"
-          style={{
+          style={withOldStyle({
             ...gridVars(attributes),
-            "--cols-d": colsForDevice(attributes.columns, previewDevice, 3),
-          }}>
+            "--bpbtb-cols-d": colsForDevice(attributes.columns, previewDevice, 3),
+          })}>
           {items.map((item, i) => (
             <div
               className={`bpbtb-badge-item${

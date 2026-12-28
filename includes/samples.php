@@ -97,6 +97,7 @@ function bpbtb_old_samples() {
 		'summary' => [ [ 4.8, 1234 ], [ 4.9, 1240 ] ],
 		'stats'   => [ 5000, 4.9, 98 ],
 		'badges'  => [ '312 reviews', '1,204 reviews', '486 reviews' ],
+		'trust'   => [ 'Verified reviews|100% authentic', 'Money-back|30-day guarantee', 'Secure|SSL protected' ],
 		'saved'   => ! empty( wp_count_posts( 'testimonial' )->publish ),
 	];
 }
@@ -144,6 +145,25 @@ function bpbtb_block_shows_samples( $block ) {
 	$samples = bpbtb_old_samples();
 	$layout  = $attributes['layout'] ?? '';
 	$items   = array_filter( (array) ( $attributes['items'] ?? [] ), 'is_array' );
+
+	if ( 'verified-buyer-badge' === $layout ) {
+		return ! array_filter( [ $attributes['badgeTitle'] ?? '', $attributes['badgeDesc'] ?? '' ] );
+	}
+
+	if ( 'trust-badges' === $layout ) {
+		$own = array_filter( $items, static function ( $item ) use ( $samples ) {
+			return ! in_array( implode( '|', array_filter( [ $item['title'] ?? '', $item['subtitle'] ?? '' ], 'is_string' ) ), $samples['trust'], true );
+		} );
+
+		return $items && ! $own;
+	}
+
+	// A video card without a video plays the sample one.
+	if ( 'video-testimonials' === $layout ) {
+		return (bool) array_filter( $items, static function ( $item ) {
+			return ! empty( $item['sample'] ) && empty( $item['videoUrl'] );
+		} );
+	}
 
 	// With no saved testimonial yet, these fill in sample figures.
 	if ( 'cpt' === ( $attributes['dataSource'] ?? '' ) ) {

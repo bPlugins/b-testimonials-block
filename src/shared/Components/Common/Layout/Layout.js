@@ -31,6 +31,7 @@ import BlockIcon from "../BlockIcon";
 import VideoCard from "../VideoCard";
 import AudioPlayer from "../AudioPlayer";
 import { getIcon } from "../../../utils/blockIcons";
+import { withOldStyle } from "../../../utils/oldClasses";
 import {
   TRUST_BADGE_ART,
   getTrustBadgeArt,
@@ -931,13 +932,13 @@ const Layout = ({
     }));
 
 
-    const gridVars = {
-      "--cols-d": columnCount(previewCols, 3),
-      "--cols-t": columnCount(tablet, 3),
-      "--cols-m": columnCount(mobile, 1),
-      "--col-gap": columnGap || "16px",
-      "--row-gap": rowGap || "16px",
-    };
+    const gridVars = withOldStyle({
+      "--bpbtb-cols-d": columnCount(previewCols, 3),
+      "--bpbtb-cols-t": columnCount(tablet, 3),
+      "--bpbtb-cols-m": columnCount(mobile, 1),
+      "--bpbtb-col-gap": columnGap || "16px",
+      "--bpbtb-row-gap": rowGap || "16px",
+    });
 
 
     const iconBox = attributes.badgeIconSize || 32;
@@ -1197,14 +1198,14 @@ const Layout = ({
   }
 
   if (layout === "testimonial-stats") {
-    const gridVars = {
-      "--cols-d": columnCount(previewCols, 3),
-      "--cols-t": columnCount(tablet, 3),
-      "--cols-m": columnCount(mobile, 1),
-      "--col-gap": columnGap || "16px",
-      "--row-gap": rowGap || "16px",
-      "--accent": attributes.accentColor,
-    };
+    const gridVars = withOldStyle({
+      "--bpbtb-cols-d": columnCount(previewCols, 3),
+      "--bpbtb-cols-t": columnCount(tablet, 3),
+      "--bpbtb-cols-m": columnCount(mobile, 1),
+      "--bpbtb-col-gap": columnGap || "16px",
+      "--bpbtb-row-gap": rowGap || "16px",
+      "--bpbtb-item-accent": attributes.accentColor,
+    });
 
     const statItems = (
       Array.isArray(attributes.items) ? attributes.items : []
@@ -1509,19 +1510,19 @@ const Layout = ({
       VIDEO_GRID_ALIGN_MARGIN[attributes.blockAlign] ||
       VIDEO_GRID_ALIGN_MARGIN.left;
 
-    const videoGridVars = {
-      "--cols-d": videoEffCols.d,
-      "--cols-t": videoEffCols.t,
-      "--cols-m": videoEffCols.m,
-      "--grid-width-d": `${(videoEffCols.d / videoColCounts.d) * 100}%`,
-      "--grid-width-t": `${(videoEffCols.t / videoColCounts.t) * 100}%`,
-      "--grid-width-m": `${(videoEffCols.m / videoColCounts.m) * 100}%`,
-      "--grid-margin-left": videoGridAlign.l,
-      "--grid-margin-right": videoGridAlign.r,
-      "--col-gap": columnGap || "30px",
-      "--row-gap": rowGap || "30px",
-      "--accent": attributes.accentColor || "#0575e6",
-    };
+    const videoGridVars = withOldStyle({
+      "--bpbtb-cols-d": videoEffCols.d,
+      "--bpbtb-cols-t": videoEffCols.t,
+      "--bpbtb-cols-m": videoEffCols.m,
+      "--bpbtb-grid-width-d": `${(videoEffCols.d / videoColCounts.d) * 100}%`,
+      "--bpbtb-grid-width-t": `${(videoEffCols.t / videoColCounts.t) * 100}%`,
+      "--bpbtb-grid-width-m": `${(videoEffCols.m / videoColCounts.m) * 100}%`,
+      "--bpbtb-grid-margin-left": videoGridAlign.l,
+      "--bpbtb-grid-margin-right": videoGridAlign.r,
+      "--bpbtb-col-gap": columnGap || "30px",
+      "--bpbtb-row-gap": rowGap || "30px",
+      "--bpbtb-item-accent": attributes.accentColor || "#0575e6",
+    });
 
     return (
       <div className="bpbtb-video-testimonials">
@@ -1635,14 +1636,14 @@ const Layout = ({
           } ${
             attributes.trackColor || attributes.borderColor ? "bpbtb-has-surface" : ""
           }`}
-          style={{
-            "--cols-d": columnCount(previewCols, 4),
-            "--cols-t": columnCount(tablet, 3),
-            "--cols-m": columnCount(mobile, 2),
-            "--col-gap": columnGap || "30px",
-            "--row-gap": rowGap || "30px",
-            "--logo-h": `${attributes.logoHeight || 60}px`,
-          }}>
+          style={withOldStyle({
+            "--bpbtb-cols-d": columnCount(previewCols, 4),
+            "--bpbtb-cols-t": columnCount(tablet, 3),
+            "--bpbtb-cols-m": columnCount(mobile, 2),
+            "--bpbtb-col-gap": columnGap || "30px",
+            "--bpbtb-row-gap": rowGap || "30px",
+            "--bpbtb-logo-h": `${attributes.logoHeight || 60}px`,
+          })}>
           {logoItems.map((item, index) => {
             const imgEl = (
               <img

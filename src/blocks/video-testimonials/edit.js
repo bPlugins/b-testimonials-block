@@ -17,6 +17,7 @@ import {
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
 import { produce } from "immer";
+import { withOldStyle } from "../../shared/utils/oldClasses";
 import { useOldClasses } from "../../shared/utils/useOldClasses";
 import { columnCount } from "../../shared/utils/columnCount";
 import BlockSwitcher from "../../shared/Components/Common/BlockSwitcher";
@@ -32,6 +33,7 @@ import Device from "../../../../bpl-tools/Components/Device/Device";
 import { emUnit, perUnit, pxUnit } from "../../../../bpl-tools/utils/options";
 import ColorsPanel from "../../shared/Components/Backend/Settings/ColorsPanel";
 import SizeSpacingPanel from "../../shared/Components/Backend/Settings/SizeSpacingPanel";
+import SampleNote from "../../shared/Components/Backend/SampleNote";
 import Style from "../../shared/Components/Common/Style";
 import Typography from "../../../../bpl-tools/Components/Typography/Typography";
 import VideoCard from "../../shared/Components/Common/VideoCard";
@@ -44,12 +46,12 @@ import "../../shared/styles/video.scss";
 const COLUMN_MAX = { desktop: 5, tablet: 4, mobile: 2 };
 
 const gridVars = ({ columns, columnGap, rowGap, accentColor }) => ({
-  "--cols-d": columnCount(columns?.desktop, 3),
-  "--cols-t": columnCount(columns?.tablet, 2),
-  "--cols-m": columnCount(columns?.mobile, 1),
-  "--col-gap": columnGap,
-  "--row-gap": rowGap,
-  "--accent": accentColor,
+  "--bpbtb-cols-d": columnCount(columns?.desktop, 3),
+  "--bpbtb-cols-t": columnCount(columns?.tablet, 2),
+  "--bpbtb-cols-m": columnCount(columns?.mobile, 1),
+  "--bpbtb-col-gap": columnGap,
+  "--bpbtb-row-gap": rowGap,
+  "--bpbtb-item-accent": accentColor,
 });
 
 const Edit = ({ attributes, setAttributes, clientId }) => {
@@ -331,12 +333,13 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
         {...useBlockProps({ ref: useOldClasses(), className: "bpbtb-video-testimonials" })}
         id={`bpbtbTestimonialsDir-${clientId}`}>
         <Style attributes={attributes} clientId={clientId} />
+        <SampleNote attributes={attributes} setAttributes={setAttributes} />
         <div
           className="bpbtb-videos-grid"
-          style={{
+          style={withOldStyle({
             ...gridVars(attributes),
-            "--cols-d": colsForDevice(attributes.columns, previewDevice, 3),
-          }}>
+            "--bpbtb-cols-d": colsForDevice(attributes.columns, previewDevice, 3),
+          })}>
           {/* The same component the front end renders. This was a
 					     hand-written copy of the markup with no state and no click
 					     handler, so the play button did nothing while editing --

@@ -135,11 +135,24 @@ export const hasSampleItems = ({ sample, items, layout }) =>
 // A block saved before 1.0.8 that shows visitors a sample review or figure.
 // The same check as bpbtb_block_shows_samples() in PHP.
 export const showsOldSamples = (attributes = {}) => {
-  const { texts = [], noTexts = [], summary = [], stats = [], badges = [], saved } = window.bpbtbSamples || {};
+  const { texts = [], noTexts = [], summary = [], stats = [], badges = [], trust = [], saved } = window.bpbtbSamples || {};
   const { sample, dataSource, layout, items = [], rating, count, badgeCount } = attributes;
 
   if (undefined !== sample) {
     return false;
+  }
+
+  if ("verified-buyer-badge" === layout) {
+    return !attributes.badgeTitle && !attributes.badgeDesc;
+  }
+  if ("trust-badges" === layout) {
+    return (
+      !!items.length && items.every(({ title, subtitle }) => trust.includes(`${title}|${subtitle}`))
+    );
+  }
+  // A video card without a video plays the sample one.
+  if ("video-testimonials" === layout) {
+    return items.some((item) => item.sample && !item.videoUrl);
   }
 
   // With no saved testimonial yet, these fill in sample figures.

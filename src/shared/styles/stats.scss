@@ -18,8 +18,8 @@
 	// classes stay in the markup only for anyone who may already target them.
 	.bpbtb-ts-grid {
 		display: grid;
-		gap: var(--row-gap, 30px) var(--col-gap, 30px);
-		grid-template-columns: repeat(var(--cols-d, 3), minmax(0, 1fr));
+		gap: var(--bpbtb-row-gap, 30px) var(--bpbtb-col-gap, 30px);
+		grid-template-columns: repeat(var(--bpbtb-cols-d, 3), minmax(0, 1fr));
 	}
 
 	// Card Surface, Border Color and Border Width are offered for this layout but
@@ -40,7 +40,7 @@
 		font-size: 44px;
 		font-weight: 800;
 		line-height: 1.1;
-		color: var(--accent, #0575e6);
+		color: var(--bpbtb-item-accent, #0575e6);
 	}
 
 	.bpbtb-ts-label {
@@ -51,13 +51,13 @@
 
 	@media ( max-width: $tablet-max ) {
 		.bpbtb-ts-grid {
-			grid-template-columns: repeat(var(--cols-t, 3), minmax(0, 1fr));
+			grid-template-columns: repeat(var(--bpbtb-cols-t, 3), minmax(0, 1fr));
 		}
 	}
 
 	@media ( max-width: $mobile-max ) {
 		.bpbtb-ts-grid {
-			grid-template-columns: repeat(var(--cols-m, 1), minmax(0, 1fr));
+			grid-template-columns: repeat(var(--bpbtb-cols-m, 1), minmax(0, 1fr));
 		}
 	}
 }

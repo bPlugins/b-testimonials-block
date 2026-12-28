@@ -213,6 +213,7 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * Testimonials sent through the form are part of the WordPress privacy export and erase tools.
 * More texts in the blocks and the editor can be translated.
 * The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.
+* New Video Testimonials blocks keep their sample card off the live page until you add your own video. Blocks you already use do not change.
 * The help buttons on the Welcome page open the FAQ of this plugin.
 * Copying a shortcode copies all of it. The closing bracket was cut off for longer post IDs.
 * The NPS Poll settings and the review warning no longer stop with an error when they get data in an unexpected format.

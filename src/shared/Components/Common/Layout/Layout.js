@@ -1489,6 +1489,11 @@ const Layout = ({
   }
 
   if (layout === "video-testimonials") {
+    // A new block without a video of its own.
+    if (!isBackend && undefined !== attributes.sample && !items.length) {
+      return null;
+    }
+
     const videoColCounts = {
       d: columnCount(previewCols, 3),
       t: columnCount(tablet, 2),

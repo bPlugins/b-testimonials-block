@@ -551,6 +551,7 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fix</strong> The readme lists every outside service with its Terms and Privacy links.",
         "<strong>Fix</strong> Demos in the dashboard now open in a new browser tab.",
         "<strong>Fix</strong> The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.",
+        "<strong>Fix</strong> New Video Testimonials blocks keep their sample card off the live page until you add your own video. Blocks you already use do not change.",
         "<strong>Fix</strong> Copying a shortcode copies all of it. The closing bracket was cut off for longer post IDs.",
         "<strong>Fix</strong> The NPS Poll settings and the review warning no longer stop with an error when they get data in an unexpected format.",
         "<strong>Fix</strong> The old [testimonial] and [testimonials_block] shortcodes no longer replace the same shortcode of another plugin.",

@@ -43,8 +43,9 @@ export const createLayoutBlock = ( name ) => {
 		attributes.badgeTitle = heading;
 	}
 
-	if ( getBlockVariations( name )?.some( ( { attributes: own } ) => own?.sample ) ) {
-		attributes.sample = true;
+	const variation = getBlockVariations( name )?.find( ( { attributes: own } ) => undefined !== own?.sample );
+	if ( variation ) {
+		attributes.sample = variation.attributes.sample;
 	}
 
 	const elements = defaults.elements?.default;

@@ -85,6 +85,7 @@ The readme shows only the latest release. This file has every release.
 * One damaged block no longer stops the other testimonial blocks on the page.
 * Activating the plugin from WP-CLI no longer redirects the next admin screen to the dashboard.
 * The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video. A YouTube link you added yourself keeps working.
+* New Video Testimonials blocks keep their sample card off the live page until you add your own video. Blocks you already use do not change.
 * Notices from WordPress and other plugins are no longer hidden on the plugin's admin pages.
 * The Testimonial Form and Feedback & NPS Poll messages can now be translated.
 * Connected review platforms are only refreshed in the background when a badge has shown them in the last 7 days, so unused connections spend no API quota.

@@ -16,7 +16,20 @@
 		"reviews"
 	],
 	"textdomain": "b-testimonials-block",
+	"variations": [
+		{
+			"name": "sample",
+			"isDefault": true,
+			"scope": [ "inserter" ],
+			"attributes": {
+				"sample": false
+			}
+		}
+	],
 	"attributes": {
+		"sample": {
+			"type": "boolean"
+		},
 		"brandColor": {
 			"type": "string"
 		},

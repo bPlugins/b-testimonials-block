@@ -3,6 +3,14 @@ import { Button } from "@wordpress/components";
 import { hasSampleItems, isSampleData, keepSamples, showsOldSamples } from "../../utils/sampleData";
 import "../../styles/sample-note.scss";
 
+const someItemsText = (layout) =>
+  "video-testimonials" === layout
+    ? __("Visitors will not see a sample card until you add its video.", "b-testimonials-block")
+    : __(
+        "Some items are still samples. Visitors will not see them until you change them.",
+        "b-testimonials-block",
+      );
+
 const SampleNote = ({ attributes, setAttributes }) => {
   const someItems = hasSampleItems(attributes);
 
@@ -21,10 +29,7 @@ const SampleNote = ({ attributes, setAttributes }) => {
     <div className="bpbtbSampleNote">
       <span>
         {someItems
-          ? __(
-              "Some items are still samples. Visitors will not see them until you change them.",
-              "b-testimonials-block",
-            )
+          ? someItemsText(attributes.layout)
           : __(
               "Sample content. Visitors will not see this block until you add your own.",
               "b-testimonials-block",

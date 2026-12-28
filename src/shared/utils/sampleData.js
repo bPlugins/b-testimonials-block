@@ -187,9 +187,9 @@ export const showsOldSamples = (attributes = {}) => {
   });
 };
 
-// The author keeps the samples as real content.
+// The author keeps the samples as real content. A video card needs its flag to play the sample.
 export const keepSamples = (attributes) =>
-  hasSampleItems(attributes)
+  "video-testimonials" !== attributes.layout && hasSampleItems(attributes)
     ? { sample: undefined, items: attributes.items.map(withoutFlag) }
     : { sample: undefined };
 

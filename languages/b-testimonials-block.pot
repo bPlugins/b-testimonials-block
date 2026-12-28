@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T07:16:27+00:00\n"
+"POT-Creation-Date: 2026-12-28T08:00:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -2401,11 +2401,15 @@ msgid "Copy this Block Shortcode and use it anywhere: it's different from the Cl
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Visitors see sample content in this block. Replace it with your own."
+msgid "Visitors will not see a sample card until you add its video."
 msgstr ""
 
 #: build/blocks/index.js
 msgid "Some items are still samples. Visitors will not see them until you change them."
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Visitors see sample content in this block. Replace it with your own."
 msgstr ""
 
 #: build/blocks/index.js

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, TextControl, ToggleControl } from '@wordpress/components';
+import { useOldClasses } from '../../shared/utils/useOldClasses';
 import BlockSwitcher from '../../shared/Components/Common/BlockSwitcher';
 import SettingsTabs from '../../shared/Components/Backend/Settings/SettingsTabs';
 import ColorsPanel from '../../shared/Components/Backend/Settings/ColorsPanel';
@@ -83,7 +84,7 @@ const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
 			    It used to be a compact score-and-stars of its own, which is why
 			    the two drifted: the Rating panel styled this preview while the page
 			    rendered a different summary that ignored it. */}
-			<div { ...useBlockProps() } id={ `btbTestimonialsDir-${ clientId }` }>
+			<div { ...useBlockProps( { ref: useOldClasses() } ) } id={ `btbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
 				<SampleNote attributes={ attributes } setAttributes={ setAttributes } />
 				<Layout attributes={ attributes } isBackend={ true } __={ __ } />

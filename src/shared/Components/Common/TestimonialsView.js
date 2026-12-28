@@ -141,7 +141,7 @@ const TestimonialsView = ({
     <>
       <Style attributes={attributes} clientId={cId} />
 
-      <div className="btbTestimonialsDir">
+      <div className="bpbtbTestimonialsDir">
         <TestimonialFilter
           categories={categories}
           active={activeCat}
@@ -153,7 +153,7 @@ const TestimonialsView = ({
           allLabel={filterAllLabel}
           searchPlaceholder={searchPlaceholder}
           resultCount={items.length}
-          inputId={`btb-filter-search-${cId || "x"}`}
+          inputId={`bpbtb-filter-search-${cId || "x"}`}
         />
 
         {/* Layout reads `attributes.items` and indexes `itemsEls` by the same
@@ -168,10 +168,10 @@ const TestimonialsView = ({
         />
 
         {hasMore && (
-          <div className="btb-show-more-wrap">
+          <div className="bpbtb-show-more-wrap">
             <button
               type="button"
-              className="btb-show-more"
+              className="bpbtb-show-more"
               onClick={() => setVisible((count) => count + stepCount)}>
               {showMore.label || __("Show more", "b-testimonials-block")}
             </button>

@@ -33,7 +33,7 @@ const AvatarCircleControls = ({ layout, avatarCircle = {}, setAttributes }) => {
 
   return (
     <>
-      <p className="btbPanelHeading">
+      <p className="bpbtbPanelHeading">
         <strong>{__("Avatar Circle", "b-testimonials-block")}</strong>
       </p>
 
@@ -95,7 +95,7 @@ const AvatarCircleControls = ({ layout, avatarCircle = {}, setAttributes }) => {
           )
         }
       />
-      <p className="btbHint">
+      <p className="bpbtbHint">
         {"testimonials-avatar-list" === layout
           ? __(
               "The face that is selected keeps its accent outline, so visitors can still tell which review is open.",

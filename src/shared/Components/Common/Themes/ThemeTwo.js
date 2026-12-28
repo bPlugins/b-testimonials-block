@@ -30,12 +30,12 @@ const ThemeTwo = ({
     <div
       key={index}
       className={`single ${
-        isBackend && index === activeIndex ? "btbNowEditing" : ""
+        isBackend && index === activeIndex ? "bpbtbNowEditing" : ""
       }`}
       {...editorClickable(isBackend, () => setActiveIndex?.(index))}>
       {showStarBadge && null !== rating && (
-        <span className="btb-star-badge">
-          <span className="btb-star-badge-icon" aria-hidden="true">
+        <span className="bpbtb-star-badge">
+          <span className="bpbtb-star-badge-icon" aria-hidden="true">
             ★
           </span>
           {badgeScore.toFixed(1)}

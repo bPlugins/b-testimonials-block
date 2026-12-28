@@ -46,7 +46,7 @@ $brandColor: #146ef5;
 // line restates each one against `--btb-accent`, so the moment an author picks
 // an Accent the whole set follows it; browsers without `color-mix` (pre-2023)
 // drop that line and keep the brand blue above it.
-.bTestimonials {
+.bpbtb-testimonials {
 	// Declared rather than left to each `var(--btb-accent, ...)` fallback, for
 	// the one place a fallback could not reach: Style.js paints the badge and
 	// quote-box brand stripe as `border-left: … var(--btb-accent, <Border
@@ -74,12 +74,12 @@ $brandColor: #146ef5;
 }
 
 // Fractional star ratings: a grey star with the coloured one clipped over it.
-.btbStar {
+.bpbtbStar {
 	position: relative;
 	display: inline-block;
 	line-height: 0;
 
-	.btbStarFill {
+	.bpbtbStarFill {
 		position: absolute;
 		top: 0;
 		left: 0;
@@ -106,10 +106,10 @@ $brandColor: #146ef5;
 // leak was (see below): it styled any element anywhere named `.expandBtn`,
 // and an equally-generic foreign rule of the same name loading after this
 // one would win outright, since a single bare class carries no specificity
-// edge either way. `ExpandButton.js` now renders a `btb-expand-btn` twin
+// edge either way. `ExpandButton.js` now renders a `bpbtb-expand-btn` twin
 // alongside the old class for that reason; scoped and prefixed here so
 // neither direction of collision is possible.
-.bTestimonials .btb-expand-btn {
+.bpbtb-testimonials .bpbtb-expand-btn {
 	background: none;
 	border: 0;
 	padding: 0;
@@ -143,7 +143,7 @@ $brandColor: #146ef5;
 // was the last place the wrong blue survived the rebrand. The glyph was also set
 // at 44px inside a 27px box, so it overflowed its own control.
 //
-// The shape follows `.btb-stack-btn` below, which already gives the card-stack
+// The shape follows `.bpbtb-stack-btn` below, which already gives the card-stack
 // layout a round button that lifts 2px -- but filled with the accent rather than
 // left as a white surface, for one measured reason. The gutter these sit in is
 // 28px and cannot grow (see the note on `.swiper` padding), so a button big
@@ -154,13 +154,13 @@ $brandColor: #146ef5;
 //
 // Specificity is deliberate and load-bearing. Style.js emits the user's Arrow
 // Size / Colour / Background / Border settings at `#btbTestimonialsDir-x
-// .swiper-button-next` (1,1,0), or `.bTestimonials .swiper-button-next` (0,2,0)
-// on a block with no cId. Nesting one level under `.bTestimonials` puts this at
+// .swiper-button-next` (1,1,0), or `.bpbtb-testimonials .swiper-button-next` (0,2,0)
+// on a block with no cId. Nesting one level under `.bpbtb-testimonials` puts this at
 // exactly (0,2,0): enough to beat Swiper's own (0,1,0) rules, never enough to
 // beat the ID form, and an exact tie with the no-cId form -- which Style.js then
 // wins because it is emitted inline from the body, the same tie-break the Block
 // Width rule already relies on. So every arrow control keeps working untouched.
-.bTestimonials {
+.bpbtb-testimonials {
 	.swiper-button-next,
 	.swiper-button-prev {
 		// Square, not Swiper's 27x44. Tied to the variable rather than written
@@ -241,7 +241,7 @@ $brandColor: #146ef5;
 }
 
 // Block Directory
-.bTestimonials {
+.bpbtb-testimonials {
 	// Was a bare `html { scroll-behavior: smooth; }` at the root of this file.
 	// This stylesheet is now loaded in the editor too, and the editor canvas is
 	// only iframed when every registered block is apiVersion 3 -- so a global
@@ -276,7 +276,7 @@ $brandColor: #146ef5;
 		max-width: 100%;
 	}
 
-	.btbTestimonialsDir {
+	.bpbtbTestimonialsDir {
 
 		// The avatar box. Style.js gives it its width and height; these keep the
 		// photo inside that box.
@@ -309,7 +309,7 @@ $brandColor: #146ef5;
 		// Shown in place of the photo when a testimonial has none: the
 		// reviewer's initial on a tint of the accent colour, the same look as
 		// the review-quote cards' fallback.
-		.authorImg .img .btbAvatarFallback {
+		.authorImg .img .bpbtbAvatarFallback {
 			display: flex;
 			width: 100%;
 			height: 100%;
@@ -482,7 +482,7 @@ $brandColor: #146ef5;
 			// rather than the `background` shorthand that used to reset this.
 			&.theme_2,
 			&.masonry-layout,
-			&.btb-masonry-layout {
+			&.bpbtb-masonry-layout {
 				.single .top {
 					background-image: linear-gradient(
 						180deg,
@@ -518,7 +518,7 @@ $brandColor: #146ef5;
 					// needs the card to be its containing block.
 					position: relative;
 
-					> .btb-star-badge {
+					> .bpbtb-star-badge {
 						position: absolute;
 						top: 12px;
 						right: 12px;
@@ -535,7 +535,7 @@ $brandColor: #146ef5;
 						background: var(--btb-star-badge-bg, rgba(15, 23, 42, 0.82));
 						color: var(--btb-star-badge-color, #fff);
 
-						.btb-star-badge-icon {
+						.bpbtb-star-badge-icon {
 							// Its own colour so the star reads against the pill even
 							// when the score text is recoloured. Style.js feeds the
 							// first from the Review Text panel's Star color, so the
@@ -822,14 +822,14 @@ $brandColor: #146ef5;
 				// on the page is just as likely to define, and a foreign rule
 				// winning here on `display`/`width`/`flex` is what fragments the
 				// seamless scroll into an overlapping pile. `Marquee.js` now
-				// renders `btb-marquee-*` twins alongside the bare classes, and
+				// renders `bpbtb-marquee-*` twins alongside the bare classes, and
 				// they carry the styling here instead.
-				.btb-marquee-track {
+				.bpbtb-marquee-track {
 					display: flex;
 					width: max-content;
 					// Duration and direction come from the Marquee panel via inline
 					// custom properties; the fallback is the value this was fixed at.
-					animation: btbMarquee var(--btb-marquee-duration, 30s) linear infinite;
+					animation: bpbtbMarquee var(--btb-marquee-duration, 30s) linear infinite;
 
 					// Opt-in now. It used to apply to every marquee with no way to
 					// turn it off, which is awkward on a wide wall of testimonials
@@ -844,11 +844,11 @@ $brandColor: #146ef5;
 					}
 				}
 
-				.btb-marquee-group {
+				.bpbtb-marquee-group {
 					display: flex;
 				}
 
-				.btb-marquee-item {
+				.bpbtb-marquee-item {
 					flex: 0 0 auto;
 					width: 320px;
 				}
@@ -861,7 +861,7 @@ $brandColor: #146ef5;
 					// Only the first group is editable. Without this the seamless
 					// copy renders a second editable field bound to the same
 					// attribute, so a click could land on either one.
-					.btb-marquee-group-dupe {
+					.bpbtb-marquee-group-dupe {
 						pointer-events: none;
 						user-select: none;
 					}
@@ -875,9 +875,9 @@ $brandColor: #146ef5;
 			&.slider-layout,
 			&.coverflow-layout,
 			&.slider-3d-layout,
-			&.btb-slider-layout,
-			&.btb-coverflow-layout,
-			&.btb-slider-3d-layout {
+			&.bpbtb-slider-layout,
+			&.bpbtb-coverflow-layout,
+			&.bpbtb-slider-3d-layout {
 				display: flex;
 
 				// No `perspective` here, and none on .swiper below.
@@ -940,7 +940,7 @@ $brandColor: #146ef5;
 						right: var(--swiper-navigation-sides-offset, 0px);
 					}
 
-					// Dots, matched to `.btb-stack-dot` in the card-stack layout:
+					// Dots, matched to `.bpbtb-stack-dot` in the card-stack layout:
 					// a neutral track colour for the ones you can go to, and the
 					// accent stretched into a pill for the one you are on. Shape
 					// carries the state as well as colour does, so it still reads
@@ -1009,10 +1009,10 @@ $brandColor: #146ef5;
 			&.list-layout,
 			&.masonry-layout,
 			&.marquee-layout,
-			&.btb-default-layout,
-			&.btb-list-layout,
-			&.btb-masonry-layout,
-			&.btb-marquee-layout {
+			&.bpbtb-default-layout,
+			&.bpbtb-list-layout,
+			&.bpbtb-masonry-layout,
+			&.bpbtb-marquee-layout {
 				&.theme_1 {
 					padding-top: 33px;
 				}
@@ -1030,8 +1030,8 @@ $brandColor: #146ef5;
 			// the Slider panel keeps them visible for longer.
 			&.coverflow-layout,
 			&.slider-3d-layout,
-			&.btb-coverflow-layout,
-			&.btb-slider-3d-layout {
+			&.bpbtb-coverflow-layout,
+			&.bpbtb-slider-3d-layout {
 				.swiper-slide {
 					backface-visibility: hidden;
 				}
@@ -1043,7 +1043,7 @@ $brandColor: #146ef5;
 				// pile up.
 				//
 				// How many stay visible is the "Visible Side Cards" control, which
-				// puts a btb-sides-* class on the .swiper element. Hiding is gated
+				// puts a bpbtb-sides-* class on the .swiper element. Hiding is gated
 				// on that class being present, so if it is ever absent the slides
 				// stay visible rather than the whole slider going blank.
 				// Keyed on .swiper-slide-visible, which Swiper sets on the slides
@@ -1059,7 +1059,7 @@ $brandColor: #146ef5;
 				// worse: React resets each slide's className on re-render, the mark
 				// was wiped, and every card disappeared. Both tried to work out the
 				// visible set independently; this one asks Swiper for it.
-				.swiper.btb-cull .swiper-slide:not(.swiper-slide-visible) {
+				.swiper.bpbtb-cull .swiper-slide:not(.swiper-slide-visible) {
 					opacity: 0;
 					pointer-events: none;
 				}
@@ -1068,7 +1068,7 @@ $brandColor: #146ef5;
 				// slidesPerView 'auto', so the width has to be on the slide itself;
 				// max-width keeps it from overflowing a container narrower than the
 				// value, which is what a fixed width would do on a phone.
-				.swiper.btb-fixed-w .swiper-slide {
+				.swiper.bpbtb-fixed-w .swiper-slide {
 					width: var(--btb-slide-w, auto);
 					max-width: 100%;
 				}
@@ -1078,7 +1078,7 @@ $brandColor: #146ef5;
 			// fights the effect: the rotation is what separates the side slides,
 			// and washing them out is most of why they read as grey slivers.
 			&.slider-layout,
-			&.btb-slider-layout {
+			&.bpbtb-slider-layout {
 				.swiper-slide:not(.swiper-slide-active) {
 					opacity: 0.75;
 				}
@@ -1132,18 +1132,18 @@ $brandColor: #146ef5;
 // other plugin or theme's own utility of the same name -- which is exactly
 // what fed a foreign `column-count: 3` into a masonry section on a site
 // running several block plugins (see the column-count reset on
-// `.layoutSection` above). Prefixed and nested under `.bTestimonials` so it
+// `.layoutSection` above). Prefixed and nested under `.bpbtb-testimonials` so it
 // can neither collide with, nor be collided into by, anyone else's CSS.
-.bTestimonials {
+.bpbtb-testimonials {
 	@for $i from 1 through 12 {
-		.btb-columns-#{$i} {
+		.bpbtb-columns-#{$i} {
 			grid-template-columns: repeat(#{$i}, 1fr);
 		}
 	}
 
 	@media (max-width: $tablet-max) {
 		@for $i from 1 through 12 {
-			.btb-columns-tablet-#{$i} {
+			.bpbtb-columns-tablet-#{$i} {
 				grid-template-columns: repeat(#{$i}, 1fr);
 			}
 		}
@@ -1151,7 +1151,7 @@ $brandColor: #146ef5;
 
 	@media (max-width: $mobile-max) {
 		@for $i from 1 through 12 {
-			.btb-columns-mobile-#{$i} {
+			.bpbtb-columns-mobile-#{$i} {
 				grid-template-columns: repeat(#{$i}, 1fr);
 			}
 		}
@@ -1162,7 +1162,7 @@ $brandColor: #146ef5;
 *
 * Marquee scroll
 */
-@keyframes btbMarquee {
+@keyframes bpbtbMarquee {
 	from {
 		transform: translateX(0);
 	}
@@ -1177,7 +1177,7 @@ $brandColor: #146ef5;
    ============================================================ */
 
 /* --- Badge Blocks (Category D) --- */
-.btb-badge-card {
+.bpbtb-badge-card {
 	display: inline-flex;
 	align-items: center;
 	padding: 20px 28px;
@@ -1202,7 +1202,7 @@ $brandColor: #146ef5;
 		transform: translateY(-2px);
 	}
 
-	.btb-badge-header {
+	.bpbtb-badge-header {
 		display: flex;
 		align-items: center;
 		gap: 16px;
@@ -1211,9 +1211,9 @@ $brandColor: #146ef5;
 		min-width: 0;
 	}
 
-	.btb-badge-brand-logo { flex-shrink: 0; }
+	.bpbtb-badge-brand-logo { flex-shrink: 0; }
 
-	.btb-badge-info {
+	.bpbtb-badge-info {
 		min-width: 0;
 
 		/* The heading is wrapped in a link when the badge is showing a live
@@ -1222,37 +1222,37 @@ $brandColor: #146ef5;
 		   repaint a heading whose colour is a block setting, and an underline
 		   under a 17px bold title reads as a mistake. Underlined on hover, so
 		   it is still discoverably a link. */
-		.btb-badge-title-link {
+		.bpbtb-badge-title-link {
 			text-decoration: none;
 			color: inherit;
 			box-shadow: none;
 
-			&:hover .btb-badge-title,
-			&:focus-visible .btb-badge-title {
+			&:hover .bpbtb-badge-title,
+			&:focus-visible .bpbtb-badge-title {
 				text-decoration: underline;
 			}
 		}
 
 		// Editor only, under a brand badge that has no real score yet.
-		.btb-badge-sample-note {
+		.bpbtb-badge-sample-note {
 			margin: 0 0 6px;
 			font-size: 12px;
 			line-height: 1.4;
 			color: #757575;
 		}
 
-		.btb-badge-title {
+		.bpbtb-badge-title {
 			font-size: 17px;
 			font-weight: 700;
 			color: var(--btb-title, #1e293b);
 			margin: 0 0 4px;
 		}
-		.btb-badge-desc {
+		.bpbtb-badge-desc {
 			font-size: 13px;
 			color: var(--btb-muted, #64748b);
 			margin: 0;
 		}
-		.btb-badge-rating {
+		.bpbtb-badge-rating {
 			display: flex;
 			align-items: center;
 			gap: 8px;
@@ -1271,28 +1271,28 @@ $brandColor: #146ef5;
    it: at 360px the row leaves the title barely 200px, which is where the
    wrapping starts to look broken however the rating row behaves. */
 @media only screen and (max-width: 480px) {
-	.btb-badge-card {
+	.bpbtb-badge-card {
 		display: flex;
 		padding: 16px 18px;
 
-		.btb-badge-header {
+		.bpbtb-badge-header {
 			flex-wrap: wrap;
 			gap: 10px;
 		}
 
-		.btb-badge-info .btb-badge-title { font-size: 16px; }
+		.bpbtb-badge-info .bpbtb-badge-title { font-size: 16px; }
 	}
 }
-.btb-google-badge { border-left: 4px solid var(--btb-accent, #4285F4); }
-.btb-capterra-badge { border-left: 4px solid var(--btb-accent, #FF9D28); }
-.btb-facebook-badge { border-left: 4px solid var(--btb-accent, #1877F2); }
-.btb-trustpilot-badge { border-left: 4px solid var(--btb-accent, #00B67A); }
-.btb-g2-badge { border-left: 4px solid var(--btb-accent, #FF492C); }
-.btb-verified-badge { border-left: 4px solid var(--btb-accent, #{$brandColor}); }
-.btb-review-widget { border-left: 4px solid var(--btb-accent, #6366f1); }
+.bpbtb-google-badge { border-left: 4px solid var(--btb-accent, #4285F4); }
+.bpbtb-capterra-badge { border-left: 4px solid var(--btb-accent, #FF9D28); }
+.bpbtb-facebook-badge { border-left: 4px solid var(--btb-accent, #1877F2); }
+.bpbtb-trustpilot-badge { border-left: 4px solid var(--btb-accent, #00B67A); }
+.bpbtb-g2-badge { border-left: 4px solid var(--btb-accent, #FF492C); }
+.bpbtb-verified-badge { border-left: 4px solid var(--btb-accent, #{$brandColor}); }
+.bpbtb-review-widget { border-left: 4px solid var(--btb-accent, #6366f1); }
 
 /* --- Review Widget: quotes display mode --- */
-.btb-quote-grid {
+.bpbtb-quote-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 	// Grid's default stretch makes every card in a row match the tallest one
@@ -1304,7 +1304,7 @@ $brandColor: #146ef5;
 	margin: 10px 0;
 }
 
-.btb-quote-more-link {
+.bpbtb-quote-more-link {
 	display: inline-block;
 	margin-top: 4px;
 	font-size: 13px;
@@ -1318,7 +1318,7 @@ $brandColor: #146ef5;
 	}
 }
 
-.btb-quote-card {
+.bpbtb-quote-card {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
@@ -1332,20 +1332,20 @@ $brandColor: #146ef5;
 	// Card Height's fixed-height clipping (see Style.js) lands on this instead
 	// of the card itself, so the toggle always stays in normal flow below it
 	// and is never the thing that gets clipped away with no way back.
-	.btb-quote-clip {
+	.bpbtb-quote-clip {
 		display: flex;
 		flex-direction: column;
 		gap: 10px;
 	}
 
-	.btb-quote-header {
+	.bpbtb-quote-header {
 		display: flex;
 		align-items: center;
 		gap: 10px;
 		min-width: 0;
 	}
 
-	.btb-quote-avatar {
+	.bpbtb-quote-avatar {
 		flex-shrink: 0;
 		width: 32px;
 		height: 32px;
@@ -1359,7 +1359,7 @@ $brandColor: #146ef5;
 		background: color-mix(in srgb, var(--btb-accent, #6366f1) 15%, transparent);
 	}
 
-	.btb-quote-avatar-img {
+	.bpbtb-quote-avatar-img {
 		flex-shrink: 0;
 		width: 32px;
 		height: 32px;
@@ -1367,35 +1367,35 @@ $brandColor: #146ef5;
 		object-fit: cover;
 	}
 
-	.btb-quote-who {
+	.bpbtb-quote-who {
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
 	}
 
-	.btb-quote-name {
+	.bpbtb-quote-name {
 		font-size: 13px;
 		font-weight: 700;
 		color: var(--btb-title, #1e293b);
 	}
 
-	.btb-quote-avatar-link,
-	.btb-quote-name-link {
+	.bpbtb-quote-avatar-link,
+	.bpbtb-quote-name-link {
 		text-decoration: none;
 		color: inherit;
 
-		&:hover .btb-quote-name,
-		&:focus-visible .btb-quote-name {
+		&:hover .bpbtb-quote-name,
+		&:focus-visible .bpbtb-quote-name {
 			text-decoration: underline;
 		}
 	}
 
-	.btb-quote-time {
+	.bpbtb-quote-time {
 		font-size: 11px;
 		color: var(--btb-muted, #64748b);
 	}
 
-	.btb-quote-stars {
+	.bpbtb-quote-stars {
 		color: var(--btb-star, #f59e0b);
 		letter-spacing: 2px;
 		font-size: 13px;
@@ -1405,7 +1405,7 @@ $brandColor: #146ef5;
 	// this element in Layout.js. Green/red rather than the star row's amber:
 	// this is a yes/no verdict, not a point on a 1-5 scale, and borrowing the
 	// star colour would read as a rating that never existed.
-	.btb-quote-recommend {
+	.bpbtb-quote-recommend {
 		display: inline-block;
 		font-size: 13px;
 		font-weight: 600;
@@ -1414,14 +1414,14 @@ $brandColor: #146ef5;
 		&.is-negative { color: #dc2626; }
 	}
 
-	.btb-quote-text {
+	.bpbtb-quote-text {
 		margin: 0;
 		font-size: 14px;
 		line-height: 1.55;
 		color: var(--btb-body, #334155);
 	}
 
-	.btb-quote-expand-btn {
+	.bpbtb-quote-expand-btn {
 		align-self: flex-start;
 		margin-top: -4px;
 		padding: 0;
@@ -1441,12 +1441,12 @@ $brandColor: #146ef5;
 }
 
 /* --- Trust Badges Grid --- */
-.btb-trust-badges-grid {
+.bpbtb-trust-badges-grid {
 	display: grid;
 	grid-template-columns: repeat(var(--cols-d, 4), 1fr);
 	gap: var(--row-gap, 16px) var(--col-gap, 16px);
 
-	.btb-trust-item {
+	.bpbtb-trust-item {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
@@ -1464,12 +1464,12 @@ $brandColor: #146ef5;
 		// Icon Size reaches this fallback too. 32px matches the artwork's own
 		// attributes, so a block nobody has resized renders as it always did.
 		//
-		// Inside `.btb-trust-item`, not beside it: the icon is a child of the
+		// Inside `.bpbtb-trust-item`, not beside it: the icon is a child of the
 		// badge, and a rule one level up reached the built-in artwork but not a
 		// picked icon's wrapper.
 		.badge-icon,
-		> .btb-custom-icon,
-		> .btb-icon-stroke {
+		> .bpbtb-custom-icon,
+		> .bpbtb-icon-stroke {
 			width: var(--btb-badge-icon, 32px);
 			height: var(--btb-badge-icon, 32px);
 			flex: 0 0 auto;
@@ -1481,25 +1481,25 @@ $brandColor: #146ef5;
 }
 
 /* --- NPS Poll (Category E) --- */
-.btb-poll-wrapper {
+.bpbtb-poll-wrapper {
 	background: var(--btb-track, #f8fafc); border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 16px;
 	padding: 32px; text-align: center; max-width: 600px; margin: 0 auto;
 
-	.btb-poll-title { font-size: 18px; font-weight: 700; margin: 0 0 8px; color: var(--btb-title, #1e293b); }
-	.btb-poll-desc { font-size: 13px; color: var(--btb-muted, #64748b); margin: 0 0 20px; }
+	.bpbtb-poll-title { font-size: 18px; font-weight: 700; margin: 0 0 8px; color: var(--btb-title, #1e293b); }
+	.bpbtb-poll-desc { font-size: 13px; color: var(--btb-muted, #64748b); margin: 0 0 20px; }
 	// The scale is the one row here that cannot fit a phone: eleven 38px buttons
 	// plus their gaps and the two end labels come to roughly 480px, and none of
 	// it was allowed to wrap. Measured at a 420px viewport it pushed 67px past
 	// the edge and took the whole page's horizontal scrollbar with it -- the only
 	// block on the page that did. Wrapping costs nothing at wider widths, where
 	// the row still fits on one line.
-	.btb-poll-scale {
+	.bpbtb-poll-scale {
 		display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap;
-		.btb-poll-label-low, .btb-poll-label-high { font-size: 12px; color: var(--btb-muted, #94a3b8); font-weight: 500; }
+		.bpbtb-poll-label-low, .bpbtb-poll-label-high { font-size: 12px; color: var(--btb-muted, #94a3b8); font-weight: 500; }
 	}
-	.btb-poll-buttons {
+	.bpbtb-poll-buttons {
 		display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
-		.btb-poll-num-btn {
+		.bpbtb-poll-num-btn {
 			width: 38px; height: 38px; border-radius: 8px; border: var(--btb-border-width, 1px) solid var(--btb-border, #cbd5e1);
 			background: var(--btb-surface, #fff); font-weight: 700; cursor: pointer; transition: all 0.15s;
 			&:hover { background: var(--btb-accent, #{$brandColor}); color: #fff; border-color: var(--btb-accent, #{$brandColor}); }
@@ -1507,101 +1507,101 @@ $brandColor: #146ef5;
 			&:disabled { cursor: not-allowed; opacity: 0.7; }
 		}
 	}
-	.btb-poll-response-msg {
+	.bpbtb-poll-response-msg {
 		margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--btb-accent, #{$brandColor});
 	}
 }
 
 /* --- Rating Summary (Category E) --- */
-.btb-rating-summary {
+.bpbtb-rating-summary {
 	display: flex; gap: 32px; align-items: center; background: var(--btb-surface, #fff);
 	border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 16px; padding: 28px;
 	box-shadow: 0 4px 16px rgba(0,0,0,0.04); max-width: 600px; margin: 0 auto;
 
-	.btb-rs-left {
+	.bpbtb-rs-left {
 		text-align: center; min-width: 120px;
-		.btb-rs-big-number { font-size: 48px; font-weight: 800; color: var(--btb-title, #0f172a); display: block; }
+		.bpbtb-rs-big-number { font-size: 48px; font-weight: 800; color: var(--btb-title, #0f172a); display: block; }
 
 		/* Two stacked rows, so a score of 4.3 out of 5 -- or anything out of 10 --
 		   fills a partial star instead of rounding to a whole glyph. */
-		.btb-rs-stars {
+		.bpbtb-rs-stars {
 			position: relative; display: inline-block; font-size: 20px;
 			letter-spacing: 2px; margin: 4px 0; line-height: 1; white-space: nowrap;
 		}
-		.btb-rs-stars-base { color: var(--btb-track, #dcdcdc); }
-		.btb-rs-stars-fill {
+		.bpbtb-rs-stars-base { color: var(--btb-track, #dcdcdc); }
+		.bpbtb-rs-stars-fill {
 			position: absolute; top: 0; left: 0; overflow: hidden; white-space: nowrap;
 			color: var(--btb-star, #f59e0b);
 		}
-		.btb-rs-count { font-size: 13px; color: var(--btb-muted, #64748b); }
+		.bpbtb-rs-count { font-size: 13px; color: var(--btb-muted, #64748b); }
 	}
 
 	/* Stacked layout puts the score above the bars rather than beside them. */
-	&.is-stacked { flex-direction: column; gap: 20px; .btb-rs-bars { width: 100%; } }
-	.btb-rs-bars { flex: 1; display: flex; flex-direction: column; gap: 8px; }
-	.btb-rs-bar-row {
+	&.is-stacked { flex-direction: column; gap: 20px; .bpbtb-rs-bars { width: 100%; } }
+	.bpbtb-rs-bars { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+	.bpbtb-rs-bar-row {
 		display: flex; align-items: center; gap: 10px;
-		.btb-rs-bar-label { font-size: 13px; font-weight: 600; width: 36px; color: var(--btb-body, #334155); }
-		.btb-rs-bar-track { flex: 1; height: 8px; background: var(--btb-track, #f1f5f9); border-radius: 4px; overflow: hidden; }
-		.btb-rs-bar-fill { height: 100%; background: var(--btb-star, #f59e0b); border-radius: 4px; transition: width 0.5s; }
-		.btb-rs-bar-pct { font-size: 12px; color: var(--btb-muted, #64748b); width: 36px; text-align: right; }
+		.bpbtb-rs-bar-label { font-size: 13px; font-weight: 600; width: 36px; color: var(--btb-body, #334155); }
+		.bpbtb-rs-bar-track { flex: 1; height: 8px; background: var(--btb-track, #f1f5f9); border-radius: 4px; overflow: hidden; }
+		.bpbtb-rs-bar-fill { height: 100%; background: var(--btb-star, #f59e0b); border-radius: 4px; transition: width 0.5s; }
+		.bpbtb-rs-bar-pct { font-size: 12px; color: var(--btb-muted, #64748b); width: 36px; text-align: right; }
 	}
 	@media (max-width: 576px) { flex-direction: column; }
 }
 
 /* --- Star Rating Bars (Category E) --- */
-.btb-star-rating-bars {
+.bpbtb-star-rating-bars {
 	background: var(--btb-surface, #fff); border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 14px;
 	padding: 24px; max-width: 500px; margin: 0 auto;
 
 	// Font size and weight moved into the block's nameTypo / textTypo / degTypo
 	// defaults -- the Name, Review Text and Designation panels own them now.
-	.btb-srb-title { margin: 0 0 16px; color: var(--btb-title, #1e293b); }
-	.btb-srb-row {
+	.bpbtb-srb-title { margin: 0 0 16px; color: var(--btb-title, #1e293b); }
+	.bpbtb-srb-row {
 		display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
-		.btb-srb-label { width: 60px; flex-shrink: 0; color: var(--btb-body, #334155); }
-		.btb-srb-track { flex: 1; height: 10px; background: var(--btb-track, #f1f5f9); border-radius: 5px; overflow: hidden; }
-		.btb-srb-fill { height: 100%; background: linear-gradient(90deg, var(--btb-star, #f59e0b), var(--btb-star, #fbbf24)); border-radius: 5px; transition: width 0.4s ease; }
-		.btb-srb-count { color: var(--btb-muted, #64748b); min-width: 75px; text-align: right; white-space: nowrap; flex-shrink: 0; }
+		.bpbtb-srb-label { width: 60px; flex-shrink: 0; color: var(--btb-body, #334155); }
+		.bpbtb-srb-track { flex: 1; height: 10px; background: var(--btb-track, #f1f5f9); border-radius: 5px; overflow: hidden; }
+		.bpbtb-srb-fill { height: 100%; background: linear-gradient(90deg, var(--btb-star, #f59e0b), var(--btb-star, #fbbf24)); border-radius: 5px; transition: width 0.4s ease; }
+		.bpbtb-srb-count { color: var(--btb-muted, #64748b); min-width: 75px; text-align: right; white-space: nowrap; flex-shrink: 0; }
 	}
 }
 
 /* --- Testimonial Stats (Category E) --- */
-.btb-stats-grid {
+.bpbtb-stats-grid {
 	display: grid; grid-template-columns: repeat(var(--cols-d, 4), 1fr); gap: var(--row-gap, 16px) var(--col-gap, 16px);
 
-	.btb-stat-card {
+	.bpbtb-stat-card {
 		background: var(--btb-surface, #fff); border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 14px;
 		padding: 24px 16px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-		.btb-stat-number { font-size: 32px; font-weight: 800; color: var(--btb-accent, #{$brandColor}); display: block; }
-		.btb-stat-label { font-size: 13px; color: var(--btb-muted, #64748b); margin-top: 4px; }
+		.bpbtb-stat-number { font-size: 32px; font-weight: 800; color: var(--btb-accent, #{$brandColor}); display: block; }
+		.bpbtb-stat-label { font-size: 13px; color: var(--btb-muted, #64748b); margin-top: 4px; }
 	}
 	@media (max-width: $tablet-max) { grid-template-columns: repeat(var(--cols-t, 2), 1fr); }
 	@media (max-width: $mobile-max) { grid-template-columns: repeat(var(--cols-m, 1), 1fr); }
 }
 
 /* --- Social Proof Toast (Category E) --- */
-.btb-toast-wrapper {
-	.btb-toast-card {
+.bpbtb-toast-wrapper {
+	.bpbtb-toast-card {
 		display: flex; align-items: center; gap: 14px;
 		background: var(--btb-surface, #fff); border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 12px;
 		padding: 14px 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.1);
-		max-width: 380px; animation: btbToastSlide 0.4s ease;
+		max-width: 380px; animation: bpbtbToastSlide 0.4s ease;
 
 		// Size comes from the Image panel, font size and weight from Name and
 		// Designation. What stays is containment: the circle, the clip, and the
 		// photo filling whatever box the control asks for.
-		.btb-toast-avatar {
+		.bpbtb-toast-avatar {
 			border-radius: 50%; overflow: hidden; flex-shrink: 0;
 			img { width: 100%; height: 100%; object-fit: cover; }
 		}
-		.btb-toast-body {
-			.btb-toast-text { color: var(--btb-title, #1e293b); margin: 0 0 2px; }
-			.btb-toast-meta { color: var(--btb-muted, #94a3b8); }
+		.bpbtb-toast-body {
+			.bpbtb-toast-text { color: var(--btb-title, #1e293b); margin: 0 0 2px; }
+			.bpbtb-toast-meta { color: var(--btb-muted, #94a3b8); }
 		}
 	}
 }
-@keyframes btbToastSlide { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes bpbtbToastSlide { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 
 /* --- Comparison Table (Category E) --- */
 // Background, padding, border and shadow are the Card panel's now, and the
@@ -1609,15 +1609,15 @@ $brandColor: #146ef5;
 // lives in this block's attribute defaults, so the table looks unchanged until
 // one of those controls is touched. The column headers keep their own styling --
 // they are table chrome rather than a card part, so no panel claims them.
-.btb-comparison-table {
+.bpbtb-comparison-table {
 	overflow: hidden;
 
-	.btb-ct-title { margin: 0 0 16px; color: var(--btb-title, #1e293b); }
-	.btb-ct-table {
+	.bpbtb-ct-title { margin: 0 0 16px; color: var(--btb-title, #1e293b); }
+	.bpbtb-ct-table {
 		width: 100%; border-collapse: collapse;
 		th { background: var(--btb-track, #f8fafc); padding: 10px 14px; font-size: 13px; font-weight: 600; color: var(--btb-body, #475569); text-align: left; border-bottom: var(--btb-divider-width, 2px) solid var(--btb-divider, #e2e8f0); }
 		td { padding: 10px 14px; color: var(--btb-body, #334155); border-bottom: var(--btb-divider-width, 1px) solid var(--btb-divider, #f1f5f9); }
-		.btb-ct-rating { color: var(--btb-star, #f59e0b); }
+		.bpbtb-ct-rating { color: var(--btb-star, #f59e0b); }
 		// The cell now holds the shared review paragraph so the excerpt applies;
 		// drop the paragraph's default margin so the row keeps its height.
 		td .reviewText { margin: 0; }
@@ -1625,39 +1625,39 @@ $brandColor: #146ef5;
 }
 
 /* --- FAQ Accordion (Category E) --- */
-.btb-faq-accordion {
+.bpbtb-faq-accordion {
 	max-width: 700px; margin: 0 auto;
-	.btb-faq-title { font-size: 20px; font-weight: 700; margin: 0 0 16px; color: var(--btb-title, #1e293b); }
-	.btb-faq-item {
+	.bpbtb-faq-title { font-size: 20px; font-weight: 700; margin: 0 0 16px; color: var(--btb-title, #1e293b); }
+	.bpbtb-faq-item {
 		border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 10px; margin-bottom: 8px; overflow: hidden;
 		&[open] { border-color: var(--btb-accent, #{$brandColor}); }
 		// Font size and weight are the Name / Review Text / Designation panels'
 		// (question, answer, author); the box itself keeps the stylesheet's
 		// border so the `[open]` accent below still marks the expanded row.
-		.btb-faq-question {
+		.bpbtb-faq-question {
 			padding: 14px 18px; color: var(--btb-title, #1e293b);
 			cursor: pointer; list-style: none;
 			&::-webkit-details-marker { display: none; }
 			&::before { content: '+'; margin-right: 10px; font-size: 18px; color: var(--btb-accent, #{$brandColor}); }
 		}
-		&[open] .btb-faq-question::before { content: '−'; }
-		.btb-faq-answer {
+		&[open] .bpbtb-faq-question::before { content: '−'; }
+		.bpbtb-faq-answer {
 			padding: 0 18px 14px; color: var(--btb-body, #475569);
 			p { margin: 0 0 6px; }
-			.btb-faq-author { color: var(--btb-muted, #94a3b8); font-style: italic; }
+			.bpbtb-faq-author { color: var(--btb-muted, #94a3b8); font-style: italic; }
 		}
 	}
 }
 
 /* --- Avatar Reviews List (Category C) --- */
-.btb-avatar-list-wrapper {
+.bpbtb-avatar-list-wrapper {
 	text-align: center; max-width: 700px; margin: 0 auto;
 
-	.btb-avatar-row {
+	.bpbtb-avatar-row {
 		display: flex; justify-content: center; gap: 16px; margin-bottom: 24px; flex-wrap: wrap;
 		// Thumbnail size is the Image panel's; the ring, the clip and the active
 		// state stay here.
-		.btb-avatar-thumb {
+		.bpbtb-avatar-thumb {
 			border-radius: 50%; overflow: hidden; cursor: pointer;
 			border: var(--btb-border-width, 2px) solid var(--btb-border, #e2e8f0); transition: all 0.25s;
 			img { width: 100%; height: 100%; object-fit: cover; }
@@ -1667,17 +1667,17 @@ $brandColor: #146ef5;
 	// The Card panel paints this panel rather than the transparent wrapper around
 	// it, so its background, padding, border and shadow moved into the block's
 	// defaults. Font sizes were already the typography panels' -- those rules
-	// reached `.btb-avatar-*` before this change and simply repeated themselves
+	// reached `.bpbtb-avatar-*` before this change and simply repeated themselves
 	// here at a lower specificity.
-	.btb-avatar-detail {
-		.btb-avatar-review { font-style: italic; color: var(--btb-body, #334155); margin: 0 0 16px; }
-		.btb-avatar-name { margin: 0; color: var(--btb-title, #0f172a); }
-		.btb-avatar-deg { color: var(--btb-muted, #64748b); }
+	.bpbtb-avatar-detail {
+		.bpbtb-avatar-review { font-style: italic; color: var(--btb-body, #334155); margin: 0 0 16px; }
+		.bpbtb-avatar-name { margin: 0; color: var(--btb-title, #0f172a); }
+		.bpbtb-avatar-deg { color: var(--btb-muted, #64748b); }
 	}
 }
 
 /* --- Timeline Layout (Category C) --- */
-.btb-timeline-layout {
+.bpbtb-timeline-layout {
 	position: relative; padding-left: 40px;
 
 	&::before {
@@ -1685,32 +1685,32 @@ $brandColor: #146ef5;
 		width: 3px; background: linear-gradient(180deg, var(--btb-accent, #{$brandColor}) 0%, var(--btb-track, #e2e8f0) 100%);
 	}
 
-	.btb-timeline-item {
+	.bpbtb-timeline-item {
 		position: relative; margin-bottom: 30px;
-		.btb-timeline-dot {
+		.bpbtb-timeline-dot {
 			position: absolute; left: -30px; top: 18px;
 			width: 14px; height: 14px; border-radius: 50%;
 			background: var(--btb-accent, #{$brandColor}); border: 3px solid #fff;
 			box-shadow: 0 0 0 3px var(--btb-accent, #{$brandColor});
 		}
-		.btb-timeline-card .single { margin-bottom: 0; }
+		.bpbtb-timeline-card .single { margin-bottom: 0; }
 	}
 }
 
 /* --- Audio Testimonials (Category C) --- */
-.btb-audio-layout {
+.bpbtb-audio-layout {
 	display: grid; gap: 20px;
-	.btb-audio-card {
+	.bpbtb-audio-card {
 		background: var(--btb-surface, #fff); border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 14px;
 		padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.03);
-		.btb-audio-player {
+		.bpbtb-audio-player {
 			display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
 			padding-bottom: 14px; border-bottom: var(--btb-divider-width, 1px) solid var(--btb-divider, #f1f5f9);
 
 			/* The play/pause control. It was a bare glyph before there was
 			   anything to play, so it needs the button reset here rather than
 			   inheriting the theme's button styling. */
-			.btb-audio-toggle {
+			.bpbtb-audio-toggle {
 				display: inline-flex; align-items: center; justify-content: center;
 				padding: 0; border: 0; background: none; cursor: pointer; line-height: 0;
 				color: var(--btb-accent, #{$brandColor});
@@ -1719,10 +1719,10 @@ $brandColor: #146ef5;
 				&:disabled { cursor: default; opacity: 0.45; }
 			}
 
-			.btb-audio-wave {
+			.bpbtb-audio-wave {
 				display: flex; align-items: flex-end; gap: 3px; height: 36px;
 				flex: 1; min-width: 0; cursor: pointer;
-				.btb-wave-bar {
+				.bpbtb-wave-bar {
 					flex: 1; min-width: 3px; max-width: 6px;
 					background: var(--btb-accent, #{$brandColor}); border-radius: 2px; opacity: 0.35;
 					transform-origin: bottom; transition: opacity 0.2s ease;
@@ -1735,28 +1735,28 @@ $brandColor: #146ef5;
 			/* Idle players stay still. The bars used to pulse forever whether or
 			   not anything was playing, which read as "playing" on a card that
 			   had no audio at all. */
-			&.is-playing .btb-wave-bar {
-				animation: btbWave 1.2s ease-in-out infinite alternate;
+			&.is-playing .bpbtb-wave-bar {
+				animation: bpbtbWave 1.2s ease-in-out infinite alternate;
 				&:nth-child(odd) { animation-delay: 0.2s; }
 			}
 
-			&.is-empty .btb-audio-wave { cursor: default; }
+			&.is-empty .bpbtb-audio-wave { cursor: default; }
 
-			.btb-audio-time {
+			.bpbtb-audio-time {
 				font-size: 12px; color: var(--btb-muted, #64748b);
 				font-variant-numeric: tabular-nums; white-space: nowrap;
 			}
 
-			.btb-audio-hint { font-size: 12px; color: var(--btb-muted, #94a3b8); white-space: nowrap; }
+			.bpbtb-audio-hint { font-size: 12px; color: var(--btb-muted, #94a3b8); white-space: nowrap; }
 		}
 	}
 }
 /* Height, not opacity: opacity is what marks the played part of the track, and
    an opacity animation would override it for the whole waveform while playing. */
-@keyframes btbWave { 0% { transform: scaleY(0.55); } 100% { transform: scaleY(1); } }
+@keyframes bpbtbWave { 0% { transform: scaleY(0.55); } 100% { transform: scaleY(1); } }
 
 /* --- Case Study Card (Category C) --- */
-.btb-case-study-grid {
+.bpbtb-case-study-grid {
 	display: grid;
 	gap: 20px;
 }
@@ -1765,20 +1765,20 @@ $brandColor: #146ef5;
 // attribute defaults now, so the Card, Image, Name, Designation and Review Text
 // panels each own their property. The section labels keep their own styling --
 // they are the block's own structure, not a card part any panel names.
-.btb-case-study {
-	.btb-cs-header {
+.bpbtb-case-study {
+	.bpbtb-cs-header {
 		display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: var(--btb-divider-width, 1px) solid var(--btb-divider, #f1f5f9);
 		// The wrapper anchors the editor's upload overlay; the Image panel sizes
 		// both it and the photo inside it.
-		.btb-cs-avatar-wrap { flex-shrink: 0; border-radius: 50%; }
-		.btb-cs-avatar { border-radius: 50%; object-fit: cover; display: block; }
-		.btb-cs-name { color: var(--btb-title, #1e293b); margin: 0; }
-		.btb-cs-deg { color: var(--btb-muted, #64748b); }
+		.bpbtb-cs-avatar-wrap { flex-shrink: 0; border-radius: 50%; }
+		.bpbtb-cs-avatar { border-radius: 50%; object-fit: cover; display: block; }
+		.bpbtb-cs-name { color: var(--btb-title, #1e293b); margin: 0; }
+		.bpbtb-cs-deg { color: var(--btb-muted, #64748b); }
 	}
-	.btb-cs-body {
-		.btb-cs-section {
+	.bpbtb-cs-body {
+		.bpbtb-cs-section {
 			margin-bottom: 16px;
-			.btb-cs-label {
+			.bpbtb-cs-label {
 				font-size: 11px; font-weight: 700; text-transform: uppercase;
 				letter-spacing: 1px; color: var(--btb-accent, #{$brandColor}); margin-bottom: 6px; display: block;
 			}
@@ -1789,30 +1789,30 @@ $brandColor: #146ef5;
 
 
 /* --- Hero Layout (Category B) --- */
-.btb-hero-layout {
-	.btb-hero-card {
+.bpbtb-hero-layout {
+	.bpbtb-hero-card {
 		margin-bottom: 24px;
 		.single { font-size: 1.1em; padding: 28px; }
 	}
-	.btb-hero-grid { display: grid; gap: 20px; }
+	.bpbtb-hero-grid { display: grid; gap: 20px; }
 }
 
 /* --- Floating Bubble (Category B) --- */
-.btb-floating-bubble-layout {
+.bpbtb-floating-bubble-layout {
 	display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;
-	.btb-bubble-item {
+	.bpbtb-bubble-item {
 		display: flex; gap: 12px; max-width: 340px;
-		animation: btbBubbleFloat 3s ease-in-out infinite alternate;
+		animation: bpbtbBubbleFloat 3s ease-in-out infinite alternate;
 		// Avatar size is the Image panel's, the two text sizes the Review Text and
 		// Name panels'. The bubble itself keeps its background and shape: it is
 		// painted with the track colour rather than the surface colour, so folding
 		// it into the Card panel would move it to a different palette role.
-		.btb-bubble-avatar {
+		.bpbtb-bubble-avatar {
 			border-radius: 50%; overflow: hidden; flex-shrink: 0;
 			border: 2px solid var(--btb-accent, #{$brandColor});
 			img { width: 100%; height: 100%; object-fit: cover; }
 		}
-		.btb-bubble-content {
+		.bpbtb-bubble-content {
 			background: var(--btb-track, #f1f5f9); padding: 12px 16px; border-radius: 14px 14px 14px 4px;
 			position: relative;
 			p { color: var(--btb-body, #334155); margin: 0 0 4px; }
@@ -1826,7 +1826,7 @@ $brandColor: #146ef5;
 			// "ExpandJohn Doe" with nothing between them. A margin alone would not
 			// have fixed it: the two were on the same line, so the name belongs on
 			// its own.
-			.btb-bubble-name {
+			.bpbtb-bubble-name {
 				color: var(--btb-accent, #{$brandColor});
 				display: block;
 				margin-top: 8px;
@@ -1834,10 +1834,10 @@ $brandColor: #146ef5;
 		}
 	}
 }
-@keyframes btbBubbleFloat { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+@keyframes bpbtbBubbleFloat { from { transform: translateY(0); } to { transform: translateY(-6px); } }
 
 /* --- Card Stack Layout with Swiping --- */
-.btb-card-stack-wrapper {
+.bpbtb-card-stack-wrapper {
 	position: relative;
 	max-width: 520px;
 	margin: 30px auto;
@@ -1845,14 +1845,14 @@ $brandColor: #146ef5;
 	user-select: none;
 }
 
-.btb-card-stack-layout {
+.bpbtb-card-stack-layout {
 	position: relative;
 	width: 100%;
 	min-height: 260px;
 	touch-action: pan-y;
 	perspective: 1000px;
 
-	.btb-stacked-card {
+	.bpbtb-stacked-card {
 		position: absolute;
 		top: 0;
 		left: 0;
@@ -1900,14 +1900,14 @@ $brandColor: #146ef5;
 	}
 }
 
-.btb-stack-controls {
+.bpbtb-stack-controls {
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	gap: 16px;
 	margin-top: 24px;
 
-	.btb-stack-btn {
+	.bpbtb-stack-btn {
 		width: 40px;
 		height: 40px;
 		border-radius: 50%;
@@ -1937,12 +1937,12 @@ $brandColor: #146ef5;
 		}
 	}
 
-	.btb-stack-dots {
+	.bpbtb-stack-dots {
 		display: flex;
 		align-items: center;
 		gap: 8px;
 
-		.btb-stack-dot {
+		.bpbtb-stack-dot {
 			width: 10px;
 			height: 10px;
 			border-radius: 50%;
@@ -1966,7 +1966,7 @@ $brandColor: #146ef5;
 }
 
 /* --- Quote Box Layout (Category B — CSS-only variation) --- */
-.btb-testimonials-quote-box-layout {
+.bpbtb-testimonials-quote-box-layout {
 	.single {
 		position: relative; overflow: hidden;
 		background: linear-gradient(135deg, var(--btb-surface, #ffffff) 0%, var(--btb-track, #f8fafc) 100%);
@@ -1983,7 +1983,7 @@ $brandColor: #146ef5;
 }
 
 /* --- Speech Bubble Layout (Category B — CSS-only variation) --- */
-.btb-testimonials-speech-bubble-layout {
+.bpbtb-testimonials-speech-bubble-layout {
 	.single {
 		background: var(--btb-surface, #ffffff); border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0);
 		border-radius: 16px; padding: 20px; position: relative;
@@ -2064,14 +2064,14 @@ $brandColor: #146ef5;
 }
 
 /* --- Compact Layout (Category B — CSS-only variation) --- */
-// Every other layout here styles only its `btb-`-prefixed identity class --
+// Every other layout here styles only its `bpbtb-`-prefixed identity class --
 // this one alone also matched the bare `testimonials-compact-layout`, which
 // Layout.js's identityClasses puts on the element too but which nothing here
 // needs: the prefixed twin is always present alongside it. Bare and generic
 // enough that another plugin's own "compact layout" class could collide with
 // it (the same opening the `columns-N` bug came through), so dropped rather
 // than carried forward with the rest.
-.btb-testimonials-compact-layout {
+.bpbtb-testimonials-compact-layout {
 	&.layoutSection {
 		gap: 16px;
 	}
@@ -2206,13 +2206,13 @@ $brandColor: #146ef5;
 }
 
 /* --- Popup Modal Grid (Category B) --- */
-.btb-popup-modal-grid .single {
+.bpbtb-popup-modal-grid .single {
 	cursor: pointer;
 	transition: box-shadow 0.2s, transform 0.2s;
 	&:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.12); transform: translateY(-3px); }
 }
 
-.btb-popup-modal-card-trigger {
+.bpbtb-popup-modal-card-trigger {
 	cursor: pointer;
 }
 
@@ -2226,11 +2226,11 @@ $brandColor: #146ef5;
  * white popup.
  *
  * The overlay is fixed to the viewport and outside the block wrapper's flow, so
- * it is a top-level rule rather than nested under `.bTestimonials`. Style.js
+ * it is a top-level rule rather than nested under `.bpbtb-testimonials`. Style.js
  * scopes its own version by ID, which is what keeps two popup blocks on one page
  * from styling each other.
  */
-.btb-modal-overlay {
+.bpbtb-modal-overlay {
 	position: fixed;
 	inset: 0;
 	display: flex;
@@ -2243,7 +2243,7 @@ $brandColor: #146ef5;
 	background: var(--btb-modal-overlay, rgba(0, 0, 0, 0.6));
 	backdrop-filter: blur(var(--btb-modal-blur, 4px));
 
-	.btb-modal-content-box {
+	.bpbtb-modal-content-box {
 		position: relative;
 		width: 100%;
 		max-width: var(--btb-modal-width, 540px);
@@ -2255,11 +2255,11 @@ $brandColor: #146ef5;
 		// Popup panel, while an explicit choice there still wins.
 		background: var(--btb-modal-bg, var(--btb-surface, #ffffff));
 		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-		animation: btbToastSlide 0.3s ease;
+		animation: bpbtbToastSlide 0.3s ease;
 		box-sizing: border-box;
 	}
 
-	.btb-modal-close {
+	.bpbtb-modal-close {
 		position: absolute;
 		top: 16px;
 		right: 16px;
@@ -2272,14 +2272,14 @@ $brandColor: #146ef5;
 		color: var(--btb-modal-close-color, var(--btb-muted, #64748b));
 	}
 
-	.btb-modal-head {
+	.bpbtb-modal-head {
 		display: flex;
 		align-items: center;
 		gap: 16px;
 		margin-bottom: 18px;
 	}
 
-	.btb-modal-avatar {
+	.bpbtb-modal-avatar {
 		width: var(--btb-modal-avatar, 60px);
 		height: var(--btb-modal-avatar, 60px);
 		border-radius: 50%;
@@ -2299,25 +2299,25 @@ $brandColor: #146ef5;
 	// Colours are the opposite case: these read the palette roles, so the Colors
 	// panel's Title, Muted, Body and Rating Stars reach inside the popup with no
 	// control of their own needed.
-	.btb-modal-name {
+	.bpbtb-modal-name {
 		margin: 0;
 		font-size: var(--btb-modal-name-size, 18px);
 		font-weight: 700;
 		color: var(--btb-title, #0f172a);
 	}
 
-	.btb-modal-deg {
+	.bpbtb-modal-deg {
 		font-size: var(--btb-modal-deg-size, 13px);
 		color: var(--btb-muted, #64748b);
 	}
 
-	.btb-modal-rating {
+	.bpbtb-modal-rating {
 		margin-top: 4px;
 		font-size: var(--btb-modal-stars-size, 16px);
 		color: var(--btb-star, #f59e0b);
 	}
 
-	.btb-modal-review {
+	.bpbtb-modal-review {
 		margin: 0;
 		font-size: var(--btb-modal-review-size, 15px);
 		line-height: 1.6;
@@ -2331,8 +2331,8 @@ $brandColor: #146ef5;
    Filter bar: category buttons and the keyword box above a collection.
    ------------------------------------------------------------------ */
 
-.bTestimonials {
-	.btb-filter-bar {
+.bpbtb-testimonials {
+	.bpbtb-filter-bar {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -2348,7 +2348,7 @@ $brandColor: #146ef5;
 	/* The --btb-filter-* properties come from the Filter Bar panel on the
 	   Style tab (Style.js). Each fallback is the look before that panel
 	   existed, so an untouched block is unchanged. */
-	.btb-filter-cats {
+	.bpbtb-filter-cats {
 		display: flex;
 		flex: 1 1 auto;
 		flex-wrap: wrap;
@@ -2356,7 +2356,7 @@ $brandColor: #146ef5;
 		gap: var(--btb-filter-gap, 8px);
 	}
 
-	.btb-filter-cat {
+	.bpbtb-filter-cat {
 		padding: var(--btb-filter-pad-y, 7px) var(--btb-filter-pad-x, 16px);
 		font: inherit;
 		font-size: var(--btb-filter-size, 0.9em);
@@ -2409,14 +2409,14 @@ $brandColor: #146ef5;
 
 	   The wrapper is what moves: by default it sits beside the buttons, and
 	   a Position or Full width setting gives it a row of its own. */
-	.btb-filter-search {
+	.bpbtb-filter-search {
 		display: flex;
 		flex: var(--btb-search-flex, 0 1 auto);
 		justify-content: var(--btb-search-align, flex-start);
 		max-width: 100%;
 	}
 
-	.btb-filter-input {
+	.bpbtb-filter-input {
 		width: var(--btb-search-width, auto);
 		min-width: var(--btb-search-width, 200px);
 		max-width: 100%;
@@ -2448,13 +2448,13 @@ $brandColor: #146ef5;
 	/* "Show more" under a stacked list of cards (TestimonialsView). */
 	/* Every --btb-more-* property comes from the Show More Button panel
 	   (Style.js). Each falls back to the original outline pill. */
-	.btb-show-more-wrap {
+	.bpbtb-show-more-wrap {
 		display: flex;
 		justify-content: var(--btb-more-align, center);
 		margin-top: var(--btb-more-gap, 28px);
 	}
 
-	.btb-show-more {
+	.bpbtb-show-more {
 		width: var(--btb-more-width, auto);
 		max-width: 100%;
 		padding: 10px 28px;
@@ -2494,7 +2494,7 @@ $brandColor: #146ef5;
 /* The submission form's honeypot.
    Off-screen rather than display:none -- some form-fillers skip hidden fields,
    and skipping it is exactly what we do not want them to do. */
-.btb-tform-trap {
+.bpbtb-tform-trap {
 	position: absolute !important;
 	left: -9999px;
 	width: 1px;
@@ -2503,11 +2503,11 @@ $brandColor: #146ef5;
 }
 
 // Avatars anchor what is laid over them, such as the upload button in the editor.
-.bTestimonials {
+.bpbtb-testimonials {
 	.authorImg .img,
-	.btb-avatar-thumb,
-	.btb-bubble-avatar,
-	.btb-cs-avatar-wrap {
+	.bpbtb-avatar-thumb,
+	.bpbtb-bubble-avatar,
+	.bpbtb-cs-avatar-wrap {
 		position: relative;
 	}
 }

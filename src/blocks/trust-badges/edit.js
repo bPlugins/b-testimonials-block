@@ -8,6 +8,7 @@ import {
   PanelRow,
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
+import { useOldClasses } from "../../shared/utils/useOldClasses";
 import BlockSwitcher from "../../shared/Components/Common/BlockSwitcher";
 import SettingsTabs from "../../shared/Components/Backend/Settings/SettingsTabs";
 import ItemCards from "../../shared/Components/Backend/Settings/ItemCards";
@@ -182,7 +183,7 @@ const Edit = ({ attributes, setAttributes: saveAttributes, clientId }) => {
       </InspectorControls>
 
       <div
-        {...useBlockProps({ className: "btb-trust-badges bTrustBadges" })}
+        {...useBlockProps({ ref: useOldClasses(), className: "bpbtb-trust-badges" })}
         id={`btbTestimonialsDir-${clientId}`}>
         <Style attributes={attributes} clientId={clientId} />
         <SampleNote attributes={attributes} setAttributes={setAttributes} />

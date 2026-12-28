@@ -33,6 +33,7 @@ import Settings from "./Settings/Settings";
 import FrontShortCode from "./FrontShortCode";
 import Style from "../Common/Style";
 import SampleNote from "./SampleNote";
+import { useOldClasses } from "../../utils/useOldClasses";
 import Layout from "../Common/Layout/Layout";
 import TestimonialsView from "../Common/TestimonialsView";
 import TestimonialFilter from "../Common/TestimonialFilter";
@@ -299,8 +300,9 @@ const Edit = (props) => {
   const cptUpdating = isCpt && (!wantedPath || cptShownPath !== wantedPath);
 
   const blockProps = useBlockProps({
+    ref: useOldClasses(),
     className:
-      "bTestimonials" + (isMainParentBlock ? " bTestimonialsMainBlock" : ""),
+      "bpbtb-testimonials" + (isMainParentBlock ? " bpbtb-testimonials-main" : ""),
   });
 
   // Main Parent Block Rendering Logic
@@ -525,11 +527,11 @@ const Edit = (props) => {
             // collapsing to a notice and jumping the page.
             <div
               className={
-                "btbCptPreview" + (cptUpdating ? " btbCptPreview--updating" : "")
+                "bpbtbCptPreview" + (cptUpdating ? " bpbtbCptPreview--updating" : "")
               }
               aria-busy={cptUpdating}>
               {cptUpdating && (
-                <span className="btbCptPreviewBadge">
+                <span className="bpbtbCptPreviewBadge">
                   <Spinner />
                   {__("Updating preview", "b-testimonials-block")}
                 </span>
@@ -543,7 +545,7 @@ const Edit = (props) => {
               />
             </div>
           ) : (
-            <p className="btbCptNotice">
+            <p className="bpbtbCptNotice">
               {cptUpdating ? (
                 <>
                   <Spinner />
@@ -560,7 +562,7 @@ const Edit = (props) => {
             <Style attributes={attributes} clientId={clientId} />
             <SampleNote attributes={previewAttributes} setAttributes={setAttributes} />
 
-            <div className="btbTestimonialsDir">
+            <div className="bpbtbTestimonialsDir">
               {/* Works as on the page. Layout gets only the cards showing, and
                   useManualPreview translates positions both ways, so the
                   sidebar still edits the right card. */}
@@ -569,7 +571,7 @@ const Edit = (props) => {
                   {...manual.filterProps}
                   allLabel={previewAttributes?.filterAllLabel || ""}
                   searchPlaceholder={previewAttributes?.searchPlaceholder || ""}
-                  inputId={`btb-filter-search-${clientId}`}
+                  inputId={`bpbtb-filter-search-${clientId}`}
                 />
               )}
 
@@ -601,7 +603,7 @@ const Edit = (props) => {
                   SandBox={SandBox}
                 />
               ) : (
-                <p className="btbCptNotice">
+                <p className="bpbtbCptNotice">
                   {__(
                     "No cards match. Pick another category or change the search.",
                     "b-testimonials-block",
@@ -610,10 +612,10 @@ const Edit = (props) => {
               )}
 
               {manual.hasMore && (
-                <div className="btb-show-more-wrap">
+                <div className="bpbtb-show-more-wrap">
                   <button
                     type="button"
-                    className="btb-show-more"
+                    className="bpbtb-show-more"
                     onClick={manual.onMore}>
                     {manual.showMoreLabel || __("Show more", "b-testimonials-block")}
                   </button>
@@ -658,7 +660,7 @@ const ReviewText = ({
     <>
       {collapsed ? (
         <p
-          className="reviewText btbTextCollapsed"
+          className="reviewText bpbtbTextCollapsed"
           {...clickable(
             () => setExpanded(true),
             __("Expand the review text to edit it", "b-testimonials-block"),

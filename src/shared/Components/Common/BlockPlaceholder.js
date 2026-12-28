@@ -33,14 +33,14 @@ const BlockPlaceholder = ({ clientId, currentBlockName, setAttributes }) => {
 	const demoIndex = getDemoIndexUrl();
 
 	return (
-		<div className="btb-my-testimonials-feeds">
+		<div className="bpbtb-my-testimonials-feeds">
 			{/* Eyebrow, title, one line of description: the same opening the
 			    plugin's Demo & Help dashboard uses, so the picker reads as part of
 			    the same product. The description was an <h3> before -- the same tag
 			    as the card titles below it, which put the page's subtitle and its
 			    twelve card headings on one level. */}
-			<header className="btbPickerHero">
-				<span className="btbPickerEyebrow">{__('Testimonial Layouts', 'b-testimonials-block')}</span>
+			<header className="bpbtbPickerHero">
+				<span className="bpbtbPickerEyebrow">{__('Testimonial Layouts', 'b-testimonials-block')}</span>
 				<h2>{__('Select Your Testimonial Block', 'b-testimonials-block')}</h2>
 				<p>{__('Choose from the popular testimonial layouts or click below for all 39 layouts', 'b-testimonials-block')}</p>
 				{/* One link for the whole collection, for the author who wants to
@@ -49,7 +49,7 @@ const BlockPlaceholder = ({ clientId, currentBlockName, setAttributes }) => {
 				    a hosted site. */}
 				{demoIndex && (
 					<a
-						className="btbPickerDemoAll"
+						className="bpbtbPickerDemoAll"
 						href={demoIndex}
 						target="_blank"
 						rel="noreferrer"
@@ -73,10 +73,10 @@ const BlockPlaceholder = ({ clientId, currentBlockName, setAttributes }) => {
 						{/* The dashboard's demo cards carry their category here, and
 						    every child block has one -- so the chip is on every card
 						    rather than only the few that also have a badge. */}
-						<span className="btbItemCat">{getChildBlockCategoryLabel(item.category)}</span>
+						<span className="bpbtbItemCat">{getChildBlockCategoryLabel(item.category)}</span>
 						<h3>{item.title}</h3>
 						<p>{item.desc}</p>
-						{item.badge && <span className="btbItemBadge">{item.badge}</span>}
+						{item.badge && <span className="bpbtbItemBadge">{item.badge}</span>}
 						{/* Pinned to the bottom of the card by CSS rather than
 						    shown on hover: a hover-only link is unreachable on a
 						    touch screen and invisible to anyone who does not
@@ -90,10 +90,10 @@ const BlockPlaceholder = ({ clientId, currentBlockName, setAttributes }) => {
 			    styles nothing could override them, and on a narrow canvas these
 			    two labels are wider than the block, so the row has to become a
 			    column. */}
-			<div className="btbPlaceholderModalBtnWrap">
+			<div className="bpbtbPlaceholderModalBtnWrap">
 				<Button
 					variant="primary"
-					className="btbOpenModalBtn"
+					className="bpbtbOpenModalBtn"
 					onClick={() => setIsModalOpen(true)}
 				>
 					<span style={{ marginRight: '6px', display: 'inline-flex', alignItems: 'center' }}>
@@ -105,7 +105,7 @@ const BlockPlaceholder = ({ clientId, currentBlockName, setAttributes }) => {
 				{setAttributes && (
 					<Button
 						variant="secondary"
-						className="btbUseClassicBtn"
+						className="bpbtbUseClassicBtn"
 						onClick={() => setAttributes({ useClassicEditor: true, isLegacyBlock: true })}
 					>
 						<span style={{ marginRight: '6px', display: 'inline-flex', alignItems: 'center' }}>

@@ -56,7 +56,7 @@ const SearchBoxPanel = ({
   );
 
   const heading = (text) => (
-    <p className="btbPanelHeading">
+    <p className="bpbtbPanelHeading">
       <strong>{text}</strong>
     </p>
   );
@@ -69,13 +69,13 @@ const SearchBoxPanel = ({
       {heading(__("Colors", "b-testimonials-block"))}
 
       <TabPanel
-        className="btbStateTabs"
+        className="bpbtbStateTabs"
         tabs={[
           { name: "normal", title: __("Normal", "b-testimonials-block") },
           { name: "focus", title: __("When Typing", "b-testimonials-block") },
         ]}>
         {(tab) => (
-          <div className="btbStateTabBody">
+          <div className="bpbtbStateTabBody">
             {"normal" === tab.name && (
               <>
                 {color(
@@ -106,7 +106,7 @@ const SearchBoxPanel = ({
                   __("Border Color:", "b-testimonials-block"),
                   "searchFocusBorder",
                 )}
-                <p className="btbHint">
+                <p className="bpbtbHint">
                   {__(
                     "Applies once someone clicks into the box. Skip it and the border turns your accent color.",
                     "b-testimonials-block",
@@ -231,7 +231,7 @@ const SearchBoxPanel = ({
         </>
       )}
 
-      <p className="btbHint">
+      <p className="bpbtbHint">
         {__(
           "The hint text inside the box (the one that says Search reviews) is set on the General tab, under Filter & Search.",
           "b-testimonials-block",

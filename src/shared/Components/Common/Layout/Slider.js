@@ -254,7 +254,7 @@ const Slider = ({
       // for the 3D arrangements; the flat slider shows every column it has.
       className={
         isCoverflow
-          ? `btb-cull${hasCardWidth ? " btb-fixed-w" : ""}`
+          ? `bpbtb-cull${hasCardWidth ? " bpbtb-fixed-w" : ""}`
           : undefined
       }
       // Read by the stylesheet as the slide width. Swiper measures the slides

@@ -9,6 +9,7 @@ import {
   ToggleControl,
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
+import { useOldClasses } from "../../shared/utils/useOldClasses";
 import BlockSwitcher from "../../shared/Components/Common/BlockSwitcher";
 import SettingsTabs from "../../shared/Components/Backend/Settings/SettingsTabs";
 import { InlineDetailMediaUpload } from '../../../../bpl-tools/Components/MediaControl/MediaControl';
@@ -242,7 +243,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
         />
       </InspectorControls>
 
-      <div { ...useBlockProps() } id={ `btbTestimonialsDir-${ clientId }` }>
+      <div { ...useBlockProps( { ref: useOldClasses() } ) } id={ `btbTestimonialsDir-${ clientId }` }>
         <Style attributes={attributes} clientId={clientId} />
         {beforeImg?.url || afterImg?.url ? (
           <BeforeAfterSlider attributes={attributes} />

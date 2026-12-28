@@ -23,7 +23,7 @@ const animateEl = ( el ) => {
 };
 
 const initStats = () => {
-	const numbers = [ ...document.querySelectorAll( '.btb-testimonial-stats[data-animate="1"] .btb-ts-number' ) ]
+	const numbers = [ ...document.querySelectorAll( '.bpbtb-testimonial-stats[data-animate="1"] .bpbtb-ts-number' ) ]
 		.filter( ( el ) => ! el.dataset.bound );
 
 	if ( ! numbers.length ) {
@@ -57,12 +57,12 @@ const bindStats = () => {
 	initStats();
 
 	document.querySelectorAll( '.wp-block-bptmb-testimonial-stats' ).forEach( ( block ) => {
-		if ( block.querySelector( '.btb-ts-number' ) ) {
+		if ( block.querySelector( '.bpbtb-ts-number' ) ) {
 			return;
 		}
 
 		new MutationObserver( ( changes, observer ) => {
-			if ( block.querySelector( '.btb-ts-number' ) ) {
+			if ( block.querySelector( '.bpbtb-ts-number' ) ) {
 				observer.disconnect();
 				initStats();
 			}

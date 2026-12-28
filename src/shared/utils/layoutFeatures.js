@@ -12,7 +12,7 @@
  * Layouts an excerpt cut and an Expand toggle cannot act on.
  *
  * Most render no review text at all. The last two do render it, but not as a
- * review paragraph: the avatar list styles its own `.btb-avatar-review` with a
+ * review paragraph: the avatar list styles its own `.bpbtb-avatar-review` with a
  * separate editor path, and the case study only falls back to `reviewText` as
  * the body of its "Solution" section. Truncating either would be wrong, so they
  * stay out rather than showing a control that does nothing.

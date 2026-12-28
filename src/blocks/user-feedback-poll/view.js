@@ -5,7 +5,7 @@ import ownEndpoint from '../../shared/utils/ownEndpoint';
 // Message text from the server goes in as text, never as markup.
 const showMessage = (el, text, type) => {
 	const span = document.createElement('span');
-	span.className = `btb-poll-${type}`;
+	span.className = `bpbtb-poll-${type}`;
 	span.textContent = text;
 	el.replaceChildren(span);
 };
@@ -14,12 +14,12 @@ const showMessage = (el, text, type) => {
 // event has already fired would never have bound at all, and delegation from the
 // document works whenever React mounts the poll.
 document.addEventListener('click', (e) => {
-	const btn = e.target?.closest?.('.btb-poll-num-btn');
+	const btn = e.target?.closest?.('.bpbtb-poll-num-btn');
 	if (!btn || btn.disabled) {
 		return;
 	}
 
-	const pollWrapper = btn.closest('.btb-poll-wrapper');
+	const pollWrapper = btn.closest('.bpbtb-poll-wrapper');
 	if (!pollWrapper) {
 		return;
 	}
@@ -29,14 +29,14 @@ document.addEventListener('click', (e) => {
 		return;
 	}
 
-	const buttons = pollWrapper.querySelectorAll('.btb-poll-num-btn');
+	const buttons = pollWrapper.querySelectorAll('.bpbtb-poll-num-btn');
 	buttons.forEach((b) => {
 		b.classList.remove('is-selected');
 		b.disabled = true;
 	});
 	btn.classList.add('is-selected');
 
-	const msgEl = pollWrapper.querySelector('.btb-poll-response-msg');
+	const msgEl = pollWrapper.querySelector('.bpbtb-poll-response-msg');
 	if (msgEl) {
 		msgEl.style.display = 'block';
 		msgEl.textContent = __('Submitting your response...', 'b-testimonials-block');

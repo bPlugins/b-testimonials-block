@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, TextControl, ToggleControl, PanelRow, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { useOldClasses } from '../../shared/utils/useOldClasses';
 import BlockSwitcher from '../../shared/Components/Common/BlockSwitcher';
 import SettingsTabs from '../../shared/Components/Backend/Settings/SettingsTabs';
 import ItemCards from '../../shared/Components/Backend/Settings/ItemCards';
@@ -82,7 +83,7 @@ const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
 								{ ( item, i, update ) => (
 									<>
 										<TextControl label={ __( 'Number', 'b-testimonials-block' ) } type="number" value={ item?.number } help={ '' === item?.number ? __( 'This stat shows on the page once it has a number.', 'b-testimonials-block' ) : undefined } onChange={ ( v ) => update( 'number', Number( v ) ) } />
-										<div className="btb-stat-inline">
+										<div className="bpbtb-stat-inline">
 											<TextControl label={ __( 'Prefix', 'b-testimonials-block' ) } value={ item?.prefix || '' } onChange={ ( v ) => update( 'prefix', v ) } />
 											<TextControl label={ __( 'Suffix', 'b-testimonials-block' ) } value={ item?.suffix || '' } onChange={ ( v ) => update( 'suffix', v ) } />
 										</div>
@@ -106,18 +107,18 @@ const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
 				/>
 			</InspectorControls>
 
-			<div { ...useBlockProps( { className: 'btb-testimonial-stats bTestimonialStats' } ) } id={ `btbTestimonialsDir-${ clientId }` }>
+			<div { ...useBlockProps( { ref: useOldClasses(), className: 'bpbtb-testimonial-stats' } ) } id={ `btbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
 				<SampleNote attributes={ attributes } setAttributes={ setAttributes } />
-				<div className={ `stats-grid btb-ts-grid ${ attributes.surfaceColor || attributes.borderColor ? 'has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 3 ) } }>
+				<div className={ `stats-grid bpbtb-ts-grid ${ attributes.surfaceColor || attributes.borderColor ? 'has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 3 ) } }>
 					{ items.map( ( item, i ) => (
-						<div className="stat-item btb-ts-item" key={ i }>
-							<div className="stat-value btb-ts-value" style={ { color: accentColor } }>
-								<span className="stat-prefix btb-ts-prefix">{ item?.prefix }</span>
-								<span className="stat-number btb-ts-number">{ '' === item?.number ? '–' : Number( item?.number ).toLocaleString() }</span>
-								<span className="stat-suffix btb-ts-suffix">{ item?.suffix }</span>
+						<div className="stat-item bpbtb-ts-item" key={ i }>
+							<div className="stat-value bpbtb-ts-value" style={ { color: accentColor } }>
+								<span className="stat-prefix bpbtb-ts-prefix">{ item?.prefix }</span>
+								<span className="stat-number bpbtb-ts-number">{ '' === item?.number ? '–' : Number( item?.number ).toLocaleString() }</span>
+								<span className="stat-suffix bpbtb-ts-suffix">{ item?.suffix }</span>
 							</div>
-							<div className="stat-label btb-ts-label">{ item?.label }</div>
+							<div className="stat-label bpbtb-ts-label">{ item?.label }</div>
 						</div>
 					) ) }
 				</div>

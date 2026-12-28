@@ -81,7 +81,7 @@ const CARD_STYLE = {
 };
 
 /**
- * The single-widget blocks whose whole widget is `.btb-badge-card`, which is one
+ * The single-widget blocks whose whole widget is `.bpbtb-badge-card`, which is one
  * of the seven selectors the Card panel's background/padding/border/shadow rule
  * names.
  *
@@ -89,8 +89,8 @@ const CARD_STYLE = {
  * stylesheet literal: the heading at 17px/700, the secondary line at 13px, the
  * score at 18px/800 and the star row at 16px, none of them reachable from the
  * sidebar. Two of those four map onto shared roles -- Style.js names
- * `.btb-badge-title` alongside the other Name parts and `.btb-badge-desc` /
- * `.btb-badge-rating .count` alongside the Designation ones -- so those two
+ * `.bpbtb-badge-title` alongside the other Name parts and `.bpbtb-badge-desc` /
+ * `.bpbtb-badge-rating .count` alongside the Designation ones -- so those two
  * panels are offered here. The score and the stars have no shared role and get
  * their own panel instead.
  *
@@ -119,7 +119,7 @@ export const LAYOUT_CONTROLS = {
   "testimonials-popup-modal": FULL,
 
   // -- Themed cards in a bespoke wrapper ------------------------------------
-  // `.btb-timeline-card`, `.btb-hero-card` and `.btb-stacked-card` hold a real
+  // `.bpbtb-timeline-card`, `.bpbtb-hero-card` and `.bpbtb-stacked-card` hold a real
   // `.single` with no `.layoutSection` above it. That used to cost them the
   // Card, Image, Name, Designation and Review Text panels, because every rule
   // behind those panels was scoped to `.layoutSection .single` and so reached
@@ -136,8 +136,8 @@ export const LAYOUT_CONTROLS = {
   "testimonials-card-stack": { ...THEMED, ...CARD_STYLE },
 
   // -- Bespoke markup ------------------------------------------------------
-  // Renders its own `.btb-avatar-*` parts, which Style.js names alongside the
-  // `.single` ones for exactly this reason, and `.btb-avatar-list-wrapper` is
+  // Renders its own `.bpbtb-avatar-*` parts, which Style.js names alongside the
+  // `.single` ones for exactly this reason, and `.bpbtb-avatar-list-wrapper` is
   // in the Card rule. Its three parts are always rendered, so no toggle for
   // them would do anything.
   // Every entry below gained controls when Style.js stopped naming only
@@ -160,8 +160,8 @@ export const LAYOUT_CONTROLS = {
     degStyle: true,
     textStyle: true,
   },
-  // `.btb-toast-text` and `.btb-toast-meta` are the message and its byline, and
-  // `.btb-toast-avatar` the photo beside them.
+  // `.bpbtb-toast-text` and `.bpbtb-toast-meta` are the message and its byline, and
+  // `.bpbtb-toast-avatar` the photo beside them.
   "social-proof-toast": {
     cardBox: true,
     image: true,
@@ -176,7 +176,7 @@ export const LAYOUT_CONTROLS = {
     degStyle: true,
     textStyle: true,
   },
-  // `.btb-case-study-grid` takes its track count from the global `columns-*`
+  // `.bpbtb-case-study-grid` takes its track count from the global `columns-*`
   // classes, but its gap is the stylesheet's own.
   "case-study-card": {
     columns: true,
@@ -216,7 +216,7 @@ export const LAYOUT_CONTROLS = {
   },
   // Question / answer / author map onto Name, Review Text and Designation.
   //
-  // No Card panel: `.btb-faq-item` is where it would land, and the stylesheet
+  // No Card panel: `.bpbtb-faq-item` is where it would land, and the stylesheet
   // recolours that border on `[open]` to mark the expanded row. An ID-scoped
   // border from the Card panel outranks the `[open]` rule, so offering it would
   // trade the open-state indicator for a box control.
@@ -349,7 +349,7 @@ export const SCORED_BADGE_LAYOUTS = [
  * The layouts whose widget is narrower than the column it sits in.
  *
  * A review badge paints around 280px and the toast 380px, both shrink-to-fit --
- * `.btb-badge-card` is `display: inline-flex` and `.btb-toast-card` carries a
+ * `.bpbtb-badge-card` is `display: inline-flex` and `.bpbtb-toast-card` carries a
  * 380px max-width -- so in a full-width column they sit against the left edge
  * with empty space beside them, and nothing in the sidebar moved them. Every
  * other layout is a grid, a slider or a card that fills its column, where an

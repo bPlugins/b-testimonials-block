@@ -207,7 +207,7 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * Review badges no longer show a sample score on the live page, and the Review Badge Widget no longer shows your testimonial count as a platform count.
 * New Rating Summary, Testimonial Stats, Star Rating Bars and Social Proof Toast blocks keep their sample content off the live page until you edit it. Blocks you already use do not change.
 * The Review Platform Trust Bar and SaaS Hero patterns no longer come with sample scores.
-* The sample reviews in the block patterns stay off the live page until you change them. Patterns already on your pages do not change: if you left their sample reviews and scores in, visitors still see them, so replace them with your own.
+* The sample reviews in the block patterns stay off the live page until you change them. Patterns already on your pages do not change: if you left their sample reviews and scores in, visitors still see them, so replace them with your own. The lists of pages and posts mark such a page with "Shows sample reviews", and the block says so in the editor.
 * Deleting the plugin with its data leaves testimonials made by other plugins alone.
 * Connect with Facebook saves the Page again.
 * Testimonials sent through the form are part of the WordPress privacy export and erase tools.
@@ -251,6 +251,7 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * Importing from another plugin keeps the password of a protected testimonial, and WooCommerce reviews of products that are not public wait for approval.
 * CSV import adds a row that is twice in the same file once, and reads 4,5 as 4.5 stars.
 * The styles of the sliders and the editor panels no longer reach other plugins.
+* Class names on the page start with `bpbtb`. The old names stay beside them, so your own CSS keeps working.
 * The slider layouts work when a column number was saved as text.
 * The Testimonial Form also refuses a WebP photo that is cut off.
 * Activating the plugin for a whole network no longer leaves Network Admin.

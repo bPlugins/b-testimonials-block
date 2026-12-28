@@ -3,12 +3,12 @@ import { fetchFreshNonces, isNonceError } from '../../shared/freshNonces';
 import ownEndpoint from '../../shared/utils/ownEndpoint';
 
 const setMessage = ( form, text, type ) => {
-	const msg = form.querySelector( '.btb-tform-msg' );
+	const msg = form.querySelector( '.bpbtb-tform-msg' );
 	if ( ! msg ) {
 		return;
 	}
 	msg.textContent = text;
-	msg.className = `btb-tform-msg is-${ type }`;
+	msg.className = `bpbtb-tform-msg is-${ type }`;
 };
 
 // The same limit as in includes/form-security.php. Checked here as well, because
@@ -16,7 +16,7 @@ const setMessage = ( form, text, type ) => {
 const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 
 const submitForm = async ( form ) => {
-	const submitBtn = form.querySelector( '.btb-tform-submit' );
+	const submitBtn = form.querySelector( '.bpbtb-tform-submit' );
 	const endpoint = ownEndpoint( window.bpbtbFormEndpoint, form.dataset.endpoint, 'bptmb/v1/submit' );
 
 	// Nothing to post to: render.php fills this in, so an empty value means
@@ -110,7 +110,7 @@ const submitForm = async ( form ) => {
 document.addEventListener(
 	'submit',
 	( e ) => {
-		const form = e.target?.closest?.( '.btb-tform' );
+		const form = e.target?.closest?.( '.bpbtb-tform' );
 		if ( ! form ) {
 			return;
 		}

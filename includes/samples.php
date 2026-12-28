@@ -63,3 +63,132 @@ function bpbtb_sample_review_bodies() {
 	$bodies[] = 'It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout';
 	return (array) apply_filters( 'bpbtb_sample_review_bodies', $bodies );
 }
+
+/**
+ * The sample texts and figures that blocks and patterns came with before 1.0.8,
+ * and the layouts that never show their review texts.
+ *
+ * @return array
+ */
+function bpbtb_old_samples() {
+	return [
+		'texts'   => array_merge(
+			array_values( bpbtb_sample_review_bodies() ),
+			[
+				'Exceptional service and outstanding quality!',
+				'Transformed our workflow, highly recommended.',
+				'Great support team and very user friendly.',
+				'Bought the annual plan',
+			]
+		),
+		'noTexts' => [
+			'capterra-review-badge',
+			'facebook-review-badge',
+			'g2-review-badge',
+			'google-review-badge',
+			'trustpilot-review-badge',
+			'review-badge-widget',
+			'verified-buyer-badge',
+			'user-feedback-poll',
+		],
+		'summary' => [ [ 4.8, 1234 ], [ 4.9, 1240 ] ],
+		'stats'   => [ 5000, 4.9, 98 ],
+		'badges'  => [ '312 reviews', '1,204 reviews', '486 reviews' ],
+	];
+}
+
+/**
+ * Whether a block saved before 1.0.8 shows visitors a sample review or figure.
+ * Such a block has no `sample` attribute, and is left as it is.
+ *
+ * @param array $block Parsed block.
+ * @return bool
+ */
+function bpbtb_block_shows_samples( $block ) {
+	foreach ( $block['innerBlocks'] ?? [] as $inner ) {
+		if ( bpbtb_block_shows_samples( $inner ) ) {
+			return true;
+		}
+	}
+
+	$name = (string) ( $block['blockName'] ?? '' );
+	$type = 0 === strpos( $name, 'bptmb/' ) ? WP_Block_Type_Registry::get_instance()->get_registered( $name ) : null;
+
+	// A block with inner blocks only holds them.
+	if ( ! $type || ! empty( $block['innerBlocks'] ) ) {
+		return false;
+	}
+
+	$attributes = $type->prepare_attributes_for_render( (array) $block['attrs'] );
+
+	if ( isset( $attributes['sample'] ) || 'cpt' === ( $attributes['dataSource'] ?? '' ) ) {
+		return false;
+	}
+
+	$samples = bpbtb_old_samples();
+	$layout  = $attributes['layout'] ?? '';
+	$items   = array_filter( (array) ( $attributes['items'] ?? [] ), 'is_array' );
+
+	if ( 'rating-summary' === $layout ) {
+		return in_array( [ (float) ( $attributes['rating'] ?? 0 ), (int) ( $attributes['count'] ?? 0 ) ], $samples['summary'], true );
+	}
+
+	if ( 'testimonial-stats' === $layout ) {
+		return $items && ! array_diff( array_map( 'strval', array_column( $items, 'number' ) ), array_map( 'strval', $samples['stats'] ) );
+	}
+
+	if ( in_array( $attributes['badgeCount'] ?? '', $samples['badges'], true ) ) {
+		$platform = 'manual' === ( $attributes['ratingSource'] ?? 'live' ) ? '' : BPBTB_Review_Sources::platform_for_attributes( $attributes );
+
+		// A connected platform shows its own figures instead.
+		return ! $platform || ! BPBTB_Review_Sources::is_connected( $platform );
+	}
+
+	if ( in_array( $layout, $samples['noTexts'], true ) ) {
+		return false;
+	}
+
+	foreach ( $items as $item ) {
+		$text = is_string( $item['reviewText'] ?? null ) ? strtolower( trim( $item['reviewText'] ) ) : '';
+
+		foreach ( $samples['texts'] as $sample ) {
+			if ( is_string( $sample ) && '' !== $sample && 0 === strpos( $text, strtolower( $sample ) ) ) {
+				return true;
+			}
+		}
+	}
+
+	return false;
+}
+
+/**
+ * Mark the pages that still show sample reviews in the list of pages and posts.
+ *
+ * @param string[] $states Post states.
+ * @param WP_Post  $post   Post.
+ * @return string[]
+ */
+function bpbtb_sample_post_state( $states, $post ) {
+	if ( false === strpos( $post->post_content, '<!-- wp:bptmb/' ) || ! current_user_can( 'edit_post', $post->ID ) ) {
+		return $states;
+	}
+
+	foreach ( parse_blocks( $post->post_content ) as $block ) {
+		if ( bpbtb_block_shows_samples( $block ) ) {
+			$states['bpbtb_samples'] = esc_html__( 'Shows sample reviews', 'b-testimonials-block' );
+			break;
+		}
+	}
+
+	return $states;
+}
+add_filter( 'display_post_states', 'bpbtb_sample_post_state', 10, 2 );
+
+function bpbtb_editor_samples() {
+	wp_add_inline_script(
+		'bpbtb-blocks-editor',
+		'window.bpbtbSamples = ' . wp_json_encode( bpbtb_old_samples(), JSON_HEX_TAG ) . ';',
+		'before'
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'bpbtb_editor_samples', 20 );

@@ -10,16 +10,16 @@ $brandColor: #146ef5;
 }
 
 // WordPress puts a margin on dashicons inside icon buttons.
-:is(.btbInspector, .components-popover[class*="bPl"], .components-modal__frame[class*="bPl"]) .components-button.has-icon .dashicon {
+:is(.bpbtbInspector, .components-popover[class*="bPl"], .components-modal__frame[class*="bPl"]) .components-button.has-icon .dashicon {
   margin: 0;
 }
 
 // Custom
-.btbNowEditing {
+.bpbtbNowEditing {
   outline: 2px solid $brandColor;
 }
 
-.btbCptNotice {
+.bpbtbCptNotice {
   padding: 30px 20px;
   text-align: center;
   border: 1px dashed #c3c4c7;
@@ -34,20 +34,20 @@ $brandColor: #146ef5;
 
 // The CPT preview while a new query is loading: the old cards stay, dimmed,
 // with a label pinned to the top so the change is visibly in progress.
-.btbCptPreview {
+.bpbtbCptPreview {
   position: relative;
 
-  > .btbTestimonialsDir {
+  > .bpbtbTestimonialsDir {
     transition: opacity 0.2s ease;
   }
 
-  &--updating > .btbTestimonialsDir {
+  &--updating > .bpbtbTestimonialsDir {
     opacity: 0.45;
     pointer-events: none;
   }
 }
 
-.btbCptPreviewBadge {
+.bpbtbCptPreviewBadge {
   position: sticky;
   top: 12px;
   z-index: 5;
@@ -72,7 +72,7 @@ $brandColor: #146ef5;
 // A note under a control. Same look as the help line WordPress puts under
 // its own controls (12px, soft gray), so a note written by hand and a help
 // prop sit side by side without one looking bigger or darker than the other.
-.btbHint {
+.bpbtbHint {
   margin: 8px 0 14px;
   font-size: 12px;
   line-height: 18px;
@@ -81,7 +81,7 @@ $brandColor: #146ef5;
 
 // Section headings and the Normal / Hover / Selected tabs inside the Filter
 // Bar panel.
-.btbPanelHeading {
+.bpbtbPanelHeading {
   margin: 24px 0 12px;
   padding-top: 16px;
   font-size: 11px;
@@ -97,7 +97,7 @@ $brandColor: #146ef5;
   }
 }
 
-.btbStateTabs {
+.bpbtbStateTabs {
   .components-tab-panel__tabs {
     margin-bottom: 12px;
     border-bottom: 1px solid #e0e0e0;
@@ -112,7 +112,7 @@ $brandColor: #146ef5;
 }
 
 // The line under Content Source that confirms what the preview is showing.
-.btbCptStatus {
+.bpbtbCptStatus {
   display: flex;
   align-items: center;
   min-height: 24px;
@@ -139,7 +139,7 @@ $brandColor: #146ef5;
 
 // The shortcode-copy bar shown above the block on the "Testimonials Block"
 // CPT screen -- see includes/display-cpt.php and Backend/FrontShortCode.js.
-.btbShortcodeBar {
+.bpbtbShortcodeBar {
   display: flex;
   align-items: center;
   background: #f8f9fb;
@@ -149,7 +149,7 @@ $brandColor: #146ef5;
   margin: 0 0 15px;
   border: 1px solid #f1f5f9;
 
-  .btbShortcodeInputGroup {
+  .bpbtbShortcodeInputGroup {
     display: flex;
     align-items: center;
     background: #fff;
@@ -176,7 +176,7 @@ $brandColor: #146ef5;
       cursor: default;
     }
 
-    .btbShortcodeCopy {
+    .bpbtbShortcodeCopy {
       background: rgba($brandColor, 0.08);
       color: $brandColor;
       border: none;
@@ -197,7 +197,7 @@ $brandColor: #146ef5;
         transform: scale(0.95);
       }
 
-      .btbShortcodeTooltip {
+      .bpbtbShortcodeTooltip {
         // Below the button, not above: this button can be the very first
         // thing in the block (see FrontShortCode.js), so on a freshly opened
         // "Testimonials Block" post the bar sits right at the top of the
@@ -235,7 +235,7 @@ $brandColor: #146ef5;
         }
       }
 
-      &:hover .btbShortcodeTooltip {
+      &:hover .bpbtbShortcodeTooltip {
         visibility: visible;
         opacity: 1;
         transform: translateY(0);
@@ -243,7 +243,7 @@ $brandColor: #146ef5;
     }
   }
 
-  .btbShortcodeLabel {
+  .bpbtbShortcodeLabel {
     font-size: 14px;
     color: #64748b;
     font-weight: 400;
@@ -259,7 +259,7 @@ $brandColor: #146ef5;
 // build their own wrapper, which left their overlay unpositioned -- and once
 // `.img` started clipping its overflow, invisible. Anchoring is per-avatar
 // in frontend.scss; the overlay rule itself is layout-agnostic.
-.bTestimonials {
+.bpbtb-testimonials {
   .upload {
     position: absolute;
     top: 0;
@@ -292,7 +292,7 @@ $brandColor: #146ef5;
 // `textLength` in JS, exactly as the front end cuts it, so there is nothing to
 // truncate here -- this only advertises that clicking the excerpt expands it
 // back into an editable field.
-.reviewText.btbTextCollapsed {
+.reviewText.bpbtbTextCollapsed {
 	cursor: text;
 }
 
@@ -345,7 +345,7 @@ $brandColor: #146ef5;
  * component sets the class and nothing else, and a second copy of these three
  * declarations in JS is a copy that drifts.
  */
-.btb-card-selector-list {
+.bpbtb-card-selector-list {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px;
@@ -376,14 +376,14 @@ $brandColor: #146ef5;
  * applied to every panel in the plugin, so no unrelated control moves.
  */
 .bPlPanelBody.editItem,
-.bPlPanelBody .btb-section-card {
+.bPlPanelBody .bpbtb-section-card {
 	> * + * {
 		margin-top: 16px;
 	}
 
 	// The title button and the card chips keep the spacing they already had.
 	> .components-panel__body-title + *,
-	> .btb-card-selector-list + * {
+	> .bpbtb-card-selector-list + * {
 		margin-top: 0;
 	}
 
@@ -404,7 +404,7 @@ $brandColor: #146ef5;
  * rules that reach the child paths directly, which an inline style on the
  * parent cannot beat.
  */
-svg.btb-inserter-icon[fill="none"] * {
+svg.bpbtb-inserter-icon[fill="none"] * {
 	fill: none;
 }
 
@@ -435,30 +435,30 @@ svg.btb-inserter-icon[fill="none"] * {
    placeholder's cards below -- the first four of the eight colours the Demos
    route assigns, in its order. One map, so the same block is the same colour on
    every surface. */
-.btb-custom-modal-dialog,
-.btb-my-testimonials-feeds {
+.bpbtb-custom-modal-dialog,
+.bpbtb-my-testimonials-feeds {
   .layouts-item,
-  .btb-cat-chip.is-layouts {
+  .bpbtb-cat-chip.is-layouts {
     --accent: #3b82f6;
   }
 
   .social-item,
-  .btb-cat-chip.is-social {
+  .bpbtb-cat-chip.is-social {
     --accent: #10b981;
   }
 
   .media-item,
-  .btb-cat-chip.is-media {
+  .bpbtb-cat-chip.is-media {
     --accent: #8b5cf6;
   }
 
   .interactive-item,
-  .btb-cat-chip.is-interactive {
+  .bpbtb-cat-chip.is-interactive {
     --accent: #f59e0b;
   }
 }
 
-.btb-custom-modal-backdrop {
+.bpbtb-custom-modal-backdrop {
   position: fixed;
   inset: 0;
   z-index: 999999;
@@ -468,10 +468,10 @@ svg.btb-inserter-icon[fill="none"] * {
   align-items: center;
   justify-content: center;
   padding: 20px;
-  animation: btbFadeIn 0.2s ease-out;
+  animation: bpbtbFadeIn 0.2s ease-out;
 }
 
-@keyframes btbFadeIn {
+@keyframes bpbtbFadeIn {
   from {
     opacity: 0;
   }
@@ -480,7 +480,7 @@ svg.btb-inserter-icon[fill="none"] * {
   }
 }
 
-.btb-custom-modal-dialog {
+.bpbtb-custom-modal-dialog {
   --btb-modal-primary: #0b81ee;
   --btb-modal-title: #001737;
   --btb-modal-content: #1b2e4b;
@@ -496,10 +496,10 @@ svg.btb-inserter-icon[fill="none"] * {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: btbScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: bpbtbScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes btbScaleUp {
+@keyframes bpbtbScaleUp {
   from {
     transform: scale(0.95);
     opacity: 0;
@@ -510,7 +510,7 @@ svg.btb-inserter-icon[fill="none"] * {
   }
 }
 
-.btb-custom-modal-header {
+.bpbtb-custom-modal-header {
   padding: 20px 24px;
   display: flex;
   align-items: center;
@@ -519,7 +519,7 @@ svg.btb-inserter-icon[fill="none"] * {
   background: #ffffff;
   border-bottom: 1px solid var(--btb-modal-line);
 
-  .btb-modal-title-wrap {
+  .bpbtb-modal-title-wrap {
     display: flex;
     align-items: center;
     gap: 14px;
@@ -527,7 +527,7 @@ svg.btb-inserter-icon[fill="none"] * {
 
   /* Flat tint, not a gradient with a coloured drop shadow: the same tile the
      dashboard's cards use, at the size the header needs. */
-  .btb-modal-header-icon {
+  .bpbtb-modal-header-icon {
     width: 44px;
     height: 44px;
     flex-shrink: 0;
@@ -552,7 +552,7 @@ svg.btb-inserter-icon[fill="none"] * {
    * TESTIMONIAL BLOCK SWITCHER. Plugin chrome should read the same whatever theme
    * is active, so anything a theme is likely to set on a heading is set here.
    */
-  .btb-modal-title {
+  .bpbtb-modal-title {
     margin: 0;
     font-size: 20px;
     font-weight: 700;
@@ -563,7 +563,7 @@ svg.btb-inserter-icon[fill="none"] * {
     color: var(--btb-modal-title);
   }
 
-  .btb-modal-desc {
+  .bpbtb-modal-desc {
     margin: 2px 0 0;
     font-size: 13px;
     line-height: 1.5;
@@ -575,7 +575,7 @@ svg.btb-inserter-icon[fill="none"] * {
   /* The old button spun 90 degrees into red on hover. The dashboard's own modal
      close is a quiet square that darkens; a dialog's dismiss control should not
      be the liveliest thing on screen. */
-  .btb-modal-close-btn {
+  .bpbtb-modal-close-btn {
     width: 34px;
     height: 34px;
     flex-shrink: 0;
@@ -596,7 +596,7 @@ svg.btb-inserter-icon[fill="none"] * {
   }
 }
 
-.btb-custom-modal-toolbar {
+.bpbtb-custom-modal-toolbar {
   padding: 14px 24px;
   display: flex;
   align-items: center;
@@ -607,7 +607,7 @@ svg.btb-inserter-icon[fill="none"] * {
   border-bottom: 1px solid var(--btb-modal-line);
 }
 
-.btb-modal-cats {
+.bpbtb-modal-cats {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
@@ -615,7 +615,7 @@ svg.btb-inserter-icon[fill="none"] * {
 
 /* The dashboard's filter chip: a dot in the category's colour, a label, and the
    dark-navy active state -- not a rounded pill that turns solid brand blue. */
-.btb-cat-chip {
+.bpbtb-cat-chip {
   --accent: rgba(27, 46, 75, 0.4);
   display: inline-flex;
   align-items: center;
@@ -655,7 +655,7 @@ svg.btb-inserter-icon[fill="none"] * {
   }
 }
 
-.btb-modal-search-box {
+.bpbtb-modal-search-box {
   position: relative;
   display: flex;
   align-items: center;
@@ -719,7 +719,7 @@ svg.btb-inserter-icon[fill="none"] * {
   }
 }
 
-.btb-custom-modal-grid {
+.bpbtb-custom-modal-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 16px;
@@ -749,7 +749,7 @@ svg.btb-inserter-icon[fill="none"] * {
   }
 }
 
-.btb-modern-card {
+.bpbtb-modern-card {
   --accent: #0b81ee;
   position: relative;
   /*
@@ -799,7 +799,7 @@ svg.btb-inserter-icon[fill="none"] * {
   }
 }
 
-.btb-modern-card-header {
+.bpbtb-modern-card-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -807,7 +807,7 @@ svg.btb-inserter-icon[fill="none"] * {
   margin-bottom: 12px;
 }
 
-.btb-modern-icon {
+.bpbtb-modern-icon {
   width: 44px;
   height: 44px;
   flex-shrink: 0;
@@ -830,7 +830,7 @@ svg.btb-inserter-icon[fill="none"] * {
 /* A tag in the card's own accent instead of a red-orange gradient pill -- that
    was the only warm colour in the plugin's admin UI, and it fired on a third of
    the cards at once. */
-.btb-modern-badge {
+.bpbtb-modern-badge {
   align-self: flex-start;
   padding: 3px 8px;
   font-size: 10px;
@@ -843,15 +843,15 @@ svg.btb-inserter-icon[fill="none"] * {
   border-radius: 0;
 }
 
-.btb-modern-card-body {
+.bpbtb-modern-card-body {
   flex: 1;
   margin-bottom: 14px;
 }
 
 /* Prefixed, and stating text-transform/font-style, for the reason given on
-   .btb-modal-title above: an h4 and a p are exactly what a theme's editor styles
+   .bpbtb-modal-title above: an h4 and a p are exactly what a theme's editor styles
    restyle, and one class alone loses to `.editor-styles-wrapper h4`. */
-.btb-custom-modal-dialog .btb-modern-card-title {
+.bpbtb-custom-modal-dialog .bpbtb-modern-card-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -865,7 +865,7 @@ svg.btb-inserter-icon[fill="none"] * {
   color: #001737;
 }
 
-.btb-active-pill {
+.bpbtb-active-pill {
   padding: 2px 7px;
   font-size: 10px;
   font-weight: 700;
@@ -876,7 +876,7 @@ svg.btb-inserter-icon[fill="none"] * {
   background: color-mix(in srgb, var(--accent) 20%, #ffffff);
 }
 
-.btb-custom-modal-dialog .btb-modern-card-desc {
+.bpbtb-custom-modal-dialog .bpbtb-modern-card-desc {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
@@ -890,7 +890,7 @@ svg.btb-inserter-icon[fill="none"] * {
    action and it has to fit on one line at this card width, which it stopped
    doing the moment a word sat beside it. The name lives in the title attribute
    instead -- see DemoLink. */
-.btb-modern-card-footer {
+.bpbtb-modern-card-footer {
   display: flex;
   align-items: stretch;
   gap: 8px;
@@ -900,7 +900,7 @@ svg.btb-inserter-icon[fill="none"] * {
      gap and the demo square are taken out -- and "Currently Selected" needs all
      but a few of them. Buying back 12px keeps the longest label on one line at
      the narrowest column the grid can produce. */
-  .btb-modern-select-btn {
+  .bpbtb-modern-select-btn {
     flex: 1 1 auto;
     width: auto;
     min-width: 0;
@@ -909,7 +909,7 @@ svg.btb-inserter-icon[fill="none"] * {
   }
 }
 
-.btb-modern-demo-btn {
+.bpbtb-modern-demo-btn {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
@@ -945,7 +945,7 @@ svg.btb-inserter-icon[fill="none"] * {
   }
 }
 
-.btb-modern-select-btn {
+.bpbtb-modern-select-btn {
   width: 100%;
   padding: 8px 16px;
   font-size: 13px;
@@ -1003,26 +1003,26 @@ svg.btb-inserter-icon[fill="none"] * {
    * before. What was actually short of room was not the box but what this
    * media query fills it with, so that is all that is changed below.
    */
-  .btb-custom-modal-header {
+  .bpbtb-custom-modal-header {
     padding: 12px 16px;
 
     /* The title alone says what this is. The second line explains it, which is
        worth a row of a 1080px dialog and not a row of a phone. */
-    .btb-modal-desc {
+    .bpbtb-modal-desc {
       display: none;
     }
 
-    .btb-modal-header-icon {
+    .bpbtb-modal-header-icon {
       width: 36px;
       height: 36px;
     }
 
-    .btb-modal-title {
+    .bpbtb-modal-title {
       font-size: 16px;
     }
   }
 
-  .btb-custom-modal-toolbar {
+  .bpbtb-custom-modal-toolbar {
     padding: 10px 16px;
     /* Chips above, search below, instead of both fighting for one row. */
     flex-direction: column;
@@ -1042,14 +1042,14 @@ svg.btb-inserter-icon[fill="none"] * {
    *
    * At this size all five fit in two rows, so nothing has to be discovered.
    */
-  .btb-modal-cats {
+  .bpbtb-modal-cats {
     flex-wrap: wrap;
     gap: 6px;
     min-width: 0;
     max-width: 100%;
   }
 
-  .btb-cat-chip {
+  .bpbtb-cat-chip {
     flex: 0 0 auto;
     padding: 6px 10px;
     font-size: 12px;
@@ -1058,7 +1058,7 @@ svg.btb-inserter-icon[fill="none"] * {
 
   /* Its `flex: 0 1 300px` is a width in the desktop row; in this column it
      would be a 300px-tall search box. */
-  .btb-modal-search-box {
+  .bpbtb-modal-search-box {
     flex: 0 0 auto;
     width: 100%;
     max-width: 100%;
@@ -1071,11 +1071,11 @@ svg.btb-inserter-icon[fill="none"] * {
    * This dialog is portalled into the admin document, so forms.css reaches it
    * now -- and under 782px that sets `padding: 3px 10px; font-size: 16px` on
    * every text input, which drops the room the search icon sits in. Its
-   * `input[type="text"]` is exactly as specific as the `.btb-modal-search-box
+   * `input[type="text"]` is exactly as specific as the `.bpbtb-modal-search-box
    * input` these rules live in, so which one won came down to which stylesheet
    * the browser read last. Naming the toolbar as well settles it.
    */
-  .btb-custom-modal-toolbar .btb-modal-search-box input {
+  .bpbtb-custom-modal-toolbar .bpbtb-modal-search-box input {
     box-sizing: border-box;
     width: 100%;
     min-height: 0;
@@ -1084,7 +1084,7 @@ svg.btb-inserter-icon[fill="none"] * {
     line-height: 1.4;
   }
 
-  .btb-custom-modal-grid {
+  .bpbtb-custom-modal-grid {
     grid-template-columns: 1fr;
     padding: 16px;
     /* A flex child that scrolls needs this, or its content floor keeps it from
@@ -1121,7 +1121,7 @@ svg.btb-inserter-icon[fill="none"] * {
  * block that has not been configured yet, and the inline SVG brand marks, which
  * keep their own colours inside the tinted tile.
  */
-.btb-my-testimonials-feeds {
+.bpbtb-my-testimonials-feeds {
   /* Same tokens as the dashboard: #0B81EE primary from src/admin/dashboard.scss,
      titles and body text from bpl-tools/Admin/__variables.scss. */
   --btb-pick-primary: #0b81ee;
@@ -1135,7 +1135,7 @@ svg.btb-inserter-icon[fill="none"] * {
   padding: 28px 24px;
   margin: 20px 0;
 
-  .btbPickerHero {
+  .bpbtbPickerHero {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1144,7 +1144,7 @@ svg.btb-inserter-icon[fill="none"] * {
     margin: 0 auto;
     text-align: center;
 
-    .btbPickerEyebrow {
+    .bpbtbPickerEyebrow {
       padding: 5px 12px;
       font-size: 12px;
       font-weight: 700;
@@ -1180,7 +1180,7 @@ svg.btb-inserter-icon[fill="none"] * {
 
     /* Quiet by design: it sits under the page's own title, and the twelve cards
        below it are the thing to act on. */
-    .btbPickerDemoAll {
+    .bpbtbPickerDemoAll {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -1284,7 +1284,7 @@ svg.btb-inserter-icon[fill="none"] * {
         transition: none;
       }
 
-      .btbItemCat {
+      .bpbtbItemCat {
         align-self: flex-start;
         padding: 3px 8px;
         font-size: 11px;
@@ -1321,7 +1321,7 @@ svg.btb-inserter-icon[fill="none"] * {
          it touches, so it reads as part of the card instead of a sticker on top
          of it. The red-orange gradient is gone -- it was the only warm colour in
          the plugin's admin UI, and it fired on a third of the cards. */
-      .btbItemBadge {
+      .bpbtbItemBadge {
         position: absolute;
         top: 0;
         right: 0;
@@ -1341,7 +1341,7 @@ svg.btb-inserter-icon[fill="none"] * {
          `align-self` keeps the hit area to the words: the card is one big
          button, and a full-width link across it would swallow clicks meant for
          the card. */
-      .btbDemoLink {
+      .bpbtbDemoLink {
         margin-top: auto;
         align-self: flex-start;
         display: inline-flex;
@@ -1371,19 +1371,19 @@ svg.btb-inserter-icon[fill="none"] * {
 
       /* Legible only once the card is the one being considered, so the grid
          reads as titles and descriptions rather than as twelve links. */
-      &:hover .btbDemoLink,
-      .btbDemoLink:hover,
-      .btbDemoLink:focus-visible {
+      &:hover .bpbtbDemoLink,
+      .bpbtbDemoLink:hover,
+      .bpbtbDemoLink:focus-visible {
         color: var(--accent);
       }
 
-      .btbDemoLink:hover {
+      .bpbtbDemoLink:hover {
         text-decoration: underline;
       }
     }
   }
 
-  .btbPlaceholderModalBtnWrap {
+  .bpbtbPlaceholderModalBtnWrap {
     margin-top: 24px;
     display: flex;
     flex-wrap: wrap;
@@ -1392,15 +1392,15 @@ svg.btb-inserter-icon[fill="none"] * {
     gap: 12px;
   }
 
-  .btbOpenModalBtn,
-  .btbUseClassicBtn {
+  .bpbtbOpenModalBtn,
+  .bpbtbUseClassicBtn {
     border-radius: 0 !important;
     padding: 8px 18px !important;
     font-size: 13px !important;
     font-weight: 600 !important;
   }
 
-  .btbOpenModalBtn {
+  .bpbtbOpenModalBtn {
     background: var(--btb-pick-primary) !important;
     border-color: var(--btb-pick-primary) !important;
 
@@ -1413,10 +1413,10 @@ svg.btb-inserter-icon[fill="none"] * {
 }
 
 @media (max-width: 600px) {
-  .btb-my-testimonials-feeds {
+  .bpbtb-my-testimonials-feeds {
     padding: 20px 14px;
 
-    .btbPickerHero h2 {
+    .bpbtbPickerHero h2 {
       font-size: 22px;
     }
 
@@ -1432,13 +1432,13 @@ svg.btb-inserter-icon[fill="none"] * {
      * Button will not wrap or shrink it, so the row ran off the canvas rather
      * than wrapping onto a second line.
      */
-    .btbPlaceholderModalBtnWrap {
+    .bpbtbPlaceholderModalBtnWrap {
       flex-direction: column;
       align-items: stretch;
     }
 
-    .btbOpenModalBtn,
-    .btbUseClassicBtn {
+    .bpbtbOpenModalBtn,
+    .bpbtbUseClassicBtn {
       width: 100%;
       /* A Button is a fixed-height nowrap line by default; both have to give
          for a label this long to fit a phone. */
@@ -1459,7 +1459,7 @@ svg.btb-inserter-icon[fill="none"] * {
  * every layout off, so the grid needs something to say rather than collapsing
  * to an empty box.
  */
-.btb-modal-empty {
+.bpbtb-modal-empty {
 	grid-column: 1 / -1;
 	margin: 0;
 	padding: 40px 20px;
@@ -1476,13 +1476,13 @@ svg.btb-inserter-icon[fill="none"] * {
  * badge is showing 4.9 because nothing is connected and that is the demo
  * figure". The two used to be indistinguishable.
  */
-.btbLiveStatus {
+.bpbtbLiveStatus {
 	padding: 10px 12px;
 	background: rgba(15, 23, 42, 0.03);
 	border-left: 2px solid #10b981;
 }
 
-.btbLiveFigures {
+.bpbtbLiveFigures {
 	display: flex;
 	align-items: baseline;
 	gap: 8px;
@@ -1504,7 +1504,7 @@ svg.btb-inserter-icon[fill="none"] * {
 // checkboxes stretching the panel far past the screen is a worse experience
 // than a short scroll -- see ReviewPicker.js's SEARCH_THRESHOLD for the search
 // box that appears alongside it past the same point.
-.btbReviewPickerList {
+.bpbtbReviewPickerList {
 	max-height: 280px;
 	overflow-y: auto;
 	// A hairline seam only where there is something to scroll past, not
@@ -1515,7 +1515,7 @@ svg.btb-inserter-icon[fill="none"] * {
 	margin-top: 8px;
 }
 
-.btbLiveNote {
+.bpbtbLiveNote {
 	display: flex;
 	align-items: center;
 	gap: 6px;
@@ -1537,13 +1537,13 @@ svg.btb-inserter-icon[fill="none"] * {
 	}
 }
 
-.btbLiveStatus .components-button {
+.bpbtbLiveStatus .components-button {
 	margin-top: 8px;
 }
 
 // Sidebar tabs. Newer WordPress turns the tab text near black and draws a small
 // round grey box on hover. Keep the brand blue and tint the whole tab instead.
-.btbInspector.bPlTabPanel > .components-tab-panel__tabs .components-tab-panel__tabs-item {
+.bpbtbInspector.bPlTabPanel > .components-tab-panel__tabs .components-tab-panel__tabs-item {
   &:not(:disabled) {
     color: $brandColor;
   }

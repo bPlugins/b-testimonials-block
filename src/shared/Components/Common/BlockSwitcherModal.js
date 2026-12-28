@@ -156,32 +156,32 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 	return createPortal(
 		// Backdrop dismissal is a mouse convenience only; Escape is handled above.
 		<div
-			className="btb-custom-modal-backdrop"
+			className="bpbtb-custom-modal-backdrop"
 			role="presentation"
 			onClick={(e) => e.target === e.currentTarget && onRequestClose()}
 		>
 			<div
-				className="btb-custom-modal-dialog"
+				className="bpbtb-custom-modal-dialog"
 				role="dialog"
 				aria-modal="true"
 				aria-label={__('Testimonial Block Switcher', 'b-testimonials-block')}
 			>
 				{/* Custom Modern Header */}
-				<div className="btb-custom-modal-header">
-					<div className="btb-modal-title-wrap">
-						<div className="btb-modal-header-icon">
+				<div className="bpbtb-custom-modal-header">
+					<div className="bpbtb-modal-title-wrap">
+						<div className="bpbtb-modal-header-icon">
 							{getLayoutSvgIcon('grid-view', 24, '#ffffff')}
 						</div>
 						<div>
-							<h3 className="btb-modal-title">{__('Testimonial Block Switcher', 'b-testimonials-block')}</h3>
-							<p className="btb-modal-desc">
+							<h3 className="bpbtb-modal-title">{__('Testimonial Block Switcher', 'b-testimonials-block')}</h3>
+							<p className="bpbtb-modal-desc">
 								{__('Select from 39 modern layouts & social proof widgets', 'b-testimonials-block')}
 							</p>
 						</div>
 					</div>
 					<button
 						type="button"
-						className="btb-modal-close-btn"
+						className="bpbtb-modal-close-btn"
 						onClick={onRequestClose}
 						aria-label={__('Close modal', 'b-testimonials-block')}
 					>
@@ -190,22 +190,22 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 				</div>
 
 				{/* Custom Modern Toolbar */}
-				<div className="btb-custom-modal-toolbar">
-					<div className="btb-modal-cats">
+				<div className="bpbtb-custom-modal-toolbar">
+					<div className="bpbtb-modal-cats">
 						{categories.map((cat) => (
 							<button
 								key={cat.id}
 								type="button"
 								// `is-<id>` carries the category's accent to the chip's dot,
 								// from the one accent map in editor.scss.
-								className={`btb-cat-chip is-${cat.id} ${activeCategory === cat.id ? 'is-active' : ''}`}
+								className={`bpbtb-cat-chip is-${cat.id} ${activeCategory === cat.id ? 'is-active' : ''}`}
 								onClick={() => setActiveCategory(cat.id)}
 							>
 								{cat.label}
 							</button>
 						))}
 					</div>
-					<div className="btb-modal-search-box">
+					<div className="bpbtb-modal-search-box">
 						<span className="search-icon">
 							{getLayoutSvgIcon('search', 16)}
 						</span>
@@ -228,13 +228,13 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 				</div>
 
 				{/* Custom Modern Cards Grid Container with Single Scrollbar */}
-				<div className="btb-custom-modal-grid">
+				<div className="bpbtb-custom-modal-grid">
 					{/* An empty grid is now reachable without a search term: every
 					    layout in a category can be switched off on the All Blocks
 					    screen, and all of them can. Saying so beats an empty box
 					    that reads as a broken modal. */}
 					{! filteredBlocks.length && (
-						<p className="btb-modal-empty">
+						<p className="bpbtb-modal-empty">
 							{searchQuery
 								? __('No layout matches that search.', 'b-testimonials-block')
 								: __(
@@ -251,32 +251,32 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 								key={item.name}
 								// `<category>-item` tints the card with its category's accent,
 								// the same class the canvas placeholder's cards carry.
-								className={`btb-modern-card ${item.category}-item ${isCurrent ? 'is-active' : ''}`}
+								className={`bpbtb-modern-card ${item.category}-item ${isCurrent ? 'is-active' : ''}`}
 								{...clickable(() => handleSelectChildBlock(item.name), item.title)}
 							>
-								<div className="btb-modern-card-header">
-									<div className="btb-modern-icon">
+								<div className="bpbtb-modern-card-header">
+									<div className="bpbtb-modern-icon">
 										{getLayoutSvgIcon(item.icon, 24)}
 									</div>
-									{item.badge && <span className="btb-modern-badge">{item.badge}</span>}
+									{item.badge && <span className="bpbtb-modern-badge">{item.badge}</span>}
 								</div>
 
-								<div className="btb-modern-card-body">
-									<h4 className="btb-modern-card-title">
+								<div className="bpbtb-modern-card-body">
+									<h4 className="bpbtb-modern-card-title">
 										{item.title}
-										{isCurrent && <span className="btb-active-pill">{__('Active', 'b-testimonials-block')}</span>}
+										{isCurrent && <span className="bpbtb-active-pill">{__('Active', 'b-testimonials-block')}</span>}
 									</h4>
-									<p className="btb-modern-card-desc">{item.desc}</p>
+									<p className="bpbtb-modern-card-desc">{item.desc}</p>
 								</div>
 
 								{/* The demo sits beside the choice rather than
 								    replacing it: the card's job is still to
 								    switch the layout, and looking first is the
 								    lighter of the two actions. */}
-								<div className="btb-modern-card-footer">
+								<div className="bpbtb-modern-card-footer">
 									<button
 										type="button"
-										className={`btb-modern-select-btn ${isCurrent ? 'is-selected' : ''}`}
+										className={`bpbtb-modern-select-btn ${isCurrent ? 'is-selected' : ''}`}
 										onClick={(e) => {
 											e.stopPropagation();
 											handleSelectChildBlock(item.name);
@@ -287,7 +287,7 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 									<DemoLink
 										blockName={item.name}
 										title={item.title}
-										className="btb-modern-demo-btn"
+										className="bpbtb-modern-demo-btn"
 										label=""
 										iconSize={15}
 									/>

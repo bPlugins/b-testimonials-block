@@ -170,15 +170,15 @@ export const ROLE_LABELS = {
 	'client-logos': {
 		trackColor: __( 'Logo Tile Background', 'b-testimonials-block' ),
 	},
-	// frontend.scss: `.btb-ct-table th { background: var(--btb-track, #f8fafc) }`
+	// frontend.scss: `.bpbtb-ct-table th { background: var(--btb-track, #f8fafc) }`
 	'comparison-testimonial-table': {
 		trackColor: __( 'Header Row', 'b-testimonials-block' ),
 	},
-	// frontend.scss: `.btb-bubble-content { background: var(--btb-track, #f1f5f9) }`
+	// frontend.scss: `.bpbtb-bubble-content { background: var(--btb-track, #f1f5f9) }`
 	'testimonials-floating-bubble': {
 		trackColor: __( 'Bubble Background', 'b-testimonials-block' ),
 	},
-	// frontend.scss: `.btb-stack-dot { background: var(--btb-track) }`, and the
+	// frontend.scss: `.bpbtb-stack-dot { background: var(--btb-track) }`, and the
 	// accent covers both the active dot and the prev/next buttons on hover.
 	'testimonials-card-stack': {
 		trackColor: __( 'Nav Dots', 'b-testimonials-block' ),
@@ -200,8 +200,8 @@ export const ROLE_LABELS = {
 		brandColor: __( 'Timeline Rail Start & Dots', 'b-testimonials-block' ),
 	},
 	// frontend.scss:
-	// `.btb-poll-wrapper { background: var(--btb-track, #f8fafc) }` and
-	// `.btb-poll-num-btn { background: var(--btb-surface, #fff) }`.
+	// `.bpbtb-poll-wrapper { background: var(--btb-track, #f8fafc) }` and
+	// `.bpbtb-poll-num-btn { background: var(--btb-surface, #fff) }`.
 	//
 	// The poll draws no bar, no track and no card, so both generic names
 	// described something that is not on the page -- "Bars & Tracks" is the box

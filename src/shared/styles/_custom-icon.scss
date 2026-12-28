@@ -8,7 +8,7 @@
 // looking correct on the published page. Kept here so a block cannot pick up
 // half of it.
 
-.btb-custom-icon {
+.bpbtb-custom-icon {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -28,7 +28,7 @@
 // root while other sets leave it off entirely, and a presentation attribute
 // loses to any CSS rule -- so this reaches both without caring which set the
 // glyph came from.
-.btb-icon-stroke {
+.bpbtb-icon-stroke {
 
 	svg,
 	svg * {
@@ -37,9 +37,9 @@
 }
 
 // The bare wrapper around a block's built-in artwork, which exists only to carry
-// the custom property. `:not()` matters: this rule sits after `.btb-custom-icon`,
+// the custom property. `:not()` matters: this rule sits after `.bpbtb-custom-icon`,
 // so without it an unqualified `display: contents` would win on order and drop
 // the picked icon's inline-flex box -- taking the width and height with it.
-.btb-icon-stroke:not(.btb-custom-icon) {
+.bpbtb-icon-stroke:not(.bpbtb-custom-icon) {
 	display: contents;
 }

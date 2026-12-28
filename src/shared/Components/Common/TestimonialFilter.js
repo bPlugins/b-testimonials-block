@@ -27,7 +27,7 @@ const TestimonialFilter = ( {
 	allLabel = '',
 	searchPlaceholder = '',
 	resultCount = 0,
-	inputId = 'btb-filter-search',
+	inputId = 'bpbtb-filter-search',
 } ) => {
 	if ( ! showFilter && ! showSearch ) {
 		return null;
@@ -37,16 +37,16 @@ const TestimonialFilter = ( {
 	const hasCategories = showFilter && categories.length > 0;
 
 	return (
-		<div className="btb-filter-bar">
+		<div className="bpbtb-filter-bar">
 			{ hasCategories && (
 				<div
-					className="btb-filter-cats"
+					className="bpbtb-filter-cats"
 					role="group"
 					aria-label={ __( 'Filter testimonials by category', 'b-testimonials-block' ) }
 				>
 					<button
 						type="button"
-						className={ `btb-filter-cat${ '' === active ? ' is-active' : '' }` }
+						className={ `bpbtb-filter-cat${ '' === active ? ' is-active' : '' }` }
 						aria-pressed={ '' === active ? 'true' : 'false' }
 						onClick={ () => onCategory( '' ) }
 					>
@@ -57,7 +57,7 @@ const TestimonialFilter = ( {
 						<button
 							key={ cat.slug }
 							type="button"
-							className={ `btb-filter-cat${ cat.slug === active ? ' is-active' : '' }` }
+							className={ `bpbtb-filter-cat${ cat.slug === active ? ' is-active' : '' }` }
 							aria-pressed={ cat.slug === active ? 'true' : 'false' }
 							onClick={ () => onCategory( cat.slug ) }
 						>
@@ -68,7 +68,7 @@ const TestimonialFilter = ( {
 			) }
 
 			{ showSearch && (
-				<div className="btb-filter-search">
+				<div className="bpbtb-filter-search">
 					{ /* A visible label would crowd a one-field bar, but the field
 					     still needs a name -- so the label is there and hidden the
 					     way core hides one, not removed. */ }
@@ -78,7 +78,7 @@ const TestimonialFilter = ( {
 					<input
 						id={ inputId }
 						type="search"
-						className="btb-filter-input"
+						className="bpbtb-filter-input"
 						value={ search }
 						placeholder={ searchPlaceholder || __( 'Search reviews...', 'b-testimonials-block' ) }
 						onChange={ ( e ) => onSearch( e.target.value ) }

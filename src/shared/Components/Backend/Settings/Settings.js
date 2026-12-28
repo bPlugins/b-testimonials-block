@@ -479,7 +479,7 @@ const Settings = ({
   // always travel together: the timeline, hero and card stack draw their stars
   // inline (so the colour applies) while their review text is styled by the
   // stylesheet (so the typography does not reach it).
-  // Quote cards print the review's own words as `.btb-quote-text`, which
+  // Quote cards print the review's own words as `.bpbtb-quote-text`, which
   // neither `controls.textStyle` nor `rendersPart("reviewText")` know about --
   // both describe the classic card's excerpt, not a role a review badge ever
   // had before "Review quotes" gave it one. `textTypo`/`textColor` already
@@ -679,7 +679,7 @@ const Settings = ({
     <>
       <InspectorControls>
         <TabPanel
-          className="bPlTabPanel btbInspector"
+          className="bPlTabPanel bpbtbInspector"
           activeClass="activeTab"
           tabs={generalStyleTabs}
           onSelect={tabController}>
@@ -822,7 +822,7 @@ const Settings = ({
                           {cptStatus && (
                             <p
                               className={
-                                "btbCptStatus" +
+                                "bpbtbCptStatus" +
                                 (cptStatus.updating ? " is-updating" : "")
                               }
                               role="status"
@@ -867,7 +867,7 @@ const Settings = ({
                             </p>
                           )}
 
-                          <p className="btbHint">
+                          <p className="bpbtbHint">
                             {__(
                               "Manage testimonials under the Testimonials menu.",
                               "b-testimonials-block",
@@ -941,7 +941,7 @@ const Settings = ({
                       )}
 
                       {showFilter && "cpt" !== dataSource && (
-                        <p className="btbHint">
+                        <p className="bpbtbHint">
                           {__(
                             "Buttons come from the Category field on each card, under Add or Remove Testimonial Cards.",
                             "b-testimonials-block",
@@ -1451,7 +1451,7 @@ const Settings = ({
                             {items.map((rowItem, rowIdx) => (
                               <div
                                 key={rowIdx}
-                                className="bPlMT10 btb-section-card"
+                                className="bPlMT10 bpbtb-section-card"
                                 style={{
                                   border: "1px solid #e2e8f0",
                                   borderRadius: "8px",
@@ -1737,7 +1737,7 @@ const Settings = ({
                               )
                         }>
                         {!isSingleItemBlock && items?.length > 1 && (
-                          <div className="btb-card-selector-list bPlMB15">
+                          <div className="bpbtb-card-selector-list bPlMB15">
                             {items.map((_, idx) => (
                               <Button
                                 key={idx}
@@ -1908,7 +1908,7 @@ const Settings = ({
                                   };
 
                                   return (
-                                    <div className="bPlMT15 btb-case-study-sections">
+                                    <div className="bPlMT15 bpbtb-case-study-sections">
                                       <Label>
                                         {__(
                                           "Case Study Sections:",
@@ -1918,7 +1918,7 @@ const Settings = ({
                                       {sections.map((sec, secIdx) => (
                                         <div
                                           key={secIdx}
-                                          className="bPlMT10 btb-section-card"
+                                          className="bPlMT10 bpbtb-section-card"
                                           style={{
                                             border: "1px dashed #cbd5e1",
                                             borderRadius: "6px",
@@ -3437,7 +3437,7 @@ const Settings = ({
                           the pencil does, so the two always agree. */}
                       {controls.imageBorder && (
                         <>
-                          <p className="btbPanelHeading">
+                          <p className="bpbtbPanelHeading">
                             <strong>
                               {__("Avatar Circle", "b-testimonials-block")}
                             </strong>
@@ -3503,7 +3503,7 @@ const Settings = ({
                               })
                             }
                           />
-                          <p className="btbHint">
+                          <p className="bpbtbHint">
                             {__(
                               "Click the pencil for the line style and the corners. Lower the corner radius for a square photo.",
                               "b-testimonials-block",
@@ -3561,7 +3561,7 @@ const Settings = ({
                                   setAttributes({ avatarRingColor: val })
                                 }
                               />
-                              <p className="btbHint">
+                              <p className="bpbtbHint">
                                 {__(
                                   "No color picked? The ring uses a light tint of your accent color.",
                                   "b-testimonials-block",

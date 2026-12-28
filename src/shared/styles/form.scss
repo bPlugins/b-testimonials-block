@@ -1,16 +1,16 @@
-.btb-testimonial-form {
+.bpbtb-testimonial-form {
 	* {
 		box-sizing: border-box;
 	}
 
-	.btb-tform {
+	.bpbtb-tform {
 		max-width: 560px;
 		margin: 0 auto;
 		display: grid;
 		gap: 14px;
 	}
 
-	.btb-tform-title {
+	.bpbtb-tform-title {
 		margin: 0;
 		padding: 0;
 
@@ -18,7 +18,7 @@
 		color: var(--btb-title, inherit);
 	}
 
-	.btb-tform-field {
+	.bpbtb-tform-field {
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
@@ -49,7 +49,7 @@
 	// Submit Button panel via Style.js now, so only what has no control stays
 	// here. They used to be pinned in this rule, which is why the button was the
 	// one part of the form nobody could restyle.
-	.btb-tform-submit {
+	.bpbtb-tform-submit {
 		border: 0;
 		cursor: pointer;
 
@@ -59,7 +59,7 @@
 		}
 	}
 
-	.btb-tform-msg {
+	.bpbtb-tform-msg {
 		display: none;
 		padding: 10px 12px;
 		border-radius: 6px;

@@ -63,7 +63,7 @@ const AudioPlayer = ({ src = "", playIcon = {}, isBackend }) => {
     if (audio.paused) {
       // Pause every other card first: several testimonials playing at once is
       // never what a click on one of them meant.
-      document.querySelectorAll("audio.btb-audio-el").forEach((el) => {
+      document.querySelectorAll("audio.bpbtb-audio-el").forEach((el) => {
         if (el !== audio) {
           el.pause();
         }
@@ -103,12 +103,12 @@ const AudioPlayer = ({ src = "", playIcon = {}, isBackend }) => {
 
   return (
     <div
-      className={`btb-audio-player ${isPlaying ? "is-playing" : ""} ${
+      className={`bpbtb-audio-player ${isPlaying ? "is-playing" : ""} ${
         src ? "" : "is-empty"
       }`}>
       <button
         type="button"
-        className="btb-audio-toggle"
+        className="bpbtb-audio-toggle"
         onClick={toggle}
         disabled={!src}
         aria-label={isPlaying ? __("Pause audio", "b-testimonials-block") : __("Play audio", "b-testimonials-block")}
@@ -145,7 +145,7 @@ const AudioPlayer = ({ src = "", playIcon = {}, isBackend }) => {
       {/* The waveform is the scrub track, so it carries the slider contract
           rather than being decoration beside a hidden one. */}
       <div
-        className="btb-audio-wave"
+        className="bpbtb-audio-wave"
         onClick={src ? seek : undefined}
         role="slider"
         tabIndex={src ? 0 : -1}
@@ -174,7 +174,7 @@ const AudioPlayer = ({ src = "", playIcon = {}, isBackend }) => {
         {BARS.map((h, i) => (
           <div
             key={i}
-            className={`btb-wave-bar ${
+            className={`bpbtb-wave-bar ${
               progress > 0 && i / BARS.length < progress ? "is-played" : ""
             }`}
             style={{ height: `${h}%` }}></div>
@@ -182,7 +182,7 @@ const AudioPlayer = ({ src = "", playIcon = {}, isBackend }) => {
       </div>
 
       {src && duration > 0 && (
-        <span className="btb-audio-time">
+        <span className="bpbtb-audio-time">
           {formatTime(currentTime)} / {formatTime(duration)}
         </span>
       )}
@@ -194,7 +194,7 @@ const AudioPlayer = ({ src = "", playIcon = {}, isBackend }) => {
         // eslint-disable-next-line jsx-a11y/media-has-caption
         <audio
           ref={audioRef}
-          className="btb-audio-el"
+          className="bpbtb-audio-el"
           src={src}
           preload="metadata"
           onPlay={() => setIsPlaying(true)}
@@ -208,7 +208,7 @@ const AudioPlayer = ({ src = "", playIcon = {}, isBackend }) => {
         />
       ) : (
         isBackend && (
-          <span className="btb-audio-hint">{__("Add an audio file in the sidebar", "b-testimonials-block")}</span>
+          <span className="bpbtb-audio-hint">{__("Add an audio file in the sidebar", "b-testimonials-block")}</span>
         )
       )}
     </div>

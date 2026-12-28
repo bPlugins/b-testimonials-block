@@ -20,7 +20,7 @@ import {
  * The FAQ Review Accordion's row box.
  *
  * This layout is deliberately denied the Card panel -- see layoutControls.js:
- * the panel's border lands on `.btb-faq-item`, and the stylesheet recolours that
+ * the panel's border lands on `.bpbtb-faq-item`, and the stylesheet recolours that
  * border on `[open]` to mark the expanded row, so an ID-scoped border from the
  * sidebar would outrank the `[open]` rule and trade the open-state indicator for
  * a box control.

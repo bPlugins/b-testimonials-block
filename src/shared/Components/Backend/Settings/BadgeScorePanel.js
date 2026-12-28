@@ -7,7 +7,7 @@ import Typography from "../../../../../../bpl-tools/Components/Typography/Typogr
 /**
  * The review badges' score and star row.
  *
- * Six of the seven badges render `.btb-badge-rating`: a bold score, five star
+ * Six of the seven badges render `.bpbtb-badge-rating`: a bold score, five star
  * glyphs and a review count. The count is the Designation role and the heading
  * above it the Name role, both of which reach the badges now -- but the score
  * and the stars map onto nothing shared, so they stayed at the stylesheet's

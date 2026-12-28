@@ -64,7 +64,7 @@ const ShowMorePanel = ({ showMore = {}, dataSource = "manual", setAttributes }) 
             onChange={(val) => update("label", val)}
           />
 
-          <p className="btbHint">
+          <p className="bpbtbHint">
             {"cpt" === dataSource
               ? __(
                   "Heads up: the button can only show what the block has loaded. To offer 30 testimonials, set Number under Content Source to 30.",
@@ -76,7 +76,7 @@ const ShowMorePanel = ({ showMore = {}, dataSource = "manual", setAttributes }) 
                 )}
           </p>
 
-          <p className="btbHint">
+          <p className="bpbtbHint">
             {__(
               "Want to change how the button looks? It has its own panel: Style tab, Show More Button.",
               "b-testimonials-block",

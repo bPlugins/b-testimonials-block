@@ -88,7 +88,7 @@ function bpbtb_handle_form_submit( $request ) {
 	$has_photo  = false;
 	$photo_lost = false;
 	$message    = __( 'Thank you! Your testimonial has been submitted and is awaiting review.', 'b-testimonials-block' );
-	$raw_name = $params['btb_name'] ?? $params['name'] ?? '';
+	$raw_name = $params['bpbtb_name'] ?? $params['btb_name'] ?? $params['name'] ?? '';
 	$name   = sanitize_text_field( $raw_name );
 	$review = isset( $params['review'] ) ? sanitize_textarea_field( $params['review'] ) : '';
 

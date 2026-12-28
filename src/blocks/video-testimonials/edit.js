@@ -17,6 +17,7 @@ import {
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
 import { produce } from "immer";
+import { useOldClasses } from "../../shared/utils/useOldClasses";
 import BlockSwitcher from "../../shared/Components/Common/BlockSwitcher";
 import SettingsTabs from "../../shared/Components/Backend/Settings/SettingsTabs";
 import ItemCards from "../../shared/Components/Backend/Settings/ItemCards";
@@ -326,7 +327,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
       </InspectorControls>
 
       <div
-        {...useBlockProps({ className: "btb-video-testimonials bVideoTestimonials" })}
+        {...useBlockProps({ ref: useOldClasses(), className: "bpbtb-video-testimonials" })}
         id={`btbTestimonialsDir-${clientId}`}>
         <Style attributes={attributes} clientId={clientId} />
         <div

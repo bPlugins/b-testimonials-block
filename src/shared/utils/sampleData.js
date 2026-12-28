@@ -132,6 +132,33 @@ export const isSampleData = (attributes = {}, total = 0) => {
 export const hasSampleItems = ({ sample, items, layout }) =>
   false === sample && !!items?.some((item) => isSampleItem(layout, item));
 
+// A block saved before 1.0.8 that shows visitors a sample review or figure.
+// The same check as bpbtb_block_shows_samples() in PHP.
+export const showsOldSamples = (attributes = {}) => {
+  const { texts = [], noTexts = [], summary = [], stats = [], badges = [] } = window.bpbtbSamples || {};
+  const { sample, dataSource, layout, items = [], rating, count, badgeCount } = attributes;
+
+  if (undefined !== sample || "cpt" === dataSource) {
+    return false;
+  }
+  if ("rating-summary" === layout) {
+    return summary.some((pair) => pair[0] === Number(rating) && pair[1] === Number(count));
+  }
+  if ("testimonial-stats" === layout) {
+    return !!items.length && items.every(({ number }) => stats.includes(Number(number)));
+  }
+
+  if (noTexts.includes(layout)) {
+    return !Number(attributes.liveScore) && badges.includes(badgeCount);
+  }
+
+  return items.some(({ reviewText }) => {
+    const text = String(reviewText || "").trim().toLowerCase();
+
+    return texts.some((own) => own && text.startsWith(own.toLowerCase()));
+  });
+};
+
 // The author keeps the samples as real content.
 export const keepSamples = (attributes) =>
   hasSampleItems(attributes)

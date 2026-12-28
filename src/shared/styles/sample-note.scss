@@ -1,4 +1,4 @@
-.btbSampleNote {
+.bpbtbSampleNote {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 12px;
@@ -11,4 +11,9 @@
   color: #1e1e1e;
   background: #f6f7f7;
   border: 1px solid #dcdcde;
+
+  &.is-live {
+    background: #fcf9e8;
+    border-color: #dba617;
+  }
 }

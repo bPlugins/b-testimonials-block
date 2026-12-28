@@ -1,6 +1,7 @@
 import { createRoot } from "@wordpress/element";
 import TestimonialsView from "./Components/Common/TestimonialsView";
 import { withoutStyleRequests } from "./utils/cssSafe";
+import { keepOldClasses } from "./utils/oldClasses";
 
 let googleRating;
 
@@ -34,12 +35,12 @@ const withOwnId = (el, attributes) => {
 /**
  * Shared frontend renderer for every testimonials block.
  *
- * All blocks output a root element with the `.bTestimonials` class plus a
+ * All blocks output a root element with the `.bpbtb-testimonials` class plus a
  * `data-attributes` JSON payload (with CPT items already resolved server-side).
  * The attribute is removed after mount, so if more than one block's view script
  * runs on the same page the second pass safely skips initialised elements.
  */
-export const initTestimonials = (selector = ".bTestimonials") => {
+export const initTestimonials = (selector = ".bpbtb-testimonials, .bTestimonials") => {
   document.querySelectorAll(selector).forEach((el) => {
     if (!el.dataset.attributes) {
       return;
@@ -52,6 +53,10 @@ export const initTestimonials = (selector = ".bTestimonials") => {
       // One damaged block must not stop the others on the page.
       return;
     }
+
+    // A page cached before 1.0.8 has the old name only.
+    el.classList.add("bpbtb-testimonials");
+    keepOldClasses(el);
 
     const root = createRoot(el);
     root.render(<TestimonialsView attributes={attributes} />);

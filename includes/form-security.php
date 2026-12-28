@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class BPBTB_Form_Security {
 
-	const HONEYPOT = 'btb_url';
+	const HONEYPOT = 'bpbtb_url';
 	const MIN_AGE = 3;
 	const MAX_AGE = 43200; // 12 hours.
 	const RATE_LIMIT = 5;
@@ -182,7 +182,8 @@ class BPBTB_Form_Security {
 		}
 
 		// 1. Honeypot. A person cannot fill a field they cannot see.
-		if ( ! empty( $params[ self::HONEYPOT ] ) ) {
+		// A form cached before 1.0.8 sends the old name.
+		if ( ! empty( $params[ self::HONEYPOT ] ) || ! empty( $params['btb_url'] ) ) {
 			return new WP_Error(
 				'bpbtb_spam',
 				__( 'Your submission looked automated. Please try again.', 'b-testimonials-block' )
@@ -219,7 +220,7 @@ class BPBTB_Form_Security {
 		$review = isset( $params['review'] ) ? (string) $params['review'] : '';
 		$text   = $review;
 
-		foreach ( array( 'btb_name', 'name', 'designation', 'company' ) as $field ) {
+		foreach ( array( 'bpbtb_name', 'btb_name', 'name', 'designation', 'company' ) as $field ) {
 			if ( isset( $params[ $field ] ) && is_string( $params[ $field ] ) ) {
 				$text .= ' ' . $params[ $field ];
 			}

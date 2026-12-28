@@ -1,7 +1,7 @@
 /**
  * Front-end script and styles shared by every block, loaded once per page
  * through the `bpbtb-blocks-view` handle. `shared/view` mounts every
- * `.bTestimonials` element on the page.
+ * `.bpbtb-testimonials` element on the page.
  *
  * testimonial-form, testimonial-stats and user-feedback-poll add a small
  * view.js of their own for behaviour only.

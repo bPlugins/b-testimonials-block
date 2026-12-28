@@ -48,7 +48,7 @@ const dropUnusedRules = {
 
 // bpl-tools' control styles start with spacing classes marked !important. Keep the ones in use
 // and limit them to this plugin's own panels, so they never reach another plugin.
-const OWN_PANELS = ':is(.btbInspector, .components-popover[class*="bPl"], .components-modal__frame[class*="bPl"])';
+const OWN_PANELS = ':is(.bpbtbInspector, .components-popover[class*="bPl"], .components-modal__frame[class*="bPl"])';
 const usedSpacing = /^\.bPl(MT(0|5|10|15|20)|MB(0|5|10|15))$/;
 const libraryName = new RegExp(`\\.(${LIBRARY_NAMES.join("|")})(?![\\w-])`, "g");
 const libraryKeyframes = /\bbpl(?=[A-Z])/gi;
@@ -116,7 +116,7 @@ const scopeSwiperStyles = {
         }
         return;
       }
-      rule.selectors = rule.selectors.map((selector) => `:where(.bTestimonials) ${selector}`);
+      rule.selectors = rule.selectors.map((selector) => `:where(.bpbtb-testimonials) ${selector}`);
     });
     root.walkDecls((decl) => {
       decl.value = decl.value.replace(/var\((--swiper-[\w-]+)\)/g, (all, name) =>

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T02:24:34+00:00\n"
+"POT-Creation-Date: 2026-12-28T03:04:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -1134,54 +1134,54 @@ msgstr ""
 msgid "Block Shortcode"
 msgstr ""
 
-#: includes/form-security.php:188
+#: includes/form-security.php:189
 msgid "Your submission looked automated. Please try again."
 msgstr ""
 
-#: includes/form-security.php:198
-#: includes/form-security.php:214
+#: includes/form-security.php:199
+#: includes/form-security.php:215
 msgid "This form has expired. Please refresh the page and try again."
 msgstr ""
 
-#: includes/form-security.php:207
+#: includes/form-security.php:208
 msgid "That was submitted too quickly. Please try again."
 msgstr ""
 
-#: includes/form-security.php:231
+#: includes/form-security.php:232
 msgid "Please remove the links from your review."
 msgstr ""
 
-#: includes/form-security.php:240
+#: includes/form-security.php:241
 msgid "You have already submitted several reviews. Please try again later."
 msgstr ""
 
-#: includes/form-security.php:251
+#: includes/form-security.php:252
 msgid "We are getting a lot of reviews right now. Please try again in a little while."
 msgstr ""
 
-#: includes/form-security.php:262
+#: includes/form-security.php:263
 msgid "That review has already been submitted. Thank you."
 msgstr ""
 
-#: includes/form-security.php:341
+#: includes/form-security.php:342
 #: build/blocks/testimonial-form/view.js
 msgid "The photo is too large. Please choose one up to 2 MB, or send your review without it."
 msgstr ""
 
-#: includes/form-security.php:345
+#: includes/form-security.php:346
 msgid "The photo could not be uploaded. Please try again, or send your review without it."
 msgstr ""
 
-#: includes/form-security.php:352
+#: includes/form-security.php:353
 msgid "This photo type is not supported. Please choose a JPG, PNG, GIF or WebP image."
 msgstr ""
 
 #. translators: %d: number of pixels.
-#: includes/form-security.php:358
+#: includes/form-security.php:359
 msgid "The photo is too large. Its width and height can be up to %d pixels."
 msgstr ""
 
-#: includes/form-security.php:366
+#: includes/form-security.php:367
 msgid "The photo file is damaged or incomplete. Please choose another one, or send your review without it."
 msgstr ""
 
@@ -1704,6 +1704,10 @@ msgstr ""
 
 #: includes/review-sources.php:1118
 msgid "See Testimonials > Review Sources for details."
+msgstr ""
+
+#: includes/samples.php:178
+msgid "Shows sample reviews"
 msgstr ""
 
 #: includes/schema.php:295
@@ -2394,6 +2398,10 @@ msgstr ""
 
 #: build/blocks/index.js
 msgid "Copy this Block Shortcode and use it anywhere: it's different from the Classic Shortcode for a single testimonial in All Testimonials."
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Visitors see sample content in this block. Replace it with your own."
 msgstr ""
 
 #: build/blocks/index.js

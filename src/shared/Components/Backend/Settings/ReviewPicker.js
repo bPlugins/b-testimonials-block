@@ -6,7 +6,7 @@ import { CheckboxControl, TextControl } from "@wordpress/components";
  * Below this many reviews the search box is more clutter than help -- a
  * Google list (5 at most) never crosses it. Above it, a well-reviewed
  * Facebook Page can, and that is what the search box and the list's own
- * scroll (see editor.scss's .btbReviewPickerList) are for.
+ * scroll (see editor.scss's .bpbtbReviewPickerList) are for.
  */
 const SEARCH_THRESHOLD = 8;
 
@@ -35,7 +35,7 @@ const ReviewPicker = ({ reviews = [], selectedIds = [], onChange }) => {
 
   if (!withText.length) {
     return (
-      <p className="btbLiveNote">
+      <p className="bpbtbLiveNote">
         {__(
           "No review text has come back yet. Check again after the next refresh.",
           "b-testimonials-block",
@@ -74,8 +74,8 @@ const ReviewPicker = ({ reviews = [], selectedIds = [], onChange }) => {
   const hasStalePicks = selectedIds.length > 0 && selectedCount === 0;
 
   return (
-    <div className="btbReviewPicker">
-      <p className="btbLiveNote">
+    <div className="bpbtbReviewPicker">
+      <p className="bpbtbLiveNote">
         {selectedCount
           ? sprintf(
               /* translators: 1: number picked, 2: number available */
@@ -93,7 +93,7 @@ const ReviewPicker = ({ reviews = [], selectedIds = [], onChange }) => {
       </p>
 
       {hasStalePicks && (
-        <p className="btbLiveNote is-warn">
+        <p className="bpbtbLiveNote is-warn">
           {__(
             "The reviews picked earlier are no longer in this list -- likely the Place ID changed, or Google stopped returning them. Showing the top few automatically until you pick again.",
             "b-testimonials-block",
@@ -107,28 +107,28 @@ const ReviewPicker = ({ reviews = [], selectedIds = [], onChange }) => {
           just glance down. */}
       {withText.length > SEARCH_THRESHOLD && (
         <TextControl
-          className="btbReviewPickerSearch bPlMT10"
+          className="bpbtbReviewPickerSearch bPlMT10"
           placeholder={__("Search by name or text...", "b-testimonials-block")}
           value={search}
           onChange={setSearch}
         />
       )}
 
-      <div className="btbReviewPickerList">
+      <div className="bpbtbReviewPickerList">
         {shown.length ? (
           shown.map((review) => (
             <CheckboxControl
               key={review.id}
-              className="btbReviewPickerRow"
+              className="bpbtbReviewPickerRow"
               checked={selectedIds.includes(review.id)}
               onChange={(checked) => toggle(review.id, checked)}
               label={
-                <span className="btbReviewPickerLabel">
+                <span className="bpbtbReviewPickerLabel">
                   <strong>
                     {review.author || __("Anonymous", "b-testimonials-block")}
                   </strong>
                   {": "}
-                  <span className="btbReviewPickerSnippet">
+                  <span className="bpbtbReviewPickerSnippet">
                     {review.text.slice(0, 70)}
                     {review.text.length > 70 ? "..." : ""}
                   </span>
@@ -137,7 +137,7 @@ const ReviewPicker = ({ reviews = [], selectedIds = [], onChange }) => {
             />
           ))
         ) : (
-          <p className="btbLiveNote">
+          <p className="bpbtbLiveNote">
             {__("No reviews match that search.", "b-testimonials-block")}
           </p>
         )}

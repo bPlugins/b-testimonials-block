@@ -27,7 +27,7 @@ import {
  * shadow, and the icon always beside the text rather than above it.
  *
  * The Card panel would not have covered it even if this editor rendered one. Its
- * box rule names `.btb-trust-badges-grid` -- the wrapper of the four-badge
+ * box rule names `.bpbtb-trust-badges-grid` -- the wrapper of the four-badge
  * fallback shown before any badge is added, and the grid rather than a badge in
  * it -- so nothing in it reaches the `.badge-item` both the editor and the
  * published page render once the repeater has content.

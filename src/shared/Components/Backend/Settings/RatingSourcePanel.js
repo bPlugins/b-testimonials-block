@@ -139,7 +139,7 @@ const RatingSourcePanel = ({
   const status = () => {
     if (!isLiveMode || typedOnly) {
       return (
-        <p className="btbLiveNote">
+        <p className="bpbtbLiveNote">
           {isQuotesMode
             ? __(
                 "Showing the quotes typed in below.",
@@ -170,7 +170,7 @@ const RatingSourcePanel = ({
 
     if (!platform) {
       return (
-        <p className="btbLiveNote is-warn">
+        <p className="bpbtbLiveNote is-warn">
           {__(
             "Pick a platform above to use its rating from Review Sources.",
             "b-testimonials-block",
@@ -181,7 +181,7 @@ const RatingSourcePanel = ({
 
     if (loading && !data) {
       return (
-        <p className="btbLiveNote">
+        <p className="bpbtbLiveNote">
           <Spinner />
           {__("Checking...", "b-testimonials-block")}
         </p>
@@ -190,7 +190,7 @@ const RatingSourcePanel = ({
 
     if (!data || !data.connected) {
       return (
-        <p className="btbLiveNote is-warn">
+        <p className="bpbtbLiveNote is-warn">
           {sprintf(
             /* translators: %s: platform name, e.g. Google */
             __(
@@ -212,9 +212,9 @@ const RatingSourcePanel = ({
     }
 
     return (
-      <div className="btbLiveStatus">
+      <div className="bpbtbLiveStatus">
         {null !== data.score && undefined !== data.score ? (
-          <p className="btbLiveFigures">
+          <p className="bpbtbLiveFigures">
             <strong>{Number(data.score).toFixed(1)}</strong>
             {null !== data.count && undefined !== data.count && (
               <span>
@@ -232,12 +232,12 @@ const RatingSourcePanel = ({
             )}
           </p>
         ) : (
-          <p className="btbLiveNote is-warn">
+          <p className="bpbtbLiveNote is-warn">
             {__("Connected, but nothing fetched yet.", "b-testimonials-block")}
           </p>
         )}
 
-        <p className="btbLiveNote">
+        <p className="bpbtbLiveNote">
           {data.title ? `${data.title} · ` : ""}
           {sprintf(
             /* translators: %s: how long ago, e.g. "2 hours ago" */
@@ -260,13 +260,13 @@ const RatingSourcePanel = ({
         {!!data.note && !data.error && (
           <p
             className={
-              data.api && !data.live ? "btbLiveNote is-warn" : "btbLiveNote"
+              data.api && !data.live ? "bpbtbLiveNote is-warn" : "bpbtbLiveNote"
             }>
             {data.note}
           </p>
         )}
 
-        {!!data.error && <p className="btbLiveNote is-error">{data.error}</p>}
+        {!!data.error && <p className="bpbtbLiveNote is-error">{data.error}</p>}
 
         {/* Retrying only means something where there is an API to retry. */}
         {canRefresh && data.api && (
@@ -283,7 +283,7 @@ const RatingSourcePanel = ({
         )}
 
         {settingsUrl && (
-          <p className="btbLiveNote">
+          <p className="bpbtbLiveNote">
             <a href={settingsUrl} target="_blank" rel="noreferrer">
               {data.api && !data.live
                 ? __("Why, and how to fix it", "b-testimonials-block")

@@ -113,23 +113,23 @@ const BlockSwitcher = ({ clientId, currentBlockName, attributes = {} }) => {
 	return (
 		<>
 			<PanelBody
-				className="bPlPanelBody btbSidebarSwitcherPanel"
+				className="bPlPanelBody bpbtbSidebarSwitcherPanel"
 				title={__('Select / Switch Block', 'b-testimonials-block')}
 				initialOpen={true}
 			>
-				<div className="btbSidebarSwitcherCard">
-					<div className="btbSidebarIconWrap">
+				<div className="bpbtbSidebarSwitcherCard">
+					<div className="bpbtbSidebarIconWrap">
 						{getLayoutSvgIcon('layout', 24, BRAND_COLOR)}
 					</div>
-					<div className="btbSidebarTextWrap">
-						<h4 className="btbSidebarTitle">{__('Change Block Layout', 'b-testimonials-block')}</h4>
-						<p className="btbSidebarDesc">
+					<div className="bpbtbSidebarTextWrap">
+						<h4 className="bpbtbSidebarTitle">{__('Change Block Layout', 'b-testimonials-block')}</h4>
+						<p className="bpbtbSidebarDesc">
 							{__('Click below to open the popup modal and switch to any layout.', 'b-testimonials-block')}
 						</p>
 					</div>
 					<Button
 						variant="secondary"
-						className="btbSidebarChangeBtn"
+						className="bpbtbSidebarChangeBtn"
 						onClick={() => setIsModalOpen(true)}
 					>
 						<span style={{ marginRight: '6px', display: 'inline-flex', alignItems: 'center' }}>

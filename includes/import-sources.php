@@ -641,7 +641,9 @@ class BPBTB_Import_Sources {
 
 		$number = str_replace( ',', '.', $part[1] );
 
-		return empty( $part[2] ) ? $number : (string) ( (float) $number * 5 / (int) $part[2] );
+		$scale  = (int) ( $part[2] ?? 0 );
+
+		return $scale ? (string) ( (float) $number * 5 / $scale ) : $number;
 	}
 
 	/**

@@ -293,7 +293,7 @@
    The dot carries the status colour, which is what the old tabs used a blue
    fill for -- so the colour survives without a second filled shape. */
 .bpbtb-tab-link {
-	--accent: rgba(27, 46, 75, 0.4);
+	--bpbtb-accent: rgba(27, 46, 75, 0.4);
 	display: inline-flex;
 	align-items: center;
 	gap: 7px;
@@ -311,7 +311,7 @@
 	width: 8px;
 	height: 8px;
 	flex-shrink: 0;
-	background: var(--accent);
+	background: var(--bpbtb-accent);
 }
 
 .bpbtb-tab-link:hover {

@@ -62,7 +62,7 @@ class BPBTB_Admin_Menu {
 			'#/settings'   => __( 'Settings', 'b-testimonials-block' ),
 		];
 		?>
-		<div class="bPlDashboardHeader">
+		<div class="bpbtb-bPlDashboardHeader">
 			<div class="pluginInfo">
 				<img
 					src="<?php echo esc_url( BPBTB_DIR . 'assets/icon.svg' ); ?>"
@@ -73,7 +73,7 @@ class BPBTB_Admin_Menu {
 			</div>
 
 			<button
-				class="bplHamburger"
+				class="bpbtb-bplHamburger"
 				type="button"
 				aria-label="<?php esc_attr_e( 'Toggle navigation', 'b-testimonials-block' ); ?>"
 				aria-expanded="false"
@@ -83,7 +83,7 @@ class BPBTB_Admin_Menu {
 				<span></span>
 			</button>
 
-			<nav class="bPlDashboardNav">
+			<nav class="bpbtb-bPlDashboardNav">
 				<?php foreach ( $nav as $route => $label ) : ?>
 					<a class="navLink" href="<?php echo esc_url( $dashboard . $route ); ?>">
 						<?php echo esc_html( $label ); ?>
@@ -179,11 +179,11 @@ class BPBTB_Admin_Menu {
 			wp_add_inline_script(
 				'bpbtb-admin-header-nav',
 				"document.addEventListener( 'click', function ( e ) {
-	var header = document.querySelector( '.bPlDashboardHeader' );
+	var header = document.querySelector( '.bpbtb-bPlDashboardHeader' );
 	if ( ! header || ! e.target || ! e.target.closest ) { return; }
 
-	var btn = header.querySelector( '.bplHamburger' );
-	var nav = header.querySelector( '.bPlDashboardNav' );
+	var btn = header.querySelector( '.bpbtb-bplHamburger' );
+	var nav = header.querySelector( '.bpbtb-bPlDashboardNav' );
 	if ( ! btn || ! nav ) { return; }
 
 	var setOpen = function ( open ) {
@@ -192,13 +192,13 @@ class BPBTB_Admin_Menu {
 		btn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 	};
 
-	if ( e.target.closest( '.bPlDashboardHeader .bplHamburger' ) ) {
+	if ( e.target.closest( '.bpbtb-bPlDashboardHeader .bpbtb-bplHamburger' ) ) {
 		setOpen( ! nav.classList.contains( 'open' ) );
 		return;
 	}
 
 	// Anywhere outside the menu puts it away again.
-	if ( nav.classList.contains( 'open' ) && ! e.target.closest( '.bPlDashboardNav' ) ) {
+	if ( nav.classList.contains( 'open' ) && ! e.target.closest( '.bpbtb-bPlDashboardNav' ) ) {
 		setOpen( false );
 	}
 } );"

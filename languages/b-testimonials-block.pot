@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T03:25:27+00:00\n"
+"POT-Creation-Date: 2026-12-28T04:22:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -1163,25 +1163,25 @@ msgstr ""
 msgid "That review has already been submitted. Thank you."
 msgstr ""
 
-#: includes/form-security.php:388
+#: includes/form-security.php:439
 #: build/blocks/testimonial-form/view.js
 msgid "The photo is too large. Please choose one up to 2 MB, or send your review without it."
 msgstr ""
 
-#: includes/form-security.php:392
+#: includes/form-security.php:443
 msgid "The photo could not be uploaded. Please try again, or send your review without it."
 msgstr ""
 
-#: includes/form-security.php:399
+#: includes/form-security.php:450
 msgid "This photo type is not supported. Please choose a JPG, PNG, GIF or WebP image."
 msgstr ""
 
 #. translators: %d: number of pixels.
-#: includes/form-security.php:405
+#: includes/form-security.php:456
 msgid "The photo is too large. Its width and height can be up to %d pixels."
 msgstr ""
 
-#: includes/form-security.php:411
+#: includes/form-security.php:462
 msgid "The photo file is damaged or incomplete. Please choose another one, or send your review without it."
 msgstr ""
 
@@ -1706,7 +1706,7 @@ msgstr ""
 msgid "See Testimonials > Review Sources for details."
 msgstr ""
 
-#: includes/samples.php:178
+#: includes/samples.php:180
 msgid "Shows sample reviews"
 msgstr ""
 

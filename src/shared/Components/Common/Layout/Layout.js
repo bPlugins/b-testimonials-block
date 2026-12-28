@@ -931,9 +931,9 @@ const Layout = ({
 
 
     const gridVars = {
-      "--cols-d": previewCols || 3,
-      "--cols-t": tablet || 3,
-      "--cols-m": mobile || 1,
+      "--cols-d": columnCount(previewCols, 3),
+      "--cols-t": columnCount(tablet, 3),
+      "--cols-m": columnCount(mobile, 1),
       "--col-gap": columnGap || "16px",
       "--row-gap": rowGap || "16px",
     };
@@ -1197,9 +1197,9 @@ const Layout = ({
 
   if (layout === "testimonial-stats") {
     const gridVars = {
-      "--cols-d": previewCols || 3,
-      "--cols-t": tablet || 3,
-      "--cols-m": mobile || 1,
+      "--cols-d": columnCount(previewCols, 3),
+      "--cols-t": columnCount(tablet, 3),
+      "--cols-m": columnCount(mobile, 1),
       "--col-gap": columnGap || "16px",
       "--row-gap": rowGap || "16px",
       "--accent": attributes.accentColor,
@@ -1488,9 +1488,9 @@ const Layout = ({
 
   if (layout === "video-testimonials") {
     const videoColCounts = {
-      d: previewCols || 3,
-      t: tablet || 2,
-      m: mobile || 1,
+      d: columnCount(previewCols, 3),
+      t: columnCount(tablet, 2),
+      m: columnCount(mobile, 1),
     };
     const videoItemCount = items.length || 1;
     const videoEffCols = {
@@ -1635,9 +1635,9 @@ const Layout = ({
             attributes.trackColor || attributes.borderColor ? "has-surface" : ""
           }`}
           style={{
-            "--cols-d": previewCols || 4,
-            "--cols-t": tablet || 3,
-            "--cols-m": mobile || 2,
+            "--cols-d": columnCount(previewCols, 4),
+            "--cols-t": columnCount(tablet, 3),
+            "--cols-m": columnCount(mobile, 2),
             "--col-gap": columnGap || "30px",
             "--row-gap": rowGap || "30px",
             "--logo-h": `${attributes.logoHeight || 60}px`,

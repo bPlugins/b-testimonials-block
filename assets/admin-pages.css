@@ -20,7 +20,7 @@
  *
  * Square corners throughout are deliberate, not an omission: the dashboard
  * commented out every `border-radius` in those files and forces
- * `.bPlButton { border-radius: 0 }`, so rounding anything here would single these
+ * `.bpbtb-bPlButton { border-radius: 0 }`, so rounding anything here would single these
  * screens out again.
  *
  * The hierarchy each screen follows, top to bottom -- the Demos page's own
@@ -67,13 +67,13 @@
 
 	/* The admin content area pads 20px on the left, which the canvas cancels so
 	   it reaches the window edge -- the same -20px the React dashboard uses on
-	   .bPlDashboard, so the two line up.
+	   .bpbtb-bPlDashboard, so the two line up.
 
 	   Nothing is cancelled at the top. This carried a `-10px` for a while on the
 	   belief that the content area pads 10px there and the dashboard cancels it
 	   too. Neither is true: #wpbody-content computes to padding-top 0 (the 10px
 	   belongs to wp-admin's .wrap, which these screens do not use), and
-	   .bPlDashboard only pulls sideways. So the -10px was not matching the
+	   .bpbtb-bPlDashboard only pulls sideways. So the -10px was not matching the
 	   dashboard, it was pulling 10px of this header up behind the fixed admin
 	   bar -- a 75px header showing as 65px, and 10px higher than the dashboard's.
 	   Measured at 1600px: header top was 22px here against 32px there. */
@@ -94,9 +94,9 @@
 }
 
 /*
- * bpl-tools lays out the header under `.bPlDashboard *`, which zeroes every
+ * bpl-tools lays out the header under `.bpbtb-bPlDashboard *`, which zeroes every
  * descendant margin before `.pluginInfo h1` puts back its 8px right one. This
- * page has no .bPlDashboard ancestor, so the h1 keeps the browser default
+ * page has no .bpbtb-bPlDashboard ancestor, so the h1 keeps the browser default
  * `margin: .67em 0` instead -- 16.08px top and bottom at its 24px size.
  *
  * `.pluginInfo { min-height: 70px }` hides that at normal widths, which is why
@@ -106,7 +106,7 @@
  * Restated for the h1 alone rather than as a `* { margin: 0 }` reset, which
  * would flatten the margins this page sets on purpose everywhere else.
  */
-.bpbtb-admin-page .bPlDashboardHeader h1 {
+.bpbtb-admin-page .bpbtb-bPlDashboardHeader h1 {
 	margin: 0 8px 0 0;
 }
 
@@ -1127,11 +1127,11 @@
  *
  * bpl-tools' compiled stylesheet lays the whole header out already. This is the
  * one thing it cannot do from here: the square corners the plugin gives every
- * button come from `.bPlDashboard .bPlButton`, and the React dashboard's root
+ * button come from `.bpbtb-bPlDashboard .bpbtb-bPlButton`, and the React dashboard's root
  * element carries that class while these screens do not. Restated rather than
  * added to bpl-tools, which is shared with every other plugin in this install.
  */
-.bpbtb-admin-page-host .bPlDashboardHeader .bPlButton {
+.bpbtb-admin-page-host .bpbtb-bPlDashboardHeader .bpbtb-bPlButton {
 	border-radius: 0;
 }
 
@@ -1352,9 +1352,9 @@
  * painted above -- it brings its own background from bpl-tools' stylesheet.
  *
  * It also arrives with no box-sizing, and that is what put the horizontal
- * scrollbar on this screen. `.bPlDashboardHeader` is `width: 100%` with
+ * scrollbar on this screen. `.bpbtb-bPlDashboardHeader` is `width: 100%` with
  * `padding: 0 33px`, and it is only ever border-box by inheritance from a
- * wrapper: `.bPlDashboard *` on the React dashboard, `.bpbtb-admin-page *` on
+ * wrapper: `.bpbtb-bPlDashboard *` on the React dashboard, `.bpbtb-admin-page *` on
  * the four own pages. This screen has neither, so as content-box the header
  * measured 100% + 66px and pushed the document 66px wider than the window.
  *
@@ -1362,15 +1362,15 @@
  * below it is core's markup, sized by core's stylesheets against the box model
  * core expects.
  */
-.bpbtb-taxonomy-page .bPlDashboardHeader,
-.bpbtb-taxonomy-page .bPlDashboardHeader * {
+.bpbtb-taxonomy-page .bpbtb-bPlDashboardHeader,
+.bpbtb-taxonomy-page .bpbtb-bPlDashboardHeader * {
 	box-sizing: border-box;
 	line-height: 1.5;
 }
 
 /* The h1 margin the wrapper would have given it -- see the note on
-   `.bpbtb-admin-page .bPlDashboardHeader h1` for why it is restated. */
-.bpbtb-taxonomy-page .bPlDashboardHeader h1 {
+   `.bpbtb-admin-page .bpbtb-bPlDashboardHeader h1` for why it is restated. */
+.bpbtb-taxonomy-page .bpbtb-bPlDashboardHeader h1 {
 	margin: 0 8px 0 0;
 }
 

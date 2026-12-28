@@ -82,11 +82,16 @@ const scopeLibraryStyles = {
   },
 };
 
+const sharedVariables = /--bpl-dashboard-/g;
 const nameLibraryStyles = {
   postcssPlugin: "name-library-styles",
   OnceExit(root) {
     root.walkRules((rule) => {
-      rule.selector = rule.selector.replace(SHARED_NAMES, "bpbtb-bPl");
+      rule.selector = rule.selector.replace(SHARED_NAMES, "bpbtb-");
+    });
+    root.walkDecls((decl) => {
+      decl.prop = decl.prop.replace(sharedVariables, "--bpbtb-dashboard-");
+      decl.value = decl.value.replace(sharedVariables, "--bpbtb-dashboard-");
     });
   },
 };

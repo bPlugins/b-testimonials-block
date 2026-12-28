@@ -582,7 +582,7 @@ export const welcomeInfo = (adminUrl) => ({
         "<strong>Fix</strong> Erasing personal data keeps a photo the site also uses elsewhere.",
         "<strong>Fix</strong> CSV import adds a row that is twice in the same file once, and reads 4,5, 8/10 and 4 stars.",
         "<strong>Fix</strong> A Trustpilot or G2 badge keeps its last live rating when the platform cannot be read for a while.",
-        "<strong>Fix</strong> The styles of the sliders and the editor panels no longer reach other plugins.",
+        "<strong>Fix</strong> The styles of the sliders, the editor panels and the dashboard no longer reach other plugins.",
         "<strong>Fix</strong> The lists of pages and posts mark a page that still shows sample reviews, and the block says so in the editor.",
         "<strong>Fix</strong> Class names on the page start with bpbtb. The old names stay beside them, so your own CSS keeps working.",
         "<strong>Fix</strong> New trust, verified and review badge blocks stay off the live page until you add your own text or score.",

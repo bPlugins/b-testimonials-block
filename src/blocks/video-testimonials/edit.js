@@ -18,6 +18,7 @@ import {
 } from "@wordpress/components";
 import { produce } from "immer";
 import { useOldClasses } from "../../shared/utils/useOldClasses";
+import { columnCount } from "../../shared/utils/columnCount";
 import BlockSwitcher from "../../shared/Components/Common/BlockSwitcher";
 import SettingsTabs from "../../shared/Components/Backend/Settings/SettingsTabs";
 import ItemCards from "../../shared/Components/Backend/Settings/ItemCards";
@@ -43,9 +44,9 @@ import "../../shared/styles/video.scss";
 const COLUMN_MAX = { desktop: 5, tablet: 4, mobile: 2 };
 
 const gridVars = ({ columns, columnGap, rowGap, accentColor }) => ({
-  "--cols-d": columns?.desktop || 3,
-  "--cols-t": columns?.tablet || 2,
-  "--cols-m": columns?.mobile || 1,
+  "--cols-d": columnCount(columns?.desktop, 3),
+  "--cols-t": columnCount(columns?.tablet, 2),
+  "--cols-m": columnCount(columns?.mobile, 1),
   "--col-gap": columnGap,
   "--row-gap": rowGap,
   "--accent": accentColor,

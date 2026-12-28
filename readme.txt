@@ -251,9 +251,9 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * Importing from another plugin keeps the password of a protected testimonial, and WooCommerce reviews of products that are not public wait for approval.
 * CSV import adds a row that is twice in the same file once, and reads 4,5 as 4.5 stars, 8/10 as 4 stars and "4 stars" as 4.
 * CSV import keeps accented letters of a file saved by Excel on Windows.
-* The styles of the sliders and the editor panels no longer reach other plugins.
+* The styles of the sliders, the editor panels and the dashboard no longer reach other plugins.
 * Class names on the page start with `bpbtb`. The old names stay beside them, so your own CSS keeps working.
-* The slider layouts work when a column number was saved as text.
+* The slider and grid layouts work when a column number was saved as text.
 * The Testimonial Form also refuses a JPG, WebP or GIF photo that is cut off.
 * A Trustpilot or G2 badge keeps its last live rating when the platform cannot be read for a while.
 * Review schema leaves out reviews without stars and sample numbers, and shows the & sign correctly.

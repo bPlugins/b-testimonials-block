@@ -3,6 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, ToggleControl, TextControl, PanelRow, __experimentalUnitControl as UnitControl } from '@wordpress/components';
 import { useOldClasses } from '../../shared/utils/useOldClasses';
+import { columnCount } from '../../shared/utils/columnCount';
 import BlockSwitcher from '../../shared/Components/Common/BlockSwitcher';
 import SettingsTabs from '../../shared/Components/Backend/Settings/SettingsTabs';
 import ItemCards from '../../shared/Components/Backend/Settings/ItemCards';
@@ -22,9 +23,9 @@ import '../../shared/styles/logos.scss';
 const COLUMN_MAX = { desktop: 8, tablet: 6, mobile: 4 };
 
 const gridVars = ( { columns, columnGap, rowGap, logoHeight } ) => ( {
-	'--cols-d': columns?.desktop || 4,
-	'--cols-t': columns?.tablet || 3,
-	'--cols-m': columns?.mobile || 2,
+	'--cols-d': columnCount(columns?.desktop, 4),
+	'--cols-t': columnCount(columns?.tablet, 3),
+	'--cols-m': columnCount(columns?.mobile, 2),
 	'--col-gap': columnGap,
 	'--row-gap': rowGap,
 	'--logo-h': `${ logoHeight }px`,

@@ -108,11 +108,12 @@ export const roleVariables = (idPrefix, blockEl) =>
     ? `${blockEl}, ${blockEl} * { ${Object.values(ROLES)
         .map(({ cssVar }) => `${cssVar}: inherit;`)
         .join(" ")} }
-		${blockEl} { --bpbtb-accent: #146ef5; }`
+		:where(${blockEl}) { --btb-accent: #146ef5; }`
     : "";
 
 /**
- * On a site with the old names, a CSS variable set under its old name still counts.
+ * On a site with the old names, set each CSS variable under its old name and read it from
+ * there, so the site's own CSS wins or loses against the block as it did before.
  *
  * @param {string} css      Block styles.
  * @param {string} idPrefix Start of the block's id.
@@ -120,5 +121,9 @@ export const roleVariables = (idPrefix, blockEl) =>
  */
 export const withOldVariables = (css, idPrefix) =>
   OLD_ID_PREFIX === idPrefix
-    ? css.replace(/(--bpbtb-([\w-]+):\s*)([^;{}!"']+)(?=;)/g, "$1var(--btb-$2, $3)")
+    ? css.replace(/--bpbtb-([\w-]+):\s*([^;{}!"']+)(?=;)/g, (_, name, value) =>
+        "inherit" === value
+          ? `--bpbtb-${name}: var(--btb-${name}, inherit)`
+          : `--btb-${name}: ${value}; --bpbtb-${name}: var(--btb-${name})`,
+      )
     : css;

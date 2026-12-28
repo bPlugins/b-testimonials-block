@@ -60,14 +60,14 @@ const BlockPlaceholder = ({ clientId, currentBlockName, setAttributes }) => {
 				)}
 			</header>
 
-			<div className="items-list">
+			<div className="bpbtb-items-list">
 				{canvasBlocks.map((item) => (
 					<div
 						key={item.name}
-						className={`item ${item.category}-item`}
+						className={`bpbtb-item bpbtb-${item.category}-item`}
 						{...clickable(() => handleInsertBlock(item.name), item.title)}
 					>
-						<div className="icon">
+						<div className="bpbtb-icon">
 							{getLayoutSvgIcon(item.icon, 24)}
 						</div>
 						{/* The dashboard's demo cards carry their category here, and

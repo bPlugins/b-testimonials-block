@@ -29,7 +29,7 @@ import {
  * The Card panel would not have covered it even if this editor rendered one. Its
  * box rule names `.bpbtb-trust-badges-grid` -- the wrapper of the four-badge
  * fallback shown before any badge is added, and the grid rather than a badge in
- * it -- so nothing in it reaches the `.badge-item` both the editor and the
+ * it -- so nothing in it reaches the `.bpbtb-badge-item` both the editor and the
  * published page render once the repeater has content.
  *
  * Colours stay with the Colors panel, as they do on the poll: Card Surface for

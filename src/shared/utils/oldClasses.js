@@ -1,8 +1,24 @@
-// Class names from before 1.0.8. Sites may use them in their own CSS, so every
-// element keeps its old name beside the new one. Our own styles use the new names only.
+// Names from before 1.0.8. A site that had the plugin by then may use them in its own CSS,
+// so there every element keeps its old name beside the new one. Our own styles use the new
+// names only, and a new site gets nothing else.
+export const ID_PREFIX = "bpbtbTestimonialsDir-";
+const OLD_ID_PREFIX = "btbTestimonialsDir-";
+
+// PHP prints both only on a site with the old names.
+export const hasOldNames = (el) => el.classList.contains("bTestimonials");
+export const idPrefixOf = (el) => (el.id.startsWith(OLD_ID_PREFIX) ? OLD_ID_PREFIX : ID_PREFIX);
+
+// These had no prefix at all.
+const PLAIN =
+  /^bpbtb-(authorImg|body|bottom|deg|footer|icon|img|info|layoutSection|name|rating|reviewText|right|rightQuote|single|top|ba-(wrap|sizer|before|after|label|label-before|label-after|handle|handle-line|handle-grip)|video-(item|frame|embed-container|play|meta)|videos-grid|logos-grid|logo-item|badges-grid|badge-(item|icon|text|subtitle)|has-surface|has-ratio|labels-top|pause-on-hover|active|theme_\d|default)$/;
+const ARRANGEMENT = /^bpbtb-as-(.+)$/;
 const RENAMED = {
   "bpbtb-testimonials": "bTestimonials",
   "bpbtb-testimonials-main": "bTestimonialsMainBlock",
+  "bpbtb-badge-item-title": "badge-title",
+  "bpbtb-badge-score": "score",
+  "bpbtb-badge-stars": "stars",
+  "bpbtb-badge-count": "count",
 };
 const SECOND_NAME = {
   "bpbtb-before-after": "bBeforeAfter",
@@ -11,12 +27,34 @@ const SECOND_NAME = {
   "bpbtb-testimonial-stats": "bTestimonialStats",
   "bpbtb-trust-badges": "bTrustBadges",
   "bpbtb-video-testimonials": "bVideoTestimonials",
+  "bpbtb-expand-btn": "expandBtn",
+  "bpbtb-ts-grid": "stats-grid",
+  "bpbtb-ts-item": "stat-item",
+  "bpbtb-ts-value": "stat-value",
+  "bpbtb-ts-prefix": "stat-prefix",
+  "bpbtb-ts-number": "stat-number",
+  "bpbtb-ts-suffix": "stat-suffix",
+  "bpbtb-ts-label": "stat-label",
+  "bpbtb-marquee-track": "marquee-track",
+  "bpbtb-marquee-group": "marquee-group",
+  "bpbtb-marquee-group-dupe": "marquee-group-dupe",
+  "bpbtb-marquee-item": "marquee-item",
+};
+
+const oldNamesOf = (name) => {
+  if (PLAIN.test(name)) {
+    return [name.slice("bpbtb-".length)];
+  }
+  if (ARRANGEMENT.test(name)) {
+    return [name.replace(ARRANGEMENT, "$1-layout")];
+  }
+  return [RENAMED[name] || name.replace("bpbtb", "btb"), SECOND_NAME[name]];
 };
 
 const addTo = (el) => {
   const missing = [...el.classList]
     .filter((name) => /^bpbtb[-A-Z]/.test(name))
-    .flatMap((name) => [RENAMED[name] || name.replace("bpbtb", "btb"), SECOND_NAME[name]])
+    .flatMap(oldNamesOf)
     .filter((name) => name && !el.classList.contains(name));
 
   if (missing.length) {
@@ -54,3 +92,15 @@ export const keepOldClasses = (root) => {
 
   return () => observer.disconnect();
 };
+
+/**
+ * On a site with the old names, a CSS variable set under its old name still counts.
+ *
+ * @param {string} css      Block styles.
+ * @param {string} idPrefix Start of the block's id.
+ * @return {string} Block styles.
+ */
+export const withOldVariables = (css, idPrefix) =>
+  OLD_ID_PREFIX === idPrefix
+    ? css.replace(/(--bpbtb-([\w-]+):\s*)([^;{}!"']+)(?=;)/g, "$1var(--btb-$2, $3)")
+    : css;

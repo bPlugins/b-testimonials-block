@@ -79,6 +79,9 @@ function bpbtb_old_samples() {
 				'Transformed our workflow, highly recommended.',
 				'Great support team and very user friendly.',
 				'Bought the annual plan',
+				'Great experience working with this plugin!',
+				'Solid functionality and easy setup.',
+				'Just left a 5-star review',
 			]
 		),
 		'noTexts' => [
@@ -219,5 +222,9 @@ function bpbtb_editor_samples() {
 		'window.bpbtbSamples = ' . wp_json_encode( bpbtb_old_samples(), JSON_HEX_TAG ) . ';',
 		'before'
 	);
+
+	if ( bpbtb_keeps_old_names() ) {
+		wp_add_inline_script( 'bpbtb-blocks-editor', 'window.bpbtbOldNames = true;', 'before' );
+	}
 }
 add_action( 'enqueue_block_editor_assets', 'bpbtb_editor_samples', 20 );

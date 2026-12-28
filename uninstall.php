@@ -118,6 +118,7 @@ function bpbtb_uninstall_site_data() {
 	delete_option( 'bpbtb_delete_data_on_uninstall' );
 	delete_option( 'bpbtb_google_fonts' );
 	delete_option( 'bpbtb_review_schema' );
+	delete_option( 'bpbtb_old_names' );
 	delete_option( 'bpbtb_review_sources' );
 }
 

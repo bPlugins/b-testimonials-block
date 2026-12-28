@@ -22,7 +22,7 @@ import BlockSwitcher from "../Common/BlockSwitcher";
 import { ALLOWED_CHILD_BLOCKS } from "../Common/BlockSwitcherModal";
 
 // The layout stylesheet was previously imported only from each block's view.js,
-// so none of it reached the editor: no `.layoutSection` grid, no `columns-N`
+// so none of it reached the editor: no `.bpbtb-layoutSection` grid, no `columns-N`
 // tracks, and nothing at all for the masonry, marquee, slider or coverflow
 // arrangements. That is why those three looked broken in the editor while being
 // correct on the frontend. Imported before editor.scss so editor-only tweaks
@@ -334,7 +334,7 @@ const Edit = (props) => {
         // page. Its full Settings used to be shown here anyway, and the whole
         // Style tab -- Margin, Width, Card, colours, typography -- could not
         // take effect in either place: `<Style>` scopes every rule to
-        // `#btbTestimonialsDir-<clientId>`, an id this wrapper never carried,
+        // `#bpbtbTestimonialsDir-<clientId>`, an id this wrapper never carried,
         // and the front end has no parent wrapper at all. The child block owns
         // all of it, so only the switcher, which retargets the child, is shown.
         return (
@@ -436,7 +436,7 @@ const Edit = (props) => {
 
     return {
       img: (
-        <div className="upload">
+        <div className="bpbtb-upload">
           <MediaUploadCheck>
             <MediaUpload
               allowedTypes={["image"]}
@@ -460,7 +460,7 @@ const Edit = (props) => {
       name: elements?.name && (
         <RichText
           tagName="h3"
-          className="name"
+          className="bpbtb-name"
           value={name || ""}
           onChange={(val) => setField("name", val)}
           placeholder={__("Enter your name", "b-testimonials-block")}
@@ -471,7 +471,7 @@ const Edit = (props) => {
       deg: elements?.deg && (
         <RichText
           tagName="h5"
-          className="deg"
+          className="bpbtb-deg"
           value={deg || ""}
           onChange={(val) => setField("deg", val)}
           placeholder={__("Enter your designation", "b-testimonials-block")}
@@ -508,7 +508,7 @@ const Edit = (props) => {
         }
       />
 
-      <div {...blockProps} id={`btbTestimonialsDir-${clientId}`}>
+      <div {...blockProps} id={`bpbtbTestimonialsDir-${clientId}`}>
         {/* isMainParentBlock too, not just isDisplayCpt: this same shared
             Edit.js is also every child layout's own edit function (grid-2,
             slider, ...), and a child reaches this exact return whenever it
@@ -665,7 +665,7 @@ const ReviewText = ({
     <>
       {collapsed ? (
         <p
-          className="reviewText bpbtbTextCollapsed"
+          className="bpbtb-reviewText bpbtbTextCollapsed"
           {...clickable(
             () => setExpanded(true),
             __("Expand the review text to edit it", "b-testimonials-block"),
@@ -675,7 +675,7 @@ const ReviewText = ({
       ) : (
         <RichText
           tagName="p"
-          className="reviewText"
+          className="bpbtb-reviewText"
           value={reviewText}
           onChange={(val) => updateItem("reviewText", val)}
           placeholder={__("Enter your review", "b-testimonials-block")}

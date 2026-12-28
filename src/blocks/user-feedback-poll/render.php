@@ -21,10 +21,8 @@ $attributes['pollRestNonce'] = wp_create_nonce( 'wp_rest' );
 // Printed outside the block markup, so the script can tell it from a typed one.
 add_action( 'wp_footer', 'bpbtb_print_poll_endpoint', 100 );
 
-$btb_align     = bpbtb_block_align( $attributes );
-$btb_c_id      = $attributes['cId'] ?? '';
-$btb_extra_cls = $attributes['className'] ?? '';
-$btb_classes   = trim( 'bpbtb-testimonials bTestimonials wp-block-bptmb-user-feedback-poll ' . $btb_extra_cls . ' align' . $btb_align );
+$btb_c_id    = $attributes['cId'] ?? '';
+$btb_classes = bpbtb_block_classes( $attributes, 'wp-block-bptmb-user-feedback-poll' );
 ?>
 
-<div class="<?php echo esc_attr( $btb_classes ); ?>" id="btbTestimonialsDir-<?php echo esc_attr( $btb_c_id ); ?>" data-attributes="<?php echo esc_attr( bpbtb_block_json( $attributes ) ); ?>"></div>
+<div class="<?php echo esc_attr( $btb_classes ); ?>" id="<?php echo esc_attr( bpbtb_block_id( $btb_c_id ) ); ?>" data-attributes="<?php echo esc_attr( bpbtb_block_json( $attributes ) ); ?>"></div>

@@ -60,7 +60,7 @@ const BlockIcon = ({
   const svg = icon?.svg;
   const strokeColor = icon?.strokeColor;
   const strokeClass = strokeColor ? " bpbtb-icon-stroke" : "";
-  const strokeVar = strokeColor ? { "--btb-icon-stroke": safeColor(strokeColor) } : {};
+  const strokeVar = strokeColor ? { "--bpbtb-icon-stroke": safeColor(strokeColor) } : {};
 
   // The slot's own size wins, since it is the more specific of the two -- but
   // `lockSize` turns that off for a block whose icon box is a block-level

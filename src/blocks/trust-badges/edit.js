@@ -185,18 +185,18 @@ const Edit = ({ attributes, setAttributes: saveAttributes, clientId }) => {
 
       <div
         {...useBlockProps({ ref: useOldClasses(), className: "bpbtb-trust-badges" })}
-        id={`btbTestimonialsDir-${clientId}`}>
+        id={`bpbtbTestimonialsDir-${clientId}`}>
         <Style attributes={attributes} clientId={clientId} />
         <SampleNote attributes={attributes} setAttributes={setAttributes} />
         <div
-          className="badges-grid"
+          className="bpbtb-badges-grid"
           style={{
             ...gridVars(attributes),
             "--cols-d": colsForDevice(attributes.columns, previewDevice, 3),
           }}>
           {items.map((item, i) => (
             <div
-              className={`badge-item${
+              className={`bpbtb-badge-item${
                 "top" === badgeIconPosition ? " is-icon-top" : ""
               }`}
               key={i}>
@@ -210,7 +210,7 @@ const Edit = ({ attributes, setAttributes: saveAttributes, clientId }) => {
 							    three identical blue shields while you were editing it. */}
               {item?.img?.url ? (
                 <img
-                  className="badge-icon"
+                  className="bpbtb-badge-icon"
                   src={item.img.url}
                   alt={item?.img?.alt || ""}
                 />
@@ -222,7 +222,7 @@ const Edit = ({ attributes, setAttributes: saveAttributes, clientId }) => {
                   defaultColor={getTrustBadgeArt(i).color}
                   renderFallback={(color) => (
                     <svg
-                      className="badge-icon"
+                      className="bpbtb-badge-icon"
                       viewBox="0 0 24 24"
                       width={iconBox}
                       height={iconBox}>
@@ -231,10 +231,10 @@ const Edit = ({ attributes, setAttributes: saveAttributes, clientId }) => {
                   )}
                 />
               )}
-              <div className="badge-text">
-                {item?.title && <h4 className="badge-title">{item.title}</h4>}
+              <div className="bpbtb-badge-text">
+                {item?.title && <h4 className="bpbtb-badge-item-title">{item.title}</h4>}
                 {item?.subtitle && (
-                  <p className="badge-subtitle">{item.subtitle}</p>
+                  <p className="bpbtb-badge-subtitle">{item.subtitle}</p>
                 )}
               </div>
             </div>

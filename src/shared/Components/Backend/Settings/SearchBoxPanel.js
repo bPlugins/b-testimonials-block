@@ -13,7 +13,7 @@ import { ColorControl } from "../../../../../../bpl-tools/Components/ColorContro
  *
  * Its values share the filterStyle object with the Filter Bar panel, under
  * search* keys, so no new block attribute is needed. Every value is optional:
- * Style.js turns each one that is set into a --btb-search-* custom property
+ * Style.js turns each one that is set into a --bpbtb-search-* custom property
  * and frontend.scss falls back to the original look for the rest.
  *
  * @param {Object}   props.filterStyle   The block's filterStyle attribute.

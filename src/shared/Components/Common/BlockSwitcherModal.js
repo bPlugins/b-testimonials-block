@@ -206,7 +206,7 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 						))}
 					</div>
 					<div className="bpbtb-modal-search-box">
-						<span className="search-icon">
+						<span className="bpbtb-search-icon">
 							{getLayoutSvgIcon('search', 16)}
 						</span>
 						<input
@@ -218,7 +218,7 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 						{searchQuery && (
 							<button
 								type="button"
-								className="clear-search-btn"
+								className="bpbtb-clear-search-btn"
 								onClick={() => setSearchQuery('')}
 							>
 								{getLayoutSvgIcon('close', 14)}
@@ -251,7 +251,7 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 								key={item.name}
 								// `<category>-item` tints the card with its category's accent,
 								// the same class the canvas placeholder's cards carry.
-								className={`bpbtb-modern-card ${item.category}-item ${isCurrent ? 'is-active' : ''}`}
+								className={`bpbtb-modern-card bpbtb-${item.category}-item ${isCurrent ? 'is-active' : ''}`}
 								{...clickable(() => handleSelectChildBlock(item.name), item.title)}
 							>
 								<div className="bpbtb-modern-card-header">

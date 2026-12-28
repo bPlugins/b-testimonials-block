@@ -261,7 +261,7 @@ const Slider = ({
       // Read by the stylesheet as the slide width. Swiper measures the slides
       // themselves under slidesPerView 'auto', so this has to be real CSS on
       // the element rather than a Swiper parameter.
-      style={hasCardWidth ? { "--btb-slide-w": cardWidth } : undefined}
+      style={hasCardWidth ? { "--bpbtb-slide-w": cardWidth } : undefined}
       // Required for Swiper to maintain .swiper-slide-visible, which is what
       // the stylesheet fades the off-screen cards with.
       watchSlidesProgress={isCoverflow}

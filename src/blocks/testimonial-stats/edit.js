@@ -108,18 +108,18 @@ const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
 				/>
 			</InspectorControls>
 
-			<div { ...useBlockProps( { ref: useOldClasses(), className: 'bpbtb-testimonial-stats' } ) } id={ `btbTestimonialsDir-${ clientId }` }>
+			<div { ...useBlockProps( { ref: useOldClasses(), className: 'bpbtb-testimonial-stats' } ) } id={ `bpbtbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
 				<SampleNote attributes={ attributes } setAttributes={ setAttributes } />
-				<div className={ `stats-grid bpbtb-ts-grid ${ attributes.surfaceColor || attributes.borderColor ? 'has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 3 ) } }>
+				<div className={ `bpbtb-ts-grid ${ attributes.surfaceColor || attributes.borderColor ? 'bpbtb-has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 3 ) } }>
 					{ items.map( ( item, i ) => (
-						<div className="stat-item bpbtb-ts-item" key={ i }>
-							<div className="stat-value bpbtb-ts-value" style={ { color: accentColor } }>
-								<span className="stat-prefix bpbtb-ts-prefix">{ item?.prefix }</span>
-								<span className="stat-number bpbtb-ts-number">{ '' === item?.number ? '–' : Number( item?.number ).toLocaleString() }</span>
-								<span className="stat-suffix bpbtb-ts-suffix">{ item?.suffix }</span>
+						<div className="bpbtb-ts-item" key={ i }>
+							<div className="bpbtb-ts-value" style={ { color: accentColor } }>
+								<span className="bpbtb-ts-prefix">{ item?.prefix }</span>
+								<span className="bpbtb-ts-number">{ '' === item?.number ? '–' : Number( item?.number ).toLocaleString() }</span>
+								<span className="bpbtb-ts-suffix">{ item?.suffix }</span>
 							</div>
-							<div className="stat-label bpbtb-ts-label">{ item?.label }</div>
+							<div className="bpbtb-ts-label">{ item?.label }</div>
 						</div>
 					) ) }
 				</div>

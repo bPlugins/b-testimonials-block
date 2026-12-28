@@ -57,7 +57,7 @@ export const avatarCircleCSS = (mainEl, layout, avatarCircle) => {
       Number(c.ringWidth) > 0
         ? `box-shadow: 0 0 0 ${Number(c.ringWidth)}px ${
             c.ringColor ||
-            "color-mix(in srgb, var(--btb-accent, #146ef5) 18%, transparent)"
+            "color-mix(in srgb, var(--bpbtb-accent, #146ef5) 18%, transparent)"
           };`
         : "box-shadow: none;",
     );

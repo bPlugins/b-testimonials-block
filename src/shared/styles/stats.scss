@@ -8,8 +8,8 @@
 	// pushed this block 130px past a 420px viewport and gave the whole page a
 	// horizontal scrollbar. Measured, and measured again at 0 after the change.
 	//
-	// Selectors here were the bare `.stats-grid`/`.stat-item`/`.stat-value`/
-	// `.stat-label` -- generic enough that a site running another stats/counter
+	// Selectors here were the bare `.bpbtb-ts-grid`/`.bpbtb-ts-item`/`.bpbtb-ts-value`/
+	// `.bpbtb-ts-label` -- generic enough that a site running another stats/counter
 	// widget under the same names could either bleed our grid onto its markup
 	// or, just as easily, have its own typography rule (very plausibly
 	// `!important`, which counter widgets favour to beat a theme's own text
@@ -27,11 +27,11 @@
 	// markup. Transparent and zero defaults leave a plain grid plain.
 	.bpbtb-ts-item {
 		text-align: center;
-		background: var(--btb-surface, transparent);
-		border: var(--btb-border-width, 0px) solid var(--btb-border, transparent);
+		background: var(--bpbtb-surface, transparent);
+		border: var(--bpbtb-border-width, 0px) solid var(--bpbtb-border, transparent);
 	}
 
-	.bpbtb-ts-grid.has-surface .bpbtb-ts-item {
+	.bpbtb-ts-grid.bpbtb-has-surface .bpbtb-ts-item {
 		padding: 20px 12px;
 		border-radius: 12px;
 	}
@@ -46,7 +46,7 @@
 	.bpbtb-ts-label {
 		margin-top: 6px;
 		font-size: 16px;
-		color: var(--btb-muted, #7b7b7b);
+		color: var(--bpbtb-muted, #7b7b7b);
 	}
 
 	@media ( max-width: $tablet-max ) {

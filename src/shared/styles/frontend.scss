@@ -5,9 +5,9 @@
 
 // bPlugins brand colour, matching `$brandColor` in editor.scss.
 //
-// No block sets a `brandColor` default, so `--btb-accent` is unset until
+// No block sets a `brandColor` default, so `--bpbtb-accent` is unset until
 // someone picks an Accent -- which makes the fallback beside every
-// `var(--btb-accent, ...)` below the colour these blocks actually ship with.
+// `var(--bpbtb-accent, ...)` below the colour these blocks actually ship with.
 // It used to be #382C8D, so the old purple was still the out-of-the-box accent
 // on the slider dots, the badge stripes, the timeline and the rest.
 $brandColor: #146ef5;
@@ -43,24 +43,24 @@ $brandColor: #146ef5;
 //
 // These three tokens are the accent at working strengths, declared once so a
 // card, an avatar ring and a panel heading all tint together. The `color-mix`
-// line restates each one against `--btb-accent`, so the moment an author picks
+// line restates each one against `--bpbtb-accent`, so the moment an author picks
 // an Accent the whole set follows it; browsers without `color-mix` (pre-2023)
 // drop that line and keep the brand blue above it.
 .bpbtb-testimonials {
-	// Declared rather than left to each `var(--btb-accent, ...)` fallback, for
+	// Declared rather than left to each `var(--bpbtb-accent, ...)` fallback, for
 	// the one place a fallback could not reach: Style.js paints the badge and
-	// quote-box brand stripe as `border-left: … var(--btb-accent, <Border
+	// quote-box brand stripe as `border-left: … var(--bpbtb-accent, <Border
 	// Color>)`, so with nothing declared the stripe fell back to the grey card
 	// border and all seven badges shipped without the bar that makes a Google
 	// badge look like a Google badge. The Accent control is emitted at ID
 	// specificity and still overrides this.
-	--btb-accent: #{$brandColor};
-	--btb-wash: #{rgba($brandColor, 0.07)};
-	--btb-wash: color-mix(in srgb, var(--btb-accent, #{$brandColor}) 8%, transparent);
-	--btb-wash-strong: #{rgba($brandColor, 0.14)};
-	--btb-wash-strong: color-mix(in srgb, var(--btb-accent, #{$brandColor}) 16%, transparent);
-	--btb-ring: #{rgba($brandColor, 0.16)};
-	--btb-ring: color-mix(in srgb, var(--btb-accent, #{$brandColor}) 18%, transparent);
+	--bpbtb-accent: #{$brandColor};
+	--bpbtb-wash: #{rgba($brandColor, 0.07)};
+	--bpbtb-wash: color-mix(in srgb, var(--bpbtb-accent, #{$brandColor}) 8%, transparent);
+	--bpbtb-wash-strong: #{rgba($brandColor, 0.14)};
+	--bpbtb-wash-strong: color-mix(in srgb, var(--bpbtb-accent, #{$brandColor}) 16%, transparent);
+	--bpbtb-ring: #{rgba($brandColor, 0.16)};
+	--bpbtb-ring: color-mix(in srgb, var(--bpbtb-accent, #{$brandColor}) 18%, transparent);
 
 	:focus:not(:focus-visible) {
 		outline: none;
@@ -96,14 +96,14 @@ $brandColor: #146ef5;
 // Font Awesome and Bootstrap paths -- which declare none -- inherit the colour.
 // Base reset for the Expand/Less toggle.
 //
-// The original reset is nested under `.layoutSection .single`, which the
+// The original reset is nested under `.bpbtb-layoutSection .bpbtb-single`, which the
 // bespoke layouts (comparison table, FAQ accordion, floating bubble) never
 // enter -- they would render the raw browser button chrome. Declared here so
 // every layout gets the inline-text appearance; the nested copy still wins
 // where it applies.
 //
-// Was a bare `.expandBtn`, unscoped -- the same class of bug the `columns-N`
-// leak was (see below): it styled any element anywhere named `.expandBtn`,
+// Was a bare `.bpbtb-expand-btn`, unscoped -- the same class of bug the `columns-N`
+// leak was (see below): it styled any element anywhere named `.bpbtb-expand-btn`,
 // and an equally-generic foreign rule of the same name loading after this
 // one would win outright, since a single bare class carries no specificity
 // edge either way. `ExpandButton.js` now renders a `bpbtb-expand-btn` twin
@@ -153,7 +153,7 @@ $brandColor: #146ef5;
 // card colour -- and it is where the accent earns its place in the design.
 //
 // Specificity is deliberate and load-bearing. Style.js emits the user's Arrow
-// Size / Colour / Background / Border settings at `#btbTestimonialsDir-x
+// Size / Colour / Background / Border settings at `#bpbtbTestimonialsDir-x
 // .swiper-button-next` (1,1,0), or `.bpbtb-testimonials .swiper-button-next` (0,2,0)
 // on a block with no cId. Nesting one level under `.bpbtb-testimonials` puts this at
 // exactly (0,2,0): enough to beat Swiper's own (0,1,0) rules, never enough to
@@ -175,7 +175,7 @@ $brandColor: #146ef5;
 		justify-content: center;
 		border-radius: 50%;
 		border: 0;
-		background: var(--btb-accent, #{$brandColor});
+		background: var(--bpbtb-accent, #{$brandColor});
 		box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
 		// Swiper's own declaration falls back to `--swiper-theme-color`, which is
 		// where the stray iOS blue came from. The chain still reads the navigation
@@ -197,7 +197,7 @@ $brandColor: #146ef5;
 		}
 
 		// Darkened with an inset wash rather than a second colour. The background
-		// may be the accent, a theme's `--btb-accent`, or whatever the Arrow
+		// may be the accent, a theme's `--bpbtb-accent`, or whatever the Arrow
 		// Background control was set to, and CSS cannot darken a custom property
 		// -- the wash works on all three without knowing which is in play.
 		&:hover {
@@ -215,7 +215,7 @@ $brandColor: #146ef5;
 		// `--swiper-navigation-color` -- that one is now the glyph, and a white
 		// glyph would draw a white ring on a white page.
 		&:focus-visible {
-			outline: 2px solid var(--btb-accent, #{$brandColor});
+			outline: 2px solid var(--bpbtb-accent, #{$brandColor});
 			outline-offset: 3px;
 		}
 
@@ -267,7 +267,7 @@ $brandColor: #146ef5;
 		padding: 0;
 	}
 
-	.icon {
+	.bpbtb-icon {
 		font-style: inherit;
 	}
 
@@ -281,7 +281,7 @@ $brandColor: #146ef5;
 		// The avatar box. Style.js gives it its width and height; these keep the
 		// photo inside that box.
 		//
-		// They used to be nested under `.layoutSection .single`, which the hero
+		// They used to be nested under `.bpbtb-layoutSection .bpbtb-single`, which the hero
 		// spotlight never enters -- so its avatar had neither the clip nor the
 		// image sizing, and a portrait photo rendered at its own full height and
 		// ran straight across the name, stars and review text under it. Measured
@@ -290,14 +290,14 @@ $brandColor: #146ef5;
 		// `cover` rather than the `fill` this rule used to carry: a photo whose
 		// proportions differ from the box was being stretched to fit, and a
 		// square box is exactly the case where that shows. It crops now instead.
-		.single .authorImg .img {
+		.bpbtb-single .bpbtb-authorImg .bpbtb-img {
 			border-radius: 50%;
 			overflow: hidden;
 			// A tinted ring, so the avatar reads as part of a designed card
 			// rather than a photo dropped onto it. `box-shadow` rather than a
 			// border: the Image Border control owns the border on this element,
 			// and the ring has to sit outside whatever that is set to.
-			box-shadow: 0 0 0 3px var(--btb-ring);
+			box-shadow: 0 0 0 3px var(--bpbtb-ring);
 
 			img {
 				width: 100%;
@@ -309,19 +309,19 @@ $brandColor: #146ef5;
 		// Shown in place of the photo when a testimonial has none: the
 		// reviewer's initial on a tint of the accent colour, the same look as
 		// the review-quote cards' fallback.
-		.authorImg .img .bpbtbAvatarFallback {
+		.bpbtb-authorImg .bpbtb-img .bpbtbAvatarFallback {
 			display: flex;
 			width: 100%;
 			height: 100%;
-			color: var(--btb-accent, #6366f1);
-			background: color-mix(in srgb, var(--btb-accent, #6366f1) 15%, transparent);
+			color: var(--bpbtb-accent, #6366f1);
+			background: color-mix(in srgb, var(--bpbtb-accent, #6366f1) 15%, transparent);
 
 			svg {
 				display: block;
 			}
 		}
 
-		.layoutSection {
+		.bpbtb-layoutSection {
 			display: grid;
 			// A card is one flex/grid child holding several stacked pieces
 			// (avatar band, text, footer). A theme or another plugin defining
@@ -335,7 +335,7 @@ $brandColor: #146ef5;
 			// lands on.
 			column-count: initial;
 
-			.single {
+			.bpbtb-single {
 				// Colour on the card itself.
 				//
 				// Style.js emits `background-color`, never the `background`
@@ -347,7 +347,7 @@ $brandColor: #146ef5;
 				// straight across the rounded corner.
 				background-image: radial-gradient(
 					115% 90% at 0% 0%,
-					var(--btb-wash) 0%,
+					var(--bpbtb-wash) 0%,
 					transparent 58%
 				);
 				// The cards were completely inert -- no hover state anywhere in a
@@ -361,26 +361,26 @@ $brandColor: #146ef5;
 					transform: translateY(-3px);
 					background-image: radial-gradient(
 						115% 90% at 0% 0%,
-						var(--btb-wash-strong) 0%,
+						var(--bpbtb-wash-strong) 0%,
 						transparent 62%
 					);
 				}
 
-				.top {
+				.bpbtb-top {
 					display: flex;
 					align-items: center;
 					gap: 10px;
 
-					.info {
+					.bpbtb-info {
 						flex: 1;
 
-						.name {}
+						.bpbtb-name {}
 
-						.deg {}
+						.bpbtb-deg {}
 					}
 				}
 
-				.rating {
+				.bpbtb-rating {
 					margin-top: 5px;
 
 					svg {
@@ -388,11 +388,11 @@ $brandColor: #146ef5;
 					}
 				}
 
-				.reviewText {
+				.bpbtb-reviewText {
 					display: initial;
 				}
 
-				.expandBtn {
+				.bpbtb-expand-btn {
 					// Rendered as a native <button> for keyboard access, so strip
 					// the UA chrome to keep the original inline-text appearance.
 					background: none;
@@ -415,13 +415,13 @@ $brandColor: #146ef5;
 				}
 			}
 
-			&.theme_1 {
-				.single {
+			&.bpbtb-theme_1 {
+				.bpbtb-single {
 					display: flex;
 					flex-direction: column;
 					text-align: center;
 
-					.top {
+					.bpbtb-top {
 						justify-content: center;
 						margin-top: -33px;
 						// The avatar straddles the card's top border on this theme. Its fill and
@@ -429,21 +429,21 @@ $brandColor: #146ef5;
 						// them. A solid backdrop cuts the line out behind the avatar. It takes
 						// the card background when one is set (Style.js), white otherwise, and
 						// reaches exactly as far as the ring, so nothing extra shows around it.
-						.authorImg {
+						.bpbtb-authorImg {
 							border-radius: 50%;
-							background: var(--btb-avatar-bg, #fff);
-							box-shadow: 0 0 0 var(--btb-ring-w, 3px) var(--btb-avatar-bg, #fff);
+							background: var(--bpbtb-avatar-bg, #fff);
+							box-shadow: 0 0 0 var(--bpbtb-ring-w, 3px) var(--bpbtb-avatar-bg, #fff);
 						}
 					}
 
-					.body {
+					.bpbtb-body {
 						margin: 15px 0px;
 					}
 
-					.footer {
+					.bpbtb-footer {
 						margin-top: auto;
 
-						.deg {
+						.bpbtb-deg {
 							position: relative;
 
 
@@ -458,11 +458,11 @@ $brandColor: #146ef5;
 								margin: 6px auto 0;
 								border: 0;
 								border-radius: 2px;
-								background: var(--btb-accent, #{$brandColor});
+								background: var(--bpbtb-accent, #{$brandColor});
 							}
 						}
 
-						.rating {
+						.bpbtb-rating {
 							margin: 0;
 						}
 					}
@@ -480,14 +480,14 @@ $brandColor: #146ef5;
 			// same way the card does, so a chosen header colour still shows
 			// through -- which is why the rule above emits `background-color`
 			// rather than the `background` shorthand that used to reset this.
-			&.theme_2,
-			&.masonry-layout,
+			&.bpbtb-theme_2,
+			&.bpbtb-as-masonry,
 			&.bpbtb-masonry-layout {
-				.single .top {
+				.bpbtb-single .bpbtb-top {
 					background-image: linear-gradient(
 						180deg,
-						var(--btb-wash-strong) 0%,
-						var(--btb-wash) 100%
+						var(--bpbtb-wash-strong) 0%,
+						var(--bpbtb-wash) 100%
 					);
 				}
 			}
@@ -508,12 +508,12 @@ $brandColor: #146ef5;
 			//
 			// The ring is a masked pseudo-element rather than a real border. The
 			// Card panel already emits `border-*` and `background-color` on
-			// `.single` from an ID selector, so a border here would lose to it, and
+			// `.bpbtb-single` from an ID selector, so a border here would lose to it, and
 			// `border-image` -- the other way to put a gradient on a border --
 			// squares off the corners it is drawn on, which is the wrong trade for a
 			// card whose radius is a style control.
-			&.theme_2 {
-				.single {
+			&.bpbtb-theme_2 {
+				.bpbtb-single {
 					// The ring is inset negative, so it sits outside the card and
 					// needs the card to be its containing block.
 					position: relative;
@@ -532,18 +532,18 @@ $brandColor: #146ef5;
 						font-weight: 700;
 						line-height: 1.5;
 						white-space: nowrap;
-						background: var(--btb-star-badge-bg, rgba(15, 23, 42, 0.82));
-						color: var(--btb-star-badge-color, #fff);
+						background: var(--bpbtb-star-badge-bg, rgba(15, 23, 42, 0.82));
+						color: var(--bpbtb-star-badge-color, #fff);
 
 						.bpbtb-star-badge-icon {
 							// Its own colour so the star reads against the pill even
 							// when the score text is recoloured. Style.js feeds the
 							// first from the Review Text panel's Star color, so the
 							// pill's star and the card's star row cannot disagree;
-							// `--btb-star` is the palette role behind it.
+							// `--bpbtb-star` is the palette role behind it.
 							color: var(
-								--btb-star-badge-icon,
-								var(--btb-star, #fbbf24)
+								--bpbtb-star-badge-icon,
+								var(--bpbtb-star, #fbbf24)
 							);
 							font-size: 11px;
 						}
@@ -551,105 +551,105 @@ $brandColor: #146ef5;
 				}
 			}
 
-			&.theme_2 {
-				.single {
+			&.bpbtb-theme_2 {
+				.bpbtb-single {
 					display: flex;
 					flex-direction: column;
 
-					.top {
+					.bpbtb-top {
 						position: relative;
 						margin-bottom: 15px;
 						display: inline-block;
 						width: 100%;
 						flex-grow: 1;
 
-						.icon {
+						.bpbtb-icon {
 							position: absolute;
 							bottom: -22px;
 							left: 35px;
 						}
 
-						.expandBtn {
+						.bpbtb-expand-btn {
 							border: none;
 						}
 					}
 
-					.bottom {
+					.bpbtb-bottom {
 						display: flex;
 						align-items: center;
 						gap: 10px;
 
-						.authorImg {
-							.img {
+						.bpbtb-authorImg {
+							.bpbtb-img {
 
 								img {}
 							}
 						}
 
-						.info {
+						.bpbtb-info {
 							flex: 1;
 
-							.name {}
+							.bpbtb-name {}
 
-							.deg {}
+							.bpbtb-deg {}
 						}
 					}
 				}
 
 			}
 
-			&.theme_3 {
-				.single {
+			&.bpbtb-theme_3 {
+				.bpbtb-single {
 					display: flex;
 					flex-direction: column;
 
-					.top {
+					.bpbtb-top {
 						display: inline-block;
 
-						.expandBtn {
+						.bpbtb-expand-btn {
 							border: none;
 							margin-top: 0px;
 						}
 
-						.rating {
+						.bpbtb-rating {
 							margin-top: 0px;
 						}
 					}
 
-					.bottom {
+					.bpbtb-bottom {
 						text-align: center;
 						margin-top: auto;
 
-						.authorImg {
+						.bpbtb-authorImg {
 							display: flex;
 							justify-content: center;
 							margin-top: 5px;
 
-							.img {
+							.bpbtb-img {
 
 								img {}
 							}
 						}
 
-						.info {
+						.bpbtb-info {
 							flex: 1;
 							margin-top: 8px;
 
-							.name {}
+							.bpbtb-name {}
 
-							.deg {}
+							.bpbtb-deg {}
 						}
 					}
 				}
 
 			}
 
-			&.theme_4 {
-				.single {
+			&.bpbtb-theme_4 {
+				.bpbtb-single {
 					display: flex;
 					flex-direction: column;
 
-					.top {
+					.bpbtb-top {
 						justify-content: center;
 						margin-top: -19px;
 						// The avatar straddles the card's top border on this theme. Its fill and
@@ -657,29 +657,29 @@ $brandColor: #146ef5;
 						// them. A solid backdrop cuts the line out behind the avatar. It takes
 						// the card background when one is set (Style.js), white otherwise, and
 						// reaches exactly as far as the ring, so nothing extra shows around it.
-						.authorImg {
+						.bpbtb-authorImg {
 							border-radius: 50%;
-							background: var(--btb-avatar-bg, #fff);
-							box-shadow: 0 0 0 var(--btb-ring-w, 3px) var(--btb-avatar-bg, #fff);
+							background: var(--bpbtb-avatar-bg, #fff);
+							box-shadow: 0 0 0 var(--bpbtb-ring-w, 3px) var(--bpbtb-avatar-bg, #fff);
 						}
 					}
 
-					.body {
+					.bpbtb-body {
 						margin: 15px 0px;
 						text-align: center;
 
-						.reviewText {
+						.bpbtb-reviewText {
 							padding: 0px 10px;
 						}
 					}
 
-					.bottom {
+					.bpbtb-bottom {
 						margin-top: auto;
 						display: table;
 						table-layout: fixed;
 						width: 100%;
 
-						.rightQuote {
+						.bpbtb-rightQuote {
 							padding: 0px 10px;
 							padding-top: 10px;
 							text-align: center;
@@ -690,8 +690,8 @@ $brandColor: #146ef5;
 
 						}
 
-						.info {
-							// border-left: 1px solid var(--btb-accent, #{$brandColor});
+						.bpbtb-info {
+							// border-left: 1px solid var(--bpbtb-accent, #{$brandColor});
 							// padding-left: 5px;
 							display: flex;
 							align-items: center;
@@ -704,9 +704,9 @@ $brandColor: #146ef5;
 							height: 100%;
 							vertical-align: middle;
 
-							.deg {}
+							.bpbtb-deg {}
 
-							.rating {
+							.bpbtb-rating {
 								margin: 0;
 							}
 						}
@@ -715,30 +715,30 @@ $brandColor: #146ef5;
 				}
 			}
 
-			&.theme_5 {
-				.single {
+			&.bpbtb-theme_5 {
+				.bpbtb-single {
 					display: flex;
 					flex-direction: column;
 
-					.top {
+					.bpbtb-top {
 						align-items: flex-start;
 
-						.right {
+						.bpbtb-right {
 							svg {
 								display: block;
 							}
 						}
 
-						.img {
+						.bpbtb-img {
 
 							img {}
 						}
 					}
 
-					.bottom {
+					.bpbtb-bottom {
 						margin-top: auto;
 
-						.info {
+						.bpbtb-info {
 							display: flex;
 							align-items: center;
 							justify-content: flex-end;
@@ -746,7 +746,7 @@ $brandColor: #146ef5;
 							margin-top: 10px;
 						}
 
-						.rating {
+						.bpbtb-rating {
 							margin-top: 0px;
 							text-align: right;
 						}
@@ -755,13 +755,13 @@ $brandColor: #146ef5;
 				}
 			}
 
-			&.theme_6 {
+			&.bpbtb-theme_6 {
 
-				.single {
+				.bpbtb-single {
 					display: flex;
 					flex-direction: column;
 
-					.top {
+					.bpbtb-top {
 						display: inline-block;
 						position: relative;
 
@@ -777,18 +777,18 @@ $brandColor: #146ef5;
 						}
 					}
 
-					.bottom {
+					.bpbtb-bottom {
 						display: flex;
 						gap: 10px;
 						margin-top: auto;
 
 
-						.rating {
+						.bpbtb-rating {
 							margin: 0;
 						}
 
-						.authorImg {
-							.img {
+						.bpbtb-authorImg {
+							.bpbtb-img {
 								img {}
 							}
 						}
@@ -796,28 +796,28 @@ $brandColor: #146ef5;
 				}
 			}
 
-			&.masonry-layout {
+			&.bpbtb-as-masonry {
 				// `block`, not `initial`. The initial value of `display` is
 				// `inline`, so this was making the masonry section an inline box:
 				// vertical padding on one of those paints but creates no space,
 				// which is why the headroom for Theme-1's overhanging avatar had
 				// no effect here while working everywhere else. The intent was
-				// only ever to undo the grid from .layoutSection.
+				// only ever to undo the grid from .bpbtb-layoutSection.
 				display: block;
 			}
 
 			// List: one testimonial per full-width row.
-			&.list-layout {
+			&.bpbtb-as-list {
 				display: flex;
 				flex-direction: column;
 			}
 
 			// Marquee: continuously scrolling "wall of love".
-			&.marquee-layout {
+			&.bpbtb-as-marquee {
 				display: block;
 				overflow: hidden;
 
-				// Bare `.marquee-track`/`-group`/`-item` used to carry this styling
+				// Bare `.bpbtb-marquee-track`/`-group`/`-item` used to carry this styling
 				// directly; the same generic names another carousel/ticker plugin
 				// on the page is just as likely to define, and a foreign rule
 				// winning here on `display`/`width`/`flex` is what fragments the
@@ -829,12 +829,12 @@ $brandColor: #146ef5;
 					width: max-content;
 					// Duration and direction come from the Marquee panel via inline
 					// custom properties; the fallback is the value this was fixed at.
-					animation: bpbtbMarquee var(--btb-marquee-duration, 30s) linear infinite;
+					animation: bpbtbMarquee var(--bpbtb-marquee-duration, 30s) linear infinite;
 
 					// Opt-in now. It used to apply to every marquee with no way to
 					// turn it off, which is awkward on a wide wall of testimonials
 					// where the pointer rests over the track most of the time.
-					&.pause-on-hover:hover {
+					&.bpbtb-pause-on-hover:hover {
 						animation-play-state: paused;
 					}
 
@@ -887,9 +887,9 @@ $brandColor: #146ef5;
 				width: 100%;
 			}
 
-			&.slider-layout,
-			&.coverflow-layout,
-			&.slider-3d-layout,
+			&.bpbtb-as-slider,
+			&.bpbtb-as-coverflow,
+			&.bpbtb-as-slider-3d,
 			&.bpbtb-slider-layout,
 			&.bpbtb-coverflow-layout,
 			&.bpbtb-slider-3d-layout {
@@ -936,7 +936,7 @@ $brandColor: #146ef5;
 							transition: opacity 0.3s ease;
 							transform-style: preserve-3d;
 
-							.single {
+							.bpbtb-single {
 								height: 100%;
 							}
 						}
@@ -976,16 +976,16 @@ $brandColor: #146ef5;
 						.swiper-pagination-bullet {
 							width: 10px;
 							height: 10px;
-							background: var(--btb-track, #cbd5e1);
+							background: var(--bpbtb-track, #cbd5e1);
 							opacity: 1;
 							transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 
 							&:hover:not(.swiper-pagination-bullet-active) {
-								background: var(--btb-muted, #94a3b8);
+								background: var(--bpbtb-muted, #94a3b8);
 							}
 
 							&-active {
-								background: var(--btb-accent, #{$brandColor});
+								background: var(--bpbtb-accent, #{$brandColor});
 							}
 						}
 
@@ -1022,27 +1022,27 @@ $brandColor: #146ef5;
 			//    work), so there it was cut off outright. The padding goes on the
 			//    section, and only for these arrangements: adding it for the
 			//    slider too would push the whole carousel down twice over.
-			&.theme_1 .swiper {
+			&.bpbtb-theme_1 .swiper {
 				padding-top: 45px;
 			}
 
-			&.theme_4 .swiper {
+			&.bpbtb-theme_4 .swiper {
 				padding-top: 32px;
 			}
 
-			&.default-layout,
-			&.list-layout,
-			&.masonry-layout,
-			&.marquee-layout,
+			&.bpbtb-as-default,
+			&.bpbtb-as-list,
+			&.bpbtb-as-masonry,
+			&.bpbtb-as-marquee,
 			&.bpbtb-default-layout,
 			&.bpbtb-list-layout,
 			&.bpbtb-masonry-layout,
 			&.bpbtb-marquee-layout {
-				&.theme_1 {
+				&.bpbtb-theme_1 {
 					padding-top: 33px;
 				}
 
-				&.theme_4 {
+				&.bpbtb-theme_4 {
 					padding-top: 19px;
 				}
 			}
@@ -1053,8 +1053,8 @@ $brandColor: #146ef5;
 			// back face makes those cards drop away at the edge instead, which
 			// reads as depth rather than as a rendering fault. Lowering 3D Tilt in
 			// the Slider panel keeps them visible for longer.
-			&.coverflow-layout,
-			&.slider-3d-layout,
+			&.bpbtb-as-coverflow,
+			&.bpbtb-as-slider-3d,
 			&.bpbtb-coverflow-layout,
 			&.bpbtb-slider-3d-layout {
 				.swiper-slide {
@@ -1094,7 +1094,7 @@ $brandColor: #146ef5;
 				// max-width keeps it from overflowing a container narrower than the
 				// value, which is what a fixed width would do on a phone.
 				.swiper.bpbtb-fixed-w .swiper-slide {
-					width: var(--btb-slide-w, auto);
+					width: var(--bpbtb-slide-w, auto);
 					max-width: 100%;
 				}
 			}
@@ -1102,17 +1102,17 @@ $brandColor: #146ef5;
 			// Dimming the neighbours suits the flat slider, but on coverflow it
 			// fights the effect: the rotation is what separates the side slides,
 			// and washing them out is most of why they read as grey slivers.
-			&.slider-layout,
+			&.bpbtb-as-slider,
 			&.bpbtb-slider-layout {
 				.swiper-slide:not(.swiper-slide-active) {
 					opacity: 0.75;
 				}
 			}
 
-			&.slider-layout.theme_1,
-			&.slider-layout.theme_4,
-			&.coverflow-layout.theme_1,
-			&.coverflow-layout.theme_4 {
+			&.bpbtb-as-slider.bpbtb-theme_1,
+			&.bpbtb-as-slider.bpbtb-theme_4,
+			&.bpbtb-as-coverflow.bpbtb-theme_1,
+			&.bpbtb-as-coverflow.bpbtb-theme_4 {
 				.swiper-slide {
 					padding-top: 50px;
 				}
@@ -1157,7 +1157,7 @@ $brandColor: #146ef5;
 // other plugin or theme's own utility of the same name -- which is exactly
 // what fed a foreign `column-count: 3` into a masonry section on a site
 // running several block plugins (see the column-count reset on
-// `.layoutSection` above). Prefixed and nested under `.bpbtb-testimonials` so it
+// `.bpbtb-layoutSection` above). Prefixed and nested under `.bpbtb-testimonials` so it
 // can neither collide with, nor be collided into by, anyone else's CSS.
 .bpbtb-testimonials {
 	@for $i from 1 through 12 {
@@ -1207,8 +1207,8 @@ $brandColor: #146ef5;
 	align-items: center;
 	padding: 20px 28px;
 	border-radius: 14px;
-	background: var(--btb-surface, #ffffff);
-	border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0);
+	background: var(--bpbtb-surface, #ffffff);
+	border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0);
 	box-shadow: 0 4px 20px rgba(0,0,0,0.06);
 	margin: 10px 0;
 	transition: box-shadow 0.2s, transform 0.2s;
@@ -1269,12 +1269,12 @@ $brandColor: #146ef5;
 		.bpbtb-badge-title {
 			font-size: 17px;
 			font-weight: 700;
-			color: var(--btb-title, #1e293b);
+			color: var(--bpbtb-title, #1e293b);
 			margin: 0 0 4px;
 		}
 		.bpbtb-badge-desc {
 			font-size: 13px;
-			color: var(--btb-muted, #64748b);
+			color: var(--bpbtb-muted, #64748b);
 			margin: 0;
 		}
 		.bpbtb-badge-rating {
@@ -1285,9 +1285,9 @@ $brandColor: #146ef5;
 			   squeezed. The count is the piece that wraps first, which is what
 			   was breaking "Recommended by 250+ Customers" mid-phrase. */
 			flex-wrap: wrap;
-			.score { font-weight: 800; color: var(--btb-title, #0f172a); font-size: 18px; white-space: nowrap; }
-			.stars { color: var(--btb-star, #f59e0b); letter-spacing: 2px; font-size: 16px; white-space: nowrap; }
-			.count { font-size: 13px; color: var(--btb-muted, #64748b); }
+			.bpbtb-badge-score { font-weight: 800; color: var(--bpbtb-title, #0f172a); font-size: 18px; white-space: nowrap; }
+			.bpbtb-badge-stars { color: var(--bpbtb-star, #f59e0b); letter-spacing: 2px; font-size: 16px; white-space: nowrap; }
+			.bpbtb-badge-count { font-size: 13px; color: var(--bpbtb-muted, #64748b); }
 		}
 	}
 }
@@ -1308,13 +1308,13 @@ $brandColor: #146ef5;
 		.bpbtb-badge-info .bpbtb-badge-title { font-size: 16px; }
 	}
 }
-.bpbtb-google-badge { border-left: 4px solid var(--btb-accent, #4285F4); }
-.bpbtb-capterra-badge { border-left: 4px solid var(--btb-accent, #FF9D28); }
-.bpbtb-facebook-badge { border-left: 4px solid var(--btb-accent, #1877F2); }
-.bpbtb-trustpilot-badge { border-left: 4px solid var(--btb-accent, #00B67A); }
-.bpbtb-g2-badge { border-left: 4px solid var(--btb-accent, #FF492C); }
-.bpbtb-verified-badge { border-left: 4px solid var(--btb-accent, #{$brandColor}); }
-.bpbtb-review-widget { border-left: 4px solid var(--btb-accent, #6366f1); }
+.bpbtb-google-badge { border-left: 4px solid var(--bpbtb-accent, #4285F4); }
+.bpbtb-capterra-badge { border-left: 4px solid var(--bpbtb-accent, #FF9D28); }
+.bpbtb-facebook-badge { border-left: 4px solid var(--bpbtb-accent, #1877F2); }
+.bpbtb-trustpilot-badge { border-left: 4px solid var(--bpbtb-accent, #00B67A); }
+.bpbtb-g2-badge { border-left: 4px solid var(--bpbtb-accent, #FF492C); }
+.bpbtb-verified-badge { border-left: 4px solid var(--bpbtb-accent, #{$brandColor}); }
+.bpbtb-review-widget { border-left: 4px solid var(--bpbtb-accent, #6366f1); }
 
 /* --- Review Widget: quotes display mode --- */
 .bpbtb-quote-grid {
@@ -1334,7 +1334,7 @@ $brandColor: #146ef5;
 	margin-top: 4px;
 	font-size: 13px;
 	font-weight: 600;
-	color: var(--btb-accent, #6366f1);
+	color: var(--bpbtb-accent, #6366f1);
 	text-decoration: none;
 
 	&:hover,
@@ -1349,8 +1349,8 @@ $brandColor: #146ef5;
 	gap: 10px;
 	padding: 18px 20px;
 	border-radius: 14px;
-	background: var(--btb-surface, #ffffff);
-	border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0);
+	background: var(--bpbtb-surface, #ffffff);
+	border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0);
 	box-shadow: 0 4px 20px rgba(0,0,0,0.06);
 
 	// Wraps the header, stars and text -- everything but the Read more toggle.
@@ -1380,8 +1380,8 @@ $brandColor: #146ef5;
 		justify-content: center;
 		font-weight: 700;
 		font-size: 13px;
-		color: var(--btb-accent, #6366f1);
-		background: color-mix(in srgb, var(--btb-accent, #6366f1) 15%, transparent);
+		color: var(--bpbtb-accent, #6366f1);
+		background: color-mix(in srgb, var(--bpbtb-accent, #6366f1) 15%, transparent);
 	}
 
 	.bpbtb-quote-avatar-img {
@@ -1401,7 +1401,7 @@ $brandColor: #146ef5;
 	.bpbtb-quote-name {
 		font-size: 13px;
 		font-weight: 700;
-		color: var(--btb-title, #1e293b);
+		color: var(--bpbtb-title, #1e293b);
 	}
 
 	.bpbtb-quote-avatar-link,
@@ -1417,11 +1417,11 @@ $brandColor: #146ef5;
 
 	.bpbtb-quote-time {
 		font-size: 11px;
-		color: var(--btb-muted, #64748b);
+		color: var(--bpbtb-muted, #64748b);
 	}
 
 	.bpbtb-quote-stars {
-		color: var(--btb-star, #f59e0b);
+		color: var(--bpbtb-star, #f59e0b);
 		letter-spacing: 2px;
 		font-size: 13px;
 	}
@@ -1443,7 +1443,7 @@ $brandColor: #146ef5;
 		margin: 0;
 		font-size: 14px;
 		line-height: 1.55;
-		color: var(--btb-body, #334155);
+		color: var(--bpbtb-body, #334155);
 	}
 
 	.bpbtb-quote-expand-btn {
@@ -1455,7 +1455,7 @@ $brandColor: #146ef5;
 		font: inherit;
 		font-size: 13px;
 		font-weight: 600;
-		color: var(--btb-accent, #6366f1);
+		color: var(--bpbtb-accent, #6366f1);
 		cursor: pointer;
 
 		&:hover,
@@ -1477,13 +1477,13 @@ $brandColor: #146ef5;
 		align-items: center;
 		gap: 10px;
 		padding: 20px 12px;
-		background: var(--btb-surface, #ffffff);
-		border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0);
+		background: var(--bpbtb-surface, #ffffff);
+		border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0);
 		border-radius: 12px;
 		text-align: center;
 		font-weight: 600;
 		font-size: 13px;
-		color: var(--btb-body, #334155);
+		color: var(--bpbtb-body, #334155);
 		box-shadow: 0 2px 10px rgba(0,0,0,0.03);
 
 		// Icon Size reaches this fallback too. 32px matches the artwork's own
@@ -1492,11 +1492,11 @@ $brandColor: #146ef5;
 		// Inside `.bpbtb-trust-item`, not beside it: the icon is a child of the
 		// badge, and a rule one level up reached the built-in artwork but not a
 		// picked icon's wrapper.
-		.badge-icon,
+		.bpbtb-badge-icon,
 		> .bpbtb-custom-icon,
 		> .bpbtb-icon-stroke {
-			width: var(--btb-badge-icon, 32px);
-			height: var(--btb-badge-icon, 32px);
+			width: var(--bpbtb-badge-icon, 32px);
+			height: var(--bpbtb-badge-icon, 32px);
 			flex: 0 0 auto;
 		}
 	}
@@ -1507,11 +1507,11 @@ $brandColor: #146ef5;
 
 /* --- NPS Poll (Category E) --- */
 .bpbtb-poll-wrapper {
-	background: var(--btb-track, #f8fafc); border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 16px;
+	background: var(--bpbtb-track, #f8fafc); border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0); border-radius: 16px;
 	padding: 32px; text-align: center; max-width: 600px; margin: 0 auto;
 
-	.bpbtb-poll-title { font-size: 18px; font-weight: 700; margin: 0 0 8px; color: var(--btb-title, #1e293b); }
-	.bpbtb-poll-desc { font-size: 13px; color: var(--btb-muted, #64748b); margin: 0 0 20px; }
+	.bpbtb-poll-title { font-size: 18px; font-weight: 700; margin: 0 0 8px; color: var(--bpbtb-title, #1e293b); }
+	.bpbtb-poll-desc { font-size: 13px; color: var(--bpbtb-muted, #64748b); margin: 0 0 20px; }
 	// The scale is the one row here that cannot fit a phone: eleven 38px buttons
 	// plus their gaps and the two end labels come to roughly 480px, and none of
 	// it was allowed to wrap. Measured at a 420px viewport it pushed 67px past
@@ -1520,32 +1520,32 @@ $brandColor: #146ef5;
 	// the row still fits on one line.
 	.bpbtb-poll-scale {
 		display: flex; align-items: center; gap: 10px; justify-content: center; flex-wrap: wrap;
-		.bpbtb-poll-label-low, .bpbtb-poll-label-high { font-size: 12px; color: var(--btb-muted, #94a3b8); font-weight: 500; }
+		.bpbtb-poll-label-low, .bpbtb-poll-label-high { font-size: 12px; color: var(--bpbtb-muted, #94a3b8); font-weight: 500; }
 	}
 	.bpbtb-poll-buttons {
 		display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
 		.bpbtb-poll-num-btn {
-			width: 38px; height: 38px; border-radius: 8px; border: var(--btb-border-width, 1px) solid var(--btb-border, #cbd5e1);
-			background: var(--btb-surface, #fff); font-weight: 700; cursor: pointer; transition: all 0.15s;
-			&:hover { background: var(--btb-accent, #{$brandColor}); color: #fff; border-color: var(--btb-accent, #{$brandColor}); }
-			&.is-selected { background: var(--btb-accent, #{$brandColor}); color: #fff; border-color: var(--btb-accent, #{$brandColor}); transform: scale(1.1); box-shadow: 0 4px 12px rgba($brandColor, 0.3); }
+			width: 38px; height: 38px; border-radius: 8px; border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #cbd5e1);
+			background: var(--bpbtb-surface, #fff); font-weight: 700; cursor: pointer; transition: all 0.15s;
+			&:hover { background: var(--bpbtb-accent, #{$brandColor}); color: #fff; border-color: var(--bpbtb-accent, #{$brandColor}); }
+			&.is-selected { background: var(--bpbtb-accent, #{$brandColor}); color: #fff; border-color: var(--bpbtb-accent, #{$brandColor}); transform: scale(1.1); box-shadow: 0 4px 12px rgba($brandColor, 0.3); }
 			&:disabled { cursor: not-allowed; opacity: 0.7; }
 		}
 	}
 	.bpbtb-poll-response-msg {
-		margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--btb-accent, #{$brandColor});
+		margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--bpbtb-accent, #{$brandColor});
 	}
 }
 
 /* --- Rating Summary (Category E) --- */
 .bpbtb-rating-summary {
-	display: flex; gap: 32px; align-items: center; background: var(--btb-surface, #fff);
-	border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 16px; padding: 28px;
+	display: flex; gap: 32px; align-items: center; background: var(--bpbtb-surface, #fff);
+	border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0); border-radius: 16px; padding: 28px;
 	box-shadow: 0 4px 16px rgba(0,0,0,0.04); max-width: 600px; margin: 0 auto;
 
 	.bpbtb-rs-left {
 		text-align: center; min-width: 120px;
-		.bpbtb-rs-big-number { font-size: 48px; font-weight: 800; color: var(--btb-title, #0f172a); display: block; }
+		.bpbtb-rs-big-number { font-size: 48px; font-weight: 800; color: var(--bpbtb-title, #0f172a); display: block; }
 
 		/* Two stacked rows, so a score of 4.3 out of 5 -- or anything out of 10 --
 		   fills a partial star instead of rounding to a whole glyph. */
@@ -1553,12 +1553,12 @@ $brandColor: #146ef5;
 			position: relative; display: inline-block; font-size: 20px;
 			letter-spacing: 2px; margin: 4px 0; line-height: 1; white-space: nowrap;
 		}
-		.bpbtb-rs-stars-base { color: var(--btb-track, #dcdcdc); }
+		.bpbtb-rs-stars-base { color: var(--bpbtb-track, #dcdcdc); }
 		.bpbtb-rs-stars-fill {
 			position: absolute; top: 0; left: 0; overflow: hidden; white-space: nowrap;
-			color: var(--btb-star, #f59e0b);
+			color: var(--bpbtb-star, #f59e0b);
 		}
-		.bpbtb-rs-count { font-size: 13px; color: var(--btb-muted, #64748b); }
+		.bpbtb-rs-count { font-size: 13px; color: var(--bpbtb-muted, #64748b); }
 	}
 
 	/* Stacked layout puts the score above the bars rather than beside them. */
@@ -1566,28 +1566,28 @@ $brandColor: #146ef5;
 	.bpbtb-rs-bars { flex: 1; display: flex; flex-direction: column; gap: 8px; }
 	.bpbtb-rs-bar-row {
 		display: flex; align-items: center; gap: 10px;
-		.bpbtb-rs-bar-label { font-size: 13px; font-weight: 600; width: 36px; color: var(--btb-body, #334155); }
-		.bpbtb-rs-bar-track { flex: 1; height: 8px; background: var(--btb-track, #f1f5f9); border-radius: 4px; overflow: hidden; }
-		.bpbtb-rs-bar-fill { height: 100%; background: var(--btb-star, #f59e0b); border-radius: 4px; transition: width 0.5s; }
-		.bpbtb-rs-bar-pct { font-size: 12px; color: var(--btb-muted, #64748b); width: 36px; text-align: right; }
+		.bpbtb-rs-bar-label { font-size: 13px; font-weight: 600; width: 36px; color: var(--bpbtb-body, #334155); }
+		.bpbtb-rs-bar-track { flex: 1; height: 8px; background: var(--bpbtb-track, #f1f5f9); border-radius: 4px; overflow: hidden; }
+		.bpbtb-rs-bar-fill { height: 100%; background: var(--bpbtb-star, #f59e0b); border-radius: 4px; transition: width 0.5s; }
+		.bpbtb-rs-bar-pct { font-size: 12px; color: var(--bpbtb-muted, #64748b); width: 36px; text-align: right; }
 	}
 	@media (max-width: 576px) { flex-direction: column; }
 }
 
 /* --- Star Rating Bars (Category E) --- */
 .bpbtb-star-rating-bars {
-	background: var(--btb-surface, #fff); border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 14px;
+	background: var(--bpbtb-surface, #fff); border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0); border-radius: 14px;
 	padding: 24px; max-width: 500px; margin: 0 auto;
 
 	// Font size and weight moved into the block's nameTypo / textTypo / degTypo
 	// defaults -- the Name, Review Text and Designation panels own them now.
-	.bpbtb-srb-title { margin: 0 0 16px; color: var(--btb-title, #1e293b); }
+	.bpbtb-srb-title { margin: 0 0 16px; color: var(--bpbtb-title, #1e293b); }
 	.bpbtb-srb-row {
 		display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
-		.bpbtb-srb-label { width: 60px; flex-shrink: 0; color: var(--btb-body, #334155); }
-		.bpbtb-srb-track { flex: 1; height: 10px; background: var(--btb-track, #f1f5f9); border-radius: 5px; overflow: hidden; }
-		.bpbtb-srb-fill { height: 100%; background: linear-gradient(90deg, var(--btb-star, #f59e0b), var(--btb-star, #fbbf24)); border-radius: 5px; transition: width 0.4s ease; }
-		.bpbtb-srb-count { color: var(--btb-muted, #64748b); min-width: 75px; text-align: right; white-space: nowrap; flex-shrink: 0; }
+		.bpbtb-srb-label { width: 60px; flex-shrink: 0; color: var(--bpbtb-body, #334155); }
+		.bpbtb-srb-track { flex: 1; height: 10px; background: var(--bpbtb-track, #f1f5f9); border-radius: 5px; overflow: hidden; }
+		.bpbtb-srb-fill { height: 100%; background: linear-gradient(90deg, var(--bpbtb-star, #f59e0b), var(--bpbtb-star, #fbbf24)); border-radius: 5px; transition: width 0.4s ease; }
+		.bpbtb-srb-count { color: var(--bpbtb-muted, #64748b); min-width: 75px; text-align: right; white-space: nowrap; flex-shrink: 0; }
 	}
 }
 
@@ -1596,10 +1596,10 @@ $brandColor: #146ef5;
 	display: grid; grid-template-columns: repeat(var(--cols-d, 4), 1fr); gap: var(--row-gap, 16px) var(--col-gap, 16px);
 
 	.bpbtb-stat-card {
-		background: var(--btb-surface, #fff); border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 14px;
+		background: var(--bpbtb-surface, #fff); border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0); border-radius: 14px;
 		padding: 24px 16px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-		.bpbtb-stat-number { font-size: 32px; font-weight: 800; color: var(--btb-accent, #{$brandColor}); display: block; }
-		.bpbtb-stat-label { font-size: 13px; color: var(--btb-muted, #64748b); margin-top: 4px; }
+		.bpbtb-stat-number { font-size: 32px; font-weight: 800; color: var(--bpbtb-accent, #{$brandColor}); display: block; }
+		.bpbtb-stat-label { font-size: 13px; color: var(--bpbtb-muted, #64748b); margin-top: 4px; }
 	}
 	@media (max-width: $tablet-max) { grid-template-columns: repeat(var(--cols-t, 2), 1fr); }
 	@media (max-width: $mobile-max) { grid-template-columns: repeat(var(--cols-m, 1), 1fr); }
@@ -1609,7 +1609,7 @@ $brandColor: #146ef5;
 .bpbtb-toast-wrapper {
 	.bpbtb-toast-card {
 		display: flex; align-items: center; gap: 14px;
-		background: var(--btb-surface, #fff); border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 12px;
+		background: var(--bpbtb-surface, #fff); border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0); border-radius: 12px;
 		padding: 14px 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.1);
 		max-width: 380px; animation: bpbtbToastSlide 0.4s ease;
 
@@ -1621,8 +1621,8 @@ $brandColor: #146ef5;
 			img { width: 100%; height: 100%; object-fit: cover; }
 		}
 		.bpbtb-toast-body {
-			.bpbtb-toast-text { color: var(--btb-title, #1e293b); margin: 0 0 2px; }
-			.bpbtb-toast-meta { color: var(--btb-muted, #94a3b8); }
+			.bpbtb-toast-text { color: var(--bpbtb-title, #1e293b); margin: 0 0 2px; }
+			.bpbtb-toast-meta { color: var(--bpbtb-muted, #94a3b8); }
 		}
 	}
 }
@@ -1637,39 +1637,39 @@ $brandColor: #146ef5;
 .bpbtb-comparison-table {
 	overflow: hidden;
 
-	.bpbtb-ct-title { margin: 0 0 16px; color: var(--btb-title, #1e293b); }
+	.bpbtb-ct-title { margin: 0 0 16px; color: var(--bpbtb-title, #1e293b); }
 	.bpbtb-ct-table {
 		width: 100%; border-collapse: collapse;
-		th { background: var(--btb-track, #f8fafc); padding: 10px 14px; font-size: 13px; font-weight: 600; color: var(--btb-body, #475569); text-align: left; border-bottom: var(--btb-divider-width, 2px) solid var(--btb-divider, #e2e8f0); }
-		td { padding: 10px 14px; color: var(--btb-body, #334155); border-bottom: var(--btb-divider-width, 1px) solid var(--btb-divider, #f1f5f9); }
-		.bpbtb-ct-rating { color: var(--btb-star, #f59e0b); }
+		th { background: var(--bpbtb-track, #f8fafc); padding: 10px 14px; font-size: 13px; font-weight: 600; color: var(--bpbtb-body, #475569); text-align: left; border-bottom: var(--bpbtb-divider-width, 2px) solid var(--bpbtb-divider, #e2e8f0); }
+		td { padding: 10px 14px; color: var(--bpbtb-body, #334155); border-bottom: var(--bpbtb-divider-width, 1px) solid var(--bpbtb-divider, #f1f5f9); }
+		.bpbtb-ct-rating { color: var(--bpbtb-star, #f59e0b); }
 		// The cell now holds the shared review paragraph so the excerpt applies;
 		// drop the paragraph's default margin so the row keeps its height.
-		td .reviewText { margin: 0; }
+		td .bpbtb-reviewText { margin: 0; }
 	}
 }
 
 /* --- FAQ Accordion (Category E) --- */
 .bpbtb-faq-accordion {
 	max-width: 700px; margin: 0 auto;
-	.bpbtb-faq-title { font-size: 20px; font-weight: 700; margin: 0 0 16px; color: var(--btb-title, #1e293b); }
+	.bpbtb-faq-title { font-size: 20px; font-weight: 700; margin: 0 0 16px; color: var(--bpbtb-title, #1e293b); }
 	.bpbtb-faq-item {
-		border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 10px; margin-bottom: 8px; overflow: hidden;
-		&[open] { border-color: var(--btb-accent, #{$brandColor}); }
+		border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0); border-radius: 10px; margin-bottom: 8px; overflow: hidden;
+		&[open] { border-color: var(--bpbtb-accent, #{$brandColor}); }
 		// Font size and weight are the Name / Review Text / Designation panels'
 		// (question, answer, author); the box itself keeps the stylesheet's
 		// border so the `[open]` accent below still marks the expanded row.
 		.bpbtb-faq-question {
-			padding: 14px 18px; color: var(--btb-title, #1e293b);
+			padding: 14px 18px; color: var(--bpbtb-title, #1e293b);
 			cursor: pointer; list-style: none;
 			&::-webkit-details-marker { display: none; }
-			&::before { content: '+'; margin-right: 10px; font-size: 18px; color: var(--btb-accent, #{$brandColor}); }
+			&::before { content: '+'; margin-right: 10px; font-size: 18px; color: var(--bpbtb-accent, #{$brandColor}); }
 		}
 		&[open] .bpbtb-faq-question::before { content: '−'; }
 		.bpbtb-faq-answer {
-			padding: 0 18px 14px; color: var(--btb-body, #475569);
+			padding: 0 18px 14px; color: var(--bpbtb-body, #475569);
 			p { margin: 0 0 6px; }
-			.bpbtb-faq-author { color: var(--btb-muted, #94a3b8); font-style: italic; }
+			.bpbtb-faq-author { color: var(--bpbtb-muted, #94a3b8); font-style: italic; }
 		}
 	}
 }
@@ -1684,9 +1684,9 @@ $brandColor: #146ef5;
 		// state stay here.
 		.bpbtb-avatar-thumb {
 			border-radius: 50%; overflow: hidden; cursor: pointer;
-			border: var(--btb-border-width, 2px) solid var(--btb-border, #e2e8f0); transition: all 0.25s;
+			border: var(--bpbtb-border-width, 2px) solid var(--bpbtb-border, #e2e8f0); transition: all 0.25s;
 			img { width: 100%; height: 100%; object-fit: cover; }
-			&.active { border: 3px solid var(--btb-accent, #{$brandColor}); transform: scale(1.15); box-shadow: 0 4px 16px rgba($brandColor,0.2); }
+			&.bpbtb-active { border: 3px solid var(--bpbtb-accent, #{$brandColor}); transform: scale(1.15); box-shadow: 0 4px 16px rgba($brandColor,0.2); }
 		}
 	}
 	// The Card panel paints this panel rather than the transparent wrapper around
@@ -1695,9 +1695,9 @@ $brandColor: #146ef5;
 	// reached `.bpbtb-avatar-*` before this change and simply repeated themselves
 	// here at a lower specificity.
 	.bpbtb-avatar-detail {
-		.bpbtb-avatar-review { font-style: italic; color: var(--btb-body, #334155); margin: 0 0 16px; }
-		.bpbtb-avatar-name { margin: 0; color: var(--btb-title, #0f172a); }
-		.bpbtb-avatar-deg { color: var(--btb-muted, #64748b); }
+		.bpbtb-avatar-review { font-style: italic; color: var(--bpbtb-body, #334155); margin: 0 0 16px; }
+		.bpbtb-avatar-name { margin: 0; color: var(--bpbtb-title, #0f172a); }
+		.bpbtb-avatar-deg { color: var(--bpbtb-muted, #64748b); }
 	}
 }
 
@@ -1707,7 +1707,7 @@ $brandColor: #146ef5;
 
 	&::before {
 		content: ''; position: absolute; top: 0; bottom: 0; left: 16px;
-		width: 3px; background: linear-gradient(180deg, var(--btb-accent, #{$brandColor}) 0%, var(--btb-track, #e2e8f0) 100%);
+		width: 3px; background: linear-gradient(180deg, var(--bpbtb-accent, #{$brandColor}) 0%, var(--bpbtb-track, #e2e8f0) 100%);
 	}
 
 	.bpbtb-timeline-item {
@@ -1715,10 +1715,10 @@ $brandColor: #146ef5;
 		.bpbtb-timeline-dot {
 			position: absolute; left: -30px; top: 18px;
 			width: 14px; height: 14px; border-radius: 50%;
-			background: var(--btb-accent, #{$brandColor}); border: 3px solid #fff;
-			box-shadow: 0 0 0 3px var(--btb-accent, #{$brandColor});
+			background: var(--bpbtb-accent, #{$brandColor}); border: 3px solid #fff;
+			box-shadow: 0 0 0 3px var(--bpbtb-accent, #{$brandColor});
 		}
-		.bpbtb-timeline-card .single { margin-bottom: 0; }
+		.bpbtb-timeline-card .bpbtb-single { margin-bottom: 0; }
 	}
 }
 
@@ -1726,11 +1726,11 @@ $brandColor: #146ef5;
 .bpbtb-audio-layout {
 	display: grid; gap: 20px;
 	.bpbtb-audio-card {
-		background: var(--btb-surface, #fff); border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0); border-radius: 14px;
+		background: var(--bpbtb-surface, #fff); border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0); border-radius: 14px;
 		padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.03);
 		.bpbtb-audio-player {
 			display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
-			padding-bottom: 14px; border-bottom: var(--btb-divider-width, 1px) solid var(--btb-divider, #f1f5f9);
+			padding-bottom: 14px; border-bottom: var(--bpbtb-divider-width, 1px) solid var(--bpbtb-divider, #f1f5f9);
 
 			/* The play/pause control. It was a bare glyph before there was
 			   anything to play, so it needs the button reset here rather than
@@ -1738,7 +1738,7 @@ $brandColor: #146ef5;
 			.bpbtb-audio-toggle {
 				display: inline-flex; align-items: center; justify-content: center;
 				padding: 0; border: 0; background: none; cursor: pointer; line-height: 0;
-				color: var(--btb-accent, #{$brandColor});
+				color: var(--bpbtb-accent, #{$brandColor});
 				transition: transform 0.15s ease;
 				&:hover:not(:disabled) { transform: scale(1.08); }
 				&:disabled { cursor: default; opacity: 0.45; }
@@ -1749,7 +1749,7 @@ $brandColor: #146ef5;
 				flex: 1; min-width: 0; cursor: pointer;
 				.bpbtb-wave-bar {
 					flex: 1; min-width: 3px; max-width: 6px;
-					background: var(--btb-accent, #{$brandColor}); border-radius: 2px; opacity: 0.35;
+					background: var(--bpbtb-accent, #{$brandColor}); border-radius: 2px; opacity: 0.35;
 					transform-origin: bottom; transition: opacity 0.2s ease;
 					/* Fills left to right as the clip plays -- the waveform is
 					   the scrub track, so it has to show position. */
@@ -1768,11 +1768,11 @@ $brandColor: #146ef5;
 			&.is-empty .bpbtb-audio-wave { cursor: default; }
 
 			.bpbtb-audio-time {
-				font-size: 12px; color: var(--btb-muted, #64748b);
+				font-size: 12px; color: var(--bpbtb-muted, #64748b);
 				font-variant-numeric: tabular-nums; white-space: nowrap;
 			}
 
-			.bpbtb-audio-hint { font-size: 12px; color: var(--btb-muted, #94a3b8); white-space: nowrap; }
+			.bpbtb-audio-hint { font-size: 12px; color: var(--bpbtb-muted, #94a3b8); white-space: nowrap; }
 		}
 	}
 }
@@ -1792,22 +1792,22 @@ $brandColor: #146ef5;
 // they are the block's own structure, not a card part any panel names.
 .bpbtb-case-study {
 	.bpbtb-cs-header {
-		display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: var(--btb-divider-width, 1px) solid var(--btb-divider, #f1f5f9);
+		display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: var(--bpbtb-divider-width, 1px) solid var(--bpbtb-divider, #f1f5f9);
 		// The wrapper anchors the editor's upload overlay; the Image panel sizes
 		// both it and the photo inside it.
 		.bpbtb-cs-avatar-wrap { flex-shrink: 0; border-radius: 50%; }
 		.bpbtb-cs-avatar { border-radius: 50%; object-fit: cover; display: block; }
-		.bpbtb-cs-name { color: var(--btb-title, #1e293b); margin: 0; }
-		.bpbtb-cs-deg { color: var(--btb-muted, #64748b); }
+		.bpbtb-cs-name { color: var(--bpbtb-title, #1e293b); margin: 0; }
+		.bpbtb-cs-deg { color: var(--bpbtb-muted, #64748b); }
 	}
 	.bpbtb-cs-body {
 		.bpbtb-cs-section {
 			margin-bottom: 16px;
 			.bpbtb-cs-label {
 				font-size: 11px; font-weight: 700; text-transform: uppercase;
-				letter-spacing: 1px; color: var(--btb-accent, #{$brandColor}); margin-bottom: 6px; display: block;
+				letter-spacing: 1px; color: var(--bpbtb-accent, #{$brandColor}); margin-bottom: 6px; display: block;
 			}
-			p { color: var(--btb-body, #475569); margin: 0; }
+			p { color: var(--bpbtb-body, #475569); margin: 0; }
 		}
 	}
 }
@@ -1817,7 +1817,7 @@ $brandColor: #146ef5;
 .bpbtb-hero-layout {
 	.bpbtb-hero-card {
 		margin-bottom: 24px;
-		.single { font-size: 1.1em; padding: 28px; }
+		.bpbtb-single { font-size: 1.1em; padding: 28px; }
 	}
 	.bpbtb-hero-grid { display: grid; gap: 20px; }
 }
@@ -1835,13 +1835,13 @@ $brandColor: #146ef5;
 		// it into the Card panel would move it to a different palette role.
 		.bpbtb-bubble-avatar {
 			border-radius: 50%; overflow: hidden; flex-shrink: 0;
-			border: 2px solid var(--btb-accent, #{$brandColor});
+			border: 2px solid var(--bpbtb-accent, #{$brandColor});
 			img { width: 100%; height: 100%; object-fit: cover; }
 		}
 		.bpbtb-bubble-content {
-			background: var(--btb-track, #f1f5f9); padding: 12px 16px; border-radius: 14px 14px 14px 4px;
+			background: var(--bpbtb-track, #f1f5f9); padding: 12px 16px; border-radius: 14px 14px 14px 4px;
 			position: relative;
-			p { color: var(--btb-body, #334155); margin: 0 0 4px; }
+			p { color: var(--bpbtb-body, #334155); margin: 0 0 4px; }
 			// Accent-coloured by design, so it takes the Name typography without
 			// joining the Name colour rule.
 			//
@@ -1853,7 +1853,7 @@ $brandColor: #146ef5;
 			// have fixed it: the two were on the same line, so the name belongs on
 			// its own.
 			.bpbtb-bubble-name {
-				color: var(--btb-accent, #{$brandColor});
+				color: var(--bpbtb-accent, #{$brandColor});
 				display: block;
 				margin-top: 8px;
 			}
@@ -1883,8 +1883,8 @@ $brandColor: #146ef5;
 		top: 0;
 		left: 0;
 		right: 0;
-		background: var(--btb-surface, #ffffff);
-		border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0);
+		background: var(--bpbtb-surface, #ffffff);
+		border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0);
 		border-radius: 16px;
 		padding: 12px;
 		box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
@@ -1937,9 +1937,9 @@ $brandColor: #146ef5;
 		width: 40px;
 		height: 40px;
 		border-radius: 50%;
-		border: var(--btb-border-width, 1px) solid var(--btb-border, #cbd5e1);
-		background: var(--btb-surface, #ffffff);
-		color: var(--btb-title, #1e293b);
+		border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #cbd5e1);
+		background: var(--bpbtb-surface, #ffffff);
+		color: var(--bpbtb-title, #1e293b);
 		font-size: 22px;
 		font-weight: 600;
 		line-height: 1;
@@ -1951,9 +1951,9 @@ $brandColor: #146ef5;
 		box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 
 		&:hover {
-			background: var(--btb-accent, #{$brandColor});
+			background: var(--bpbtb-accent, #{$brandColor});
 			color: #ffffff;
-			border-color: var(--btb-accent, #{$brandColor});
+			border-color: var(--bpbtb-accent, #{$brandColor});
 			transform: translateY(-2px);
 			box-shadow: 0 6px 14px rgba($brandColor, 0.25);
 		}
@@ -1973,7 +1973,7 @@ $brandColor: #146ef5;
 			height: 10px;
 			border-radius: 50%;
 			border: none;
-			background: var(--btb-track, #cbd5e1);
+			background: var(--bpbtb-track, #cbd5e1);
 			padding: 0;
 			cursor: pointer;
 			transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1981,11 +1981,11 @@ $brandColor: #146ef5;
 			&.is-active {
 				width: 24px;
 				border-radius: 12px;
-				background: var(--btb-accent, #{$brandColor});
+				background: var(--bpbtb-accent, #{$brandColor});
 			}
 
 			&:hover:not(.is-active) {
-				background: var(--btb-muted, #94a3b8);
+				background: var(--bpbtb-muted, #94a3b8);
 			}
 		}
 	}
@@ -1993,10 +1993,10 @@ $brandColor: #146ef5;
 
 /* --- Quote Box Layout (Category B — CSS-only variation) --- */
 .bpbtb-testimonials-quote-box-layout {
-	.single {
+	.bpbtb-single {
 		position: relative; overflow: hidden;
-		background: linear-gradient(135deg, var(--btb-surface, #ffffff) 0%, var(--btb-track, #f8fafc) 100%);
-		border-left: 5px solid var(--btb-accent, #{$brandColor});
+		background: linear-gradient(135deg, var(--bpbtb-surface, #ffffff) 0%, var(--bpbtb-track, #f8fafc) 100%);
+		border-left: 5px solid var(--bpbtb-accent, #{$brandColor});
 		border-radius: 12px; padding: 24px 28px;
 		box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
 
@@ -2010,8 +2010,8 @@ $brandColor: #146ef5;
 
 /* --- Speech Bubble Layout (Category B — CSS-only variation) --- */
 .bpbtb-testimonials-speech-bubble-layout {
-	.single {
-		background: var(--btb-surface, #ffffff); border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0);
+	.bpbtb-single {
+		background: var(--bpbtb-surface, #ffffff); border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0);
 		border-radius: 16px; padding: 20px; position: relative;
 		box-shadow: 0 4px 12px rgba(0,0,0,0.03); margin-bottom: 20px;
 
@@ -2033,8 +2033,8 @@ $brandColor: #146ef5;
 		// With a border width of 0 the two triangles are the same size and the
 		// outline hides behind the fill, so a card with no border keeps a plain
 		// tail without needing a second rule.
-		--btb-bubble-size: 12px;
-		--btb-bubble-offset: 30px;
+		--bpbtb-bubble-size: 12px;
+		--bpbtb-bubble-offset: 30px;
 
 		// Where the tail sits along the bottom edge, as the left inset of the
 		// fill triangle. One value rather than a left/right switch, so the
@@ -2044,7 +2044,7 @@ $brandColor: #146ef5;
 		//
 		// The outline behind it is a whole border-width bigger, so it takes the
 		// same value less one border-width to keep the two concentric.
-		--btb-bubble-x: var(--btb-bubble-offset);
+		--bpbtb-bubble-x: var(--bpbtb-bubble-offset);
 
 		&::before,
 		&::after {
@@ -2061,14 +2061,14 @@ $brandColor: #146ef5;
 
 		// Outline.
 		&::before {
-			$grow: calc(var(--btb-bubble-size) + var(--btb-bubble-line-w, 1px));
+			$grow: calc(var(--bpbtb-bubble-size) + var(--bpbtb-bubble-line-w, 1px));
 
 			bottom: calc(-1 * #{$grow});
-			left: calc(var(--btb-bubble-x) - var(--btb-bubble-line-w, 1px));
+			left: calc(var(--bpbtb-bubble-x) - var(--bpbtb-bubble-line-w, 1px));
 			border-left-width: #{$grow};
 			border-right-width: #{$grow};
 			border-top-width: #{$grow};
-			border-top-color: var(--btb-bubble-line, #e2e8f0);
+			border-top-color: var(--bpbtb-bubble-line, #e2e8f0);
 			// On the outline rather than the fill, so the whole tail casts one
 			// shadow instead of the fill casting a second one over the outline.
 			filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.05));
@@ -2076,15 +2076,15 @@ $brandColor: #146ef5;
 
 		// Fill. Painted after the outline, so it sits on top of it.
 		&::after {
-			bottom: calc(-1 * var(--btb-bubble-size));
-			left: var(--btb-bubble-x);
-			border-left-width: var(--btb-bubble-size);
-			border-right-width: var(--btb-bubble-size);
-			border-top-width: var(--btb-bubble-size);
+			bottom: calc(-1 * var(--bpbtb-bubble-size));
+			left: var(--bpbtb-bubble-x);
+			border-left-width: var(--bpbtb-bubble-size);
+			border-right-width: var(--bpbtb-bubble-size);
+			border-top-width: var(--bpbtb-bubble-size);
 			// Style.js resolves this from the Card panel's Background as well as
-			// the palette's Surface role -- the tail used to read `--btb-surface`
+			// the palette's Surface role -- the tail used to read `--bpbtb-surface`
 			// alone, so a card coloured from the Card panel kept a white tail.
-			border-top-color: var(--btb-bubble-fill, var(--btb-surface, #ffffff));
+			border-top-color: var(--bpbtb-bubble-fill, var(--bpbtb-surface, #ffffff));
 		}
 	}
 }
@@ -2098,11 +2098,11 @@ $brandColor: #146ef5;
 // it (the same opening the `columns-N` bug came through), so dropped rather
 // than carried forward with the rest.
 .bpbtb-testimonials-compact-layout {
-	&.layoutSection {
+	&.bpbtb-layoutSection {
 		gap: 16px;
 	}
 
-	.single {
+	.bpbtb-single {
 		display: grid;
 		grid-template-columns: 1fr auto;
 		grid-template-rows: auto 1fr;
@@ -2113,8 +2113,8 @@ $brandColor: #146ef5;
 		row-gap: 12px;
 		column-gap: 12px;
 		padding: 18px 20px;
-		background: var(--btb-surface, #ffffff);
-		border: var(--btb-border-width, 1px) solid var(--btb-border, #e2e8f0);
+		background: var(--bpbtb-surface, #ffffff);
+		border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #e2e8f0);
 		border-radius: 14px;
 		box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.02);
 		transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
@@ -2129,14 +2129,14 @@ $brandColor: #146ef5;
 			border-color: rgba($brandColor, 0.25);
 		}
 
-		.top {
+		.bpbtb-top {
 			grid-area: top;
 			display: flex;
 			align-items: center;
 			gap: 12px;
 			margin: 0;
 
-			.authorImg {
+			.bpbtb-authorImg {
 				width: 44px;
 				height: 44px;
 				flex-shrink: 0;
@@ -2144,7 +2144,7 @@ $brandColor: #146ef5;
 				overflow: hidden;
 				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
-				.img, img {
+				.bpbtb-img, img {
 					width: 100%;
 					height: 100%;
 					object-fit: cover;
@@ -2152,30 +2152,30 @@ $brandColor: #146ef5;
 				}
 			}
 
-			.info {
+			.bpbtb-info {
 				display: flex;
 				flex-direction: column;
 				gap: 2px;
 
-				.name {
+				.bpbtb-name {
 					font-size: 15px;
 					font-weight: 700;
-					color: var(--btb-title, #0f172a);
+					color: var(--bpbtb-title, #0f172a);
 					line-height: 1.3;
 					margin: 0;
 				}
 
-				.deg {
+				.bpbtb-deg {
 					font-size: 12.5px;
 					font-weight: 500;
-					color: var(--btb-muted, #64748b);
+					color: var(--bpbtb-muted, #64748b);
 					line-height: 1.3;
 					margin: 0;
 				}
 			}
 		}
 
-		.rating {
+		.bpbtb-rating {
 			grid-area: rating;
 			display: flex;
 			align-items: center;
@@ -2193,23 +2193,23 @@ $brandColor: #146ef5;
 				// beat the attribute outright and left that control dead on this
 				// layout alone -- measured, the star computed #f59e0b with the
 				// control set to red. Kept as the no-JS fallback.
-				fill: var(--btb-star, #f59e0b);
+				fill: var(--bpbtb-star, #f59e0b);
 			}
 		}
 
-		.body {
+		.bpbtb-body {
 			grid-area: body;
 			margin: 0;
 
-			.reviewText {
+			.bpbtb-reviewText {
 				font-size: 13.5px;
 				line-height: 1.6;
-				color: var(--btb-body, #334155);
+				color: var(--bpbtb-body, #334155);
 				margin: 0;
 			}
 		}
 
-		.footer {
+		.bpbtb-footer {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
@@ -2224,7 +2224,7 @@ $brandColor: #146ef5;
 				"body";
 			row-gap: 8px;
 
-			.rating {
+			.bpbtb-rating {
 				justify-content: flex-start;
 			}
 		}
@@ -2232,7 +2232,7 @@ $brandColor: #146ef5;
 }
 
 /* --- Popup Modal Grid (Category B) --- */
-.bpbtb-popup-modal-grid .single {
+.bpbtb-popup-modal-grid .bpbtb-single {
 	cursor: pointer;
 	transition: box-shadow 0.2s, transform 0.2s;
 	&:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.12); transform: translateY(-3px); }
@@ -2266,20 +2266,20 @@ $brandColor: #146ef5;
 	// Above a sticky theme header, which is the one thing on a page that
 	// routinely outranks a modal.
 	z-index: 999999;
-	background: var(--btb-modal-overlay, rgba(0, 0, 0, 0.6));
-	backdrop-filter: blur(var(--btb-modal-blur, 4px));
+	background: var(--bpbtb-modal-overlay, rgba(0, 0, 0, 0.6));
+	backdrop-filter: blur(var(--bpbtb-modal-blur, 4px));
 
 	.bpbtb-modal-content-box {
 		position: relative;
 		width: 100%;
-		max-width: var(--btb-modal-width, 540px);
-		padding: var(--btb-modal-padding, 28px);
-		border-radius: var(--btb-modal-radius, 16px);
+		max-width: var(--bpbtb-modal-width, 540px);
+		padding: var(--bpbtb-modal-padding, 28px);
+		border-radius: var(--bpbtb-modal-radius, 16px);
 		// Three layers, narrowest first: the Popup panel's own Background, then
 		// the palette's Card Surface role, then the shipped white. That order is
 		// what lets a dark palette recolour the popup without anyone opening the
 		// Popup panel, while an explicit choice there still wins.
-		background: var(--btb-modal-bg, var(--btb-surface, #ffffff));
+		background: var(--bpbtb-modal-bg, var(--bpbtb-surface, #ffffff));
 		box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
 		animation: bpbtbToastSlide 0.3s ease;
 		box-sizing: border-box;
@@ -2294,8 +2294,8 @@ $brandColor: #146ef5;
 		padding: 0;
 		line-height: 1;
 		cursor: pointer;
-		font-size: var(--btb-modal-close-size, 24px);
-		color: var(--btb-modal-close-color, var(--btb-muted, #64748b));
+		font-size: var(--bpbtb-modal-close-size, 24px);
+		color: var(--bpbtb-modal-close-color, var(--bpbtb-muted, #64748b));
 	}
 
 	.bpbtb-modal-head {
@@ -2306,8 +2306,8 @@ $brandColor: #146ef5;
 	}
 
 	.bpbtb-modal-avatar {
-		width: var(--btb-modal-avatar, 60px);
-		height: var(--btb-modal-avatar, 60px);
+		width: var(--bpbtb-modal-avatar, 60px);
+		height: var(--bpbtb-modal-avatar, 60px);
 		border-radius: 50%;
 		object-fit: cover;
 		flex-shrink: 0;
@@ -2327,28 +2327,28 @@ $brandColor: #146ef5;
 	// control of their own needed.
 	.bpbtb-modal-name {
 		margin: 0;
-		font-size: var(--btb-modal-name-size, 18px);
+		font-size: var(--bpbtb-modal-name-size, 18px);
 		font-weight: 700;
-		color: var(--btb-title, #0f172a);
+		color: var(--bpbtb-title, #0f172a);
 	}
 
 	.bpbtb-modal-deg {
-		font-size: var(--btb-modal-deg-size, 13px);
-		color: var(--btb-muted, #64748b);
+		font-size: var(--bpbtb-modal-deg-size, 13px);
+		color: var(--bpbtb-muted, #64748b);
 	}
 
 	.bpbtb-modal-rating {
 		margin-top: 4px;
-		font-size: var(--btb-modal-stars-size, 16px);
-		color: var(--btb-star, #f59e0b);
+		font-size: var(--bpbtb-modal-stars-size, 16px);
+		color: var(--bpbtb-star, #f59e0b);
 	}
 
 	.bpbtb-modal-review {
 		margin: 0;
-		font-size: var(--btb-modal-review-size, 15px);
+		font-size: var(--bpbtb-modal-review-size, 15px);
 		line-height: 1.6;
 		font-style: italic;
-		color: var(--btb-body, #334155);
+		color: var(--bpbtb-body, #334155);
 	}
 }
 
@@ -2364,42 +2364,42 @@ $brandColor: #146ef5;
 		align-items: center;
 		justify-content: space-between;
 		gap: 12px;
-		margin-bottom: var(--btb-filter-below, 24px);
+		margin-bottom: var(--bpbtb-filter-below, 24px);
 
 		&:empty {
 			display: none;
 		}
 	}
 
-	/* The --btb-filter-* properties come from the Filter Bar panel on the
+	/* The --bpbtb-filter-* properties come from the Filter Bar panel on the
 	   Style tab (Style.js). Each fallback is the look before that panel
 	   existed, so an untouched block is unchanged. */
 	.bpbtb-filter-cats {
 		display: flex;
 		flex: 1 1 auto;
 		flex-wrap: wrap;
-		justify-content: var(--btb-filter-align, flex-start);
-		gap: var(--btb-filter-gap, 8px);
+		justify-content: var(--bpbtb-filter-align, flex-start);
+		gap: var(--bpbtb-filter-gap, 8px);
 	}
 
 	.bpbtb-filter-cat {
-		padding: var(--btb-filter-pad-y, 7px) var(--btb-filter-pad-x, 16px);
+		padding: var(--bpbtb-filter-pad-y, 7px) var(--bpbtb-filter-pad-x, 16px);
 		font: inherit;
-		font-size: var(--btb-filter-size, 0.9em);
-		font-weight: var(--btb-filter-weight, inherit);
+		font-size: var(--bpbtb-filter-size, 0.9em);
+		font-weight: var(--bpbtb-filter-weight, inherit);
 		line-height: 1.4;
-		letter-spacing: var(--btb-filter-spacing, normal);
-		text-transform: var(--btb-filter-transform, none);
-		color: var(--btb-filter-color, currentColor);
+		letter-spacing: var(--bpbtb-filter-spacing, normal);
+		text-transform: var(--bpbtb-filter-transform, none);
+		color: var(--bpbtb-filter-color, currentColor);
 		cursor: pointer;
-		background: var(--btb-filter-bg, transparent);
-		border: var(--btb-filter-border-width, 1px) solid var(--btb-filter-border, currentColor);
-		border-radius: var(--btb-filter-radius, 999px);
+		background: var(--bpbtb-filter-bg, transparent);
+		border: var(--bpbtb-filter-border-width, 1px) solid var(--bpbtb-filter-border, currentColor);
+		border-radius: var(--bpbtb-filter-radius, 999px);
 		/* The border is the only thing carrying the button's shape, so it is
 		   dimmed rather than recoloured -- that keeps it legible on a dark
 		   background as well as a light one, without a second colour token.
 		   A colour picked in the panel is shown as picked, undimmed. */
-		opacity: var(--btb-filter-opacity, 0.65);
+		opacity: var(--bpbtb-filter-opacity, 0.65);
 		transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
 		/* Each hover colour falls back to the normal one, so hover still only
@@ -2407,53 +2407,53 @@ $brandColor: #146ef5;
 		&:hover,
 		&:focus-visible {
 			opacity: 1;
-			color: var(--btb-filter-hover-color, var(--btb-filter-color, currentColor));
-			background: var(--btb-filter-hover-bg, var(--btb-filter-bg, transparent));
-			border-color: var(--btb-filter-hover-border, var(--btb-filter-border, currentColor));
+			color: var(--bpbtb-filter-hover-color, var(--bpbtb-filter-color, currentColor));
+			background: var(--bpbtb-filter-hover-bg, var(--bpbtb-filter-bg, transparent));
+			border-color: var(--bpbtb-filter-hover-border, var(--bpbtb-filter-border, currentColor));
 		}
 
 		&.is-active,
 		&[aria-pressed="true"] {
 			opacity: 1;
-			color: var(--btb-filter-active-color, #fff);
+			color: var(--bpbtb-filter-active-color, #fff);
 			/* Not `currentColor`: that is this element's own color, which the
 			   line above just set, so the button would fill with its own text
 			   colour and vanish. */
-			background: var(--btb-filter-active-bg, var(--btb-accent, #146ef5));
-			border-color: var(--btb-filter-active-border, var(--btb-filter-active-bg, var(--btb-accent, #146ef5)));
+			background: var(--bpbtb-filter-active-bg, var(--bpbtb-accent, #146ef5));
+			border-color: var(--bpbtb-filter-active-border, var(--bpbtb-filter-active-bg, var(--bpbtb-accent, #146ef5)));
 
 			/* Colour is not the only signal: the active button is also the only
 			   filled one, which survives greyscale and colour blindness. */
 			> * {
-				color: var(--btb-filter-active-color, #fff);
+				color: var(--bpbtb-filter-active-color, #fff);
 			}
 		}
 	}
 
-	/* --btb-search-* come from the Search Box panel on the Style tab
+	/* --bpbtb-search-* come from the Search Box panel on the Style tab
 	   (Style.js). Each falls back to the original look.
 
 	   The wrapper is what moves: by default it sits beside the buttons, and
 	   a Position or Full width setting gives it a row of its own. */
 	.bpbtb-filter-search {
 		display: flex;
-		flex: var(--btb-search-flex, 0 1 auto);
-		justify-content: var(--btb-search-align, flex-start);
+		flex: var(--bpbtb-search-flex, 0 1 auto);
+		justify-content: var(--bpbtb-search-align, flex-start);
 		max-width: 100%;
 	}
 
 	.bpbtb-filter-input {
-		width: var(--btb-search-width, auto);
-		min-width: var(--btb-search-width, 200px);
+		width: var(--bpbtb-search-width, auto);
+		min-width: var(--bpbtb-search-width, 200px);
 		max-width: 100%;
-		padding: var(--btb-search-pad-y, 8px) var(--btb-search-pad-x, 14px);
+		padding: var(--bpbtb-search-pad-y, 8px) var(--bpbtb-search-pad-x, 14px);
 		font: inherit;
-		font-size: var(--btb-search-size, 0.9em);
-		color: var(--btb-search-color, inherit);
-		background: var(--btb-search-bg, transparent);
-		border: var(--btb-search-border-width, 1px) solid var(--btb-search-border, currentColor);
-		border-radius: var(--btb-search-radius, 999px);
-		opacity: var(--btb-search-opacity, 0.75);
+		font-size: var(--bpbtb-search-size, 0.9em);
+		color: var(--bpbtb-search-color, inherit);
+		background: var(--bpbtb-search-bg, transparent);
+		border: var(--bpbtb-search-border-width, 1px) solid var(--bpbtb-search-border, currentColor);
+		border-radius: var(--bpbtb-search-radius, 999px);
+		opacity: var(--bpbtb-search-opacity, 0.75);
 		transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 
 		/* The browser's own focus ring sat outside the border as a second,
@@ -2466,39 +2466,39 @@ $brandColor: #146ef5;
 			opacity: 1;
 			outline: none;
 			box-shadow: none;
-			background: var(--btb-search-focus-bg, var(--btb-search-bg, transparent));
-			border-color: var(--btb-search-focus-border, var(--btb-accent, #146ef5));
+			background: var(--bpbtb-search-focus-bg, var(--bpbtb-search-bg, transparent));
+			border-color: var(--bpbtb-search-focus-border, var(--bpbtb-accent, #146ef5));
 		}
 	}
 
 	/* "Show more" under a stacked list of cards (TestimonialsView). */
-	/* Every --btb-more-* property comes from the Show More Button panel
+	/* Every --bpbtb-more-* property comes from the Show More Button panel
 	   (Style.js). Each falls back to the original outline pill. */
 	.bpbtb-show-more-wrap {
 		display: flex;
-		justify-content: var(--btb-more-align, center);
-		margin-top: var(--btb-more-gap, 28px);
+		justify-content: var(--bpbtb-more-align, center);
+		margin-top: var(--bpbtb-more-gap, 28px);
 	}
 
 	.bpbtb-show-more {
-		width: var(--btb-more-width, auto);
+		width: var(--bpbtb-more-width, auto);
 		max-width: 100%;
 		padding: 10px 28px;
 		font: inherit;
-		font-size: var(--btb-more-size, 0.95em);
+		font-size: var(--bpbtb-more-size, 0.95em);
 		line-height: 1.4;
-		color: var(--btb-more-color, inherit);
+		color: var(--bpbtb-more-color, inherit);
 		cursor: pointer;
-		background: var(--btb-more-bg, transparent);
-		border: var(--btb-more-border-width, 1px) solid var(--btb-more-border, currentColor);
-		border-radius: var(--btb-more-radius, 999px);
+		background: var(--bpbtb-more-bg, transparent);
+		border: var(--bpbtb-more-border-width, 1px) solid var(--bpbtb-more-border, currentColor);
+		border-radius: var(--bpbtb-more-radius, 999px);
 		transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
 		&:hover,
 		&:focus-visible {
-			color: var(--btb-more-hover-color, #fff);
-			background: var(--btb-more-hover-bg, var(--btb-accent, #146ef5));
-			border-color: var(--btb-more-hover-bg, var(--btb-accent, #146ef5));
+			color: var(--bpbtb-more-hover-color, #fff);
+			background: var(--bpbtb-more-hover-bg, var(--bpbtb-accent, #146ef5));
+			border-color: var(--bpbtb-more-hover-bg, var(--bpbtb-accent, #146ef5));
 		}
 	}
 
@@ -2530,7 +2530,7 @@ $brandColor: #146ef5;
 
 // Avatars anchor what is laid over them, such as the upload button in the editor.
 .bpbtb-testimonials {
-	.authorImg .img,
+	.bpbtb-authorImg .bpbtb-img,
 	.bpbtb-avatar-thumb,
 	.bpbtb-bubble-avatar,
 	.bpbtb-cs-avatar-wrap {

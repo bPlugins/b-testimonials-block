@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { cssSafeAttributes, cssSafeId } from "../../utils/cssSafe";
+import { ID_PREFIX, withOldVariables } from "../../utils/oldClasses";
 import { getBoxValue } from "../../../../../bpl-tools/utils/functions";
 import {
   getBorderCSS,
@@ -42,49 +43,49 @@ const filterBarCSS = (mainEl, filterStyle) => {
   const vars = [
     // Untouched buttons are dimmed so their plain outline stays readable on
     // any background. Once a colour is picked, it is shown as picked.
-    (fs.color || fs.bg || fs.borderColor) && "--btb-filter-opacity: 1;",
-    fs.color && `--btb-filter-color: ${fs.color};`,
-    fs.bg && `--btb-filter-bg: ${fs.bg};`,
-    fs.borderColor && `--btb-filter-border: ${fs.borderColor};`,
-    fs.hoverColor && `--btb-filter-hover-color: ${fs.hoverColor};`,
-    fs.hoverBg && `--btb-filter-hover-bg: ${fs.hoverBg};`,
-    fs.hoverBorder && `--btb-filter-hover-border: ${fs.hoverBorder};`,
-    fs.activeBg && `--btb-filter-active-bg: ${fs.activeBg};`,
-    fs.activeColor && `--btb-filter-active-color: ${fs.activeColor};`,
-    fs.activeBorder && `--btb-filter-active-border: ${fs.activeBorder};`,
-    size > 0 && `--btb-filter-size: ${size}px;`,
+    (fs.color || fs.bg || fs.borderColor) && "--bpbtb-filter-opacity: 1;",
+    fs.color && `--bpbtb-filter-color: ${fs.color};`,
+    fs.bg && `--bpbtb-filter-bg: ${fs.bg};`,
+    fs.borderColor && `--bpbtb-filter-border: ${fs.borderColor};`,
+    fs.hoverColor && `--bpbtb-filter-hover-color: ${fs.hoverColor};`,
+    fs.hoverBg && `--bpbtb-filter-hover-bg: ${fs.hoverBg};`,
+    fs.hoverBorder && `--bpbtb-filter-hover-border: ${fs.hoverBorder};`,
+    fs.activeBg && `--bpbtb-filter-active-bg: ${fs.activeBg};`,
+    fs.activeColor && `--bpbtb-filter-active-color: ${fs.activeColor};`,
+    fs.activeBorder && `--bpbtb-filter-active-border: ${fs.activeBorder};`,
+    size > 0 && `--bpbtb-filter-size: ${size}px;`,
     FILTER_WEIGHTS.includes(String(fs.fontWeight)) &&
-      `--btb-filter-weight: ${fs.fontWeight};`,
+      `--bpbtb-filter-weight: ${fs.fontWeight};`,
     FILTER_CASES.includes(fs.textTransform) &&
-      `--btb-filter-transform: ${fs.textTransform};`,
-    isSetNumber(fs.letterSpacing) && `--btb-filter-spacing: ${px(fs.letterSpacing)};`,
-    isSetNumber(fs.padY) && `--btb-filter-pad-y: ${px(fs.padY)};`,
-    isSetNumber(fs.padX) && `--btb-filter-pad-x: ${px(fs.padX)};`,
-    isSetNumber(fs.borderWidth) && `--btb-filter-border-width: ${px(fs.borderWidth)};`,
-    isSetNumber(fs.radius) && `--btb-filter-radius: ${px(fs.radius)};`,
-    FILTER_ALIGN[fs.align] && `--btb-filter-align: ${FILTER_ALIGN[fs.align]};`,
-    isSetNumber(fs.gap) && `--btb-filter-gap: ${px(fs.gap)};`,
-    isSetNumber(fs.spaceBelow) && `--btb-filter-below: ${px(fs.spaceBelow)};`,
-    (fs.searchColor || fs.searchBg || fs.searchBorder) && "--btb-search-opacity: 1;",
-    fs.searchColor && `--btb-search-color: ${fs.searchColor};`,
-    fs.searchBg && `--btb-search-bg: ${fs.searchBg};`,
-    fs.searchBorder && `--btb-search-border: ${fs.searchBorder};`,
-    fs.searchFocusBg && `--btb-search-focus-bg: ${fs.searchFocusBg};`,
-    fs.searchFocusBorder && `--btb-search-focus-border: ${fs.searchFocusBorder};`,
-    searchSize > 0 && `--btb-search-size: ${searchSize}px;`,
-    isSetNumber(fs.searchPadY) && `--btb-search-pad-y: ${px(fs.searchPadY)};`,
-    isSetNumber(fs.searchPadX) && `--btb-search-pad-x: ${px(fs.searchPadX)};`,
+      `--bpbtb-filter-transform: ${fs.textTransform};`,
+    isSetNumber(fs.letterSpacing) && `--bpbtb-filter-spacing: ${px(fs.letterSpacing)};`,
+    isSetNumber(fs.padY) && `--bpbtb-filter-pad-y: ${px(fs.padY)};`,
+    isSetNumber(fs.padX) && `--bpbtb-filter-pad-x: ${px(fs.padX)};`,
+    isSetNumber(fs.borderWidth) && `--bpbtb-filter-border-width: ${px(fs.borderWidth)};`,
+    isSetNumber(fs.radius) && `--bpbtb-filter-radius: ${px(fs.radius)};`,
+    FILTER_ALIGN[fs.align] && `--bpbtb-filter-align: ${FILTER_ALIGN[fs.align]};`,
+    isSetNumber(fs.gap) && `--bpbtb-filter-gap: ${px(fs.gap)};`,
+    isSetNumber(fs.spaceBelow) && `--bpbtb-filter-below: ${px(fs.spaceBelow)};`,
+    (fs.searchColor || fs.searchBg || fs.searchBorder) && "--bpbtb-search-opacity: 1;",
+    fs.searchColor && `--bpbtb-search-color: ${fs.searchColor};`,
+    fs.searchBg && `--bpbtb-search-bg: ${fs.searchBg};`,
+    fs.searchBorder && `--bpbtb-search-border: ${fs.searchBorder};`,
+    fs.searchFocusBg && `--bpbtb-search-focus-bg: ${fs.searchFocusBg};`,
+    fs.searchFocusBorder && `--bpbtb-search-focus-border: ${fs.searchFocusBorder};`,
+    searchSize > 0 && `--bpbtb-search-size: ${searchSize}px;`,
+    isSetNumber(fs.searchPadY) && `--bpbtb-search-pad-y: ${px(fs.searchPadY)};`,
+    isSetNumber(fs.searchPadX) && `--bpbtb-search-pad-x: ${px(fs.searchPadX)};`,
     isSetNumber(fs.searchBorderWidth) &&
-      `--btb-search-border-width: ${px(fs.searchBorderWidth)};`,
-    isSetNumber(fs.searchRadius) && `--btb-search-radius: ${px(fs.searchRadius)};`,
+      `--bpbtb-search-border-width: ${px(fs.searchBorderWidth)};`,
+    isSetNumber(fs.searchRadius) && `--bpbtb-search-radius: ${px(fs.searchRadius)};`,
     // Full width wins over a pixel width and a position: the box takes a row
     // of its own and fills it.
     fs.searchFull
-      ? "--btb-search-width: 100%; --btb-search-flex: 1 1 100%;"
+      ? "--bpbtb-search-width: 100%; --bpbtb-search-flex: 1 1 100%;"
       : [
-          searchWidth > 0 && `--btb-search-width: ${searchWidth}px;`,
+          searchWidth > 0 && `--bpbtb-search-width: ${searchWidth}px;`,
           FILTER_ALIGN[fs.searchAlign] &&
-            `--btb-search-flex: 1 1 100%; --btb-search-align: ${FILTER_ALIGN[fs.searchAlign]};`,
+            `--bpbtb-search-flex: 1 1 100%; --bpbtb-search-align: ${FILTER_ALIGN[fs.searchAlign]};`,
         ]
           .filter(Boolean)
           .join(" "),
@@ -115,18 +116,18 @@ const showMoreCSS = (mainEl, showMore) => {
   const size = Number(sm.fontSize);
   const width = Number(sm.width);
   const vars = [
-    sm.color && `--btb-more-color: ${sm.color};`,
-    sm.bg && `--btb-more-bg: ${sm.bg};`,
-    sm.borderColor && `--btb-more-border: ${sm.borderColor};`,
-    sm.hoverColor && `--btb-more-hover-color: ${sm.hoverColor};`,
-    sm.hoverBg && `--btb-more-hover-bg: ${sm.hoverBg};`,
-    size > 0 && `--btb-more-size: ${size}px;`,
-    isSetNumber(sm.radius) && `--btb-more-radius: ${Number(sm.radius)}px;`,
+    sm.color && `--bpbtb-more-color: ${sm.color};`,
+    sm.bg && `--bpbtb-more-bg: ${sm.bg};`,
+    sm.borderColor && `--bpbtb-more-border: ${sm.borderColor};`,
+    sm.hoverColor && `--bpbtb-more-hover-color: ${sm.hoverColor};`,
+    sm.hoverBg && `--bpbtb-more-hover-bg: ${sm.hoverBg};`,
+    size > 0 && `--bpbtb-more-size: ${size}px;`,
+    isSetNumber(sm.radius) && `--bpbtb-more-radius: ${Number(sm.radius)}px;`,
     isSetNumber(sm.borderWidth) &&
-      `--btb-more-border-width: ${Number(sm.borderWidth)}px;`,
-    width > 0 && `--btb-more-width: ${width}px;`,
-    isSetNumber(sm.gap) && `--btb-more-gap: ${Number(sm.gap)}px;`,
-    FILTER_ALIGN[sm.align] && `--btb-more-align: ${FILTER_ALIGN[sm.align]};`,
+      `--bpbtb-more-border-width: ${Number(sm.borderWidth)}px;`,
+    width > 0 && `--bpbtb-more-width: ${width}px;`,
+    isSetNumber(sm.gap) && `--bpbtb-more-gap: ${Number(sm.gap)}px;`,
+    FILTER_ALIGN[sm.align] && `--bpbtb-more-align: ${FILTER_ALIGN[sm.align]};`,
   ].filter(Boolean);
 
   return vars.length
@@ -134,7 +135,7 @@ const showMoreCSS = (mainEl, showMore) => {
     : "";
 };
 
-const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
+const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId, idPrefix = ID_PREFIX }) => {
   const googleFontsOn = syncGoogleFonts();
   // Every value below ends up inside a <style> element; see cssSafe.js.
   const attributes = useMemo(() => cssSafeAttributes(savedAttributes), [savedAttributes]);
@@ -283,7 +284,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     undefined !== value && null !== value && "" !== value;
 
   const cId = clientId || cssSafeId(attributes?.cId);
-  const mainEl = cId ? `#btbTestimonialsDir-${cId}` : ".bpbtb-testimonials";
+  const mainEl = cId ? `#${idPrefix}${cId}` : ".bpbtb-testimonials";
 
   // Block Width has to outrank the theme's own layout rule.
   //
@@ -427,7 +428,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 
   // Every per-card element across the layouts.
   //
-  // The background/padding/border/shadow rule further down only names `.single`
+  // The background/padding/border/shadow rule further down only names `.bpbtb-single`
   // and a few widgets, so on the twelve layouts that build their card out of
   // something else -- timeline, hero, audio, logos, videos, badges, stats, FAQ
   // and friends -- a margin set here reached nothing at all. Margin gets its own
@@ -435,7 +436,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // drop the default background, padding, border and shadow onto layouts that
   // have never carried them.
   const cardSelectors = [
-    ".layoutSection .single",
+    ".bpbtb-layoutSection .bpbtb-single",
     ".bpbtb-audio-card",
     ".bpbtb-timeline-card",
     ".bpbtb-hero-card",
@@ -447,14 +448,11 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     ".bpbtb-badge-card",
     ".bpbtb-stat-card",
     ".bpbtb-toast-card",
-    // Layout.js and the bespoke editors disagree on the prefix for these four,
-    // so both spellings are listed.
     ".bpbtb-logo-item",
-    ".logo-item",
     ".bpbtb-trust-item",
-    ".badge-item",
-    ".video-item",
-    ".stat-item",
+    ".bpbtb-badge-item",
+    ".bpbtb-video-item",
+    ".bpbtb-ts-item",
     // The seven blocks that build a card out of none of the above. Each was
     // checked in the browser rather than read off the source: with the list as
     // it stood, setting Margin on these changed the computed style of nothing
@@ -464,7 +462,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     // goes on its outer box; for case-study it is the repeated tile inside the
     // grid, and for card-stack the stacked card itself -- every card in the
     // stack shifts by the same amount, so the stack stays square.
-    ".ba-wrap",
+    ".bpbtb-ba-wrap",
     ".bpbtb-case-study",
     ".bpbtb-comparison-table",
     ".bpbtb-rating-summary",
@@ -480,18 +478,18 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   //
   // Several layouts wrap their card in a positioning div and put the visible
   // card inside it -- the hero spotlight is the clearest: `.bpbtb-hero-card` only
-  // carries a bottom margin, and the box a reader sees is the `.single` within
+  // carries a bottom margin, and the box a reader sees is the `.bpbtb-single` within
   // it. A margin on the wrapper still moves the card, so the list above is right
   // for margin; a min-height on the wrapper just grows an invisible box while
   // the card keeps its own height, which is why Card Height appeared to do
   // nothing there. Hero's secondary cards sit in `.bpbtb-hero-grid`, which is not
-  // a `.layoutSection` either, so they matched no height selector at all.
+  // a `.bpbtb-layoutSection` either, so they matched no height selector at all.
   //
-  // Naming `.single` on its own reaches the card in every one of those layouts;
-  // the widget classes stay because those blocks have no `.single`.
+  // Naming `.bpbtb-single` on its own reaches the card in every one of those layouts;
+  // the widget classes stay because those blocks have no `.bpbtb-single`.
   const cardHeightEl = cardSelectors
     .map((selector) =>
-      ".layoutSection .single" === selector ? ".single" : selector,
+      ".bpbtb-layoutSection .bpbtb-single" === selector ? ".bpbtb-single" : selector,
     )
     .map((selector) => `${mainEl} ${selector}`)
     .join(",\n\t\t");
@@ -499,7 +497,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // Which element the Card panel's background, padding, border and shadow land
   // on.
   //
-  // For nearly every layout that is `.single`, the themed card itself. Two build
+  // For nearly every layout that is `.bpbtb-single`, the themed card itself. Two build
   // a painted box *around* the themed card and put the card inside it -- the
   // audio player's `.bpbtb-audio-card` and the swipeable `.bpbtb-stacked-card`, both
   // of which carry their own surface, border, radius, padding and shadow in the
@@ -522,11 +520,11 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     "testimonials-card-stack": { selector: ".bpbtb-stacked-card", shadow: false },
   };
   const cardBox = CARD_BOX_OVERRIDE[layout];
-  const cardBoxEl = `${mainEl} ${cardBox?.selector || ".single"}`;
+  const cardBoxEl = `${mainEl} ${cardBox?.selector || ".bpbtb-single"}`;
   const cardBoxShadowCSS =
     cardBox && !cardBox.shadow ? "" : `box-shadow: ${getShadowCSS(shadow)};`;
 
-  // The widgets that build their card out of neither `.single` nor a wrapper
+  // The widgets that build their card out of neither `.bpbtb-single` nor a wrapper
   // around one. The Card panel's surface rule has always named them; the corner
   // wash and the hover state did not, so both were dead on every one of them --
   // toast, the seven review badges, the star bars, the avatar panel, the case
@@ -547,9 +545,9 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     selectors.map((sel) => `${mainEl} ${sel}${suffix}`).join(",\n\t\t");
 
   // Surface, padding, border and shadow, and the hover state of the same box.
-  const cardPaintEl = scopeAll([cardBox?.selector || ".single", ...CARD_WIDGETS]);
+  const cardPaintEl = scopeAll([cardBox?.selector || ".bpbtb-single", ...CARD_WIDGETS]);
   const cardPaintHoverEl = scopeAll(
-    [cardBox?.selector || ".single", ...CARD_WIDGETS],
+    [cardBox?.selector || ".bpbtb-single", ...CARD_WIDGETS],
     ":hover",
   );
 
@@ -610,8 +608,8 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // moved and the header stayed transparent -- measured, not inferred. Both
   // spellings are listed because the two classes arrive by different routes.
   //
-  // A companion rule tinting `.masonry .single .top::after` went with it. There
-  // is no notch on a masonry card -- the only `.top::after` in the stylesheet
+  // A companion rule tinting `.masonry .bpbtb-single .bpbtb-top::after` went with it. There
+  // is no notch on a masonry card -- the only `.bpbtb-top::after` in the stylesheet
   // belongs to theme_6, and it is drawn with `border-bottom`, not the
   // `border-right` that rule set -- so it could never have coloured anything.
 
@@ -620,8 +618,8 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // These were written as `border-width` / `border-color` because the stylesheet
   // drew the divider as a hairline: a 1px #cccccc border, 30px wide. It is not
   // drawn that way any more -- frontend.scss paints a short accent bar instead,
-  // `width: 34px; height: 3px; border: 0; background: var(--btb-accent)`, in the
-  // `.theme_1 .single .footer .deg::after` rule. Against that markup
+  // `width: 34px; height: 3px; border: 0; background: var(--bpbtb-accent)`, in the
+  // `.bpbtb-theme_1 .bpbtb-single .bpbtb-footer .bpbtb-deg::after` rule. Against that markup
   // `border-color` coloured an edge no `border-style` ever showed and
   // `border-width` widened the same absent edge, so Color and Thickness moved
   // nothing on any Theme 1 layout -- the 3D Flip Perspective Carousel included.
@@ -814,7 +812,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // Let the Colors panel outrank the classic Style panels.
   //
   // The Colors panel writes CSS custom properties that the stylesheets read as
-  // `var(--btb-surface, #fff)` and friends. These rules are emitted at ID
+  // `var(--bpbtb-surface, #fff)` and friends. These rules are emitted at ID
   // specificity with values that always exist -- `background` defaults to
   // `#0000`, `nameColor` to `#000`, the border to whatever block.json says -- so
   // they beat the stylesheet every time and 62 of the Colors controls changed
@@ -829,13 +827,13 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 
   // The layouts whose stylesheet spends one border side on a brand stripe.
   //
-  // The badges draw `border-left: 4px solid var(--btb-accent)` and the quote box
-  // `border-left: 5px solid var(--btb-accent)`, on the same element the Card
+  // The badges draw `border-left: 4px solid var(--bpbtb-accent)` and the quote box
+  // `border-left: 5px solid var(--bpbtb-accent)`, on the same element the Card
   // panel's border lands on. The Card border is emitted per side at ID
   // specificity from a block.json default that is never empty, so it claimed the
   // left side on every one of them and the Accent control painted nothing --
   // measured on the front end, a Capterra badge with Accent set computed
-  // `border-left: 9px solid rgb(7, 8, 9)`, the Border Color, while `--btb-accent`
+  // `border-left: 9px solid rgb(7, 8, 9)`, the Border Color, while `--bpbtb-accent`
   // sat declared and unused.
   //
   // Leaving that side to the stylesheet gives both controls something to do: the
@@ -883,9 +881,9 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
             .map((s) =>
               wanted(s)
                 ? `border-${s}: ${withRole(
-                    "--btb-border-width",
+                    "--bpbtb-border-width",
                     width,
-                  )} ${style} ${withRole("--btb-border", color)};`
+                  )} ${style} ${withRole("--bpbtb-border", color)};`
                 : "",
             )
             .join("");
@@ -899,7 +897,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // cannot be reused for as-is.
   //
   // `.bpbtb-quote-card`'s Color and Width already work without this -- they go
-  // through --btb-border/--btb-border-width, the same custom properties every
+  // through --bpbtb-border/--bpbtb-border-width, the same custom properties every
   // other layout's Border control writes, and those stay undeclared (so the
   // stylesheet's own #e2e8f0 fallback shows) until the author actually moves
   // one of those two fields. Style, Side and Radius have no such custom
@@ -982,7 +980,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   //
   // The bespoke layouts name their parts themselves -- `.bpbtb-cs-name` for a case
   // study's customer, `.bpbtb-faq-question` for an accordion's headline -- so a
-  // rule that only knew `.single .name` never reached them and the stylesheet's
+  // rule that only knew `.bpbtb-single .bpbtb-name` never reached them and the stylesheet's
   // own font size was the only value that ever applied. That is why those
   // controls read as dead: not specificity (these rules are ID-scoped and win
   // every time) but a selector that names nothing on the page.
@@ -990,7 +988,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // Grouped by role rather than by block, since the roles line up with what the
   // Colors panel already paints: name/title, designation/muted, review/body.
   const NAME_PARTS = [
-    ".single .name",
+    ".bpbtb-single .bpbtb-name",
     ".bpbtb-avatar-name",
     ".bpbtb-cs-name",
     ".bpbtb-toast-text",
@@ -999,7 +997,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     ".bpbtb-srb-title",
     // The video card's caption. Its editor is bespoke, so nothing ever named
     // these two and the stylesheet's 17px/14px were the only values in play.
-    ".video-item .name",
+    ".bpbtb-video-item .bpbtb-name",
     // The seven review badges' heading -- "Google Reviews", "Trustpilot Score",
     // "100% Verified Reviews" and so on.
     //
@@ -1017,20 +1015,20 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   ];
 
   const DEG_PARTS = [
-    ".single .deg",
+    ".bpbtb-single .bpbtb-deg",
     ".bpbtb-avatar-deg",
     ".bpbtb-cs-deg",
     ".bpbtb-toast-meta",
     ".bpbtb-faq-author",
     ".bpbtb-srb-count",
-    ".video-item .deg",
+    ".bpbtb-video-item .bpbtb-deg",
     // The badges' secondary line, which is one of two things depending on the
     // block: the Verified Buyer seal renders a sentence of description, the
     // other six a review count beside the score. Both sit at the stylesheet's
     // 13px in the muted colour, which is the Designation role exactly, so they
     // share one control rather than growing two that would always be set alike.
     ".bpbtb-badge-desc",
-    ".bpbtb-badge-rating .count",
+    ".bpbtb-badge-rating .bpbtb-badge-count",
     // The relative timestamp on a "Review quotes" card ("2 months ago"). Same
     // reasoning as .bpbtb-quote-name above -- this panel is "Review Time" in
     // that mode, and frontend.scss's 11px becomes the starting point.
@@ -1038,7 +1036,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   ];
 
   const TEXT_PARTS = [
-    ".single .reviewText",
+    ".bpbtb-single .bpbtb-reviewText",
     ".bpbtb-avatar-review",
     ".bpbtb-cs-body p",
     ".bpbtb-bubble-content p",
@@ -1061,7 +1059,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // case-study wrapper and the image inside it are named -- the wrapper anchors
   // the editor's upload overlay, the image is what a reader sees.
   const IMAGE_PARTS = [
-    ".single .img",
+    ".bpbtb-single .bpbtb-img",
     ".bpbtb-avatar-thumb",
     ".bpbtb-cs-avatar-wrap",
     ".bpbtb-cs-avatar",
@@ -1139,7 +1137,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
       width
         ? `${widthEl} {\n\t\t\tmax-width: ${width};\n\t\t\tmargin-left: auto;\n\t\t\tmargin-right: auto;\n\t\t}`
         : "",
-      // `.layoutSection .single` alone reached none of the layouts that build
+      // `.bpbtb-layoutSection .bpbtb-single` alone reached none of the layouts that build
       // their card out of something else, so Card Height silently did nothing on
       // timeline, hero, audio, logos, badges, stats and the rest.
       height ? `${cardHeightEl} {\n\t\t\tmin-height: ${height};\n\t\t}` : "",
@@ -1157,7 +1155,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
       // truncates its text. `.is-expanded` (added once that toggle is
       // clicked) lifts the cap so the fade and the clipping both stand down.
       height
-        ? `${mainEl} .bpbtb-quote-clip {\n\t\t\theight: ${height};\n\t\t\toverflow: hidden;\n\t\t\tposition: relative;\n\t\t}\n\t\t${mainEl} .bpbtb-quote-clip::after {\n\t\t\tcontent: "";\n\t\t\tposition: absolute;\n\t\t\tleft: 0;\n\t\t\tright: 0;\n\t\t\tbottom: 0;\n\t\t\theight: 28px;\n\t\t\tbackground: linear-gradient(to bottom, transparent, var(--btb-surface, #fff));\n\t\t\tpointer-events: none;\n\t\t}\n\t\t${mainEl} .bpbtb-quote-clip.is-expanded {\n\t\t\theight: auto;\n\t\t}\n\t\t${mainEl} .bpbtb-quote-clip.is-expanded::after {\n\t\t\tdisplay: none;\n\t\t}`
+        ? `${mainEl} .bpbtb-quote-clip {\n\t\t\theight: ${height};\n\t\t\toverflow: hidden;\n\t\t\tposition: relative;\n\t\t}\n\t\t${mainEl} .bpbtb-quote-clip::after {\n\t\t\tcontent: "";\n\t\t\tposition: absolute;\n\t\t\tleft: 0;\n\t\t\tright: 0;\n\t\t\tbottom: 0;\n\t\t\theight: 28px;\n\t\t\tbackground: linear-gradient(to bottom, transparent, var(--bpbtb-surface, #fff));\n\t\t\tpointer-events: none;\n\t\t}\n\t\t${mainEl} .bpbtb-quote-clip.is-expanded {\n\t\t\theight: auto;\n\t\t}\n\t\t${mainEl} .bpbtb-quote-clip.is-expanded::after {\n\t\t\tdisplay: none;\n\t\t}`
         : "",
       // Quote Card Width is likewise exact, not the floor `repeat(auto-fit,
       // minmax(...))` gives every other value -- `auto-fill` with a single
@@ -1268,7 +1266,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     // An empty Background falls through to the accent, so a form whose Accent is
     // set gets a matching button without anyone picking the same colour twice.
     `${formEl} .bpbtb-tform-submit {
-			background-color: ${btnBg || "var(--btb-accent, #146ef5)"};
+			background-color: ${btnBg || "var(--bpbtb-accent, #146ef5)"};
 			color: ${btnColor || "#ffffff"};
 			padding: ${getBoxValue(btnPadding)};
 			border-radius: ${btnRadius || "6px"};
@@ -1310,7 +1308,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // over the accent, so an author who set a pale accent got white on near-white
   // with nothing to fix it.
   //
-  // The colours a `--btb-*` role already paints stay with the Colors panel, so
+  // The colours a `--bpbtb-*` role already paints stay with the Colors panel, so
   // only what no role covers is emitted here.
   const pollEl = `${mainEl} .bpbtb-poll-wrapper`;
   const pollBtnEl = `${pollEl} .bpbtb-poll-num-btn`;
@@ -1396,7 +1394,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // gets the card's ordinary border instead of a broken one.
   const gradientRingCSS = gradientBorder
     ? `@supports ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
-			${mainEl} .single::before {
+			${mainEl} .bpbtb-single::before {
 				content: "";
 				position: absolute;
 				inset: -${gradientWidth}px;
@@ -1413,13 +1411,13 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     : "";
 
   const starBadgeVars = [
-    starBadgeBg ? `--btb-star-badge-bg: ${starBadgeBg};` : "",
-    starBadgeColor ? `--btb-star-badge-color: ${starBadgeColor};` : "",
+    starBadgeBg ? `--bpbtb-star-badge-bg: ${starBadgeBg};` : "",
+    starBadgeColor ? `--bpbtb-star-badge-color: ${starBadgeColor};` : "",
     // The pill's star tracks the card's own star row rather than growing a third
     // control for one glyph. Only emitted where the badge exists, so no other
     // block picks up the variable.
     showStarBadge && starIconColor
-      ? `--btb-star-badge-icon: ${starIconColor};`
+      ? `--bpbtb-star-badge-icon: ${starIconColor};`
       : "",
   ]
     .filter(Boolean)
@@ -1465,7 +1463,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // relationship at any size, so a 20px badge does not end up with a tiny star.
   const starBadgeIconCSS =
     showStarBadge && isSet(starBadgeSize)
-      ? `${mainEl} .single > .bpbtb-star-badge .bpbtb-star-badge-icon {
+      ? `${mainEl} .bpbtb-single > .bpbtb-star-badge .bpbtb-star-badge-icon {
 			font-size: ${Math.max(1, Number(starBadgeSize) - 1)}px;
 		}`
       : "";
@@ -1473,10 +1471,10 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   const gradientCSS = [
     gradientRingCSS,
     starBadgeVars
-      ? `${mainEl} .single {\n\t\t\t${starBadgeVars}\n\t\t}`
+      ? `${mainEl} .bpbtb-single {\n\t\t\t${starBadgeVars}\n\t\t}`
       : "",
     starBadgeBox
-      ? `${mainEl} .single > .bpbtb-star-badge {\n\t\t\t${starBadgeBox}\n\t\t}`
+      ? `${mainEl} .bpbtb-single > .bpbtb-star-badge {\n\t\t\t${starBadgeBox}\n\t\t}`
       : "",
     starBadgeIconCSS,
   ]
@@ -1511,15 +1509,15 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     Math.round(base * (Number(headerWashStrength) || 0)) / 100;
 
   const headerWashCSS = paintsHeaderStrip
-    ? `${mainEl} .theme_2 .single .top,
-		${mainEl} .masonry-layout .single .top,
-		${mainEl} .bpbtb-masonry-layout .single .top {
+    ? `${mainEl} .bpbtb-theme_2 .bpbtb-single .bpbtb-top,
+		${mainEl} .bpbtb-as-masonry .bpbtb-single .bpbtb-top,
+		${mainEl} .bpbtb-masonry-layout .bpbtb-single .bpbtb-top {
 			background-image: ${
         headerWash
           ? `linear-gradient(
 				180deg,
-				color-mix(in srgb, var(--btb-accent, #0575e6) ${washPct(16)}%, transparent) 0%,
-				color-mix(in srgb, var(--btb-accent, #0575e6) ${washPct(8)}%, transparent) 100%
+				color-mix(in srgb, var(--bpbtb-accent, #0575e6) ${washPct(16)}%, transparent) 0%,
+				color-mix(in srgb, var(--bpbtb-accent, #0575e6) ${washPct(8)}%, transparent) 100%
 			)`
           : "none"
       };
@@ -1540,24 +1538,24 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   const modalPaddingCSS = getBoxCSS(modalPadding);
 
   const modalVars = [
-    modalOverlayColor ? `--btb-modal-overlay: ${modalOverlayColor};` : "",
+    modalOverlayColor ? `--bpbtb-modal-overlay: ${modalOverlayColor};` : "",
     // 0 is a real choice -- it turns the frosting off and leaves a flat wash.
-    isSet(modalOverlayBlur) ? `--btb-modal-blur: ${modalOverlayBlur}px;` : "",
-    modalBg ? `--btb-modal-bg: ${modalBg};` : "",
-    isSet(modalWidth) ? `--btb-modal-width: ${modalWidth}px;` : "",
+    isSet(modalOverlayBlur) ? `--bpbtb-modal-blur: ${modalOverlayBlur}px;` : "",
+    modalBg ? `--bpbtb-modal-bg: ${modalBg};` : "",
+    isSet(modalWidth) ? `--bpbtb-modal-width: ${modalWidth}px;` : "",
     // getBoxCSS orders the sides and fills a blank one with 0, and returns
     // nothing at all when every side is empty -- unlike getBoxValue, which would
     // join an untouched `{ top: '', ... }` into a bare set of spaces.
-    modalPaddingCSS ? `--btb-modal-padding: ${modalPaddingCSS};` : "",
-    isSet(modalRadius) ? `--btb-modal-radius: ${modalRadius}px;` : "",
-    isSet(modalCloseSize) ? `--btb-modal-close-size: ${modalCloseSize}px;` : "",
-    modalCloseColor ? `--btb-modal-close-color: ${modalCloseColor};` : "",
-    isSet(modalAvatarSize) ? `--btb-modal-avatar: ${modalAvatarSize}px;` : "",
-    isSet(modalNameSize) ? `--btb-modal-name-size: ${modalNameSize}px;` : "",
-    isSet(modalDegSize) ? `--btb-modal-deg-size: ${modalDegSize}px;` : "",
-    isSet(modalStarsSize) ? `--btb-modal-stars-size: ${modalStarsSize}px;` : "",
+    modalPaddingCSS ? `--bpbtb-modal-padding: ${modalPaddingCSS};` : "",
+    isSet(modalRadius) ? `--bpbtb-modal-radius: ${modalRadius}px;` : "",
+    isSet(modalCloseSize) ? `--bpbtb-modal-close-size: ${modalCloseSize}px;` : "",
+    modalCloseColor ? `--bpbtb-modal-close-color: ${modalCloseColor};` : "",
+    isSet(modalAvatarSize) ? `--bpbtb-modal-avatar: ${modalAvatarSize}px;` : "",
+    isSet(modalNameSize) ? `--bpbtb-modal-name-size: ${modalNameSize}px;` : "",
+    isSet(modalDegSize) ? `--bpbtb-modal-deg-size: ${modalDegSize}px;` : "",
+    isSet(modalStarsSize) ? `--bpbtb-modal-stars-size: ${modalStarsSize}px;` : "",
     isSet(modalReviewSize)
-      ? `--btb-modal-review-size: ${modalReviewSize}px;`
+      ? `--bpbtb-modal-review-size: ${modalReviewSize}px;`
       : "",
   ]
     .filter(Boolean)
@@ -1583,7 +1581,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   //
   // Every layout draws its stars through getStar, which writes the colour as
   // a fill ATTRIBUTE on the <svg>. The compact card is the only one whose
-  // stylesheet also declares `fill` on `.rating svg` -- and a declaration
+  // stylesheet also declares `fill` on `.bpbtb-rating svg` -- and a declaration
   // beats an attribute, so on that layout alone the Review Text panel's Rating
   // Icon Color moved nothing at all and only the palette role did. Measured:
   // the star computed #f59e0b with the control set to red.
@@ -1594,13 +1592,13 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // no other card's stars are repainted by a rule they never had.
   const compactStarCSS =
     "testimonials-compact" === layout
-      ? `${mainEl} .bpbtb-testimonials-compact-layout .rating svg {
-			fill: ${withRole("--btb-star", starIconColor)};
+      ? `${mainEl} .bpbtb-testimonials-compact-layout .bpbtb-rating svg {
+			fill: ${withRole("--bpbtb-star", starIconColor)};
 		}`
       : "";
   const starSizeCSS = isSet(starSize)
     ? `${mainEl} .bpbtbStar svg,
-		${mainEl} .rating svg {
+		${mainEl} .bpbtb-rating svg {
 			width: ${starSize}px;
 			height: ${starSize}px;
 		}`
@@ -1609,8 +1607,8 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // The Speech Bubble card's tail.
   //
   // The tail is two CSS triangles under the card, and its colours could not come
-  // from the stylesheet alone. It painted `var(--btb-surface, #ffffff)`, but the
-  // card itself paints `var(--btb-surface, <Card panel Background>)` from the
+  // from the stylesheet alone. It painted `var(--bpbtb-surface, #ffffff)`, but the
+  // card itself paints `var(--bpbtb-surface, <Card panel Background>)` from the
   // rule further up -- so a card coloured through the Card panel rather than the
   // palette's Surface role got a white tail hanging off a coloured bubble. The
   // fill is resolved here instead, where both values are in scope.
@@ -1633,7 +1631,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // Size and offset were fixed in the stylesheet at 12px and 30px, so the one
   // part that makes this layout a speech bubble rather than a plain card was the
   // one part with nothing in the sidebar to change. All three are attributes
-  // now, and `--btb-bubble-x` is the single value the stylesheet positions both
+  // now, and `--bpbtb-bubble-x` is the single value the stylesheet positions both
   // triangles from -- see the note beside its declaration there for why the
   // outline takes the same value less one border width.
   //
@@ -1659,38 +1657,38 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   const isAlternating = "alternate" === bubbleTailAlign;
 
   const bubbleVars = [
-    `--btb-bubble-size: ${bubbleTailSize}px;`,
-    `--btb-bubble-offset: ${bubbleTailOffset}px;`,
-    `--btb-bubble-x: ${bubbleX(isAlternating ? "left" : bubbleTailAlign)};`,
+    `--bpbtb-bubble-size: ${bubbleTailSize}px;`,
+    `--bpbtb-bubble-offset: ${bubbleTailOffset}px;`,
+    `--bpbtb-bubble-x: ${bubbleX(isAlternating ? "left" : bubbleTailAlign)};`,
     // The fill still follows the Card panel's Background and the palette's
     // Surface role unless the Tail panel names a colour of its own, so a tail
     // left alone stays part of the bubble it hangs from.
-    `--btb-bubble-fill: ${
+    `--bpbtb-bubble-fill: ${
       bubbleTailFill
         ? bubbleTailFill
         : withRole(
-            "--btb-surface",
+            "--bpbtb-surface",
             !isSet(background) || "#0000" === background
               ? "#ffffff"
               : background,
           )
     };`,
-    `--btb-bubble-line: ${
+    `--bpbtb-bubble-line: ${
       bubbleTailLine
         ? bubbleTailLine
-        : withRole("--btb-border", border?.color || "transparent")
+        : withRole("--bpbtb-border", border?.color || "transparent")
     };`,
-    `--btb-bubble-line-w: ${withRole("--btb-border-width", bubbleLineWidth)};`,
+    `--bpbtb-bubble-line-w: ${withRole("--bpbtb-border-width", bubbleLineWidth)};`,
   ].join("\n\t\t\t");
 
-  const bubbleEl = `${mainEl} .bpbtb-testimonials-speech-bubble-layout .single`;
+  const bubbleEl = `${mainEl} .bpbtb-testimonials-speech-bubble-layout .bpbtb-single`;
 
   const bubbleCSS =
     "testimonials-speech-bubble" === layout
       ? [
           `${bubbleEl} {\n\t\t\t${bubbleVars}\n\t\t}`,
           isAlternating
-            ? `${bubbleEl}:nth-child(even) {\n\t\t\t--btb-bubble-x: ${bubbleX(
+            ? `${bubbleEl}:nth-child(even) {\n\t\t\t--bpbtb-bubble-x: ${bubbleX(
                 "right",
               )};\n\t\t}`
             : "",
@@ -1711,18 +1709,18 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 
   // The card's corner wash.
   //
-  // frontend.scss paints `.layoutSection .single` with
-  // `radial-gradient(115% 90% at 0% 0%, var(--btb-wash) 0%, transparent 58%)` --
+  // frontend.scss paints `.bpbtb-layoutSection .bpbtb-single` with
+  // `radial-gradient(115% 90% at 0% 0%, var(--bpbtb-wash) 0%, transparent 58%)` --
   // a tint of the Accent strongest at the top-left corner, deepening to
-  // `--btb-wash-strong` on hover. Neither state had a control, so the corner
+  // `--bpbtb-wash-strong` on hover. Neither state had a control, so the corner
   // could be neither recoloured nor removed, and because it only deepens under
   // the pointer it reads as a hover effect stuck on.
   //
   // Written as `background-image` on the card rather than by redefining
-  // `--btb-wash`: those two variables also feed the header strip's own gradient,
+  // `--bpbtb-wash`: those two variables also feed the header strip's own gradient,
   // and moving them here would tie two separate controls back together.
   //
-  // `.single` rather than `cardBoxEl`. The audio and card-stack overrides point
+  // `.bpbtb-single` rather than `cardBoxEl`. The audio and card-stack overrides point
   // that at their outer box, which is not the element the stylesheet washes --
   // washing the wrapper would leave the themed card inside it carrying the
   // stylesheet's own wash as well, so the card would end up with two.
@@ -1733,12 +1731,12 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // control look broken on some cards and not others. Those blocks default the
   // toggle off, so none of them gains a tint it never had -- see their
   // block.json.
-  const cardWashEl = scopeAll([".single", ...CARD_WIDGETS]);
-  const cardWashHoverEl = scopeAll([".single", ...CARD_WIDGETS], ":hover");
+  const cardWashEl = scopeAll([".bpbtb-single", ...CARD_WIDGETS]);
+  const cardWashHoverEl = scopeAll([".bpbtb-single", ...CARD_WIDGETS], ":hover");
   const cardWashPct = (base) =>
     Math.round(base * (Number(cardWashStrength) || 0)) / 100;
   const cardWashTint = (pct) =>
-    `color-mix(in srgb, ${cardWashColor || "var(--btb-accent, #0575e6)"} ${pct}%, transparent)`;
+    `color-mix(in srgb, ${cardWashColor || "var(--bpbtb-accent, #0575e6)"} ${pct}%, transparent)`;
 
   // Both states, or turning it off would leave the hover wash arriving on a card
   // that has none at rest.
@@ -1782,8 +1780,8 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 
   // The avatar's tinted ring.
   //
-  // frontend.scss draws it as `box-shadow: 0 0 0 3px var(--btb-ring)` on
-  // `.single .authorImg .img`, and its own comment explains why it is a shadow
+  // frontend.scss draws it as `box-shadow: 0 0 0 3px var(--bpbtb-ring)` on
+  // `.bpbtb-single .bpbtb-authorImg .bpbtb-img`, and its own comment explains why it is a shadow
   // and not a border: "the Image Border control owns the border on this element,
   // and the ring has to sit outside whatever that is set to". Sound -- but it
   // left the ring itself with no control of any kind. Not its colour, which is
@@ -1795,15 +1793,15 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // draw their own avatar -- case study, toast, avatar list -- are untouched, the
   // same set the Image Border control already skips.
   //
-  // An empty colour keeps `--btb-ring`, so a ring nobody has recoloured still
+  // An empty colour keeps `--bpbtb-ring`, so a ring nobody has recoloured still
   // follows the Accent role the way it always has.
   // The initial-letter avatar (a testimonial with no photo) follows the ring
   // colour too, once one is picked, so the letter and the ring never disagree.
   // Nothing is emitted for an unset colour: the letter keeps the Accent role.
   const avatarLetterCSS =
     undefined !== attributes?.avatarRing && avatarRing && avatarRingColor
-      ? `${mainEl} .single .authorImg .img .bpbtbAvatarFallback {
-			--btb-accent: ${avatarRingColor};
+      ? `${mainEl} .bpbtb-single .bpbtb-authorImg .bpbtb-img .bpbtbAvatarFallback {
+			--bpbtb-accent: ${avatarRingColor};
 		}`
       : "";
 
@@ -1815,21 +1813,21 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     "string" === typeof background &&
     /^(#([0-9a-f]{3}|[0-9a-f]{6})$|rgb\(|hsl\(|var\()/i.test(background.trim());
   const avatarBackdropCSS = solidCardBg
-    ? `${mainEl} .single .top .authorImg {
-			--btb-avatar-bg: ${background};
+    ? `${mainEl} .bpbtb-single .bpbtb-top .bpbtb-authorImg {
+			--bpbtb-avatar-bg: ${background};
 		}`
     : "";
 
   const avatarRingCSS =
     undefined !== attributes?.avatarRing
-      ? `${mainEl} .single .authorImg {
-			--btb-ring-w: ${avatarRing ? (isSet(avatarRingWidth) ? avatarRingWidth : 3) : 0}px;
+      ? `${mainEl} .bpbtb-single .bpbtb-authorImg {
+			--bpbtb-ring-w: ${avatarRing ? (isSet(avatarRingWidth) ? avatarRingWidth : 3) : 0}px;
 		}
-		${mainEl} .single .authorImg .img {
+		${mainEl} .bpbtb-single .bpbtb-authorImg .bpbtb-img {
 			box-shadow: ${
         avatarRing
           ? `0 0 0 ${isSet(avatarRingWidth) ? avatarRingWidth : 3}px ${
-              avatarRingColor || "var(--btb-ring)"
+              avatarRingColor || "var(--bpbtb-ring)"
             }`
           : "none"
       };
@@ -1839,7 +1837,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // The FAQ Review Accordion's row box.
   //
   // layoutControls.js withholds the Card panel from this layout so the sidebar
-  // cannot outrank `.bpbtb-faq-item[open] { border-color: var(--btb-accent) }`,
+  // cannot outrank `.bpbtb-faq-item[open] { border-color: var(--bpbtb-accent) }`,
   // which is what marks the expanded row. That is right for the border and only
   // for the border -- radius, background, shadow, row gap and the two paddings
   // were pinned in frontend.scss with nothing to reach them, so withholding one
@@ -1898,11 +1896,11 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // The Card panel would not have helped even if it were offered. Its box rule
   // names `.bpbtb-trust-badges-grid`, which is the wrapper of the four-badge
   // fallback shown before any badge is added, and the grid rather than a badge
-  // in it -- so nothing in it reaches `.badge-item`, which is what both the
+  // in it -- so nothing in it reaches `.bpbtb-badge-item`, which is what both the
   // editor and the published page render once the repeater has content.
   //
   // The fallback is styled alongside it, so it keeps up with the repeater.
-  const badgeItemEl = `${mainEl} .badge-item`;
+  const badgeItemEl = `${mainEl} .bpbtb-badge-item`;
   const badgeFallbackEl = `${mainEl} .bpbtb-trust-item`;
 
   const badgePaddingCSS = getBoxCSS(badgePadding);
@@ -1910,10 +1908,10 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   // Joined with spaces rather than newlines: these are declarations inside one
   // rule, and CSS does not care which whitespace separates them.
   const badgeVars = [
-    isSet(badgeIconSize) ? `--btb-badge-icon: ${badgeIconSize}px;` : "",
-    isSet(badgeIconGap) ? `--btb-badge-gap: ${badgeIconGap}px;` : "",
-    badgePaddingCSS ? `--btb-badge-padding: ${badgePaddingCSS};` : "",
-    badgeRadius ? `--btb-badge-radius: ${badgeRadius};` : "",
+    isSet(badgeIconSize) ? `--bpbtb-badge-icon: ${badgeIconSize}px;` : "",
+    isSet(badgeIconGap) ? `--bpbtb-badge-gap: ${badgeIconGap}px;` : "",
+    badgePaddingCSS ? `--bpbtb-badge-padding: ${badgePaddingCSS};` : "",
+    badgeRadius ? `--bpbtb-badge-radius: ${badgeRadius};` : "",
   ]
     .filter(Boolean)
     .join(" ");
@@ -1939,11 +1937,11 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
           // On the fallback the label is the item's own text, so the title
           // typography lands on the item there rather than on a child of it.
           typoCSS(
-            `${badgeItemEl} .badge-title,
+            `${badgeItemEl} .bpbtb-badge-item-title,
 		${badgeFallbackEl}`,
             badgeTitleTypo,
           ),
-          typoCSS(`${badgeItemEl} .badge-subtitle`, badgeSubtitleTypo),
+          typoCSS(`${badgeItemEl} .bpbtb-badge-subtitle`, badgeSubtitleTypo),
         ]
           .filter(Boolean)
           .join(`
@@ -1974,11 +1972,11 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     .map((typo) => (googleFontsOn ? getTypoCSS("", typo)?.googleFontLink || "" : ""))
     .filter(Boolean)
     .join("\n");
-  // Every rule below names `.single` on its own rather than
-  // `.layoutSection .single`.
+  // Every rule below names `.bpbtb-single` on its own rather than
+  // `.bpbtb-layoutSection .bpbtb-single`.
   //
   // The hero spotlight renders its card straight inside `.bpbtb-hero-card`, with
-  // no `.layoutSection` anywhere, so the narrower selector missed it and the
+  // no `.bpbtb-layoutSection` anywhere, so the narrower selector missed it and the
   // whole Style tab slid off that block: the avatar ignored the Image width and
   // height and rendered at its natural 589px -- inflating the card to 860px, at
   // which point Card Height had nothing left to do -- and the card took none of
@@ -1990,7 +1988,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
   return (
     <style
       dangerouslySetInnerHTML={{
-        __html: `
+        __html: withOldVariables(`
 		${fontImports}
 
 	
@@ -2017,14 +2015,14 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 		     the sidebar to change them.
 
 		     Their colours are not touched here -- the score already reads
-		     `--btb-title` and the stars `--btb-star`, so the Colors panel's Title
+		     `--bpbtb-title` and the stars `--bpbtb-star`, so the Colors panel's Title
 		     and Rating Stars roles reach both, and painting them again from a
 		     second control would only give an author two ways to set one
 		     pixel. */ ""}
-		${getTypoCSS(`${mainEl} .bpbtb-badge-rating .score`, badgeScoreTypo)?.styles || ""}
+		${getTypoCSS(`${mainEl} .bpbtb-badge-rating .bpbtb-badge-score`, badgeScoreTypo)?.styles || ""}
 		${
       isSet(badgeStarsSize)
-        ? `${mainEl} .bpbtb-badge-rating .stars {\n\t\t\tfont-size: ${badgeStarsSize}px;\n\t\t}`
+        ? `${mainEl} .bpbtb-badge-rating .bpbtb-badge-stars {\n\t\t\tfont-size: ${badgeStarsSize}px;\n\t\t}`
         : ""
     }
 
@@ -2049,7 +2047,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
     }
  
 		
-		${mainEl} .slider-layout .swiper-slide {
+		${mainEl} .bpbtb-as-slider .swiper-slide {
 			
 		}
 
@@ -2061,13 +2059,13 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 
 		${showMoreCSS(mainEl, attributes.showMore)}
 
-		${mainEl} .layoutSection {
+		${mainEl} .bpbtb-layoutSection {
 			grid-gap: ${rowGap} ${columnGap};
 		}
 
 		${/* The bubble layout is the one bespoke wrapper where a gap is a real
 		     question: it is a wrapping flex row of several bubbles, spaced by a
-		     `gap` of its own. Every other layout without `.layoutSection` either
+		     `gap` of its own. Every other layout without `.bpbtb-layoutSection` either
 		     holds a single widget -- where there is nothing to space it from --
 		     or stacks its items with a margin. Its own rule rather than joining
 		     the selector above, because `grid-gap` is the legacy grid alias and
@@ -2076,21 +2074,21 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 			gap: ${rowGap} ${columnGap};
 		}
 
-		${mainEl} .theme_2 .single .top,
-		${mainEl} .masonry-layout .single .top,
-		${mainEl} .bpbtb-masonry-layout .single .top {
+		${mainEl} .bpbtb-theme_2 .bpbtb-single .bpbtb-top,
+		${mainEl} .bpbtb-as-masonry .bpbtb-single .bpbtb-top,
+		${mainEl} .bpbtb-masonry-layout .bpbtb-single .bpbtb-top {
 			background-color:${grid2Bg};
 			padding:${getBoxValue(grid2Padding)};
 			${getBorderCSS(grid2Border)};
 		}
 
-		${mainEl} .theme_4 .single .bottom{
+		${mainEl} .bpbtb-theme_4 .bpbtb-single .bpbtb-bottom{
 			border-top:${border?.width || "0px"} ${border?.style || "solid"} ${
         border?.color || "transparent"
       };
 		}
 
-		${mainEl} .theme_4 .single .info {
+		${mainEl} .bpbtb-theme_4 .bpbtb-single .bpbtb-info {
 			border-left: ${border?.width || "0px"} ${border?.style || "solid"} ${
         border?.color || "transparent"
       };
@@ -2104,7 +2102,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 		     ignored it. The wrapper stays in the margin list, which is the one
 		     thing it is the right element for.
 
-		     The last two build their card out of neither `.single` nor any of
+		     The last two build their card out of neither `.bpbtb-single` nor any of
 		     the widget classes, so the Card panel reached nothing on them at
 		     all. Their stylesheet values now live in each block's defaults.
 
@@ -2114,21 +2112,21 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 		${cardPaintEl} {
 			${/* `background-color`, not the `background` shorthand. The shorthand
 			     also resets `background-image`, which erased the quote box's
-			     `linear-gradient(135deg, var(--btb-surface), var(--btb-track))`
+			     `linear-gradient(135deg, var(--bpbtb-surface), var(--bpbtb-track))`
 			     -- so its Card Gradient End control painted nothing and the card
 			     rendered flat. Measured: `background-image` computed `none` with
 			     the gradient's own rule matching. Every other layout paints its
 			     card with a plain colour, so dropping the shorthand changes
 			     nothing for them. */ ""}
-			background-color:${withRole("--btb-surface", background)};
+			background-color:${withRole("--bpbtb-surface", background)};
 			padding:${getBoxValue(ownBoxForDevice(padding, "desktop"))};
 			${paletteBorderCSS(border)};
 			${cardBoxShadowCSS}
 			${cardHoverTransitionCSS}
 		}
 
-		${/* Quote cards read Background, Color and Width from --btb-surface/
-		     --btb-border/--btb-border-width already (see the Colors rule above);
+		${/* Quote cards read Background, Color and Width from --bpbtb-surface/
+		     --bpbtb-border/--bpbtb-border-width already (see the Colors rule above);
 		     this adds Padding, Style, Side, Radius, Shadow and Corner wash, none
 		     of which have such a property -- see quoteBorderCSS's comment, which
 		     the same reasoning follows for each. */ ""}
@@ -2154,7 +2152,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 
 		${cardMarginCSS ? `${cardMarginEl} {\n\t\t\tmargin: ${cardMarginCSS};\n\t\t}` : ""}
  
-		${mainEl} .single .img{
+		${mainEl} .bpbtb-single .bpbtb-img{
 			${/* Width and height are emitted per device by sizeCSS below. A fixed
 			     px avatar is wider than the card on a narrow screen, so it is
 			     capped here rather than allowed to push out of the card. */ ""}
@@ -2163,51 +2161,51 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 		}
 
 		${selectorList(colorParts(NAME_PARTS))} {
-			color:${withRole("--btb-title", nameColor)};
+			color:${withRole("--bpbtb-title", nameColor)};
 		}
 
 		${selectorList(colorParts(DEG_PARTS))} {
-			color:${withRole("--btb-muted", degColor)};
+			color:${withRole("--bpbtb-muted", degColor)};
 		}
 
 		${
       degDividerCSS
-        ? `${mainEl} .theme_1 .single .footer .deg::after {\n\t\t\t${degDividerCSS}\n\t\t}`
+        ? `${mainEl} .bpbtb-theme_1 .bpbtb-single .bpbtb-footer .bpbtb-deg::after {\n\t\t\t${degDividerCSS}\n\t\t}`
         : ""
     }
 
 		${selectorList(colorParts(TEXT_PARTS))} {
-			color:${withRole("--btb-body", textColor)};
+			color:${withRole("--bpbtb-body", textColor)};
 		}
 
 		${/* The rating cell is inside `.bpbtb-ct-table td`, so the Body Text rule
 		     above -- ID-scoped, and therefore stronger than the stylesheet's
-		     `.bpbtb-ct-rating { color: var(--btb-star) }` -- was repainting the
+		     `.bpbtb-ct-rating { color: var(--bpbtb-star) }` -- was repainting the
 		     stars with the body colour and leaving Rating Stars dead. Restating
 		     it here at the same specificity, after that rule, hands the cell
 		     back. Measured: the stars computed the body colour while
-		     `--btb-star` sat declared and unused. */ ""}
+		     `--bpbtb-star` sat declared and unused. */ ""}
 		${mainEl} .bpbtb-ct-table .bpbtb-ct-rating {
-			color:${withRole("--btb-star", starIconColor)};
+			color:${withRole("--bpbtb-star", starIconColor)};
 		}
 
 		${mainEl} .bpbtb-srb-title {
-			color: ${withRole("--btb-title", nameColor || "#1e293b")};
+			color: ${withRole("--bpbtb-title", nameColor || "#1e293b")};
 		}
 
 		${/* Split from the label: the stylesheet paints the count with
-		     --btb-muted and the label with --btb-body, so grouping them meant
+		     --bpbtb-muted and the label with --bpbtb-body, so grouping them meant
 		     Secondary Text had nothing left to colour on this layout. */ ""}
 		${mainEl} .bpbtb-srb-label {
-			color: ${withRole("--btb-body", textColor || "#334155")};
+			color: ${withRole("--bpbtb-body", textColor || "#334155")};
 		}
 
 		${/* The per-star count is the Designation role -- that is where its
-		     typography comes from, and `--btb-muted` is the palette role beside
+		     typography comes from, and `--bpbtb-muted` is the palette role beside
 		     it. It read `textColor` here, so the Designation panel's colour
 		     control had no target on this layout while its typography worked. */ ""}
 		${mainEl} .bpbtb-srb-count {
-			color: ${withRole("--btb-muted", degColor || "#334155")};
+			color: ${withRole("--bpbtb-muted", degColor || "#334155")};
 		}
 
 		${
@@ -2250,7 +2248,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 		     above, whose `background-color` the ring has to sit on top of. */ ""}
 		${gradientCSS}
 
-		${/* Its header wash, after the `.theme_2 .single .top` rule above that
+		${/* Its header wash, after the `.bpbtb-theme_2 .bpbtb-single .bpbtb-top` rule above that
 		     paints the colour underneath it. */ ""}
 		${headerWashCSS}
 
@@ -2299,7 +2297,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId }) => {
 		${blockAlignCSS}
 
 		${blockMarginBreakpoints}
-	`,
+	`, idPrefix),
       }}
     />
   );

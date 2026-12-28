@@ -10,19 +10,19 @@ const Default = ({ item = {}, index, itemEls = {}, attributes = {}, activeIndex,
     const { starIconColor } = attributes || {};
     const { img = {}, reviewText = '', rating = 5 } = item || {};
 
-    return <div className={`single ${isBackend && index === activeIndex ? "bpbtbNowEditing" : ""}`} {...editorClickable(isBackend, () => setActiveIndex?.(index))}>
+    return <div className={`bpbtb-single ${isBackend && index === activeIndex ? "bpbtbNowEditing" : ""}`} {...editorClickable(isBackend, () => setActiveIndex?.(index))}>
 
-        <div className="top">
+        <div className="bpbtb-top">
             <Image attributes={attributes} img={img} name={item?.name}>{itemEls?.img}</Image>
 
-            <div className='info'>
+            <div className='bpbtb-info'>
                 {itemEls?.name}
                 {itemEls?.deg}
             </div>
         </div>
 
         <RatingIcon attributes={attributes} getStar={getStar} rating={rating} starIconColor={starIconColor} />
-        <div className="body">
+        <div className="bpbtb-body">
             <ReviewText attributes={attributes} itemEls={itemEls} isBackend={isBackend} reviewText={reviewText} />
         </div>
     </div>

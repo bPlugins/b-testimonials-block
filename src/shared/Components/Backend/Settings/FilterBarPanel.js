@@ -12,7 +12,7 @@ import { ColorControl } from "../../../../../../bpl-tools/Components/ColorContro
  * panel of its own, SearchBoxPanel, keeping its values in the same object.
  *
  * Every value is optional. Style.js turns each one that is set into a
- * --btb-filter-* or --btb-search-* custom property, and frontend.scss falls
+ * --bpbtb-filter-* or --bpbtb-search-* custom property, and frontend.scss falls
  * back to the original look for the rest, so an untouched block is unchanged.
  * Everything is kept in the one filterStyle object, so adding a control here
  * never needs a new block attribute.

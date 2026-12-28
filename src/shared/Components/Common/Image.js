@@ -16,8 +16,8 @@ const Image = ({ attributes = {}, children, img = {}, name = "" }) => {
 
 	return (
 		(elements?.img ?? true) && (
-			<div className="authorImg">
-				<div className="img">
+			<div className="bpbtb-authorImg">
+				<div className="bpbtb-img">
 					{url ? (
 						<img src={url} alt={img?.title || img?.alt || ""} />
 					) : (

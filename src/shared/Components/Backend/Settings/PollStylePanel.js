@@ -29,7 +29,7 @@ import {
  * and the two button text colours (inherited when idle, `#fff` once picked) had
  * no control at all.
  *
- * Colours that a `--btb-*` role already paints are deliberately absent: the
+ * Colours that a `--bpbtb-*` role already paints are deliberately absent: the
  * Colors panel above owns the title (Headings), the description and scale labels
  * (Secondary Text), the button background (Number Button Background), its border
  * (Border Color/Width), the selected background (Accent) and the box background
@@ -188,7 +188,7 @@ const PollStylePanel = ({ attributes = {}, setAttributes }) => {
         title={__("Poll Box", "b-testimonials-block")}
         initialOpen={false}>
         {/* The Card panel is not offered on this layout -- its rules land on
-            `.single`, which the poll does not render -- so the box had no
+            `.bpbtb-single`, which the poll does not render -- so the box had no
             padding or radius control of any kind. */}
         <BoxControl
           label={__("Padding", "b-testimonials-block")}

@@ -4,7 +4,7 @@
 		margin-bottom: 16px;
 	}
 
-	.ba-wrap {
+	.bpbtb-ba-wrap {
 		position: relative;
 		overflow: hidden;
 		line-height: 0;
@@ -22,7 +22,7 @@
 	// its own layer, and layers of different heights put them at different
 	// heights. On `auto` the height comes from this hidden copy of the before
 	// image, so the wrapper still follows that image's own proportions.
-	.ba-sizer {
+	.bpbtb-ba-sizer {
 		display: block;
 		width: 100%;
 		height: auto;
@@ -30,8 +30,8 @@
 		pointer-events: none;
 	}
 
-	.ba-before,
-	.ba-after {
+	.bpbtb-ba-before,
+	.bpbtb-ba-after {
 		position: absolute;
 		inset: 0;
 
@@ -44,23 +44,23 @@
 	}
 
 	// After sits on top, revealed on the right of the handle.
-	.ba-after {
+	.bpbtb-ba-after {
 		clip-path: inset(0 0 0 var(--pos));
 	}
 
 	// A fixed ratio crops both halves to the chosen box instead of the before
 	// image's own one, so the sizer has nothing left to measure.
-	.ba-wrap.has-ratio .ba-sizer {
+	.bpbtb-ba-wrap.bpbtb-has-ratio .bpbtb-ba-sizer {
 		display: none;
 	}
 
 	// Vertical: the divider runs across and After is revealed below it.
-	.ba-wrap.is-vertical {
-		.ba-after {
+	.bpbtb-ba-wrap.is-vertical {
+		.bpbtb-ba-after {
 			clip-path: inset(var(--pos) 0 0 0);
 		}
 
-		.ba-handle {
+		.bpbtb-ba-handle {
 			top: var(--pos);
 			bottom: auto;
 			left: 0;
@@ -71,7 +71,7 @@
 			cursor: ns-resize;
 		}
 
-		.ba-handle-line {
+		.bpbtb-ba-handle-line {
 			top: 50%;
 			bottom: auto;
 			left: 0;
@@ -82,20 +82,20 @@
 		}
 	}
 
-	.ba-wrap.is-hover {
+	.bpbtb-ba-wrap.is-hover {
 		cursor: crosshair;
 
-		.ba-handle {
+		.bpbtb-ba-handle {
 			cursor: inherit;
 		}
 	}
 
-	.ba-label {
+	.bpbtb-ba-label {
 		position: absolute;
 		bottom: var(--ba-label-gap, 12px);
 		max-width: calc(50% - var(--ba-label-gap, 12px) * 1.5);
-		background: var(--btb-ba-label-bg, rgba(0, 0, 0, 0.6));
-		color: var(--btb-ba-label-color, #fff);
+		background: var(--bpbtb-ba-label-bg, rgba(0, 0, 0, 0.6));
+		color: var(--bpbtb-ba-label-color, #fff);
 		padding: 4px 10px;
 		border-radius: 4px;
 		font-size: var(--ba-label-size, 13px);
@@ -108,32 +108,32 @@
 		text-overflow: ellipsis;
 	}
 
-	.ba-wrap.labels-top .ba-label {
+	.bpbtb-ba-wrap.bpbtb-labels-top .bpbtb-ba-label {
 		bottom: auto;
 		top: var(--ba-label-gap, 12px);
 	}
 
-	.ba-label-before {
+	.bpbtb-ba-label-before {
 		left: var(--ba-label-gap, 12px);
 	}
 
-	.ba-label-after {
+	.bpbtb-ba-label-after {
 		right: var(--ba-label-gap, 12px);
 	}
 
 	// Vertical reveal splits top/bottom, so the corner each label belongs to
 	// changes with it: before is the top half, after the bottom.
-	.ba-wrap.is-vertical {
-		.ba-label {
+	.bpbtb-ba-wrap.is-vertical {
+		.bpbtb-ba-label {
 			max-width: calc(100% - var(--ba-label-gap, 12px) * 2);
 		}
 
-		.ba-label-before {
+		.bpbtb-ba-label-before {
 			top: var(--ba-label-gap, 12px);
 			bottom: auto;
 		}
 
-		.ba-label-after {
+		.bpbtb-ba-label-after {
 			top: auto;
 			bottom: var(--ba-label-gap, 12px);
 			left: var(--ba-label-gap, 12px);
@@ -144,17 +144,17 @@
 	// On a phone the block is only a few hundred pixels wide, so the desktop
 	// inset and padding push both labels out of their corners.
 	@media (max-width: 480px) {
-		.ba-wrap {
+		.bpbtb-ba-wrap {
 			--ba-label-gap: 8px;
 		}
 
-		.ba-label {
+		.bpbtb-ba-label {
 			padding: 3px 8px;
 			font-size: calc(var(--ba-label-size, 13px) * 0.85);
 		}
 	}
 
-	.ba-handle {
+	.bpbtb-ba-handle {
 		position: absolute;
 		top: 0;
 		bottom: 0;
@@ -165,7 +165,7 @@
 		touch-action: none;
 	}
 
-	.ba-handle-line {
+	.bpbtb-ba-handle-line {
 		position: absolute;
 		top: 0;
 		bottom: 0;
@@ -175,7 +175,7 @@
 		background: #fff;
 	}
 
-	.ba-handle-grip {
+	.bpbtb-ba-handle-grip {
 		position: absolute;
 		top: 50%;
 		left: 50%;
@@ -187,22 +187,22 @@
 		box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
 	}
 
-	.ba-handle-grip::before {
+	.bpbtb-ba-handle-grip::before {
 		content: "\2194";
 		position: absolute;
 		inset: 0;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		color: var(--btb-ba-grip, #333);
+		color: var(--bpbtb-ba-grip, #333);
 		font-size: calc(var(--ba-grip, 38px) * 0.47);
 	}
 
-	.ba-wrap.is-vertical .ba-handle-grip::before {
+	.bpbtb-ba-wrap.is-vertical .bpbtb-ba-handle-grip::before {
 		content: "\2195";
 	}
 
-	.ba-empty {
+	.bpbtb-ba-empty {
 		padding: 30px 20px;
 		text-align: center;
 		border: 1px dashed #c3c4c7;

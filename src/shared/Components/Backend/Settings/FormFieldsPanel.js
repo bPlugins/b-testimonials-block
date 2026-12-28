@@ -27,7 +27,7 @@ import {
  *
  * Background, Border color and Border width are the same `surfaceColor`,
  * `borderColor` and `borderWidth` roles the Colors panel offers, moved here
- * rather than copied: on this layout `--btb-surface` and `--btb-border` are read
+ * rather than copied: on this layout `--bpbtb-surface` and `--bpbtb-border` are read
  * by nothing except the inputs, so this is where they belong, and the block's
  * editor excludes them from the Colors panel so one pixel still keeps one
  * control. The attribute names are unchanged, so a form saved before this panel

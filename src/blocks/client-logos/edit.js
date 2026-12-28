@@ -111,9 +111,9 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 				/>
 			</InspectorControls>
 
-			<div { ...useBlockProps( { ref: useOldClasses(), className: 'bpbtb-client-logos' } ) } id={ `btbTestimonialsDir-${ clientId }` }>
+			<div { ...useBlockProps( { ref: useOldClasses(), className: 'bpbtb-client-logos' } ) } id={ `bpbtbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
-				<div className={ `logos-grid ${ grayscale ? 'is-grayscale' : '' } ${ attributes.trackColor || attributes.borderColor ? 'has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 4 ) } }>
+				<div className={ `bpbtb-logos-grid ${ grayscale ? 'is-grayscale' : '' } ${ attributes.trackColor || attributes.borderColor ? 'bpbtb-has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 4 ) } }>
 					{ logos.map( ( logo, index ) => {
 						/*
 						 * The same markup the front end builds -- see the `client-logos`
@@ -138,7 +138,7 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 						);
 
 						return (
-							<div className="logo-item" key={ index }>
+							<div className="bpbtb-logo-item" key={ index }>
 								{ safeHttpUrl( logo?.link, [ 'mailto:' ] ) ? (
 									<a href={ safeHttpUrl( logo.link, [ 'mailto:' ] ) } target="_blank" rel="noopener noreferrer">
 										{ img }

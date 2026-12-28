@@ -214,7 +214,7 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 				/>
 			</InspectorControls>
 
-			<div { ...useBlockProps( { ref: useOldClasses() } ) } id={ `btbTestimonialsDir-${ clientId }` }>
+			<div { ...useBlockProps( { ref: useOldClasses() } ) } id={ `bpbtbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
 				{/* Same component the front end renders, so the preview cannot drift
 				    away from the published form again. */}

@@ -281,7 +281,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                 />
               </PanelBody>
               {/* The caption under each video. Style.js now names
-      				     `.video-item .name` and `.video-item .deg`, but this block
+      				     `.bpbtb-video-item .bpbtb-name` and `.bpbtb-video-item .bpbtb-deg`, but this block
       				     renders its own editor, so nothing offered the controls --
       				     the stylesheet's 17px and 14px were the only values a user
       				     could ever get. Defaults match those, so an untouched block
@@ -329,10 +329,10 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 
       <div
         {...useBlockProps({ ref: useOldClasses(), className: "bpbtb-video-testimonials" })}
-        id={`btbTestimonialsDir-${clientId}`}>
+        id={`bpbtbTestimonialsDir-${clientId}`}>
         <Style attributes={attributes} clientId={clientId} />
         <div
-          className="videos-grid"
+          className="bpbtb-videos-grid"
           style={{
             ...gridVars(attributes),
             "--cols-d": colsForDevice(attributes.columns, previewDevice, 3),

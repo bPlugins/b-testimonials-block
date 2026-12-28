@@ -11,10 +11,8 @@ if ( function_exists( 'bpbtb_prepare_block_items' ) ) {
 	$attributes = bpbtb_prepare_block_items( $attributes );
 }
 
-$btb_align     = bpbtb_block_align( $attributes );
-$btb_c_id      = $attributes['cId'] ?? '';
-$btb_extra_cls = $attributes['className'] ?? '';
-$btb_classes   = trim( 'bpbtb-testimonials bTestimonials wp-block-bptmb-verified-buyer-badge ' . $btb_extra_cls . ' align' . $btb_align );
+$btb_c_id    = $attributes['cId'] ?? '';
+$btb_classes = bpbtb_block_classes( $attributes, 'wp-block-bptmb-verified-buyer-badge' );
 ?>
 
-<div class="<?php echo esc_attr( $btb_classes ); ?>" id="btbTestimonialsDir-<?php echo esc_attr( $btb_c_id ); ?>" data-attributes="<?php echo esc_attr( bpbtb_block_json( $attributes ) ); ?>"></div>
+<div class="<?php echo esc_attr( $btb_classes ); ?>" id="<?php echo esc_attr( bpbtb_block_id( $btb_c_id ) ); ?>" data-attributes="<?php echo esc_attr( bpbtb_block_json( $attributes ) ); ?>"></div>

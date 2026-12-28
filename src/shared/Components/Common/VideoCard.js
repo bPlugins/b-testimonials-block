@@ -92,9 +92,9 @@ const VideoCard = ({
   };
 
   return (
-    <div className="video-item">
+    <div className="bpbtb-video-item">
       <div
-        className={`video-frame ${isPlaying ? "is-playing" : ""}`}
+        className={`bpbtb-video-frame ${isPlaying ? "is-playing" : ""}`}
         style={
           !isPlaying && safeCssUrl(item?.poster?.url)
             ? { backgroundImage: safeCssUrl(item.poster.url) }
@@ -119,7 +119,7 @@ const VideoCard = ({
            * Caught in the editor as "Minified React error #60".)
            */
           useSandbox ? (
-            <div className="video-embed-container" style={fillStyle}>
+            <div className="bpbtb-video-embed-container" style={fillStyle}>
               {/* In the editor an iframe embed has to go through SandBox.
                   WordPress renders the canvas as an iframe whose document is a
                   `blob:` URL, and Chrome sends no Referer from a blob: document --
@@ -158,14 +158,14 @@ const VideoCard = ({
             </div>
           ) : (
             <div
-              className="video-embed-container"
+              className="bpbtb-video-embed-container"
               style={fillStyle}
               dangerouslySetInnerHTML={{ __html: embedHtml }}
             />
           )
         ) : (
           <span
-            className="video-play"
+            className="bpbtb-video-play"
             style={accentColor ? { color: accentColor } : undefined}>
             <BlockIcon
               icon={playIcon}
@@ -180,10 +180,10 @@ const VideoCard = ({
           </span>
         )}
       </div>
-      <div className="video-meta">
-        {item?.name && <h3 className="name">{item.name}</h3>}
+      <div className="bpbtb-video-meta">
+        {item?.name && <h3 className="bpbtb-name">{item.name}</h3>}
         {(item?.deg || item?.company) && (
-          <p className="deg">
+          <p className="bpbtb-deg">
             {[item?.deg, item?.company].filter(Boolean).join(", ")}
           </p>
         )}

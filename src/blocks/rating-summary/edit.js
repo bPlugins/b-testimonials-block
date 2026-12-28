@@ -84,7 +84,7 @@ const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
 			    It used to be a compact score-and-stars of its own, which is why
 			    the two drifted: the Rating panel styled this preview while the page
 			    rendered a different summary that ignored it. */}
-			<div { ...useBlockProps( { ref: useOldClasses() } ) } id={ `btbTestimonialsDir-${ clientId }` }>
+			<div { ...useBlockProps( { ref: useOldClasses() } ) } id={ `bpbtbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
 				<SampleNote attributes={ attributes } setAttributes={ setAttributes } />
 				<Layout attributes={ attributes } isBackend={ true } __={ __ } />

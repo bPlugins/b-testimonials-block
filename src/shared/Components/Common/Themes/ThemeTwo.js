@@ -29,7 +29,7 @@ const ThemeTwo = ({
   return (
     <div
       key={index}
-      className={`single ${
+      className={`bpbtb-single ${
         isBackend && index === activeIndex ? "bpbtbNowEditing" : ""
       }`}
       {...editorClickable(isBackend, () => setActiveIndex?.(index))}>
@@ -42,7 +42,7 @@ const ThemeTwo = ({
         </span>
       )}
 
-      <div className="top">
+      <div className="bpbtb-top">
         <RatingIcon
           attributes={attributes}
           getStar={getStar}
@@ -55,14 +55,14 @@ const ThemeTwo = ({
           isBackend={isBackend}
           reviewText={reviewText}
         />
-        <div className="icon">{symbol(grid2Bg)}</div>
+        <div className="bpbtb-icon">{symbol(grid2Bg)}</div>
       </div>
 
-      <div className="bottom">
+      <div className="bpbtb-bottom">
         <Image attributes={attributes} img={img} name={item?.name}>
           {itemEls?.img}
         </Image>
-        <div className="info">
+        <div className="bpbtb-info">
           {itemEls?.name}
           {itemEls?.deg}
         </div>

@@ -254,13 +254,13 @@ $brandColor: #146ef5;
 // Hover-to-upload overlay: a plus button that fades in over an avatar and
 // opens the media library for that card.
 //
-// This used to be scoped to `.layoutSection .authorImg`, so it only reached the
+// This used to be scoped to `.bpbtb-layoutSection .bpbtb-authorImg`, so it only reached the
 // layouts that wrap their cards in that element. Hero, timeline and card-stack
 // build their own wrapper, which left their overlay unpositioned -- and once
-// `.img` started clipping its overflow, invisible. Anchoring is per-avatar
+// `.bpbtb-img` started clipping its overflow, invisible. Anchoring is per-avatar
 // in frontend.scss; the overlay rule itself is layout-agnostic.
 .bpbtb-testimonials {
-  .upload {
+  .bpbtb-upload {
     position: absolute;
     top: 0;
     left: 0;
@@ -292,7 +292,7 @@ $brandColor: #146ef5;
 // `textLength` in JS, exactly as the front end cuts it, so there is nothing to
 // truncate here -- this only advertises that clicking the excerpt expands it
 // back into an editable field.
-.reviewText.bpbtbTextCollapsed {
+.bpbtb-reviewText.bpbtbTextCollapsed {
 	cursor: text;
 }
 
@@ -437,22 +437,22 @@ svg.bpbtb-inserter-icon[fill="none"] * {
    every surface. */
 .bpbtb-custom-modal-dialog,
 .bpbtb-my-testimonials-feeds {
-  .layouts-item,
+  .bpbtb-layouts-item,
   .bpbtb-cat-chip.is-layouts {
     --accent: #3b82f6;
   }
 
-  .social-item,
+  .bpbtb-social-item,
   .bpbtb-cat-chip.is-social {
     --accent: #10b981;
   }
 
-  .media-item,
+  .bpbtb-media-item,
   .bpbtb-cat-chip.is-media {
     --accent: #8b5cf6;
   }
 
-  .interactive-item,
+  .bpbtb-interactive-item,
   .bpbtb-cat-chip.is-interactive {
     --accent: #f59e0b;
   }
@@ -481,16 +481,16 @@ svg.bpbtb-inserter-icon[fill="none"] * {
 }
 
 .bpbtb-custom-modal-dialog {
-  --btb-modal-primary: #0b81ee;
-  --btb-modal-title: #001737;
-  --btb-modal-content: #1b2e4b;
-  --btb-modal-line: rgba(27, 46, 75, 0.1);
+  --bpbtb-modal-primary: #0b81ee;
+  --bpbtb-modal-title: #001737;
+  --bpbtb-modal-content: #1b2e4b;
+  --bpbtb-modal-line: rgba(27, 46, 75, 0.1);
 
   background: #ffffff;
   width: 1080px;
   max-width: 95vw;
   max-height: 88vh;
-  border: 1px solid var(--btb-modal-line);
+  border: 1px solid var(--bpbtb-modal-line);
   border-radius: 0;
   box-shadow: 0 24px 60px rgba(9, 30, 66, 0.28);
   display: flex;
@@ -517,7 +517,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
   justify-content: space-between;
   gap: 16px;
   background: #ffffff;
-  border-bottom: 1px solid var(--btb-modal-line);
+  border-bottom: 1px solid var(--bpbtb-modal-line);
 
   .bpbtb-modal-title-wrap {
     display: flex;
@@ -533,7 +533,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
     flex-shrink: 0;
     border-radius: 0;
     background: rgba(11, 129, 238, 0.12);
-    color: var(--btb-modal-primary);
+    color: var(--bpbtb-modal-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -560,7 +560,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
     letter-spacing: -0.3px;
     text-transform: none;
     font-style: normal;
-    color: var(--btb-modal-title);
+    color: var(--bpbtb-modal-title);
   }
 
   .bpbtb-modal-desc {
@@ -590,7 +590,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
     transition: background 0.18s ease, color 0.18s ease;
 
     &:hover {
-      color: var(--btb-modal-title);
+      color: var(--bpbtb-modal-title);
       background: rgba(27, 46, 75, 0.12);
     }
   }
@@ -604,7 +604,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
   flex-wrap: wrap;
   gap: 16px;
   background: #ffffff;
-  border-bottom: 1px solid var(--btb-modal-line);
+  border-bottom: 1px solid var(--bpbtb-modal-line);
 }
 
 .bpbtb-modal-cats {
@@ -661,7 +661,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
   align-items: center;
   flex: 0 1 300px;
 
-  .search-icon {
+  .bpbtb-search-icon {
     position: absolute;
     left: 12px;
     top: 50%;
@@ -695,7 +695,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
     }
   }
 
-  .clear-search-btn {
+  .bpbtb-clear-search-btn {
     position: absolute;
     right: 8px;
     top: 50%;
@@ -1124,10 +1124,10 @@ svg.bpbtb-inserter-icon[fill="none"] * {
 .bpbtb-my-testimonials-feeds {
   /* Same tokens as the dashboard: #0B81EE primary from src/admin/dashboard.scss,
      titles and body text from bpl-tools/Admin/__variables.scss. */
-  --btb-pick-primary: #0b81ee;
-  --btb-pick-title: #001737;
-  --btb-pick-content: #1b2e4b;
-  --accent: var(--btb-pick-primary);
+  --bpbtb-pick-primary: #0b81ee;
+  --bpbtb-pick-title: #001737;
+  --bpbtb-pick-content: #1b2e4b;
+  --accent: var(--bpbtb-pick-primary);
 
   background: #f6f8fa;
   border: 1px dashed rgba(27, 46, 75, 0.16);
@@ -1150,7 +1150,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      color: var(--btb-pick-primary);
+      color: var(--bpbtb-pick-primary);
       background: rgba(11, 129, 238, 0.08);
     }
 
@@ -1165,7 +1165,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
       letter-spacing: -0.3px;
       text-transform: none;
       font-style: normal;
-      color: var(--btb-pick-title);
+      color: var(--bpbtb-pick-title);
     }
 
     p {
@@ -1175,7 +1175,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
       line-height: 1.55;
       text-transform: none;
       font-style: normal;
-      color: var(--btb-pick-content);
+      color: var(--bpbtb-pick-content);
     }
 
     /* Quiet by design: it sits under the page's own title, and the twelve cards
@@ -1188,7 +1188,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
       font-weight: 600;
       text-decoration: none;
       box-shadow: none;
-      color: var(--btb-pick-primary);
+      color: var(--bpbtb-pick-primary);
 
       &:hover {
         text-decoration: underline;
@@ -1201,7 +1201,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
       }
 
       &:focus-visible {
-        outline: 2px solid var(--btb-pick-primary);
+        outline: 2px solid var(--bpbtb-pick-primary);
         outline-offset: 2px;
       }
 
@@ -1211,13 +1211,13 @@ svg.bpbtb-inserter-icon[fill="none"] * {
     }
   }
 
-  .items-list {
+  .bpbtb-items-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 16px;
     padding-top: 24px;
 
-    .item {
+    .bpbtb-item {
       position: relative;
       overflow: hidden;
       display: flex;
@@ -1267,7 +1267,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
         }
       }
 
-      .icon {
+      .bpbtb-icon {
         /* Mixed against white rather than transparent, like the dashboard's own
            tiles on a tinted card: at 14% over a card already carrying the same
            colour there was nothing left to stand out against. */
@@ -1305,7 +1305,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
         text-align: left;
         text-transform: none;
         font-style: normal;
-        color: var(--btb-pick-title);
+        color: var(--bpbtb-pick-title);
       }
 
       p {
@@ -1401,8 +1401,8 @@ svg.bpbtb-inserter-icon[fill="none"] * {
   }
 
   .bpbtbOpenModalBtn {
-    background: var(--btb-pick-primary) !important;
-    border-color: var(--btb-pick-primary) !important;
+    background: var(--bpbtb-pick-primary) !important;
+    border-color: var(--bpbtb-pick-primary) !important;
 
     &:hover,
     &:focus {
@@ -1420,7 +1420,7 @@ svg.bpbtb-inserter-icon[fill="none"] * {
       font-size: 22px;
     }
 
-    .items-list {
+    .bpbtb-items-list {
       grid-template-columns: 1fr;
     }
 

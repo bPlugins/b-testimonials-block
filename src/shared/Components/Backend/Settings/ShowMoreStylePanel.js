@@ -7,7 +7,7 @@ import { ColorControl } from "../../../../../../bpl-tools/Components/ColorContro
  *
  * The look lives in the same showMore object as the behaviour, so no new
  * attribute was needed. Every value is optional. Style.js turns each one that
- * is set into a --btb-more-* custom property, and frontend.scss falls back to
+ * is set into a --bpbtb-more-* custom property, and frontend.scss falls back to
  * the original outline pill for the rest.
  *
  * @param {Object}   props.showMore      The block's showMore attribute.

@@ -1,7 +1,7 @@
 import { createRoot } from "@wordpress/element";
 import TestimonialsView from "./Components/Common/TestimonialsView";
 import { withoutStyleRequests } from "./utils/cssSafe";
-import { keepOldClasses } from "./utils/oldClasses";
+import { hasOldNames, idPrefixOf, keepOldClasses } from "./utils/oldClasses";
 
 let googleRating;
 
@@ -56,17 +56,20 @@ export const initTestimonials = (selector = ".bpbtb-testimonials, .bTestimonials
 
     // A page cached before 1.0.8 has the old name only.
     el.classList.add("bpbtb-testimonials");
-    keepOldClasses(el);
+    if (hasOldNames(el)) {
+      keepOldClasses(el);
+    }
 
+    const idPrefix = idPrefixOf(el);
     const root = createRoot(el);
-    root.render(<TestimonialsView attributes={attributes} />);
+    root.render(<TestimonialsView attributes={attributes} idPrefix={idPrefix} />);
 
     el.removeAttribute("data-attributes");
 
     // A string only when PHP printed it, never an element with that id.
     if (attributes.liveFetch && "string" === typeof window.bpbtbGoogleRating) {
       loadGoogleRating().then((live) =>
-        root.render(<TestimonialsView attributes={{ ...attributes, ...live }} />),
+        root.render(<TestimonialsView attributes={{ ...attributes, ...live }} idPrefix={idPrefix} />),
       );
     }
   });

@@ -38,7 +38,7 @@ const RatingIcon = ( { attributes = {}, getStar, rating = 5, starIconColor = '#F
 		: { 'aria-hidden': 'true' };
 
 	return (
-		<div className="rating" { ...a11yProps }>
+		<div className="bpbtb-rating" { ...a11yProps }>
 			{ typeof getStar === 'function' ? getStar( rating, starIconColor ) : null }
 		</div>
 	);

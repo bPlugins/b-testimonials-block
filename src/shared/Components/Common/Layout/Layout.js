@@ -505,7 +505,7 @@ const Layout = ({
     const filled = starCountOf(badge?.ratingValue ?? 5);
 
     return (
-      <span className="stars">
+      <span className="bpbtb-badge-stars">
         {"★".repeat(filled)}
         {"☆".repeat(5 - filled)}
       </span>
@@ -699,9 +699,9 @@ const Layout = ({
           <div className="bpbtb-badge-info">
             {badgeTitleEl()}
             <div className="bpbtb-badge-rating">
-              <span className="score">{badge.score}</span>
+              <span className="bpbtb-badge-score">{badge.score}</span>
               {badgeStarsEl()}
-              {!!badge.count && <span className="count">{badge.count}</span>}
+              {!!badge.count && <span className="bpbtb-badge-count">{badge.count}</span>}
             </div>
           </div>
         </div>
@@ -730,9 +730,9 @@ const Layout = ({
           <div className="bpbtb-badge-info">
             {badgeTitleEl()}
             <div className="bpbtb-badge-rating">
-              <span className="score">{badge.score}</span>
+              <span className="bpbtb-badge-score">{badge.score}</span>
               {badgeStarsEl()}
-              {!!badge.count && <span className="count">{badge.count}</span>}
+              {!!badge.count && <span className="bpbtb-badge-count">{badge.count}</span>}
             </div>
           </div>
         </div>
@@ -761,9 +761,9 @@ const Layout = ({
           <div className="bpbtb-badge-info">
             {badgeTitleEl()}
             <div className="bpbtb-badge-rating">
-              <span className="score">{badge.score}</span>
+              <span className="bpbtb-badge-score">{badge.score}</span>
               {badgeStarsEl()}
-              {!!badge.count && <span className="count">{badge.count}</span>}
+              {!!badge.count && <span className="bpbtb-badge-count">{badge.count}</span>}
             </div>
           </div>
         </div>
@@ -792,9 +792,9 @@ const Layout = ({
           <div className="bpbtb-badge-info">
             {badgeTitleEl()}
             <div className="bpbtb-badge-rating">
-              <span className="score">{badge.score}</span>
+              <span className="bpbtb-badge-score">{badge.score}</span>
               {badgeStarsEl()}
-              {!!badge.count && <span className="count">{badge.count}</span>}
+              {!!badge.count && <span className="bpbtb-badge-count">{badge.count}</span>}
             </div>
           </div>
         </div>
@@ -829,9 +829,9 @@ const Layout = ({
           <div className="bpbtb-badge-info">
             {badgeTitleEl()}
             <div className="bpbtb-badge-rating">
-              <span className="score">{badge.score}</span>
+              <span className="bpbtb-badge-score">{badge.score}</span>
               {badgeStarsEl()}
-              {!!badge.count && <span className="count">{badge.count}</span>}
+              {!!badge.count && <span className="bpbtb-badge-count">{badge.count}</span>}
             </div>
           </div>
         </div>
@@ -908,9 +908,9 @@ const Layout = ({
           <div className="bpbtb-badge-info">
             {badgeTitleEl()}
             <div className="bpbtb-badge-rating">
-              <span className="score">{badge.score}</span>
+              <span className="bpbtb-badge-score">{badge.score}</span>
               {badgeStarsEl()}
-              {!!badge.count && <span className="count">{badge.count}</span>}
+              {!!badge.count && <span className="bpbtb-badge-count">{badge.count}</span>}
             </div>
           </div>
         </div>
@@ -951,17 +951,17 @@ const Layout = ({
     if (hasRepeater) {
       return (
         <div className="bpbtb-trust-badges">
-          <div className="badges-grid" style={gridVars}>
+          <div className="bpbtb-badges-grid" style={gridVars}>
             {badgeItems.map((item, index) => {
               const slot = getTrustBadgeArt(index);
 
               return (
                 <div
-                  className={`badge-item${iconTop ? " is-icon-top" : ""}`}
+                  className={`bpbtb-badge-item${iconTop ? " is-icon-top" : ""}`}
                   key={index}>
                   {item?.img?.url ? (
                     <img
-                      className="badge-icon"
+                      className="bpbtb-badge-icon"
                       src={item.img.url}
                       alt={item.img.alt || ""}
                     />
@@ -973,7 +973,7 @@ const Layout = ({
                       defaultColor={slot.color}
                       renderFallback={(color) => (
                         <svg
-                          className="badge-icon"
+                          className="bpbtb-badge-icon"
                           viewBox="0 0 24 24"
                           width={iconBox}
                           height={iconBox}>
@@ -982,12 +982,12 @@ const Layout = ({
                       )}
                     />
                   )}
-                  <div className="badge-text">
+                  <div className="bpbtb-badge-text">
                     {item?.title && (
-                      <h4 className="badge-title">{item.title}</h4>
+                      <h4 className="bpbtb-badge-item-title">{item.title}</h4>
                     )}
                     {item?.subtitle && (
-                      <p className="badge-subtitle">{item.subtitle}</p>
+                      <p className="bpbtb-badge-subtitle">{item.subtitle}</p>
                     )}
                   </div>
                 </div>
@@ -1009,7 +1009,7 @@ const Layout = ({
               defaultColor={it.color}
               renderFallback={(color) => (
                 <svg
-                  className="badge-icon"
+                  className="bpbtb-badge-icon"
                   viewBox="0 0 24 24"
                   width={iconBox}
                   height={iconBox}>
@@ -1224,9 +1224,9 @@ const Layout = ({
           className="bpbtb-testimonial-stats"
           data-animate={attributes.animate ? "1" : "0"}>
           <div
-            className={`stats-grid bpbtb-ts-grid ${
+            className={`bpbtb-ts-grid ${
               attributes.surfaceColor || attributes.borderColor
-                ? "has-surface"
+                ? "bpbtb-has-surface"
                 : ""
             }`}
             style={gridVars}>
@@ -1235,24 +1235,24 @@ const Layout = ({
               const decimals = raw.includes(".") ? raw.split(".")[1].length : 0;
 
               return (
-                <div className="stat-item bpbtb-ts-item" key={index}>
+                <div className="bpbtb-ts-item" key={index}>
                   <div
-                    className="stat-value bpbtb-ts-value"
+                    className="bpbtb-ts-value"
                     style={{ color: attributes.accentColor }}>
-                    <span className="stat-prefix bpbtb-ts-prefix">
+                    <span className="bpbtb-ts-prefix">
                       {item?.prefix}
                     </span>
                     <span
-                      className="stat-number bpbtb-ts-number"
+                      className="bpbtb-ts-number"
                       data-number={item?.number}
                       data-decimals={decimals}>
                       {Number(item?.number || 0).toLocaleString()}
                     </span>
-                    <span className="stat-suffix bpbtb-ts-suffix">
+                    <span className="bpbtb-ts-suffix">
                       {item?.suffix}
                     </span>
                   </div>
-                  <div className="stat-label bpbtb-ts-label">{item?.label}</div>
+                  <div className="bpbtb-ts-label">{item?.label}</div>
                 </div>
               );
             })}
@@ -1399,7 +1399,7 @@ const Layout = ({
               {...clickable(() => handleAvatarClick(idx), it.name || "")}
               aria-pressed={currentActiveIdx === idx ? "true" : "false"}
               className={`bpbtb-avatar-thumb ${
-                currentActiveIdx === idx ? "active" : ""
+                currentActiveIdx === idx ? "bpbtb-active" : ""
               }`}>
               <img
                 src={
@@ -1470,7 +1470,7 @@ const Layout = ({
   if (layout === "audio-testimonials") {
     return (
       <div
-        className={`layoutSection bpbtb-audio-layout ${theme} bpbtb-columns-${previewCols} bpbtb-columns-tablet-${tablet} bpbtb-columns-mobile-${mobile}`}>
+        className={`bpbtb-layoutSection bpbtb-audio-layout bpbtb-${theme} bpbtb-columns-${previewCols} bpbtb-columns-tablet-${tablet} bpbtb-columns-mobile-${mobile}`}>
         {items.map((item, index) => (
           <div key={index} className="bpbtb-audio-card">
             {/* Was a static play glyph beside ten fixed bars -- no <audio>
@@ -1525,7 +1525,7 @@ const Layout = ({
 
     return (
       <div className="bpbtb-video-testimonials">
-        <div className="videos-grid" style={videoGridVars}>
+        <div className="bpbtb-videos-grid" style={videoGridVars}>
           {items.map((item, index) => (
             <VideoCard
               key={index}
@@ -1630,10 +1630,10 @@ const Layout = ({
     return (
       <div className="bpbtb-client-logos">
         <div
-          className={`logos-grid ${
+          className={`bpbtb-logos-grid ${
             attributes.grayscale ? "is-grayscale" : ""
           } ${
-            attributes.trackColor || attributes.borderColor ? "has-surface" : ""
+            attributes.trackColor || attributes.borderColor ? "bpbtb-has-surface" : ""
           }`}
           style={{
             "--cols-d": columnCount(previewCols, 4),
@@ -1654,7 +1654,7 @@ const Layout = ({
               />
             );
             return (
-              <div key={index} className="logo-item">
+              <div key={index} className="bpbtb-logo-item">
                 {safeHttpUrl(item.link, ["mailto:"]) ? (
                   <a href={safeHttpUrl(item.link, ["mailto:"])} target="_blank" rel="noopener noreferrer">
                     {imgEl}
@@ -1702,7 +1702,7 @@ const Layout = ({
     return (
       <div className="bpbtb-popup-modal-wrapper">
         <div
-          className={`layoutSection bpbtb-popup-modal-grid ${theme} bpbtb-columns-${previewCols} bpbtb-columns-tablet-${tablet} bpbtb-columns-mobile-${mobile} ${
+          className={`bpbtb-layoutSection bpbtb-popup-modal-grid bpbtb-${theme} bpbtb-columns-${previewCols} bpbtb-columns-tablet-${tablet} bpbtb-columns-mobile-${mobile} ${
             isBackend ? "is-editing" : ""
           }`}>
           {items.map((item, index) => (
@@ -1930,15 +1930,15 @@ const Layout = ({
   const identityClasses =
     ARRANGEMENTS.includes(layout) && arrangement !== layout
       ? []
-      : [`${layout}-layout`, `bpbtb-${layout}-layout`];
+      : [`bpbtb-as-${layout}`, `bpbtb-${layout}-layout`];
 
   const sectionClasses = [
-    "layoutSection",
+    "bpbtb-layoutSection",
     ...identityClasses,
-    ...(identityClasses.includes(`${arrangement}-layout`)
+    ...(identityClasses.includes(`bpbtb-as-${arrangement}`)
       ? []
-      : [`${arrangement}-layout`]),
-    theme,
+      : [`bpbtb-as-${arrangement}`]),
+    theme && `bpbtb-${theme}`,
     `bpbtb-columns-${previewCols}`,
     `bpbtb-columns-tablet-${tablet}`,
     `bpbtb-columns-mobile-${mobile}`,

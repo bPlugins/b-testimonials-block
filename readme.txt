@@ -252,14 +252,14 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * CSV import adds a row that is twice in the same file once, and reads 4,5 as 4.5 stars, 8/10 as 4 stars and "4 stars" as 4.
 * CSV import keeps accented letters of a file saved by Excel on Windows.
 * The styles of the sliders, the editor panels and the dashboard no longer reach other plugins.
-* Class names on the page start with `bpbtb`. The old names stay beside them, so your own CSS keeps working.
+* Class names and CSS variables on the page start with `bpbtb`. A site that already had the plugin keeps the old class names too, so your own CSS keeps working.
 * The slider and grid layouts work when a column number was saved as text.
 * The Testimonial Form also refuses a JPG, WebP or GIF photo that is cut off.
 * Sliders, the marquee, the card stack and the floating bubbles stand still for visitors whose device asks for less motion.
 * The daily Google request limit also holds when many visitors come at the same moment.
 * The slider arrows sit on both sides on right to left sites.
 * A Trustpilot or G2 badge keeps its last live rating when the platform cannot be read for a while.
-* Review schema leaves out reviews without stars and sample numbers, and shows the & sign correctly.
+* Review schema leaves out sample reviews, sample numbers and reviews without stars, and shows the & sign correctly.
 * Activating the plugin for a whole network no longer leaves Network Admin.
 * The Case Study Card shows only the review of a saved testimonial, without sample challenge and result texts.
 * New Review Badge Widget, Verified Buyer Trust Seal and Trust Badges blocks keep their sample content off the live page until you add your own. Setting your rating in a new Rating Summary or Testimonial Stats block clears the other sample numbers. Blocks you already use do not change.

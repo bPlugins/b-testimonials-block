@@ -243,12 +243,12 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
         />
       </InspectorControls>
 
-      <div { ...useBlockProps( { ref: useOldClasses() } ) } id={ `btbTestimonialsDir-${ clientId }` }>
+      <div { ...useBlockProps( { ref: useOldClasses() } ) } id={ `bpbtbTestimonialsDir-${ clientId }` }>
         <Style attributes={attributes} clientId={clientId} />
         {beforeImg?.url || afterImg?.url ? (
           <BeforeAfterSlider attributes={attributes} />
         ) : (
-          <p className="ba-empty">
+          <p className="bpbtb-ba-empty">
             {__(
               "Select a before and after image in the block settings.",
               "b-testimonials-block",

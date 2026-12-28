@@ -4,7 +4,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const BPBTB_SCHEMA_OPTION = 'bpbtb_review_schema';
+const BPBTB_SCHEMA_OPTION    = 'bpbtb_review_schema';
+const BPBTB_OLD_NAMES_OPTION = 'bpbtb_old_names';
 
 function bpbtb_schema_setting() {
 	$value = get_option( BPBTB_SCHEMA_OPTION, null );
@@ -24,7 +25,22 @@ function bpbtb_new_install_defaults() {
 
 	if ( ! $has_blocks ) {
 		add_option( BPBTB_SCHEMA_OPTION, '0' );
+
+		// The admin sets this one on its first load, so an earlier install has it.
+		if ( ! get_option( BPBTB_Review_Request::INSTALLED_OPTION ) ) {
+			add_option( BPBTB_OLD_NAMES_OPTION, '0' );
+		}
 	}
+}
+
+/**
+ * Whether blocks keep the class names and id from before 1.0.8 beside the new ones.
+ * Only a new site has the option, so every other site's own CSS keeps working.
+ *
+ * @return bool
+ */
+function bpbtb_keeps_old_names() {
+	return '0' !== get_option( BPBTB_OLD_NAMES_OPTION, '1' );
 }
 
 /**
@@ -105,7 +121,8 @@ function bpbtb_schema_is_sample_body( $body ) {
 		}
 	}
 
-	return false;
+	// The shorter ones from before 1.0.8 count only as a whole, a real review may start the same.
+	return in_array( $body, array_map( 'strtolower', array_filter( bpbtb_old_samples()['texts'], 'is_string' ) ), true );
 }
 
 
@@ -191,7 +208,9 @@ function bpbtb_schema_collect_block( $block_content, $block ) {
 
 		$declared_scale  = isset( $attrs['outOf'] ) && is_numeric( $attrs['outOf'] ) && $attrs['outOf'] > 0 ? (float) $attrs['outOf'] : 5;
 
-		if ( $declared_rating > 0 && $declared_count > 0 && 'cpt' !== ( $attrs['dataSource'] ?? 'manual' ) ) {
+		$is_sample = ! isset( $attrs['sample'] ) && in_array( [ $declared_rating, $declared_count ], bpbtb_old_samples()['summary'], true );
+
+		if ( ! $is_sample && $declared_rating > 0 && $declared_count > 0 && 'cpt' !== ( $attrs['dataSource'] ?? 'manual' ) ) {
 			bpbtb_schema_declared_aggregate(
 				[
 					'rating' => min( 5, $declared_rating / $declared_scale * 5 ),

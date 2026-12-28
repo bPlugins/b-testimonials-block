@@ -104,11 +104,11 @@ const BeforeAfterSlider = ({ attributes = {} }) => {
   };
 
   const wrapClasses = [
-    "ba-wrap",
+    "bpbtb-ba-wrap",
     isVertical ? "is-vertical" : "",
     isHover ? "is-hover" : "",
-    "top" === labelPosition ? "labels-top" : "",
-    "auto" === aspectRatio ? "" : "has-ratio",
+    "top" === labelPosition ? "bpbtb-labels-top" : "",
+    "auto" === aspectRatio ? "" : "bpbtb-has-ratio",
   ]
     .filter(Boolean)
     .join(" ");
@@ -141,24 +141,24 @@ const BeforeAfterSlider = ({ attributes = {} }) => {
         {/* Both halves are absolutely positioned so their labels share one box.
             That leaves nothing in flow to give the wrapper a height on the
             `auto` ratio, which this hidden copy of the before image restores. */}
-        <img className="ba-sizer" src={beforeUrl} alt="" aria-hidden="true" />
-        <div className="ba-before">
+        <img className="bpbtb-ba-sizer" src={beforeUrl} alt="" aria-hidden="true" />
+        <div className="bpbtb-ba-before">
           <img
             src={beforeUrl}
             alt={beforeImg?.alt || beforeLabel || __("Before", "b-testimonials-block")}
           />
           {showLabels && beforeLabel && (
-            <span className="ba-label ba-label-before">{beforeLabel}</span>
+            <span className="bpbtb-ba-label bpbtb-ba-label-before">{beforeLabel}</span>
           )}
         </div>
-        <div className="ba-after">
+        <div className="bpbtb-ba-after">
           <img src={afterUrl} alt={afterImg?.alt || afterLabel || __("After", "b-testimonials-block")} />
           {showLabels && afterLabel && (
-            <span className="ba-label ba-label-after">{afterLabel}</span>
+            <span className="bpbtb-ba-label bpbtb-ba-label-after">{afterLabel}</span>
           )}
         </div>
         <div
-          className="ba-handle"
+          className="bpbtb-ba-handle"
           style={{ borderColor: accentColor }}
           tabIndex={0}
           role="slider"
@@ -169,11 +169,11 @@ const BeforeAfterSlider = ({ attributes = {} }) => {
           aria-label={__("Before after slider handle", "b-testimonials-block")}
           onKeyDown={handleKeyDown}>
           <span
-            className="ba-handle-line"
+            className="bpbtb-ba-handle-line"
             style={{ background: safeColor(accentColor) }}
           />
           <span
-            className="ba-handle-grip"
+            className="bpbtb-ba-handle-grip"
             style={{ background: safeColor(accentColor) }}
           />
         </div>

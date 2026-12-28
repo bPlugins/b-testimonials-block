@@ -43,7 +43,7 @@ const ViewReviewText = ({
     elements?.reviewText &&
     reviewText && (
       <>
-        <p className="reviewText" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(text) }} />
+        <p className="bpbtb-reviewText" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(text) }} />
 
         {expandBtn && contentLength > textLength && (
           <ExpandButton
@@ -63,6 +63,7 @@ const TestimonialsView = ({
   clientId,
   isBackend = false,
   previewDevice = "Desktop",
+  idPrefix,
 }) => {
   const cId = clientId ?? attributes.cId;
   // textLength needs a default here: without one, slice(0, undefined) returns
@@ -120,10 +121,10 @@ const TestimonialsView = ({
     return {
       img: <></>,
       name: elements?.name && name && (
-        <h3 className="name" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(name) }} />
+        <h3 className="bpbtb-name" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(name) }} />
       ),
       deg: elements?.deg && deg && (
-        <h5 className="deg" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(deg) }} />
+        <h5 className="bpbtb-deg" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(deg) }} />
       ),
       reviewText: (
         <ViewReviewText
@@ -139,7 +140,7 @@ const TestimonialsView = ({
 
   return (
     <>
-      <Style attributes={attributes} clientId={cId} />
+      <Style attributes={attributes} clientId={cId} idPrefix={idPrefix} />
 
       <div className="bpbtbTestimonialsDir">
         <TestimonialFilter

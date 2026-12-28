@@ -473,6 +473,23 @@ function bpbtb_block_align( $attributes ) {
 	return in_array( $align, [ '', 'left', 'center', 'right', 'wide', 'full' ], true ) ? $align : 'wide';
 }
 
+/**
+ * Class names of a block's root element.
+ *
+ * @param array  $attributes Block attributes.
+ * @param string $names      The block's own class names.
+ * @return string
+ */
+function bpbtb_block_classes( $attributes, $names ) {
+	$old = bpbtb_keeps_old_names() ? 'bTestimonials ' : '';
+
+	return trim( 'bpbtb-testimonials ' . $old . $names . ' ' . ( $attributes['className'] ?? '' ) . ' align' . bpbtb_block_align( $attributes ) );
+}
+
+function bpbtb_block_id( $id ) {
+	return ( bpbtb_keeps_old_names() ? 'btbTestimonialsDir-' : 'bpbtbTestimonialsDir-' ) . $id;
+}
+
 function bpbtb_block_json( $attributes ) {
 	return (string) preg_replace_callback(
 		'/"[^"\\\\]*+(?:\\\\.[^"\\\\]*+)*+"/',

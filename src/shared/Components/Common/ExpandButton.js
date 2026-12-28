@@ -14,7 +14,7 @@ const ExpandButton = ({ attributes = {}, expanded = false, onChange }) => {
 	return (
 		expandBtn && (
 			<button
-				className="expandBtn bpbtb-expand-btn"
+				className="bpbtb-expand-btn"
 				type="button"
 				aria-expanded={expanded ? 'true' : 'false'}
 				onClick={onChange}

@@ -18,8 +18,8 @@ import Typography from "../../../../../../bpl-tools/Components/Typography/Typogr
  * glyph rather than style it; how big they are is the only question worth
  * asking, and it is the one that had no answer.
  *
- * Colours are deliberately absent. The score already reads `--btb-title` and the
- * stars `--btb-star`, so the Colors panel's Title and Rating Stars roles paint
+ * Colours are deliberately absent. The score already reads `--bpbtb-title` and the
+ * stars `--bpbtb-star`, so the Colors panel's Title and Rating Stars roles paint
  * both; a picker here would be a second control for the same pixel.
  *
  * @param {Object}   props.attributes    Block attributes.

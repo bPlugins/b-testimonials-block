@@ -347,7 +347,7 @@ const Settings = ({
   const typoLabels = TYPO_PANEL_LABELS[layout] || {};
   // In Review quotes mode these two panels no longer style a badge heading and
   // a review count -- their Color control (the only part of them that still
-  // does anything, via the shared --btb-title/--btb-muted variables) repaints
+  // does anything, via the shared --bpbtb-title/--bpbtb-muted variables) repaints
   // the reviewer's name and the review's timestamp on every quote card.
   const nameLabel = isQuoteDisplay
     ? __("Reviewer Name", "b-testimonials-block")
@@ -373,8 +373,8 @@ const Settings = ({
   // The Card panel's Background and Border, and the Colors panel's Card Surface
   // and Border Color, were two controls over one pixel.
   //
-  // Style.js emits the Card values as the fallback inside `var(--btb-surface,
-  // ...)` and `var(--btb-border, ...)`, so whenever the palette role was set the
+  // Style.js emits the Card values as the fallback inside `var(--bpbtb-surface,
+  // ...)` and `var(--bpbtb-border, ...)`, so whenever the palette role was set the
   // Card control silently stopped doing anything. Measured across the 22 blocks
   // that offer both: on 14 the two land on the exact same element, and on the
   // rest the palette reaches that element and more (the avatar list's thumb
@@ -460,7 +460,7 @@ const Settings = ({
     }
     if (ownsBorderWidth) {
       // Switching to em clears the palette width rather than leaving the last px
-      // figure behind it: a stale `--btb-border-width` would paint the elements
+      // figure behind it: a stale `--bpbtb-border-width` would paint the elements
       // only the palette reaches at a width the author has moved off.
       const px = pxLengthOf(val?.width);
       next.borderWidth = null === px ? undefined : px;
@@ -484,7 +484,7 @@ const Settings = ({
   // both describe the classic card's excerpt, not a role a review badge ever
   // had before "Review quotes" gave it one. `textTypo`/`textColor` already
   // exist on both blocks' block.json (every layout gets them) and were dead
-  // weight here until now: nothing rendered `.single .reviewText` for a badge
+  // weight here until now: nothing rendered `.bpbtb-single .bpbtb-reviewText` for a badge
   // to read them from.
   const hasTextStyle =
     (controls.textStyle && rendersPart("reviewText")) || isQuoteDisplay;
@@ -500,7 +500,7 @@ const Settings = ({
   //
   // The Colors panel's Headings, Secondary Text, Body Text and Rating Stars
   // paint the same four elements the Name, Designation and Review Text panels
-  // do, and Style.js writes each as `color: var(--btb-title, <nameColor>)` --
+  // do, and Style.js writes each as `color: var(--bpbtb-title, <nameColor>)` --
   // the role is the value, the panel's own attribute only the fallback. So
   // wherever both were offered the panel's picker was dead from the moment the
   // role had a value, with nothing on screen to say why. Measured on one block
@@ -2354,7 +2354,7 @@ const Settings = ({
                         </>
                       )}
 
-                      {/* The gap rule is scoped to `.layoutSection`, so these
+                      {/* The gap rule is scoped to `.bpbtb-layoutSection`, so these
                             two reach only the layouts that wrap their cards in
                             it. A timeline stacks its cards with a fixed margin
                             and a case study grid with a fixed gap; neither ever
@@ -3140,7 +3140,7 @@ const Settings = ({
                   )}
 
                   {/* The four rules behind this panel name seven selectors:
-                      `.layoutSection .single` and six widgets. On the layouts
+                      `.bpbtb-layoutSection .bpbtb-single` and six widgets. On the layouts
                       that build their card out of anything else -- timeline,
                       hero, card stack, case study, poll, table, FAQ -- the panel
                       opened and moved nothing. Those layouts paint their card
@@ -3412,11 +3412,11 @@ const Settings = ({
                         )}
                       </p>
                       {/* Size reaches every layout's avatar; the border rule is
-                          still scoped to `.single .img`. On the three layouts
+                          still scoped to `.bpbtb-single .bpbtb-img`. On the three layouts
                           that draw their own avatar -- case study, toast, avatar
                           list -- it therefore moved nothing, and widening it
                           would repaint rings those layouts define themselves
-                          (the avatar list's `--btb-border` ring, the toast's
+                          (the avatar list's `--bpbtb-border` ring, the toast's
                           circle). Hidden there rather than half-working. */}
                       {!controls.imageBorder &&
                         AVATAR_CIRCLE_LAYOUTS[layout] &&
@@ -3851,10 +3851,10 @@ const Settings = ({
                     </PanelBody>
                   )}
 
-                  {/* The header strip rule is scoped to `.theme_2 .single .top`
+                  {/* The header strip rule is scoped to `.bpbtb-theme_2 .bpbtb-single .bpbtb-top`
                       and the two masonry wrappers, so it needs the theme class
                       on the layout's own wrapper -- which only the layouts in
-                      `.layoutSection` put there. */}
+                      `.bpbtb-layoutSection` put there. */}
                   {controls.topStrip &&
                     (theme === "theme_2" || "masonry" === arrangement) && (
                       <PanelBody

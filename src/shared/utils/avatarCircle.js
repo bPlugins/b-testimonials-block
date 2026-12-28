@@ -10,7 +10,7 @@
  * review is showing.
  */
 export const AVATAR_CIRCLE_LAYOUTS = {
-  "testimonials-avatar-list": { selector: ".bpbtb-avatar-thumb:not(.active)", lineWidth: 2 },
+  "testimonials-avatar-list": { selector: ".bpbtb-avatar-thumb:not(.bpbtb-active)", lineWidth: 2 },
   "testimonials-floating-bubble": { selector: ".bpbtb-bubble-avatar", lineWidth: 2 },
   "social-proof-toast": { selector: ".bpbtb-toast-avatar", lineWidth: 0 },
   "case-study-card": { selector: ".bpbtb-cs-avatar", lineWidth: 0 },

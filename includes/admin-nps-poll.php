@@ -295,20 +295,10 @@ function bpbtb_handle_nps_poll_submit( $request ) {
  * Register "Feedback & NPS Poll" admin submenu under Testimonials.
  */
 function bpbtb_register_nps_poll_admin_menu() {
-	$stats = bpbtb_get_nps_poll_stats();
-	$badge = '';
-
-	if ( $stats['total'] > 0 ) {
-		$badge = sprintf(
-			' <span class="awaiting-mod count-%1$d"><span class="pending-count">%1$d</span></span>',
-			$stats['total']
-		);
-	}
-
 	add_submenu_page(
 		'edit.php?post_type=testimonial',
 		__( 'Feedback & NPS Poll', 'b-testimonials-block' ),
-		__( 'Feedback & NPS Poll', 'b-testimonials-block' ) . $badge,
+		__( 'Feedback & NPS Poll', 'b-testimonials-block' ),
 		'manage_options',
 		'bpbtb-nps-poll',
 		'bpbtb_render_nps_poll_admin_page'

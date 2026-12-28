@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T07:13:46+00:00\n"
+"POT-Creation-Date: 2026-12-28T07:16:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -390,190 +390,190 @@ msgstr ""
 msgid "Thank you for your feedback! You selected mark %d."
 msgstr ""
 
-#: includes/admin-nps-poll.php:310
-#: includes/admin-nps-poll.php:311
-#: includes/admin-nps-poll.php:432
+#: includes/admin-nps-poll.php:300
+#: includes/admin-nps-poll.php:301
+#: includes/admin-nps-poll.php:422
 #: build/admin-dashboard.js build/blocks/index.js
 msgid "Feedback & NPS Poll"
 msgstr ""
 
-#: includes/admin-nps-poll.php:421
+#: includes/admin-nps-poll.php:411
 msgid "Poll response entry deleted."
 msgstr ""
 
-#: includes/admin-nps-poll.php:423
+#: includes/admin-nps-poll.php:413
 msgid "All poll response entries cleared."
 msgstr ""
 
-#: includes/admin-nps-poll.php:425
+#: includes/admin-nps-poll.php:415
 msgid "Category settings saved. Existing responses were re-sorted into the new bands."
 msgstr ""
 
-#: includes/admin-nps-poll.php:427
+#: includes/admin-nps-poll.php:417
 msgid "Category settings restored to the NPS defaults."
 msgstr ""
 
-#: includes/admin-nps-poll.php:431
+#: includes/admin-nps-poll.php:421
 msgid "Feedback Poll"
 msgstr ""
 
-#: includes/admin-nps-poll.php:433
+#: includes/admin-nps-poll.php:423
 msgid "Track and analyze all visitor Net Promoter Score (NPS) marks submitted on your site."
 msgstr ""
 
-#: includes/admin-nps-poll.php:439
+#: includes/admin-nps-poll.php:429
 msgid "Net Promoter Score"
 msgstr ""
 
-#: includes/admin-nps-poll.php:443
+#: includes/admin-nps-poll.php:433
 msgid "Total Marks Selected"
 msgstr ""
 
-#: includes/admin-nps-poll.php:447
+#: includes/admin-nps-poll.php:437
 msgid "Average Selected Mark"
 msgstr ""
 
 #. translators: 1: promoter label, 2: lowest promoter mark, 3: highest mark on the scale
-#: includes/admin-nps-poll.php:456
+#: includes/admin-nps-poll.php:446
 msgid "%1$s (Marks %2$d-%3$d)"
 msgstr ""
 
 #. translators: %s: number of poll responses recorded.
-#: includes/admin-nps-poll.php:472
+#: includes/admin-nps-poll.php:462
 msgid "%s response recorded"
 msgid_plural "%s responses recorded"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-nps-poll.php:483
+#: includes/admin-nps-poll.php:473
 msgid "Are you sure you want to clear all poll responses?"
 msgstr ""
 
-#: includes/admin-nps-poll.php:485
+#: includes/admin-nps-poll.php:475
 msgid "Clear All Responses"
 msgstr ""
 
-#: includes/admin-nps-poll.php:493
+#: includes/admin-nps-poll.php:483
 msgid "Selected Marks Breakdown"
 msgstr ""
 
-#: includes/admin-nps-poll.php:494
+#: includes/admin-nps-poll.php:484
 msgid "Number of times each specific mark score was selected by visitors."
 msgstr ""
 
 #. translators: 1: vote count, 2: share of all votes as a percentage.
-#: includes/admin-nps-poll.php:518
+#: includes/admin-nps-poll.php:508
 msgid "%1$s vote (%2$s%%)"
 msgid_plural "%1$s votes (%2$s%%)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-nps-poll.php:531
+#: includes/admin-nps-poll.php:521
 msgid "Category Settings"
 msgstr ""
 
-#: includes/admin-nps-poll.php:532
+#: includes/admin-nps-poll.php:522
 msgid "A response is sorted into a category by the mark the visitor picked. The category is not stored on the response, so changing these re-sorts every existing entry as well as new ones."
 msgstr ""
 
 #. translators: %d: lowest mark in the band
-#: includes/admin-nps-poll.php:544
+#: includes/admin-nps-poll.php:534
 msgid "Marks %1$d and above"
 msgstr ""
 
 #. translators: 1: lowest mark in the band, 2: highest mark in the band
-#: includes/admin-nps-poll.php:549
+#: includes/admin-nps-poll.php:539
 msgid "Marks %1$d to %2$d"
 msgstr ""
 
 #. translators: %d: highest mark in the band
-#: includes/admin-nps-poll.php:554
+#: includes/admin-nps-poll.php:544
 msgid "Marks 0 to %d"
 msgstr ""
 
-#: includes/admin-nps-poll.php:565
+#: includes/admin-nps-poll.php:555
 #: build/blocks/index.js
 msgid "Label"
 msgstr ""
 
-#: includes/admin-nps-poll.php:570
+#: includes/admin-nps-poll.php:560
 #: build/blocks/index.js
 msgid "Color"
 msgstr ""
 
-#: includes/admin-nps-poll.php:575
+#: includes/admin-nps-poll.php:565
 msgid "Starts at mark"
 msgstr ""
 
-#: includes/admin-nps-poll.php:579
+#: includes/admin-nps-poll.php:569
 msgid "everything below"
 msgstr ""
 
-#: includes/admin-nps-poll.php:590
+#: includes/admin-nps-poll.php:580
 msgid "Save Categories"
 msgstr ""
 
-#: includes/admin-nps-poll.php:593
+#: includes/admin-nps-poll.php:583
 msgid "Reset to NPS defaults"
 msgstr ""
 
-#: includes/admin-nps-poll.php:596
+#: includes/admin-nps-poll.php:586
 msgid "Defaults (9 and 7) are the standard NPS bands. Change them only if this poll is not a Net Promoter Score, or the number stops being comparable to anyone else's."
 msgstr ""
 
-#: includes/admin-nps-poll.php:604
+#: includes/admin-nps-poll.php:594
 msgid "Individual Submissions Log"
 msgstr ""
 
-#: includes/admin-nps-poll.php:605
+#: includes/admin-nps-poll.php:595
 msgid "The 50 most recent marks, newest first."
 msgstr ""
 
-#: includes/admin-nps-poll.php:611
-#: includes/admin-nps-poll.php:637
+#: includes/admin-nps-poll.php:601
+#: includes/admin-nps-poll.php:627
 msgid "Mark"
 msgstr ""
 
-#: includes/admin-nps-poll.php:612
-#: includes/admin-nps-poll.php:642
+#: includes/admin-nps-poll.php:602
+#: includes/admin-nps-poll.php:632
 #: build/blocks/index.js
 msgid "Category"
 msgstr ""
 
-#: includes/admin-nps-poll.php:613
-#: includes/admin-nps-poll.php:647
+#: includes/admin-nps-poll.php:603
+#: includes/admin-nps-poll.php:637
 msgid "Page / Source"
 msgstr ""
 
-#: includes/admin-nps-poll.php:614
-#: includes/admin-nps-poll.php:656
+#: includes/admin-nps-poll.php:604
+#: includes/admin-nps-poll.php:646
 msgid "Submitted Date"
 msgstr ""
 
-#: includes/admin-nps-poll.php:615
-#: includes/admin-nps-poll.php:659
+#: includes/admin-nps-poll.php:605
+#: includes/admin-nps-poll.php:649
 #: includes/admin-submissions.php:367
 #: includes/admin-submissions.php:433
 msgid "Actions"
 msgstr ""
 
-#: includes/admin-nps-poll.php:624
+#: includes/admin-nps-poll.php:614
 msgid "No poll marks submitted yet."
 msgstr ""
 
-#: includes/admin-nps-poll.php:625
+#: includes/admin-nps-poll.php:615
 msgid "Marks visitors pick in the Feedback & NPS Poll block will show up here."
 msgstr ""
 
-#: includes/admin-nps-poll.php:653
+#: includes/admin-nps-poll.php:643
 msgid "N/A"
 msgstr ""
 
-#: includes/admin-nps-poll.php:664
+#: includes/admin-nps-poll.php:654
 msgid "Delete this vote entry?"
 msgstr ""
 
-#: includes/admin-nps-poll.php:666
+#: includes/admin-nps-poll.php:656
 msgid "Delete"
 msgstr ""
 

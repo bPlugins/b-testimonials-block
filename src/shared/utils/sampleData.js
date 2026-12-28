@@ -1,5 +1,6 @@
 import { useCallback, useRef } from "react";
 import { __ } from "@wordpress/i18n";
+import { resolveQuotes } from "./reviewSources";
 
 const STARS = [5, 4, 3, 2, 1];
 const SAMPLE_RATING = 4.8;
@@ -176,8 +177,21 @@ export const showsOldSamples = (attributes = {}) => {
     return !!items.length && items.every(({ number }) => stats.includes(Number(number)));
   }
 
+  if (badges.includes(badgeCount)) {
+    return !Number(attributes.liveScore);
+  }
   if (noTexts.includes(layout)) {
-    return !Number(attributes.liveScore) && badges.includes(badgeCount);
+    return false;
+  }
+
+  // Without its own score or quotes this badge shows the average of its items.
+  if (
+    "review-badge-widget" === layout &&
+    (attributes.badgeScore ||
+      Number(attributes.liveScore) ||
+      ("quotes" === attributes.displayMode && resolveQuotes(attributes).length))
+  ) {
+    return false;
   }
 
   return items.some(({ reviewText }) => {

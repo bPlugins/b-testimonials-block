@@ -90,7 +90,6 @@ function bpbtb_old_samples() {
 			'g2-review-badge',
 			'google-review-badge',
 			'trustpilot-review-badge',
-			'review-badge-widget',
 			'verified-buyer-badge',
 			'user-feedback-poll',
 		],
@@ -112,6 +111,28 @@ function bpbtb_block_is_connected( $attributes ) {
 	$platform = 'manual' === ( $attributes['ratingSource'] ?? 'live' ) ? '' : BPBTB_Review_Sources::platform_for_attributes( $attributes );
 
 	return $platform && BPBTB_Review_Sources::is_connected( $platform ) && ! BPBTB_Review_Sources::has_no_rating( $platform );
+}
+
+/**
+ * Whether the parent block still waits for a layout. It prints nothing then.
+ *
+ * @param array $attributes Block attributes.
+ * @return bool
+ */
+function bpbtb_is_empty_block( $attributes ) {
+	if ( ! empty( $attributes['useClassicEditor'] ) || ! empty( $attributes['isLegacyBlock'] ) ) {
+		return false;
+	}
+
+	$items = (array) ( $attributes['items'] ?? [] );
+	$item  = 1 === count( $items ) && is_array( $items[0] ?? null ) ? $items[0] : [];
+
+	return 'John Doe' === ( $item['name'] ?? '' )
+		&& 'Developer' === ( $item['deg'] ?? '' )
+		&& 'It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout' === ( $item['reviewText'] ?? '' )
+		&& in_array( $attributes['theme'] ?? 'default', [ '', 'default' ], true )
+		&& in_array( $attributes['layout'] ?? 'default', [ '', 'default' ], true )
+		&& in_array( $attributes['dataSource'] ?? 'manual', [ '', 'manual' ], true );
 }
 
 /**
@@ -139,6 +160,10 @@ function bpbtb_block_shows_samples( $block ) {
 	$attributes = $type->prepare_attributes_for_render( (array) $block['attrs'] );
 
 	if ( isset( $attributes['sample'] ) ) {
+		return false;
+	}
+
+	if ( 'bptmb/b-testimonials' === $name && bpbtb_is_empty_block( $attributes ) ) {
 		return false;
 	}
 
@@ -198,6 +223,17 @@ function bpbtb_block_shows_samples( $block ) {
 
 	if ( in_array( $layout, $samples['noTexts'], true ) ) {
 		return false;
+	}
+
+	// Without its own score or quotes this badge shows the average of its items.
+	if ( 'review-badge-widget' === $layout ) {
+		$quotes = 'quotes' === ( $attributes['displayMode'] ?? '' ) && 'manual' === ( $attributes['ratingSource'] ?? 'live' )
+			? array_filter( array_column( array_filter( (array) ( $attributes['manualQuotes'] ?? [] ), 'is_array' ), 'text' ) )
+			: [];
+
+		if ( $quotes || '' !== ( $attributes['badgeScore'] ?? '' ) || bpbtb_block_is_connected( $attributes ) ) {
+			return false;
+		}
 	}
 
 	foreach ( $items as $item ) {

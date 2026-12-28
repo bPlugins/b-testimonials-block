@@ -92,7 +92,7 @@ The readme shows only the latest release. This file has every release.
 * Deleting the plugin with "delete data" on removes only testimonials made with this plugin. Those of another plugin or theme that uses the same post type stay.
 * New Rating Summary, Testimonial Stats, Star Rating Bars and Social Proof Toast blocks keep their sample content off the live page until you edit it or choose to show it. Blocks you already use do not change.
 * The Review Platform Trust Bar and SaaS Hero with Rating patterns no longer come with sample scores.
-* The sample reviews in the block patterns stay off the live page until you change them. Patterns already on your pages do not change: if you left their sample reviews and scores in, visitors still see them, so replace them with your own. The lists of pages and posts mark such a page with "Shows sample reviews", and the block says so in the editor. Trust Badges, Verified Buyer Trust Seal and Video Testimonials blocks that still show what they came with are marked too.
+* The sample reviews in the block patterns stay off the live page until you change them. Patterns already on your pages do not change: if you left their sample reviews and scores in, visitors still see them, so replace them with your own. The lists of pages and posts mark such a page with "Shows sample reviews", and the block says so in the editor. Trust Badges, Verified Buyer Trust Seal, Video Testimonials and Review Badge Widget blocks that still show what they came with are marked too.
 * One visitor can use at most 10 of the day's Google rating requests.
 * The dashboard opens only after the first activation, not every time.
 * Review quote cards show the reviewer initial when a Google or Facebook photo can no longer be loaded.

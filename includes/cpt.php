@@ -481,9 +481,10 @@ function bpbtb_block_align( $attributes ) {
  * @return string
  */
 function bpbtb_block_classes( $attributes, $names ) {
-	$old = bpbtb_keeps_old_names() ? 'bTestimonials ' : '';
+	$old   = bpbtb_keeps_old_names() ? 'bTestimonials ' : '';
+	$align = bpbtb_block_align( $attributes );
 
-	return trim( 'bpbtb-testimonials ' . $old . $names . ' ' . ( $attributes['className'] ?? '' ) . ' align' . bpbtb_block_align( $attributes ) );
+	return trim( 'bpbtb-testimonials ' . $old . $names . ' ' . ( $attributes['className'] ?? '' ) . ( $align ? ' align' . $align : '' ) );
 }
 
 function bpbtb_block_id( $id ) {

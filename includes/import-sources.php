@@ -555,7 +555,8 @@ class BPBTB_Import_Sources {
 				}
 
 				if ( 'rating' === $field ) {
-					$value = self::csv_number( $value );
+					$number = self::csv_number( $value );
+					$value  = is_numeric( $number ) && ! self::names_scale( $value ) ? (float) $number * 5 / $out_of : $number;
 				}
 
 				$row[ $field ] = 'status' === $field ? self::csv_status( $value ) : $value;
@@ -564,10 +565,6 @@ class BPBTB_Import_Sources {
 			if ( '' === $row['name'] && '' === $row['content'] ) {
 				$skipped++;
 				continue;
-			}
-
-			if ( is_numeric( $row['rating'] ) ) {
-				$row['rating'] = (float) $row['rating'] * 5 / $out_of;
 			}
 
 			$name    = sanitize_text_field( $row['name'] );
@@ -610,10 +607,11 @@ class BPBTB_Import_Sources {
 
 		foreach ( array_keys( $map, 'rating', true ) as $column ) {
 			foreach ( $rows as $cells ) {
-				$value = self::csv_number( trim( (string) ( $cells[ $column ] ?? '' ) ) );
+				$value  = trim( (string) ( $cells[ $column ] ?? '' ) );
+				$number = self::csv_number( $value );
 
-				if ( is_numeric( $value ) && $value > 0 ) {
-					$ratings[] = (float) $value;
+				if ( is_numeric( $number ) && $number > 0 && ! self::names_scale( $value ) ) {
+					$ratings[] = (float) $number;
 				}
 			}
 		}
@@ -625,6 +623,11 @@ class BPBTB_Import_Sources {
 		}
 
 		return $highest > 10 && $highest <= 100 && min( $ratings ) > 5 ? 100 : 5;
+	}
+
+	// "8/10" and "4 stars" say what they are out of, so the scale of the file is not for them.
+	private static function names_scale( $value ) {
+		return 1 === preg_match( '~(?:/|out of)\s*0*[1-9]|star~i', $value );
 	}
 
 	/**
@@ -640,7 +643,6 @@ class BPBTB_Import_Sources {
 		}
 
 		$number = str_replace( ',', '.', $part[1] );
-
 		$scale  = (int) ( $part[2] ?? 0 );
 
 		return $scale ? (string) ( (float) $number * 5 / $scale ) : $number;

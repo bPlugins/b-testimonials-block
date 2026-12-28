@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T03:04:09+00:00\n"
+"POT-Creation-Date: 2026-12-28T03:25:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -131,160 +131,160 @@ msgstr ""
 msgid "You are not allowed to import or export testimonials."
 msgstr ""
 
-#: includes/admin-import-export.php:205
+#: includes/admin-import-export.php:204
 msgid "Fetched again from the platform."
 msgstr ""
 
 #. translators: %s: number of testimonials imported.
-#: includes/admin-import-export.php:217
+#: includes/admin-import-export.php:216
 msgid "%s testimonial imported."
 msgid_plural "%s testimonials imported."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of rows skipped.
-#: includes/admin-import-export.php:224
+#: includes/admin-import-export.php:223
 msgid "%s was left out: it is already here or empty."
 msgid_plural "%s were left out: they are already here or empty."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: the highest rating of the scale, 10 or 100.
-#: includes/admin-import-export.php:234
+#: includes/admin-import-export.php:233
 msgid "The ratings in this file were read as out of %s and turned into stars out of 5."
 msgstr ""
 
-#: includes/admin-import-export.php:240
+#: includes/admin-import-export.php:239
 msgid "Nothing to import: no usable rows were found."
 msgstr ""
 
-#: includes/admin-import-export.php:251
+#: includes/admin-import-export.php:250
 msgid "That import source is not available."
 msgstr ""
 
-#: includes/admin-import-export.php:252
+#: includes/admin-import-export.php:251
 msgid "Choose a CSV file first."
 msgstr ""
 
-#: includes/admin-import-export.php:253
+#: includes/admin-import-export.php:252
 msgid "That file is larger than 5 MB. Split it and try again."
 msgstr ""
 
-#: includes/admin-import-export.php:254
+#: includes/admin-import-export.php:253
 msgid "That does not look like a CSV file."
 msgstr ""
 
-#: includes/admin-import-export.php:255
+#: includes/admin-import-export.php:254
 msgid "That file could not be read."
 msgstr ""
 
-#: includes/admin-import-export.php:256
+#: includes/admin-import-export.php:255
 msgid "That file has no rows under its header."
 msgstr ""
 
-#: includes/admin-import-export.php:257
+#: includes/admin-import-export.php:256
 msgid "No column in that file looks like a name or a review. Expected a header row with columns such as Name, Review and Rating."
 msgstr ""
 
-#: includes/admin-import-export.php:260
+#: includes/admin-import-export.php:259
 msgid "Something went wrong."
 msgstr ""
 
-#: includes/admin-import-export.php:292
+#: includes/admin-import-export.php:291
 msgid "Import / Export Testimonials"
 msgstr ""
 
-#: includes/admin-import-export.php:295
+#: includes/admin-import-export.php:294
 msgid "Import from another plugin"
 msgstr ""
 
-#: includes/admin-import-export.php:299
+#: includes/admin-import-export.php:298
 msgid "No testimonials from another plugin were found on this site. Strong Testimonials, Real Testimonials, Site Reviews and WooCommerce product reviews are detected automatically, including when the other plugin has been deactivated."
 msgstr ""
 
-#: includes/admin-import-export.php:303
+#: includes/admin-import-export.php:302
 msgid "Nothing is changed or removed in the other plugin. You can run an import again later to pick up anything added since. Testimonials already imported are left alone rather than duplicated."
 msgstr ""
 
-#: includes/admin-import-export.php:309
+#: includes/admin-import-export.php:308
 #: build/blocks/index.js
 msgid "Source"
 msgstr ""
 
-#: includes/admin-import-export.php:310
+#: includes/admin-import-export.php:309
 msgid "Found"
 msgstr ""
 
-#: includes/admin-import-export.php:311
+#: includes/admin-import-export.php:310
 msgid "Already imported"
 msgstr ""
 
-#: includes/admin-import-export.php:327
+#: includes/admin-import-export.php:326
 msgid "Fetch again from the platform instead of using the cached copy."
 msgstr ""
 
-#: includes/admin-import-export.php:328
+#: includes/admin-import-export.php:327
 msgid "Refresh"
 msgstr ""
 
-#: includes/admin-import-export.php:340
+#: includes/admin-import-export.php:339
 msgid "Check for new"
 msgstr ""
 
-#: includes/admin-import-export.php:341
+#: includes/admin-import-export.php:340
 msgid "Import"
 msgstr ""
 
-#: includes/admin-import-export.php:354
+#: includes/admin-import-export.php:353
 msgid "Import from Facebook"
 msgstr ""
 
-#: includes/admin-import-export.php:366
+#: includes/admin-import-export.php:365
 msgid "Not connected."
 msgstr ""
 
-#: includes/admin-import-export.php:368
+#: includes/admin-import-export.php:367
 msgid "Add your credentials on the Review Sources screen"
 msgstr ""
 
-#: includes/admin-import-export.php:370
+#: includes/admin-import-export.php:369
 msgid "These are the same ones the rating badges use."
 msgstr ""
 
-#: includes/admin-import-export.php:374
+#: includes/admin-import-export.php:373
 msgid "Connected. Reviews appear in the table above when there are any to import."
 msgstr ""
 
-#: includes/admin-import-export.php:383
+#: includes/admin-import-export.php:382
 msgid "Facebook returns recommendations for a Page you administer; those with no written text are skipped, because a bare thumbs-up is not a testimonial."
 msgstr ""
 
-#: includes/admin-import-export.php:393
+#: includes/admin-import-export.php:392
 msgid "Import a CSV"
 msgstr ""
 
-#: includes/admin-import-export.php:395
+#: includes/admin-import-export.php:394
 msgid "The first row must be a header. Columns are matched by name, so Name, Author, Client or Reviewer all work, as do Review, Text, Testimonial or Feedback, and Rating, Stars or Score. Anything unrecognised is ignored."
 msgstr ""
 
 #. translators: %s: comma-separated list of column names.
-#: includes/admin-import-export.php:401
+#: includes/admin-import-export.php:400
 msgid "Recognised columns: %s"
 msgstr ""
 
-#: includes/admin-import-export.php:410
+#: includes/admin-import-export.php:409
 msgid "Import CSV"
 msgstr ""
 
-#: includes/admin-import-export.php:415
+#: includes/admin-import-export.php:414
 msgid "Export"
 msgstr ""
 
-#: includes/admin-import-export.php:416
+#: includes/admin-import-export.php:415
 msgid "Download every testimonial as a CSV: for a backup, for a spreadsheet, or to move to another site."
 msgstr ""
 
-#: includes/admin-import-export.php:419
+#: includes/admin-import-export.php:418
 msgid "Export CSV"
 msgstr ""
 
@@ -615,7 +615,7 @@ msgstr ""
 #. translators: %s: human-readable time difference, e.g. "20 mins"
 #. translators: %s: time since the review, e.g. "3 days"
 #: includes/admin-review-sources.php:128
-#: includes/review-sources.php:823
+#: includes/review-sources.php:829
 msgid "%s ago"
 msgstr ""
 
@@ -1163,25 +1163,25 @@ msgstr ""
 msgid "That review has already been submitted. Thank you."
 msgstr ""
 
-#: includes/form-security.php:342
+#: includes/form-security.php:388
 #: build/blocks/testimonial-form/view.js
 msgid "The photo is too large. Please choose one up to 2 MB, or send your review without it."
 msgstr ""
 
-#: includes/form-security.php:346
+#: includes/form-security.php:392
 msgid "The photo could not be uploaded. Please try again, or send your review without it."
 msgstr ""
 
-#: includes/form-security.php:353
+#: includes/form-security.php:399
 msgid "This photo type is not supported. Please choose a JPG, PNG, GIF or WebP image."
 msgstr ""
 
 #. translators: %d: number of pixels.
-#: includes/form-security.php:359
+#: includes/form-security.php:405
 msgid "The photo is too large. Its width and height can be up to %d pixels."
 msgstr ""
 
-#: includes/form-security.php:367
+#: includes/form-security.php:411
 msgid "The photo file is damaged or incomplete. Please choose another one, or send your review without it."
 msgstr ""
 
@@ -1293,7 +1293,7 @@ msgstr ""
 
 #: includes/patterns.php:156
 #: includes/review-sources.php:86
-#: includes/review-sources.php:851
+#: includes/review-sources.php:857
 #: build/blocks/index.js build/blocks/view.js
 msgid "Trustpilot"
 msgstr ""
@@ -1378,7 +1378,7 @@ msgid "Status"
 msgstr ""
 
 #: includes/privacy.php:130
-#: includes/schema.php:244
+#: includes/schema.php:256
 #: build/blocks/index.js
 msgid "Anonymous"
 msgstr ""
@@ -1408,12 +1408,12 @@ msgid "Facebook returned no recommendations. The Page needs recommendations swit
 msgstr ""
 
 #: includes/review-import.php:180
-#: includes/review-sources.php:816
+#: includes/review-sources.php:822
 msgid "Facebook user"
 msgstr ""
 
 #: includes/review-sources.php:34
-#: includes/review-sources.php:597
+#: includes/review-sources.php:603
 #: build/blocks/index.js build/blocks/view.js
 msgid "Google"
 msgstr ""
@@ -1467,8 +1467,8 @@ msgid "Optional. The badge title links here so a visitor can check the rating."
 msgstr ""
 
 #: includes/review-sources.php:69
-#: includes/review-sources.php:662
-#: includes/review-sources.php:793
+#: includes/review-sources.php:668
+#: includes/review-sources.php:799
 #: build/blocks/index.js build/blocks/view.js
 msgid "Facebook"
 msgstr ""
@@ -1527,9 +1527,9 @@ msgid "Trustpilot page URL"
 msgstr ""
 
 #: includes/review-sources.php:121
-#: includes/review-sources.php:924
-#: includes/review-sources.php:940
-#: includes/review-sources.php:953
+#: includes/review-sources.php:930
+#: includes/review-sources.php:946
+#: includes/review-sources.php:959
 #: build/blocks/index.js build/blocks/view.js
 msgid "G2"
 msgstr ""
@@ -1588,121 +1588,121 @@ msgid "Capterra product page URL"
 msgstr ""
 
 #: includes/review-sources.php:350
-#: includes/review-sources.php:430
+#: includes/review-sources.php:436
 msgid "Not connected. Add this platform's details under Testimonials > Review Sources."
 msgstr ""
 
-#: includes/review-sources.php:446
+#: includes/review-sources.php:452
 msgid "Today's Google request limit is used up. It resets at midnight UTC."
 msgstr ""
 
-#: includes/review-sources.php:500
-#: includes/review-sources.php:1308
+#: includes/review-sources.php:506
+#: includes/review-sources.php:1314
 msgid "Unknown review platform."
 msgstr ""
 
 #. translators: 1: service name, 2: error message.
-#: includes/review-sources.php:526
+#: includes/review-sources.php:532
 msgid "Could not reach %1$s: %2$s"
 msgstr ""
 
 #. translators: 1: platform name, 2: HTTP status code
-#: includes/review-sources.php:533
+#: includes/review-sources.php:539
 msgid "%1$s returned an unreadable response (HTTP %2$d)."
 msgstr ""
 
 #. translators: 1: platform name, 2: error message from the platform
-#: includes/review-sources.php:544
+#: includes/review-sources.php:550
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: platform name, 2: error message from the platform
-#: includes/review-sources.php:544
+#: includes/review-sources.php:550
 msgid "request rejected"
 msgstr ""
 
 #. translators: 1: platform name, 2: HTTP status code
-#: includes/review-sources.php:550
+#: includes/review-sources.php:556
 msgid "%1$s returned HTTP %2$d."
 msgstr ""
 
-#: includes/review-sources.php:606
+#: includes/review-sources.php:612
 msgid "Google returned no rating for this Place ID: the listing may have no reviews yet."
 msgstr ""
 
-#: includes/review-sources.php:679
+#: includes/review-sources.php:685
 msgid "Facebook returned no star rating. The Page needs recommendations switched on, and at least one recommendation."
 msgstr ""
 
-#: includes/review-sources.php:857
+#: includes/review-sources.php:863
 msgid "Trustpilot did not accept the API key. Copy it again from your Trustpilot Business account."
 msgstr ""
 
-#: includes/review-sources.php:858
+#: includes/review-sources.php:864
 msgid "Trustpilot refused the request. It often blocks requests from web hosts, so a typed TrustScore is the safer choice."
 msgstr ""
 
-#: includes/review-sources.php:859
+#: includes/review-sources.php:865
 msgid "Trustpilot found no business for this domain. Use the domain your Trustpilot page is listed under, e.g. example.com."
 msgstr ""
 
-#: includes/review-sources.php:874
+#: includes/review-sources.php:880
 msgid "Trustpilot returned no TrustScore for this domain."
 msgstr ""
 
 #. translators: %s: product slug
-#: includes/review-sources.php:936
+#: includes/review-sources.php:942
 msgid "G2 returned no product for the slug \"%s\". Either the slug is wrong (it is the last part of your G2 product URL), or this token's account has no G2 product listing attached to it. Check that the token's Resource Owner is your organization rather than your user."
 msgstr ""
 
-#: includes/review-sources.php:952
+#: includes/review-sources.php:958
 msgid "G2 returned no star rating for that product: it may have no reviews yet."
 msgstr ""
 
-#: includes/review-sources.php:963
+#: includes/review-sources.php:969
 msgid "Read live from the G2 API."
 msgstr ""
 
 #. translators: %s: service name.
-#: includes/review-sources.php:975
+#: includes/review-sources.php:981
 msgid "Showing the fallback rating: the %s API could not be read."
 msgstr ""
 
 #. translators: %s: transport error
-#: includes/review-sources.php:984
+#: includes/review-sources.php:990
 msgid "Could not reach the G2 API: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/review-sources.php:992
+#: includes/review-sources.php:998
 msgid "The G2 API returned an unreadable response (HTTP %d)."
 msgstr ""
 
 #. translators: %s: error message from G2
-#: includes/review-sources.php:1007
+#: includes/review-sources.php:1013
 msgid "G2: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/review-sources.php:1009
 #: includes/review-sources.php:1015
+#: includes/review-sources.php:1021
 msgid "The G2 API returned HTTP %d."
 msgstr ""
 
 #. translators: %s: platform name
-#: includes/review-sources.php:1023
+#: includes/review-sources.php:1029
 msgid "No %s rating has been entered yet."
 msgstr ""
 
-#: includes/review-sources.php:1031
+#: includes/review-sources.php:1037
 msgid "Entered by hand on the Review Sources screen."
 msgstr ""
 
-#: includes/review-sources.php:1117
+#: includes/review-sources.php:1123
 msgid "This platform is not connected properly. An administrator can check Testimonials > Review Sources."
 msgstr ""
 
-#: includes/review-sources.php:1118
+#: includes/review-sources.php:1124
 msgid "See Testimonials > Review Sources for details."
 msgstr ""
 
@@ -1710,7 +1710,7 @@ msgstr ""
 msgid "Shows sample reviews"
 msgstr ""
 
-#: includes/schema.php:295
+#: includes/schema.php:304
 msgid "Our service"
 msgstr ""
 

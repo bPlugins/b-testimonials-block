@@ -13,6 +13,14 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// Another copy of the plugin is running from a different folder. The data is its data, so all of it stays.
+if (
+	class_exists( 'BPBTB_Testimonials_Block', false )
+	&& __DIR__ !== dirname( ( new ReflectionClass( 'BPBTB_Testimonials_Block' ) )->getFileName() )
+) {
+	return;
+}
+
 // Deletes a photo sent through the form together with its testimonial.
 require_once __DIR__ . '/includes/form.php';
 

@@ -15,6 +15,9 @@
 // ABS PATH
 if ( ! defined('ABSPATH') ) { exit; }
 
+// A second copy in another folder stays quiet while the first one runs.
+if ( ! class_exists( 'BPBTB_Testimonials_Block', false ) ) {
+
 class BPBTB_Testimonials_Block{
     private static $instance;
     private function __construct()
@@ -203,3 +206,5 @@ class BPBTB_Testimonials_Block{
      
 }
 BPBTB_Testimonials_Block::get_instance();
+
+}

@@ -7,6 +7,7 @@ The readme shows only the latest release. This file has every release.
 * Visitors who are not logged in can no longer list testimonials, testimonial blocks or categories through the REST API.
 
 **Fix**
+* A second copy of the plugin in another folder no longer stops the site with a critical error. Deleting that copy keeps the API keys and testimonials of the one that is running.
 * Names, designations and reviews no longer offer links in the editor, because a link never showed on the page. Bold, italic, strikethrough, subscript and superscript still work.
 * The review request, the submissions notice and the review source warning show only on the plugin's own screens, not on the Plugins page.
 * The dashboard, the item cards in the editor and the slider loading spinner use class and animation names that start with the plugin prefix.

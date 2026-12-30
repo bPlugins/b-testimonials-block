@@ -539,6 +539,7 @@ export const welcomeInfo = (adminUrl) => ({
       type: "fix",
       list: [
         changeLine(__("Security", "b-testimonials-block"), __("Visitors who are not logged in can no longer list testimonials, testimonial blocks or categories through the REST API.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("A second copy of the plugin in another folder no longer stops the site with a critical error. Deleting that copy keeps the API keys and testimonials of the one that is running.", "b-testimonials-block")),
         changeLine(__("Fix", "b-testimonials-block"), __("Names, designations and reviews no longer offer links in the editor, because a link never showed on the page. Bold, italic, strikethrough, subscript and superscript still work.", "b-testimonials-block")),
         changeLine(__("Fix", "b-testimonials-block"), __("The review request, the submissions notice and the review source warning show only on the plugin's own screens, not on the Plugins page.", "b-testimonials-block")),
         changeLine(__("Fix", "b-testimonials-block"), __("The dashboard, the item cards in the editor and the slider loading spinner use class and animation names that start with the plugin prefix.", "b-testimonials-block")),

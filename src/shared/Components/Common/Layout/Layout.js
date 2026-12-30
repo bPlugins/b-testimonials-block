@@ -1,3 +1,4 @@
+import { INLINE_FORMATS } from "../../../utils/sanitizeInlineHtml";
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { columnCount } from "../../../utils/columnCount";
@@ -1423,6 +1424,7 @@ const Layout = ({
                 onChange={(val) => updateItem("reviewText", val)}
                 placeholder={__("Enter review text", "b-testimonials-block")}
                 inlineToolbar
+                allowedFormats={INLINE_FORMATS}
               />
               <RichText
                 tagName="h4"
@@ -1431,6 +1433,7 @@ const Layout = ({
                 onChange={(val) => updateItem("name", val)}
                 placeholder={__("Enter name", "b-testimonials-block")}
                 inlineToolbar
+                allowedFormats={INLINE_FORMATS}
               />
               <RichText
                 tagName="span"
@@ -1439,6 +1442,7 @@ const Layout = ({
                 onChange={(val) => updateItem("deg", val)}
                 placeholder={__("Enter designation", "b-testimonials-block")}
                 inlineToolbar
+                allowedFormats={INLINE_FORMATS}
               />
             </>
           ) : (

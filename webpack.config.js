@@ -2,7 +2,7 @@ const defaultConfig = require("@wordpress/scripts/config/webpack.config");
 const ESLintPlugin = require("eslint-webpack-plugin");
 const path = require("path");
 const postcssNesting = require("postcss-nesting");
-const { NAMES: LIBRARY_NAMES, SHARED: SHARED_NAMES } = require("./scripts/library-names");
+const { NAMES: LIBRARY_NAMES, SHARED: SHARED_NAMES, PAGE_NAMES } = require("./scripts/library-names");
 const plugins = defaultConfig.plugins.filter((p) => {
   if (
     Object.values(p).length === 2 &&
@@ -51,6 +51,7 @@ const dropUnusedRules = {
 const OWN_PANELS = ':is(.bpbtbInspector, .components-popover[class*="bPl"], .components-modal__frame[class*="bPl"])';
 const usedSpacing = /^\.bPl(MT(0|5|10|15|20)|MB(0|5|10|15))$/;
 const libraryName = new RegExp(`\\.(${LIBRARY_NAMES.join("|")})(?![\\w-])`, "g");
+const pageName = new RegExp(`\\.(${PAGE_NAMES.join("|")})(?![\\w-])`, "g");
 const libraryKeyframes = /\bbpl(?=[A-Z])/gi;
 const scopeLibraryStyles = {
   postcssPlugin: "scope-library-styles",
@@ -88,7 +89,7 @@ const nameLibraryStyles = {
   postcssPlugin: "name-library-styles",
   OnceExit(root) {
     root.walkRules((rule) => {
-      rule.selector = rule.selector.replace(SHARED_NAMES, "bpbtb-");
+      rule.selector = rule.selector.replace(SHARED_NAMES, "bpbtb-").replace(pageName, ".bpbtb-$1");
     });
     root.walkDecls((decl) => {
       decl.prop = nameVariables(decl.prop);
@@ -107,6 +108,12 @@ const scopeSwiperStyles = {
     if (!/node_modules[\\/]swiper[\\/]/.test(file)) {
       return;
     }
+    root.walkAtRules(/keyframes$/, (atRule) => {
+      atRule.params = atRule.params.replace(/^swiper-/, "bpbtb-swiper-");
+    });
+    root.walkDecls(/^animation(-name)?$/, (decl) => {
+      decl.value = decl.value.replace(/\bswiper-preloader-spin\b/g, "bpbtb-swiper-preloader-spin");
+    });
     root.walkRules((rule) => {
       if (rule.parent.type === "atrule" && /keyframes$/.test(rule.parent.name)) {
         return;

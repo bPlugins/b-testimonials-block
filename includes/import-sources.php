@@ -21,24 +21,6 @@ class BPBTB_Import_Sources {
 				'rating'    => [ 'star_rating', 'rating' ],
 				'plugin'    => 'strong-testimonials/strong-testimonials.php',
 			],
-			'real-testimonials'   => [
-				'label'     => 'Real Testimonials',
-				'post_type' => 'sp_testimonial',
-				'name'      => [ 'sp_testimonial_client_name' ],
-				'job'       => [ 'sp_testimonial_client_designation' ],
-				'company'   => [ 'sp_testimonial_client_company' ],
-				'rating'    => [ 'sp_testimonial_client_rating', 'sp_testimonial_rating' ],
-				'plugin'    => 'testimonial-free/testimonial-free.php',
-			],
-			'site-reviews'        => [
-				'label'     => 'Site Reviews',
-				'post_type' => 'site-review',
-				'name'      => [ '_author', '_review_author', 'author' ],
-				'job'       => [],
-				'company'   => [],
-				'rating'    => [ '_rating', '_review_rating', 'rating' ],
-				'plugin'    => 'site-reviews/site-reviews.php',
-			],
 		];
 	}
 

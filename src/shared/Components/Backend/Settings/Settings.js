@@ -1900,7 +1900,7 @@ const Settings = ({
                                     const newSections = [
                                       ...sections,
                                       {
-                                        title: "New Section",
+                                        title: __("New Section", "b-testimonials-block"),
                                         content: "",
                                       },
                                     ];

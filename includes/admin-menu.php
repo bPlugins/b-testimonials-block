@@ -63,13 +63,13 @@ class BPBTB_Admin_Menu {
 		];
 		?>
 		<div class="bpbtb-bPlDashboardHeader">
-			<div class="pluginInfo">
+			<div class="bpbtb-pluginInfo">
 				<img
 					src="<?php echo esc_url( BPBTB_DIR . 'assets/icon.svg' ); ?>"
 					alt="<?php esc_attr_e( 'Testimonials', 'b-testimonials-block' ); ?>"
 				/>
 				<h1><?php esc_html_e( 'Testimonials', 'b-testimonials-block' ); ?></h1>
-				<div class="pluginVersion">v<?php echo esc_html( BPBTB_PLUGIN_VERSION ); ?></div>
+				<div class="bpbtb-pluginVersion">v<?php echo esc_html( BPBTB_PLUGIN_VERSION ); ?></div>
 			</div>
 
 			<button
@@ -85,7 +85,7 @@ class BPBTB_Admin_Menu {
 
 			<nav class="bpbtb-bPlDashboardNav">
 				<?php foreach ( $nav as $route => $label ) : ?>
-					<a class="navLink" href="<?php echo esc_url( $dashboard . $route ); ?>">
+					<a class="bpbtb-navLink" href="<?php echo esc_url( $dashboard . $route ); ?>">
 						<?php echo esc_html( $label ); ?>
 					</a>
 				<?php endforeach; ?>

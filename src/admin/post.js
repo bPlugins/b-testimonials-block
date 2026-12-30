@@ -1,3 +1,4 @@
+import { __ } from '@wordpress/i18n';
 import './post.scss';
 
 window.bpbtbCopyShortcode = id => {
@@ -6,8 +7,8 @@ window.bpbtbCopyShortcode = id => {
     input.select();
     input.setSelectionRange(0, input.value.length);
     var copied = document.execCommand('copy');
-    tooltip.textContent = copied ? wp.i18n.__('Copied Successfully!', 'b-testimonials-block') : wp.i18n.__('Press Ctrl+C to copy', 'b-testimonials-block');
+    tooltip.textContent = copied ? __('Copied Successfully!', 'b-testimonials-block') : __('Press Ctrl+C to copy', 'b-testimonials-block');
     setTimeout(() => {
-        tooltip.textContent = wp.i18n.__('Copy To Clipboard', 'b-testimonials-block');
+        tooltip.textContent = __('Copy To Clipboard', 'b-testimonials-block');
     }, 1500);
 }

@@ -78,7 +78,7 @@ const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
 							<ItemCards
 								items={ items }
 								onChange={ ( next ) => setAttributes( { items: next } ) }
-								newItem={ { number: 100, prefix: '', suffix: '+', label: 'Label' } }
+								newItem={ { number: 100, prefix: '', suffix: '+', label: __( 'Label', 'b-testimonials-block' ) } }
 								itemLabel={ __( 'Stat', 'b-testimonials-block' ) }
 								addLabel={ __( 'Add New Stat', 'b-testimonials-block' ) }
 							>

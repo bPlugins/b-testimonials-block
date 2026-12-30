@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T08:28:04+00:00\n"
+"POT-Creation-Date: 2026-12-30T02:43:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -34,15 +34,16 @@ msgstr ""
 msgid "https://bplugins.com/"
 msgstr ""
 
-#: b-testimonials-block.php:197
+#: b-testimonials-block.php:192
 #: includes/admin-menu.php:69
 #: includes/admin-menu.php:71
-#: includes/admin-source-health.php:239
-#: includes/cpt.php:30
-#: includes/cpt.php:41
+#: includes/admin-source-health.php:235
+#: includes/cpt.php:32
+#: includes/cpt.php:43
 #: includes/privacy.php:30
 #: includes/privacy.php:38
 #: includes/privacy.php:94
+#: build/admin-dashboard.js
 msgid "Testimonials"
 msgstr ""
 
@@ -113,7 +114,7 @@ msgstr ""
 
 #: includes/admin-facebook-connect.php:231
 #: includes/admin-facebook-connect.php:258
-#: includes/admin-source-health.php:207
+#: includes/admin-source-health.php:203
 #: includes/review-import.php:207
 msgid "You are not allowed to do that."
 msgstr ""
@@ -199,7 +200,7 @@ msgid "Import from another plugin"
 msgstr ""
 
 #: includes/admin-import-export.php:298
-msgid "No testimonials from another plugin were found on this site. Strong Testimonials, Real Testimonials, Site Reviews and WooCommerce product reviews are detected automatically, including when the other plugin has been deactivated."
+msgid "No testimonials from another plugin were found on this site. Strong Testimonials and WooCommerce product reviews are detected automatically, including when the other plugin has been deactivated."
 msgstr ""
 
 #: includes/admin-import-export.php:302
@@ -289,6 +290,7 @@ msgid "Export CSV"
 msgstr ""
 
 #: includes/admin-menu.php:59
+#: build/admin-dashboard.js
 msgid "Welcome"
 msgstr ""
 
@@ -298,10 +300,12 @@ msgid "All Blocks"
 msgstr ""
 
 #: includes/admin-menu.php:61
+#: build/admin-dashboard.js
 msgid "Demos"
 msgstr ""
 
 #: includes/admin-menu.php:62
+#: build/admin-dashboard.js
 msgid "Settings"
 msgstr ""
 
@@ -577,27 +581,27 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: includes/admin-review-request.php:114
+#: includes/admin-review-request.php:110
 msgid "Enjoying Testimonials Block?"
 msgstr ""
 
-#: includes/admin-review-request.php:117
+#: includes/admin-review-request.php:113
 msgid "It is built and supported by a small team, and a rating on WordPress.org is the single most useful thing you can do for it. It takes about a minute."
 msgstr ""
 
-#: includes/admin-review-request.php:121
+#: includes/admin-review-request.php:117
 msgid "Sure, leave a review"
 msgstr ""
 
-#: includes/admin-review-request.php:124
+#: includes/admin-review-request.php:120
 msgid "Maybe later"
 msgstr ""
 
-#: includes/admin-review-request.php:127
+#: includes/admin-review-request.php:123
 msgid "I need help first"
 msgstr ""
 
-#: includes/admin-review-request.php:130
+#: includes/admin-review-request.php:126
 msgid "No thanks"
 msgstr ""
 
@@ -719,68 +723,68 @@ msgstr ""
 msgid "How to get these details"
 msgstr ""
 
-#: includes/admin-source-health.php:147
+#: includes/admin-source-health.php:143
 msgid "Testimonials Block: a review platform stopped answering."
 msgstr ""
 
-#: includes/admin-source-health.php:153
+#: includes/admin-source-health.php:149
 msgid "A badge has no figure from its platform. A platform badge stays hidden on your pages until the platform answers or you type a score."
 msgstr ""
 
-#: includes/admin-source-health.php:154
+#: includes/admin-source-health.php:150
 msgid "Nothing on your pages is broken: the badge is showing the last figure it managed to fetch, or the one you entered by hand. It is just no longer current."
 msgstr ""
 
-#: includes/admin-source-health.php:164
+#: includes/admin-source-health.php:160
 msgid "(the badge is still showing the last figure that did arrive from this platform)"
 msgstr ""
 
-#: includes/admin-source-health.php:166
+#: includes/admin-source-health.php:162
 msgid "(the badge is showing the rating you entered by hand, which is the intended fallback)"
 msgstr ""
 
-#: includes/admin-source-health.php:168
+#: includes/admin-source-health.php:164
 msgid "(this platform has never answered, so its badge stays hidden until you type a score)"
 msgstr ""
 
-#: includes/admin-source-health.php:175
-#: includes/admin-source-health.php:291
+#: includes/admin-source-health.php:171
+#: includes/admin-source-health.php:287
 msgid "Check Review Sources"
 msgstr ""
 
-#: includes/admin-source-health.php:178
+#: includes/admin-source-health.php:174
 msgid "Dismiss"
 msgstr ""
 
-#: includes/admin-source-health.php:228
+#: includes/admin-source-health.php:224
 msgid "Testimonials Block review platforms"
 msgstr ""
 
-#: includes/admin-source-health.php:236
+#: includes/admin-source-health.php:232
 msgid "Your review platforms are answering"
 msgstr ""
 
-#: includes/admin-source-health.php:242
+#: includes/admin-source-health.php:238
 msgid "Every review platform you have connected returned its rating on the last check."
 msgstr ""
 
-#: includes/admin-source-health.php:263
+#: includes/admin-source-health.php:259
 msgid "No review platforms are connected"
 msgstr ""
 
-#: includes/admin-source-health.php:264
+#: includes/admin-source-health.php:260
 msgid "Nothing to check. Platform badges show the score you typed, and stay hidden without one. This is not a problem: it is only worth knowing if you expected a live score."
 msgstr ""
 
-#: includes/admin-source-health.php:282
+#: includes/admin-source-health.php:278
 msgid "A review platform is not answering"
 msgstr ""
 
-#: includes/admin-source-health.php:285
+#: includes/admin-source-health.php:281
 msgid "A rating badge could not read its platform. A platform badge stays hidden on your pages until the platform answers or you type a score."
 msgstr ""
 
-#: includes/admin-source-health.php:286
+#: includes/admin-source-health.php:282
 msgid "A rating badge could not read its platform and is falling back to the last figure it had, or to the one you entered by hand. Nothing on the page is broken; the number is just not current."
 msgstr ""
 
@@ -920,7 +924,7 @@ msgstr ""
 
 #: includes/admin-submissions.php:363
 #: includes/admin-submissions.php:408
-#: includes/cpt.php:211
+#: includes/cpt.php:215
 #: includes/privacy.php:75
 #: includes/review-sources.php:52
 #: includes/review-sources.php:142
@@ -973,110 +977,111 @@ msgstr ""
 msgid "Submissions pages"
 msgstr ""
 
-#: includes/cpt.php:31
+#: includes/cpt.php:33
 #: build/blocks/index.js build/blocks/view.js
 msgid "Testimonial"
 msgstr ""
 
-#: includes/cpt.php:32
+#: includes/cpt.php:34
 #: includes/display-cpt.php:12
 msgid "Add New"
 msgstr ""
 
-#: includes/cpt.php:33
+#: includes/cpt.php:35
 msgid "Add New Testimonial"
 msgstr ""
 
-#: includes/cpt.php:34
+#: includes/cpt.php:36
 msgid "Edit Testimonial"
 msgstr ""
 
-#: includes/cpt.php:35
+#: includes/cpt.php:37
 msgid "New Testimonial"
 msgstr ""
 
-#: includes/cpt.php:36
+#: includes/cpt.php:38
 msgid "View Testimonial"
 msgstr ""
 
-#: includes/cpt.php:37
+#: includes/cpt.php:39
 msgid "Search Testimonials"
 msgstr ""
 
-#: includes/cpt.php:38
+#: includes/cpt.php:40
 msgid "No testimonials found"
 msgstr ""
 
-#: includes/cpt.php:39
+#: includes/cpt.php:41
 msgid "No testimonials found in Trash"
 msgstr ""
 
-#: includes/cpt.php:40
+#: includes/cpt.php:42
+#: build/admin-dashboard.js
 msgid "All Testimonials"
 msgstr ""
 
-#: includes/cpt.php:65
+#: includes/cpt.php:68
 msgid "Testimonial Categories"
 msgstr ""
 
-#: includes/cpt.php:66
+#: includes/cpt.php:69
 msgid "Testimonial Category"
 msgstr ""
 
-#: includes/cpt.php:67
+#: includes/cpt.php:70
 msgid "Categories"
 msgstr ""
 
-#: includes/cpt.php:68
+#: includes/cpt.php:71
 msgid "All Categories"
 msgstr ""
 
-#: includes/cpt.php:69
+#: includes/cpt.php:72
 msgid "Edit Category"
 msgstr ""
 
-#: includes/cpt.php:70
+#: includes/cpt.php:73
 msgid "Add New Category"
 msgstr ""
 
-#: includes/cpt.php:71
+#: includes/cpt.php:74
 msgid "Search Categories"
 msgstr ""
 
-#: includes/cpt.php:72
+#: includes/cpt.php:75
 msgid "No categories found"
 msgstr ""
 
-#: includes/cpt.php:136
+#: includes/cpt.php:140
 msgid "Testimonial Details"
 msgstr ""
 
-#: includes/cpt.php:159
+#: includes/cpt.php:163
 msgid "Rating (0 to 5, 0 for no rating)"
 msgstr ""
 
-#: includes/cpt.php:163
-#: includes/cpt.php:210
+#: includes/cpt.php:167
+#: includes/cpt.php:214
 #: build/blocks/index.js build/blocks/view.js
 msgid "Designation"
 msgstr ""
 
-#: includes/cpt.php:167
+#: includes/cpt.php:171
 #: includes/privacy.php:74
 #: build/blocks/index.js build/blocks/view.js
 msgid "Company"
 msgstr ""
 
-#: includes/cpt.php:170
+#: includes/cpt.php:174
 msgid "Use the title for the person's name, the content for the review, and the featured image for their photo."
 msgstr ""
 
-#: includes/cpt.php:205
+#: includes/cpt.php:209
 msgid "Classic Shortcode"
 msgstr ""
 
-#: includes/cpt.php:233
-#: includes/display-cpt.php:126
+#: includes/cpt.php:237
+#: includes/display-cpt.php:127
 #: build/admin/post.js build/blocks/index.js
 msgid "Copy To Clipboard"
 msgstr ""
@@ -1130,7 +1135,7 @@ msgstr ""
 msgid "Shortcode"
 msgstr ""
 
-#: includes/display-cpt.php:104
+#: includes/display-cpt.php:105
 msgid "Block Shortcode"
 msgstr ""
 
@@ -1210,11 +1215,11 @@ msgstr ""
 msgid "Thank you! Your testimonial has been submitted, but the photo could not be saved."
 msgstr ""
 
-#: includes/import-sources.php:50
+#: includes/import-sources.php:32
 msgid "WooCommerce product reviews"
 msgstr ""
 
-#: includes/import-sources.php:268
+#: includes/import-sources.php:250
 msgid "Verified buyer"
 msgstr ""
 
@@ -1389,6 +1394,10 @@ msgstr ""
 
 #: includes/privacy.php:141
 msgid "Testimonials: a photo was kept because the site also uses it elsewhere. Delete it in the Media Library if it shows this person."
+msgstr ""
+
+#: includes/rest-access.php:54
+msgid "Sorry, you are not allowed to view this."
 msgstr ""
 
 #: includes/review-import.php:17
@@ -1872,6 +1881,806 @@ msgstr ""
 msgid "Press Ctrl+C to copy"
 msgstr ""
 
+#: build/admin-dashboard.js
+msgid "Testimonials is a WordPress plugin that lets you showcase customer reviews, star ratings, video testimonials, trust badges, and interactive feedback forms."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Add Testimonial Block"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Grids & Lists"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Centered Cards Grid"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Gradient Border Grid"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Minimalist Reviews Grid"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Testimonials List"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Compact Reviews List"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Avatar Reviews List"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Masonry & Stacks"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Testimonials Masonry"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Stacked Review Cards"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Floating Avatar Bubbles"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Sliders & Carousels"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Testimonials Slider"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Coverflow Carousel"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "3D Flip Perspective Carousel"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Marquee & Toasts"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Testimonials Marquee"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Social Proof Toast"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Spotlight & Story"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Hero Testimonial Spotlight"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Quote Box Showcase"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Speech Bubble Cards"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Customer Journey Timeline"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Customer Case Study"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Video & Audio"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Video Testimonials"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Audio Testimonials"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Before / After"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Ratings & Stats"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Rating Summary"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Star Rating Progress Bars"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Testimonial Stats"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Comparison Review Table"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Badges & Trust"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Google Reviews Badge"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Facebook Recommendation Badge"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "G2 Review Badge"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Capterra Score Badge"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Trustpilot Score Badge"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Floating Review Badge"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Verified Buyer Trust Seal"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Trust Badges"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Client Logos"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Feedback & Forms"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Testimonial Form"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "FAQ Review Accordion"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Popup Modal Review Trigger"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Grid"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Slider"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Video"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Form"
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "Badges"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Select Testimonial Layout"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Add the Testimonials"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/b testimonials</strong> to find and insert the B Testimonials block."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Choose Layout & Child Block"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Select from <strong>39 modern layouts</strong> (Grid, Slider, Video, Marquee, Rating Summary, Feedback Form) on the canvas or via the Popup Modal."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Configure Content Source"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Choose between <strong>Manual Items</strong> or <strong>Testimonials CPT</strong> (reusable testimonials managed under Testimonials menu)."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Publish"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Once everything is configured, click Publish. Make sure you have entered the <strong>Name</strong>, <strong>Designation</strong>, <strong>Review Text</strong>, and <strong>Rating</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "ShortCode"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Create & Publish a Testimonial"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Go to <strong>Testimonials &rsaquo; All Testimonials</strong>, click <strong>Add New</strong>, fill in the review details, and publish."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Copy the Classic Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "In the <strong>All Testimonials</strong> list, click the shortcode in the <strong>Classic Shortcode</strong> column to copy it (e.g. <code>[bpbtb_testimonial id=123]</code>). It renders that single review."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Or Copy a Block Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Go to <strong>Testimonials &rsaquo; Shortcode</strong>, pick a layout (grid, slider, video, and more), publish it, then copy the <strong>Block Shortcode</strong> shown above the block (e.g. <code>[bpbtb_testimonials_block id=456]</code>): it renders that whole saved layout."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Testimonials Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Paste It Anywhere"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Drop either shortcode into any post, page, widget, or page-builder row. Edit the source once and every copy updates."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Create Testimonials"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Go to <strong>Testimonials &rsaquo; All Testimonials</strong>, click <strong>Add New</strong>, fill in the details (name, rating, review, designation), and publish."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Add a Shortcode Widget"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Open the Elementor editor on any page. Search for the <strong>Shortcode</strong> widget and drag it to your desired location on the canvas."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Enter & Preview"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Paste the block shortcode into the widget, then preview and update the page."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Theme / PHP"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Go to <strong>Testimonials &rsaquo; All Testimonials</strong>, click <strong>Add New</strong>, configure your testimonial details, then publish."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Open Your Template"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Open the theme template file where you want to display testimonials: for example <code>single.php</code>, <code>page.php</code>, or a custom template part."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Use WP_Query"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Query testimonials with <code>&lt;?php $testimonials = get_posts(['post_type' =&gt; 'testimonial', 'posts_per_page' =&gt; 6]); ?&gt;</code> and loop through them to render in your custom HTML template."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Security"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Visitors who are not logged in can no longer list testimonials, testimonial blocks or categories through the REST API."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Fix"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Names, designations and reviews no longer offer links in the editor, because a link never showed on the page. Bold, italic, strikethrough, subscript and superscript still work."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The review request, the submissions notice and the review source warning show only on the plugin's own screens, not on the Plugins page."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The dashboard, the item cards in the editor and the slider loading spinner use class and animation names that start with the plugin prefix."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The readme and the Import / Export screen name only the sources that work: Strong Testimonials and WooCommerce product reviews."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Improvement"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The dashboard texts, its menu and the labels of new items can be translated."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Sanitized testimonial text, icons, poster image URLs and data from review platforms."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Visitor input can no longer run shortcodes or change block settings."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Removed the TrustBox and G2 Badge embed code fields. Set a typed or API score for those badges."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "All review platforms work. Trustpilot, G2 and Capterra are no longer hidden, including ratings you enter by hand."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page, also on sites that used the plugin before."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Opening the dashboard after activation loads nothing from other sites."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The plugin's files keep the same version on every page load, so browsers can cache them."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The Immer library is updated to its latest version."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The Welcome page no longer shows an upgrade box, an Upgrade to Pro link or a Free Plan badge. There is no Pro version of this plugin."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Backslashes in a submitted or imported review are kept."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The review source warning no longer shows on the main WordPress Dashboard. It shows on the Plugins page and the plugin's own screens."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Half star ratings no longer cause a PHP notice in the testimonial list."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Deactivating the plugin stops the hourly review refresh. Deleting it also removes its last saved notice settings."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The readme lists every outside service with its Terms and Privacy links."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Demos in the dashboard now open in a new browser tab."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "New Video Testimonials blocks keep their sample card off the live page until you add your own video. Blocks you already use do not change."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Copying a shortcode copies all of it. The closing bracket was cut off for longer post IDs."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The NPS Poll settings and the review warning no longer stop with an error when they get data in an unexpected format."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The old [testimonial] and [testimonials_block] shortcodes no longer replace the same shortcode of another plugin."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The Testimonial Form and the poll work for logged-in visitors on a cached page."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Permanently deleting a testimonial also deletes the photo sent with it, unless the site uses the photo elsewhere."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "A review that comes without a rating shows no stars instead of five."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "CSV export and import keep the status of each testimonial."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The Testimonial Form works on pages cached for more than 12 hours."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Deleting the plugin with its data keeps images the site uses elsewhere."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Rating Summary and Star Rating Bars never mix sample numbers with your saved testimonials."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Uninstalling removes saved API keys and keeps the ratings you typed, unless you chose to delete the data."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The All Blocks page fits small screens."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Editing one item of a new toast, comparison table or trust badges block no longer shows the other sample items to visitors."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "CSV export and import keep scheduled testimonials and passwords, and the same file is not imported twice."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The Testimonial Form says when a photo is too large or of the wrong type."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The Submissions page has page links."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "A new Customer Case Study block keeps its sample text off the live page."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "A new Review Badge Widget no longer adds a review count you did not type."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "CSV import turns ratings out of 10 or 100 into stars out of 5."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "CSV import accepts files with a link in a review on every PHP version."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "A review platform that answers in an unexpected format no longer breaks the page."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The Testimonial Form refuses a PNG photo that is cut off."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The Masonry layout no longer stops with an error when a column number was saved as text."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The sample reviews in the block patterns stay off the live page until you change them."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "A wrong review count from a platform is ignored, and an unknown Facebook recommendation gets no stars."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Review schema is also off on the sites of a multisite network when the plugin is new there."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The Ask for a Review pattern lists the reviews you approve."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "A space or Enter typed into a review in the editor is no longer lost."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Erasing personal data keeps a photo the site also uses elsewhere."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "CSV import adds a row that is twice in the same file once, and reads 4,5, 8/10 and 4 stars."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Sliders, the marquee, the card stack and the floating bubbles stand still for visitors whose device asks for less motion."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The daily Google request limit also holds when many visitors come at the same moment."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The slider arrows sit on both sides on right to left sites."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "A Trustpilot or G2 badge keeps its last live rating when the platform cannot be read for a while."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The styles of the sliders, the editor panels and the dashboard no longer reach other plugins."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The lists of pages and posts mark a page that still shows sample reviews, and the block says so in the editor."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Class names and CSS variables on the page start with bpbtb. A site that already had the plugin keeps the old names too, so your own CSS keeps working."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "New trust, verified and review badge blocks stay off the live page until you add your own text or score."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Tweak"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The help buttons on this page open the FAQ of the plugin."
+msgstr ""
+
+#: build/admin-dashboard.js build/blocks/index.js
+msgid "New"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Category dropdown under Content Source. You can now pin a block to one category. 1.0.5 said it could do this but the setting was missing."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Show More button for the grid, list, masonry, timeline, audio and video layouts. It shows the first few testimonials and each click adds more. It works with the filter and the search."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Show More Button style panel: colors, hover colors, font size, roundness, border, width, spacing and alignment."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Filter bar buttons now have 20 style options instead of 6. This includes Normal, Hover and Selected colors, text, shape, layout and spacing."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Search box has its own Style panel: colors, placeholder color, font size, padding, border, roundness, width and position."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "A testimonial with no photo now shows a circle with the first letter of the name, instead of a broken image."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The editor always showed five stars on every testimonial. It now shows the real rating, and the designation and company as well."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The black outline around the search box when you click it is gone. The border turns the accent color instead."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Changing Category, Number, Order By or Order in the editor now shows an \"Updating preview\" label and a status line, so you can tell it is working."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The Number slider waits until you stop dragging before it loads testimonials."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The Slug and Custom Fields boxes are removed from the testimonial screen. Nothing used them."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Trustpilot, G2 and Capterra are hidden from the Review Sources page for now, because their data cannot be read on a free plan. Those blocks still work with the figures you type in."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The \"How to get these details\" link now opens the Google or Facebook steps directly."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Schema.org structured data. Every testimonial block now feeds Review and AggregateRating JSON-LD, which is what Google reads to show star ratings in search results. It is on by default and needs no setup."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "One consolidated document per page rather than one per block, so a page carrying a grid and a slider no longer publishes two competing aggregate ratings, which search engines treat as a markup error rather than as two ratings."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "A Rating Summary block carrying a real average and review count declares the page's aggregate rating outright, in preference to averaging whichever testimonials happen to be on screen."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Six filters for developers: see the Developers section."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Performance"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The editor bundle is 81% smaller: 3.89 MB down to 723 KB. The icon picker's three icon sets (Font Awesome, Bootstrap and Lucid) come to 3.35 MB of JSON, and they were compiled into the bundle every one of the forty blocks shares. Opening the editor downloaded and parsed all of it before a single block was on the canvas, whether or not anyone went near an icon. They are now fetched on demand, when the Icon panel is actually opened."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "No change to what the picker does or how icons are stored: the same three sets, still saved as inline SVG."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Block patterns"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Seven ready-made sections, under \"Testimonials & Social Proof\" in the inserter: Wall of Love, SaaS Hero with Rating, E-commerce Social Proof, Agency Results & Testimonials, Review Platform Trust Bar, Scrolling Testimonial Marquee and Ask for a Review."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Each arrives as a finished section (heading, layout, spacing and sample testimonials) rather than as a single default block to build out by hand."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Popup panel for the Popup Modal Review Trigger: the modal was inline styles no panel could reach."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Poll Style, Badge Score, FAQ row box and Trust Badges box/icon/text panels."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Field label, placeholder and input styling controls for the Testimonial Form and NPS Poll."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Badge Logo size control for the Google, Capterra, Facebook, Trustpilot and G2 marks."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Alignment control for the review badges and Social Proof Toast."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Corner wash, card hover, header strip, avatar ring and card corner tint controls."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Gradient Border Grid now draws the gradient border and star badges it is named for."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Trust Badges Icon panel follows the Badges repeater, one slot per badge."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Speech Bubble tail colour pickers show the colour actually in use."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Trust Badges editor preview now draws the same icon and colour per badge as the page."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Corner wash and card hover now reach every card the Card panel paints."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Client Logos hover restores colour inside the editor."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Before / After slider releases from the pointer when the drag ends."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Expanded to 39 child block layouts, plus social proof and rating badges."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Testimonials CPT, Customer Submissions dashboard and NPS Poll dashboard."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Block Switcher: change the layout from the sidebar."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Security hardening: output escaping, input sanitization and nonce verification."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Added modern React Admin Dashboard."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Added 28 new child blocks (40 total child blocks)."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Added Customer Submissions Management System."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "View More Changelogs"
+msgstr ""
+
 #: build/blocks/index.js
 msgid "Auto (image height)"
 msgstr ""
@@ -1886,10 +2695,6 @@ msgstr ""
 
 #: build/blocks/index.js
 msgid "after image"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Slider"
 msgstr ""
 
 #: build/blocks/index.js
@@ -2097,10 +2902,6 @@ msgid "Photo upload"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Form"
-msgstr ""
-
-#: build/blocks/index.js
 msgid "Title"
 msgstr ""
 
@@ -2260,10 +3061,6 @@ msgstr ""
 msgid "Number color"
 msgstr ""
 
-#: build/blocks/index.js
-msgid "Badges"
-msgstr ""
-
 #: build/admin-dashboard.js build/blocks/index.js build/blocks/view.js
 msgid "Badge"
 msgstr ""
@@ -2318,10 +3115,6 @@ msgstr ""
 
 #: build/blocks/index.js
 msgid "Videos"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Video"
 msgstr ""
 
 #: build/blocks/index.js
@@ -3905,6 +4698,10 @@ msgid "Used by the category filter buttons. Put a comma between names to add thi
 msgstr ""
 
 #: build/blocks/index.js
+msgid "New Section"
+msgstr ""
+
+#: build/blocks/index.js
 msgid "Case Study Sections:"
 msgstr ""
 
@@ -4938,15 +5735,7 @@ msgid "Play Icon"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Testimonials Slider"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Interactive carousel slider with navigation dots."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Testimonials List"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -4954,15 +5743,7 @@ msgid "Clean, vertical list representation of reviews."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Testimonials Masonry"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Staggered grid layout for variable height cards."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Testimonials Marquee"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -4970,19 +5751,7 @@ msgid "Smooth infinite ticker tape / scrolling reviews."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "New"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Rating Summary"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Overall score & star rating distribution summary."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Testimonial Stats"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -4990,23 +5759,11 @@ msgid "Key statistics, satisfaction percentages & counters."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Trust Badges"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Security, guarantee, and award badges."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Client Logos"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Client and partner logos in a grid."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Video Testimonials"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5022,15 +5779,7 @@ msgid "Comparison showcase for results & transformation."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Testimonial Form"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Frontend form for collecting customer reviews."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Centered Cards Grid"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5042,15 +5791,7 @@ msgid "Popular"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Gradient Border Grid"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Modern gradient border cards with star badges."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Coverflow Carousel"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5062,15 +5803,7 @@ msgid "3D"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Compact Reviews List"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Space-saving minimal customer testimonial list."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Avatar Reviews List"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5078,15 +5811,7 @@ msgid "Prominent avatar & customer spotlight review rows."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Quote Box Showcase"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Bold quote mark styling with accent backgrounds."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Speech Bubble Cards"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5094,15 +5819,7 @@ msgid "Chat bubble style testimonial cards."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Customer Journey Timeline"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Vertical timeline of customer success stories."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Stacked Review Cards"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5110,15 +5827,7 @@ msgid "Overlapping stacked review card deck."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Customer Case Study"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Challenge, solution and result of each customer."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Google Reviews Badge"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5126,15 +5835,7 @@ msgid "Google rating and review count badge."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Trustpilot Score Badge"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Trustpilot style rating & review summary badge."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "G2 Review Badge"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5142,15 +5843,7 @@ msgid "G2 rating and category badge."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Floating Review Badge"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Your rating and review count in one badge."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Star Rating Progress Bars"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5158,15 +5851,7 @@ msgid "5-star rating breakdown bars & percentage stats."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Social Proof Toast"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Small popup that shows short messages one by one."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Audio Testimonials"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5182,23 +5867,11 @@ msgid "Quick Net Promoter Score (NPS) feedback poll."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Comparison Review Table"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Customers, ratings and reviews in a table."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "FAQ Review Accordion"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Collapsible FAQ & customer feedback accordion."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Hero Testimonial Spotlight"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5210,15 +5883,7 @@ msgid "Hero"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Minimalist Reviews Grid"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Clean monochrome review cards with subtle hover elevation."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "3D Flip Perspective Carousel"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5226,15 +5891,7 @@ msgid "Interactive 3D perspective flip card carousel slider."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Floating Avatar Bubbles"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Floating customer photos with their reviews in bubbles."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Facebook Recommendation Badge"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
@@ -5242,23 +5899,11 @@ msgid "Facebook Page rating and recommendation badge."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Capterra Score Badge"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "Software review rating summary badge styled like Capterra."
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js
-msgid "Verified Buyer Trust Seal"
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
 msgid "A trust seal with your own title and text."
-msgstr ""
-
-#: build/admin-dashboard.js build/blocks/index.js
-msgid "Popup Modal Review Trigger"
 msgstr ""
 
 #: build/admin-dashboard.js build/blocks/index.js

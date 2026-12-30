@@ -95,11 +95,11 @@
 
 /*
  * bpl-tools lays out the header under `.bpbtb-bPlDashboard *`, which zeroes every
- * descendant margin before `.pluginInfo h1` puts back its 8px right one. This
+ * descendant margin before `.bpbtb-pluginInfo h1` puts back its 8px right one. This
  * page has no .bpbtb-bPlDashboard ancestor, so the h1 keeps the browser default
  * `margin: .67em 0` instead -- 16.08px top and bottom at its 24px size.
  *
- * `.pluginInfo { min-height: 70px }` hides that at normal widths, which is why
+ * `.bpbtb-pluginInfo { min-height: 70px }` hides that at normal widths, which is why
  * both headers measure exactly 75px down to 600px. It shows up once the header
  * wraps: 163.2px here against 160px on the dashboard at 480px.
  *

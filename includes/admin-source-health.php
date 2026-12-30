@@ -100,10 +100,6 @@ class BPBTB_Source_Health {
 			return false;
 		}
 
-		if ( 'plugins' === $screen->base ) {
-			return true;
-		}
-
 		if ( isset( $screen->post_type ) && 'testimonial' === $screen->post_type ) {
 			return true;
 		}

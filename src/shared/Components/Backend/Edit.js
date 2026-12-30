@@ -42,7 +42,7 @@ import { upload } from "../../utils/icons";
 import { clickable } from "../../utils/a11y";
 import usePreviewDevice from "../../utils/usePreviewDevice";
 import useReviewSource, { withLiveReview } from "../../utils/useReviewSource";
-import { sanitizeInlineHtml } from "../../utils/sanitizeInlineHtml";
+import { sanitizeInlineHtml, INLINE_FORMATS } from "../../utils/sanitizeInlineHtml";
 import { getBadgePlatform } from "../../utils/reviewSources";
 import { DEFAULT_AVATAR } from "../../utils/defaultAvatar";
 import { useOwnNumbers } from "../../utils/sampleData";
@@ -465,6 +465,7 @@ const Edit = (props) => {
           onChange={(val) => setField("name", val)}
           placeholder={__("Enter your name", "b-testimonials-block")}
           inlineToolbar
+          allowedFormats={INLINE_FORMATS}
         />
       ),
 
@@ -476,6 +477,7 @@ const Edit = (props) => {
           onChange={(val) => setField("deg", val)}
           placeholder={__("Enter your designation", "b-testimonials-block")}
           inlineToolbar
+          allowedFormats={INLINE_FORMATS}
         />
       ),
 
@@ -680,6 +682,7 @@ const ReviewText = ({
           onChange={(val) => updateItem("reviewText", val)}
           placeholder={__("Enter your review", "b-testimonials-block")}
           inlineToolbar
+          allowedFormats={INLINE_FORMATS}
         />
       )}
 

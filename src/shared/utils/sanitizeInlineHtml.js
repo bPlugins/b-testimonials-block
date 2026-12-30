@@ -12,6 +12,17 @@ const ALLOWED_TAGS = new Set([
   "MARK", "SMALL", "SUB", "SUP", "BR", "SPAN",
 ]);
 
+// The formats the editor toolbar offers on these fields: only the ones that
+// survive the list above. A link or a colour would show in the editor and be
+// dropped on the page.
+export const INLINE_FORMATS = [
+  "core/bold",
+  "core/italic",
+  "core/strikethrough",
+  "core/subscript",
+  "core/superscript",
+];
+
 const sanitizeNode = (sourceNode, doc) => {
   const out = [];
   sourceNode.childNodes.forEach((child) => {

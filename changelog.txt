@@ -2,6 +2,20 @@ Testimonials Block changelog
 
 The readme shows only the latest release. This file has every release.
 
+= 1.0.9 =
+**Security**
+* Visitors who are not logged in can no longer list testimonials, testimonial blocks or categories through the REST API.
+
+**Fix**
+* Names, designations and reviews no longer offer links in the editor, because a link never showed on the page. Bold, italic, strikethrough, subscript and superscript still work.
+* The review request, the submissions notice and the review source warning show only on the plugin's own screens, not on the Plugins page.
+* The dashboard, the item cards in the editor and the slider loading spinner use class and animation names that start with the plugin prefix.
+* The readme and the Import / Export screen name only the sources that work: Strong Testimonials and WooCommerce product reviews. The Real Testimonials and Site Reviews imports were taken out because they did not read those plugins correctly.
+* changelog.txt lists every release again, including 1.0.7, 1.0.2 and 1.0.1.
+
+**Improvement**
+* The dashboard texts, its menu and the labels of new items can be translated.
+
 = 1.0.8 - 28 December 2026 =
 **Security**
 * Sanitized testimonial text, icons and poster image URLs.
@@ -130,6 +144,21 @@ The readme shows only the latest release. This file has every release.
 * Testimonials sent through the form are now part of the WordPress privacy tools: export, erase and suggested privacy policy text.
 * Pages and the editor load the plugin's shared stylesheet and script once, not once for every block type, so they load faster.
 * Swiper, the slider library, is updated to the latest version and loads only on pages that show a slider. The slider arrows look the same, and the arrows in the Coverflow and 3D layouts now move one card at a time.
+
+= 1.0.7 - 10 December 2026 =
+* Testimonial text, icons and poster image URLs are sanitized.
+* All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again.
+* Nothing is loaded from other sites on activation or in the dashboard. On new installs Google Fonts stay off until you turn them on in Settings. Sites that used the plugin before keep their fonts.
+* The plugin loads its files only on its own admin pages and in the block editor, and its notices show only there and on the Plugins page.
+* New: Review schema switch on the Settings page. It is off on new installs. Sites that used the plugin before keep their schema on.
+* New: [bpbtb_testimonial] and [bpbtb_testimonials_block] shortcodes. The old [testimonial] and [testimonials_block] keep working.
+* Removed the Our Plugins tab and the local demo preview. Demos open on bblockswp.com in a new tab.
+* Review badges no longer show a sample score on the live page, and the Review Badge Widget no longer shows your testimonial count as a platform count.
+* Connect with Facebook saves the Page again, and a TrustBox code without the loader script now shows the widget.
+* Testimonials sent through the form are part of the WordPress privacy export and erase tools.
+* Every text in the plugin can be translated.
+* The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.
+* Swiper and Immer are updated, and several small fixes.
 
 = 1.0.6 - 30 September 2026 =
 **New**
@@ -298,6 +327,12 @@ The readme shows only the latest release. This file has every release.
 * **Fix:** Resolved WordPress Plugin Check (PCP) compliance - fixed all errors and warnings for internationalization, variable prefixing, and escape output standards.
 * **Fix:** Ensured 100% backward compatibility - existing legacy blocks and user data are seamlessly preserved after update.
 * **Fix:** Corrected CSS selector scoping in dynamic styles to prevent leaking into parent containers.
+
+= 1.0.2 - 12 April 2025 =
+* Some issues fixed.
+
+= 1.0.1 - 26 February 2025 =
+* Added screenshots, logo, banner, and feature list.
 
 = 1.0.0 =
 * Initial public release with a single Testimonials block.

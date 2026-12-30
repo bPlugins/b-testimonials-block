@@ -29,7 +29,7 @@ Build testimonial, review, rating and social proof sections in the block editor.
 * **Responsive and easy to style**: columns and gaps per device, plus colors, typography, spacing, borders, shadows, avatars and stars. Long reviews get a Read More link.
 * **Rich results**: turn on **Review schema** in Settings to add Schema.org Review and AggregateRating JSON-LD. Google decides whether to show stars.
 * **Patterns**: seven ready sections, such as Wall of Love and Ask for a Review.
-* **Import**: bring testimonials from Strong Testimonials, Real Testimonials, Site Reviews or WooCommerce reviews, import Facebook recommendations, or use CSV. The other plugin is not changed.
+* **Import**: bring testimonials from Strong Testimonials or WooCommerce reviews, import Facebook recommendations, or use CSV. The other plugin is not changed.
 * **Accessible**: ratings, filters, toggles and dialogs work with the keyboard and screen readers.
 
 = Quick start =
@@ -49,7 +49,7 @@ If the plugin helps you, a [review on WordPress.org](https://wordpress.org/suppo
 
 = Can I move my testimonials from another plugin? =
 
-Yes. Go to **Testimonials > Import / Export**. Strong Testimonials, Real Testimonials, Site Reviews and WooCommerce product reviews are found even when that plugin is deactivated. Nothing in it is changed, and items already imported are skipped if you run it again.
+Yes. Go to **Testimonials > Import / Export**. Strong Testimonials and WooCommerce product reviews are found even when that plugin is deactivated. Nothing in it is changed, and items already imported are skipped if you run it again.
 
 = Do my testimonials show as stars in Google? =
 
@@ -201,7 +201,7 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * Google ratings and reviews are no longer saved, as Google's terms require. Badges read them when shown, up to 30 times a day, and Google reviews can no longer be imported. Testimonials already imported stay.
 * All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again.
 * Nothing is loaded from other sites on activation or in the dashboard. Google Fonts stay off until you turn them on in Settings, also on sites that used the plugin before.
-* The plugin loads its files only on its own admin pages and in the block editor, and its notices show only there and on the Plugins page.
+* The plugin loads its files only on its own admin pages and in the block editor, and its notices show only there.
 * New: Review schema switch on the Settings page. It is off on new installs. Sites that used the plugin before keep their schema on.
 * New: `[bpbtb_testimonial]` and `[bpbtb_testimonials_block]` shortcodes. The old `[testimonial]` and `[testimonials_block]` keep working.
 * Removed the Our Plugins tab and the local demo preview. Demos open on bblockswp.com in a new tab.

@@ -295,7 +295,7 @@ class BPBTB_Import_Export_Page {
 
 			<?php if ( empty( $survey ) ) : ?>
 				<p>
-					<?php esc_html_e( 'No testimonials from another plugin were found on this site. Strong Testimonials, Real Testimonials, Site Reviews and WooCommerce product reviews are detected automatically, including when the other plugin has been deactivated.', 'b-testimonials-block' ); ?>
+					<?php esc_html_e( 'No testimonials from another plugin were found on this site. Strong Testimonials and WooCommerce product reviews are detected automatically, including when the other plugin has been deactivated.', 'b-testimonials-block' ); ?>
 				</p>
 			<?php else : ?>
 				<p>

@@ -37,10 +37,6 @@ class BPBTB_Review_Request {
 			return false;
 		}
 
-		if ( 'plugins' === $screen->base ) {
-			return true;
-		}
-
 		if ( isset( $screen->post_type ) && 'testimonial' === $screen->post_type ) {
 			return true;
 		}

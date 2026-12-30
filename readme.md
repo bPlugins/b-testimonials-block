@@ -16,11 +16,12 @@ Features, FAQ, external services and the changelog are in [readme.txt](readme.tx
 
 ## Build
 
-The source imports shared components from [bpl-tools](https://github.com/bPlugins/bpl-tools) (version 3.2.1), which has to sit next to the plugin folder:
+The source imports shared components from [bpl-tools](https://github.com/bPlugins/bpl-tools) (version 3.2.1, commit `93af000`), which has to sit next to the plugin folder:
 
 ```bash
 git clone https://github.com/bPlugins/b-testimonials-block.git
-git clone --branch v3.2.1 https://github.com/bPlugins/bpl-tools.git
+git clone https://github.com/bPlugins/bpl-tools.git
+git -C bpl-tools checkout 93af000
 cd b-testimonials-block
 npm ci
 npm run build

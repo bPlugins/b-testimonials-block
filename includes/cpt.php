@@ -4,6 +4,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/rest-access.php';
+
 function bpbtb_sanitize_rating( $value ) {
 	if ( ! is_numeric( $value ) ) {
 		return 0.0;
@@ -45,15 +47,16 @@ function bpbtb_register_testimonial_cpt() {
 	register_post_type(
 		'testimonial',
 		[
-			'labels'       => $labels,
-			'public'       => false,
-			'show_ui'      => true,
-			'show_in_rest' => true,
-			'menu_icon'    => 'dashicons-format-quote',
-			'has_archive'  => false,
-			'rewrite'      => false,
-			'supports'     => [ 'title', 'editor', 'thumbnail', 'custom-fields' ],
-			'taxonomies'   => [ 'testimonial_category' ],
+			'labels'                => $labels,
+			'public'                => false,
+			'show_ui'               => true,
+			'show_in_rest'          => true,
+			'rest_controller_class' => 'BPBTB_REST_Posts_Controller',
+			'menu_icon'             => 'dashicons-format-quote',
+			'has_archive'           => false,
+			'rewrite'               => false,
+			'supports'              => [ 'title', 'editor', 'thumbnail', 'custom-fields' ],
+			'taxonomies'            => [ 'testimonial_category' ],
 		]
 	);
 
@@ -71,12 +74,13 @@ function bpbtb_register_testimonial_cpt() {
 				'search_items'  => __( 'Search Categories', 'b-testimonials-block' ),
 				'not_found'     => __( 'No categories found', 'b-testimonials-block' ),
 			],
-			'public'            => false,
-			'show_ui'           => true,
-			'show_admin_column' => true,
-			'show_in_rest'      => true,
-			'hierarchical'      => false,
-			'rewrite'           => false,
+			'public'                => false,
+			'show_ui'               => true,
+			'show_admin_column'     => true,
+			'show_in_rest'          => true,
+			'rest_controller_class' => 'BPBTB_REST_Terms_Controller',
+			'hierarchical'          => false,
+			'rewrite'               => false,
 		]
 	);
 

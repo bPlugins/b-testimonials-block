@@ -7,6 +7,7 @@ import { getLayoutSvgIcon } from '../../utils/icons';
 import { clickable } from '../../utils/a11y';
 import DemoLink from './DemoLink';
 import { createLayoutBlock } from '../../utils/createLayoutBlock';
+import { losesContent } from '../../utils/carryContent';
 
 // Moved to utils/childBlocks so it can be shared with the inserter icons.
 import { CHILD_BLOCKS_LIST, CHILD_BLOCK_CATEGORIES } from '../../utils/childBlocks';
@@ -70,26 +71,39 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 
 	const handleSelectChildBlock = (targetBlockName) => {
 		onRequestClose();
-		if (!clientId) return;
+		if (!clientId || targetBlockName === activeChildName) return;
 
-		try {
-			const newChildBlock = createLayoutBlock(targetBlockName);
+		const source = innerBlocks?.[0] || currentBlock;
+		if (
+			losesContent(source, targetBlockName) &&
+			// eslint-disable-next-line no-alert
+			!window.confirm(__('This layout cannot show the content you added here, so it will be removed from the block. Switch anyway?', 'b-testimonials-block'))
+		) {
+			return;
+		}
 
-			if (currentBlock && currentBlock.name === 'bptmb/b-testimonials') {
-				dispatch('core/block-editor').updateBlockAttributes(clientId, {
+		// Only a block in classic mode needs this. It would be one more Undo step.
+		const leaveClassic = (block) => {
+			if (block.attributes.useClassicEditor || block.attributes.isLegacyBlock) {
+				dispatch('core/block-editor').updateBlockAttributes(block.clientId, {
 					useClassicEditor: false,
 					isLegacyBlock: false,
 				});
+			}
+		};
+
+		try {
+			const newChildBlock = createLayoutBlock(targetBlockName, source);
+
+			if (currentBlock && currentBlock.name === 'bptmb/b-testimonials') {
+				leaveClassic(currentBlock);
 				if (innerBlocks && innerBlocks.length > 0) {
 					dispatch('core/block-editor').replaceBlock(innerBlocks[0].clientId, newChildBlock);
 				} else {
 					dispatch('core/block-editor').insertBlock(newChildBlock, 0, clientId);
 				}
 			} else if (parentBlock && parentBlock.name === 'bptmb/b-testimonials') {
-				dispatch('core/block-editor').updateBlockAttributes(parentBlock.clientId, {
-					useClassicEditor: false,
-					isLegacyBlock: false,
-				});
+				leaveClassic(parentBlock);
 				dispatch('core/block-editor').replaceBlock(clientId, newChildBlock);
 			} else {
 				dispatch('core/block-editor').replaceBlock(clientId, newChildBlock);

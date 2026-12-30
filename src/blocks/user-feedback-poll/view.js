@@ -80,7 +80,8 @@ document.addEventListener('click', (e) => {
 			body: JSON.stringify({
 				mark: parseInt(mark, 10),
 				page_url: window.location.href,
-				page_title: document.title
+				page_title: document.title,
+				token: pollWrapper.dataset.token || ''
 			})
 		}).then((res) => res.json());
 	};

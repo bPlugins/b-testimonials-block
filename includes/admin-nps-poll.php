@@ -128,6 +128,26 @@ function bpbtb_get_nps_poll_stats() {
 	];
 }
 
+/**
+ * Printed with every poll, so a vote counts wherever the poll is shown: in a
+ * list of posts, a widget, a footer or a synced pattern. It has no date, because
+ * a cached page can be old. The vote limits work without it.
+ *
+ * @param mixed $poll_id The block's own id.
+ * @return string
+ */
+function bpbtb_nps_poll_token( $poll_id ) {
+	$poll_id = is_scalar( $poll_id ) ? (string) $poll_id : '';
+
+	return $poll_id . '.' . wp_hash( 'bpbtb_nps_poll|' . $poll_id );
+}
+
+function bpbtb_nps_poll_token_is_valid( $token ) {
+	$dot = is_string( $token ) ? strrpos( $token, '.' ) : false;
+
+	return false !== $dot && hash_equals( bpbtb_nps_poll_token( substr( $token, 0, $dot ) ), $token );
+}
+
 function bpbtb_nps_poll_in_post( $post, $depth = 0 ) {
 	if ( ! $post || 'publish' !== $post->post_status || $depth > 3 ) {
 		return false;
@@ -241,7 +261,8 @@ function bpbtb_handle_nps_poll_submit( $request ) {
 		}
 	}
 
-	if ( ! bpbtb_nps_poll_page_has_poll( $page_url ) ) {
+	// A page cached before 1.0.9 has no token, there the poll is looked up.
+	if ( ! bpbtb_nps_poll_token_is_valid( $params['token'] ?? '' ) && ! bpbtb_nps_poll_page_has_poll( $page_url ) ) {
 		return new WP_REST_Response(
 			[
 				'success' => false,

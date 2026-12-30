@@ -13,12 +13,16 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-// Another copy of the plugin is running from a different folder. The data is its data, so all of it stays.
-if (
-	class_exists( 'BPBTB_Testimonials_Block', false )
-	&& __DIR__ !== dirname( ( new ReflectionClass( 'BPBTB_Testimonials_Block' ) )->getFileName() )
-) {
-	return;
+// Another copy of the plugin in a different folder still needs the data.
+require_once ABSPATH . 'wp-admin/includes/plugin.php';
+foreach ( array_keys( get_plugins() ) as $bpbtb_file ) {
+	if (
+		WP_UNINSTALL_PLUGIN !== $bpbtb_file
+		&& 'b-testimonials-block.php' === basename( $bpbtb_file )
+		&& file_exists( WP_PLUGIN_DIR . '/' . $bpbtb_file ) // The list can be older than a delete in the same request.
+	) {
+		return;
+	}
 }
 
 // Deletes a photo sent through the form together with its testimonial.

@@ -86,7 +86,8 @@ const FeedbackPoll = ({ attributes = {}, isBackend, bt, bd }) => {
     <div
       className="bpbtb-poll-wrapper"
       data-endpoint={attributes.pollEndpoint || ""}
-      data-rest-nonce={attributes.pollRestNonce || ""}>
+      data-rest-nonce={attributes.pollRestNonce || ""}
+      data-token={attributes.pollToken || ""}>
       <h4 className="bpbtb-poll-title">
         {bt || __("How likely are you to recommend us?", "b-testimonials-block")}
       </h4>

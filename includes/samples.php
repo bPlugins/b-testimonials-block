@@ -82,6 +82,7 @@ function bpbtb_old_samples() {
 				'Great experience working with this plugin!',
 				'Solid functionality and easy setup.',
 				'Just left a 5-star review',
+				'Great product and excellent support!',
 			]
 		),
 		'noTexts' => [

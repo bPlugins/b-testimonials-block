@@ -1,13 +1,17 @@
 import { createBlock, getBlockType, getBlockVariations } from '@wordpress/blocks';
 import { __ } from '@wordpress/i18n';
+import { carriedAttributes } from './carryContent';
 
 /**
  * Create a layout block with its labels in the site's language.
  *
  * block.json defaults cannot be translated, and changing them would change the
  * wording on blocks that are already published, so only new blocks get these.
+ *
+ * @param {string} name   Block name.
+ * @param {Object} source Block it replaces, whose testimonials and colours move along.
  */
-export const createLayoutBlock = ( name ) => {
+export const createLayoutBlock = ( name, source ) => {
 	const labels = {
 		lowLabel: __( 'Not likely', 'b-testimonials-block' ),
 		highLabel: __( 'Very likely', 'b-testimonials-block' ),
@@ -57,5 +61,9 @@ export const createLayoutBlock = ( name ) => {
 		};
 	}
 
-	return createBlock( name, attributes );
+	const block = createBlock( name, { ...attributes, ...carriedAttributes( source, name ) } );
+	// The editor would set this right after and make it an Undo step of its own.
+	block.attributes.cId = block.clientId.substring( 0, 10 );
+
+	return block;
 };

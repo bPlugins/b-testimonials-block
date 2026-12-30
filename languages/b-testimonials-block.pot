@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T03:12:58+00:00\n"
+"POT-Creation-Date: 2026-12-30T03:22:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -32,19 +32,6 @@ msgstr ""
 #. Author URI of the plugin
 #: b-testimonials-block.php
 msgid "https://bplugins.com/"
-msgstr ""
-
-#: b-testimonials-block.php:195
-#: includes/admin-menu.php:69
-#: includes/admin-menu.php:71
-#: includes/admin-source-health.php:235
-#: includes/cpt.php:32
-#: includes/cpt.php:43
-#: includes/privacy.php:30
-#: includes/privacy.php:38
-#: includes/privacy.php:94
-#: build/admin-dashboard.js
-msgid "Testimonials"
 msgstr ""
 
 #: includes/admin-facebook-connect.php:45
@@ -309,6 +296,19 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
+#: includes/admin-menu.php:69
+#: includes/admin-menu.php:71
+#: includes/admin-source-health.php:235
+#: includes/class-plugin.php:177
+#: includes/cpt.php:32
+#: includes/cpt.php:43
+#: includes/privacy.php:30
+#: includes/privacy.php:38
+#: includes/privacy.php:94
+#: build/admin-dashboard.js
+msgid "Testimonials"
+msgstr ""
+
 #: includes/admin-menu.php:78
 #: build/admin-dashboard.js
 msgid "Toggle navigation"
@@ -364,220 +364,220 @@ msgstr ""
 msgid "Detractor"
 msgstr ""
 
-#: includes/admin-nps-poll.php:195
+#: includes/admin-nps-poll.php:215
 #: build/blocks/user-feedback-poll/view.js
 msgid "This page has been open too long. Please reload and vote again."
 msgstr ""
 
-#: includes/admin-nps-poll.php:207
+#: includes/admin-nps-poll.php:227
 msgid "No mark selected."
 msgstr ""
 
-#: includes/admin-nps-poll.php:217
+#: includes/admin-nps-poll.php:237
 msgid "You have already voted several times. Please try again later."
 msgstr ""
 
-#: includes/admin-nps-poll.php:228
+#: includes/admin-nps-poll.php:248
 msgid "Invalid mark."
 msgstr ""
 
-#: includes/admin-nps-poll.php:248
+#: includes/admin-nps-poll.php:269
 msgid "This poll could not be found on the page. Please reload and vote again."
 msgstr ""
 
-#: includes/admin-nps-poll.php:264
+#: includes/admin-nps-poll.php:285
 msgid "We are getting a lot of votes right now. Please try again later."
 msgstr ""
 
 #. translators: %d: rating score selected by user
-#: includes/admin-nps-poll.php:287
+#: includes/admin-nps-poll.php:308
 msgid "Thank you for your feedback! You selected mark %d."
 msgstr ""
 
-#: includes/admin-nps-poll.php:300
-#: includes/admin-nps-poll.php:301
-#: includes/admin-nps-poll.php:422
+#: includes/admin-nps-poll.php:321
+#: includes/admin-nps-poll.php:322
+#: includes/admin-nps-poll.php:443
 #: build/admin-dashboard.js build/blocks/index.js
 msgid "Feedback & NPS Poll"
 msgstr ""
 
-#: includes/admin-nps-poll.php:411
+#: includes/admin-nps-poll.php:432
 msgid "Poll response entry deleted."
 msgstr ""
 
-#: includes/admin-nps-poll.php:413
+#: includes/admin-nps-poll.php:434
 msgid "All poll response entries cleared."
 msgstr ""
 
-#: includes/admin-nps-poll.php:415
+#: includes/admin-nps-poll.php:436
 msgid "Category settings saved. Existing responses were re-sorted into the new bands."
 msgstr ""
 
-#: includes/admin-nps-poll.php:417
+#: includes/admin-nps-poll.php:438
 msgid "Category settings restored to the NPS defaults."
 msgstr ""
 
-#: includes/admin-nps-poll.php:421
+#: includes/admin-nps-poll.php:442
 msgid "Feedback Poll"
 msgstr ""
 
-#: includes/admin-nps-poll.php:423
+#: includes/admin-nps-poll.php:444
 msgid "Track and analyze all visitor Net Promoter Score (NPS) marks submitted on your site."
 msgstr ""
 
-#: includes/admin-nps-poll.php:429
+#: includes/admin-nps-poll.php:450
 msgid "Net Promoter Score"
 msgstr ""
 
-#: includes/admin-nps-poll.php:433
+#: includes/admin-nps-poll.php:454
 msgid "Total Marks Selected"
 msgstr ""
 
-#: includes/admin-nps-poll.php:437
+#: includes/admin-nps-poll.php:458
 msgid "Average Selected Mark"
 msgstr ""
 
 #. translators: 1: promoter label, 2: lowest promoter mark, 3: highest mark on the scale
-#: includes/admin-nps-poll.php:446
+#: includes/admin-nps-poll.php:467
 msgid "%1$s (Marks %2$d-%3$d)"
 msgstr ""
 
 #. translators: %s: number of poll responses recorded.
-#: includes/admin-nps-poll.php:462
+#: includes/admin-nps-poll.php:483
 msgid "%s response recorded"
 msgid_plural "%s responses recorded"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-nps-poll.php:473
+#: includes/admin-nps-poll.php:494
 msgid "Are you sure you want to clear all poll responses?"
 msgstr ""
 
-#: includes/admin-nps-poll.php:475
+#: includes/admin-nps-poll.php:496
 msgid "Clear All Responses"
 msgstr ""
 
-#: includes/admin-nps-poll.php:483
+#: includes/admin-nps-poll.php:504
 msgid "Selected Marks Breakdown"
 msgstr ""
 
-#: includes/admin-nps-poll.php:484
+#: includes/admin-nps-poll.php:505
 msgid "Number of times each specific mark score was selected by visitors."
 msgstr ""
 
 #. translators: 1: vote count, 2: share of all votes as a percentage.
-#: includes/admin-nps-poll.php:508
+#: includes/admin-nps-poll.php:529
 msgid "%1$s vote (%2$s%%)"
 msgid_plural "%1$s votes (%2$s%%)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin-nps-poll.php:521
+#: includes/admin-nps-poll.php:542
 msgid "Category Settings"
 msgstr ""
 
-#: includes/admin-nps-poll.php:522
+#: includes/admin-nps-poll.php:543
 msgid "A response is sorted into a category by the mark the visitor picked. The category is not stored on the response, so changing these re-sorts every existing entry as well as new ones."
 msgstr ""
 
 #. translators: %d: lowest mark in the band
-#: includes/admin-nps-poll.php:534
+#: includes/admin-nps-poll.php:555
 msgid "Marks %1$d and above"
 msgstr ""
 
 #. translators: 1: lowest mark in the band, 2: highest mark in the band
-#: includes/admin-nps-poll.php:539
+#: includes/admin-nps-poll.php:560
 msgid "Marks %1$d to %2$d"
 msgstr ""
 
 #. translators: %d: highest mark in the band
-#: includes/admin-nps-poll.php:544
+#: includes/admin-nps-poll.php:565
 msgid "Marks 0 to %d"
 msgstr ""
 
-#: includes/admin-nps-poll.php:555
+#: includes/admin-nps-poll.php:576
 #: build/blocks/index.js
 msgid "Label"
 msgstr ""
 
-#: includes/admin-nps-poll.php:560
+#: includes/admin-nps-poll.php:581
 #: build/blocks/index.js
 msgid "Color"
 msgstr ""
 
-#: includes/admin-nps-poll.php:565
+#: includes/admin-nps-poll.php:586
 msgid "Starts at mark"
 msgstr ""
 
-#: includes/admin-nps-poll.php:569
+#: includes/admin-nps-poll.php:590
 msgid "everything below"
 msgstr ""
 
-#: includes/admin-nps-poll.php:580
+#: includes/admin-nps-poll.php:601
 msgid "Save Categories"
 msgstr ""
 
-#: includes/admin-nps-poll.php:583
+#: includes/admin-nps-poll.php:604
 msgid "Reset to NPS defaults"
 msgstr ""
 
-#: includes/admin-nps-poll.php:586
+#: includes/admin-nps-poll.php:607
 msgid "Defaults (9 and 7) are the standard NPS bands. Change them only if this poll is not a Net Promoter Score, or the number stops being comparable to anyone else's."
 msgstr ""
 
-#: includes/admin-nps-poll.php:594
+#: includes/admin-nps-poll.php:615
 msgid "Individual Submissions Log"
 msgstr ""
 
-#: includes/admin-nps-poll.php:595
+#: includes/admin-nps-poll.php:616
 msgid "The 50 most recent marks, newest first."
 msgstr ""
 
-#: includes/admin-nps-poll.php:601
-#: includes/admin-nps-poll.php:627
+#: includes/admin-nps-poll.php:622
+#: includes/admin-nps-poll.php:648
 msgid "Mark"
 msgstr ""
 
-#: includes/admin-nps-poll.php:602
-#: includes/admin-nps-poll.php:632
+#: includes/admin-nps-poll.php:623
+#: includes/admin-nps-poll.php:653
 #: build/blocks/index.js
 msgid "Category"
 msgstr ""
 
-#: includes/admin-nps-poll.php:603
-#: includes/admin-nps-poll.php:637
+#: includes/admin-nps-poll.php:624
+#: includes/admin-nps-poll.php:658
 msgid "Page / Source"
 msgstr ""
 
-#: includes/admin-nps-poll.php:604
-#: includes/admin-nps-poll.php:646
+#: includes/admin-nps-poll.php:625
+#: includes/admin-nps-poll.php:667
 msgid "Submitted Date"
 msgstr ""
 
-#: includes/admin-nps-poll.php:605
-#: includes/admin-nps-poll.php:649
+#: includes/admin-nps-poll.php:626
+#: includes/admin-nps-poll.php:670
 #: includes/admin-submissions.php:367
 #: includes/admin-submissions.php:433
 msgid "Actions"
 msgstr ""
 
-#: includes/admin-nps-poll.php:614
+#: includes/admin-nps-poll.php:635
 msgid "No poll marks submitted yet."
 msgstr ""
 
-#: includes/admin-nps-poll.php:615
+#: includes/admin-nps-poll.php:636
 msgid "Marks visitors pick in the Feedback & NPS Poll block will show up here."
 msgstr ""
 
-#: includes/admin-nps-poll.php:643
+#: includes/admin-nps-poll.php:664
 msgid "N/A"
 msgstr ""
 
-#: includes/admin-nps-poll.php:654
+#: includes/admin-nps-poll.php:675
 msgid "Delete this vote entry?"
 msgstr ""
 
-#: includes/admin-nps-poll.php:656
+#: includes/admin-nps-poll.php:677
 msgid "Delete"
 msgstr ""
 
@@ -1383,7 +1383,7 @@ msgid "Status"
 msgstr ""
 
 #: includes/privacy.php:130
-#: includes/schema.php:275
+#: includes/schema.php:276
 #: build/blocks/index.js
 msgid "Anonymous"
 msgstr ""
@@ -1715,11 +1715,11 @@ msgstr ""
 msgid "See Testimonials > Review Sources for details."
 msgstr ""
 
-#: includes/samples.php:266
+#: includes/samples.php:267
 msgid "Shows sample reviews"
 msgstr ""
 
-#: includes/schema.php:323
+#: includes/schema.php:324
 msgid "Our service"
 msgstr ""
 
@@ -2245,7 +2245,20 @@ msgstr ""
 msgid "Fix"
 msgstr ""
 
-msgid "A second copy of the plugin in another folder no longer stops the site with a critical error. Deleting that copy keeps the API keys and testimonials of the one that is running."
+#: build/admin-dashboard.js
+msgid "Changing the layout keeps the testimonials you typed and their colours. If the new layout cannot show them, the editor asks first. One Undo brings the old layout back."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Poll votes count wherever the poll is shown, also in a list of posts, a widget, the footer or a synced pattern."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Add New Row in a Comparison Table made with 1.0.8 or later adds a sample row that stays off the live page until you edit it, and its sample text stays out of the review schema."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "A second copy of the plugin in another folder no longer stops the site with a critical error. Deleting one of the copies keeps the API keys and testimonials."
 msgstr ""
 
 #: build/admin-dashboard.js
@@ -5427,6 +5440,10 @@ msgstr ""
 
 #: build/blocks/index.js
 msgid "Use Classic Single Block Slider"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "This layout cannot show the content you added here, so it will be removed from the block. Switch anyway?"
 msgstr ""
 
 #: build/blocks/index.js

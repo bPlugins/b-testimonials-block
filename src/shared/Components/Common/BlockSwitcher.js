@@ -4,6 +4,7 @@ import { PanelBody, Button } from '@wordpress/components';
 import { dispatch, useSelect } from '@wordpress/data';
 import { createBlock } from '@wordpress/blocks';
 import { getLayoutSvgIcon, BRAND_COLOR } from '../../utils/icons';
+import { carriedAttributes, losesContent } from '../../utils/carryContent';
 import BlockSwitcherModal from './BlockSwitcherModal';
 
 const BlockSwitcher = ({ clientId, currentBlockName, attributes = {} }) => {
@@ -39,8 +40,18 @@ const BlockSwitcher = ({ clientId, currentBlockName, attributes = {} }) => {
 	const handleSwitchToClassic = () => {
 		try {
 			if (mainParentClientId) {
+				const child = currentBlock?.name === 'bptmb/b-testimonials' ? innerBlocks?.[0] : currentBlock;
+				if (
+					losesContent(child, 'bptmb/b-testimonials') &&
+					// eslint-disable-next-line no-alert
+					!window.confirm(__('This layout cannot show the content you added here, so it will be removed from the block. Switch anyway?', 'b-testimonials-block'))
+				) {
+					return;
+				}
+
 				// Update parent block attributes to Classic mode
 				dispatch('core/block-editor').updateBlockAttributes(mainParentClientId, {
+					...carriedAttributes(child, 'bptmb/b-testimonials'),
 					useClassicEditor: true,
 					isLegacyBlock: true,
 				});

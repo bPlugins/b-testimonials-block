@@ -1594,6 +1594,7 @@ const Settings = ({
                                     rating: 5,
                                     reviewText:
                                       "Great product and excellent support!",
+                                    ...newItemFlag(attributes),
                                   },
                                 ];
                                 setAttributes({

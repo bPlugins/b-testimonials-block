@@ -17,6 +17,7 @@ if ( function_exists( 'bpbtb_prepare_block_items' ) ) {
 // per-request, so they travel in the rendered payload rather than as attributes.
 $attributes['pollEndpoint']  = rest_url( 'bptmb/v1/submit-nps' );
 $attributes['pollRestNonce'] = wp_create_nonce( 'wp_rest' );
+$attributes['pollToken']     = bpbtb_nps_poll_token( $attributes['cId'] ?? '' );
 
 // Printed outside the block markup, so the script can tell it from a typed one.
 add_action( 'wp_footer', 'bpbtb_print_poll_endpoint', 100 );

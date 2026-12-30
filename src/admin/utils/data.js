@@ -539,7 +539,10 @@ export const welcomeInfo = (adminUrl) => ({
       type: "fix",
       list: [
         changeLine(__("Security", "b-testimonials-block"), __("Visitors who are not logged in can no longer list testimonials, testimonial blocks or categories through the REST API.", "b-testimonials-block")),
-        changeLine(__("Fix", "b-testimonials-block"), __("A second copy of the plugin in another folder no longer stops the site with a critical error. Deleting that copy keeps the API keys and testimonials of the one that is running.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Changing the layout keeps the testimonials you typed and their colours. If the new layout cannot show them, the editor asks first. One Undo brings the old layout back.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Poll votes count wherever the poll is shown, also in a list of posts, a widget, the footer or a synced pattern.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Add New Row in a Comparison Table made with 1.0.8 or later adds a sample row that stays off the live page until you edit it, and its sample text stays out of the review schema.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("A second copy of the plugin in another folder no longer stops the site with a critical error. Deleting one of the copies keeps the API keys and testimonials.", "b-testimonials-block")),
         changeLine(__("Fix", "b-testimonials-block"), __("Names, designations and reviews no longer offer links in the editor, because a link never showed on the page. Bold, italic, strikethrough, subscript and superscript still work.", "b-testimonials-block")),
         changeLine(__("Fix", "b-testimonials-block"), __("The review request, the submissions notice and the review source warning show only on the plugin's own screens, not on the Plugins page.", "b-testimonials-block")),
         changeLine(__("Fix", "b-testimonials-block"), __("The dashboard, the item cards in the editor and the slider loading spinner use class and animation names that start with the plugin prefix.", "b-testimonials-block")),

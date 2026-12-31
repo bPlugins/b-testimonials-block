@@ -294,145 +294,12 @@ class BPBTB_Form_Security {
 	}
 
 	/**
-	 * Whether a PNG has all its parts, up to the closing one.
-	 *
-	 * @param string $path Path of the PNG.
-	 * @return bool
-	 */
-	private static function is_whole_png( $path ) {
-		$data   = (string) file_get_contents( $path );
-		$length = strlen( $data );
-		$pos    = 8; // After the PNG signature.
-
-		// Each part: 4 bytes length, 4 bytes name, the data, 4 bytes checksum.
-		while ( $pos + 12 <= $length ) {
-			if ( 'IEND' === substr( $data, $pos + 4, 4 ) ) {
-				return true;
-			}
-
-			$pos += 12 + max( 0, unpack( 'N', substr( $data, $pos, 4 ) )[1] );
-		}
-
-		return false;
-	}
-
-	/**
-	 * Whether a WebP is as long as its own header says.
-	 *
-	 * @param string $path Path of the WebP.
-	 * @return bool
-	 */
-	private static function is_whole_webp( $path ) {
-		$head = (string) file_get_contents( $path, false, null, 0, 8 );
-
-		return 8 === strlen( $head ) && filesize( $path ) >= 8 + unpack( 'V', substr( $head, 4 ) )[1];
-	}
-
-	/**
-	 * Whether a JPG has its end mark after the picture data. The small preview
-	 * inside a photo has an end mark too, so the parts before it are skipped.
-	 *
-	 * @param string $path Path of the JPG.
-	 * @return bool
-	 */
-	private static function is_whole_jpeg( $path ) {
-		$data   = (string) file_get_contents( $path );
-		$length = strlen( $data );
-		$pos    = 2; // After the start mark.
-
-		// Each part: 0xFF, 1 byte name, 2 bytes length, the data. 0xDA is the picture.
-		while ( $pos + 4 <= $length && "\xFF" === $data[ $pos ] ) {
-			if ( "\xDA" === $data[ $pos + 1 ] ) {
-				return false !== strpos( $data, "\xFF\xD9", $pos );
-			}
-
-			$pos += "\xFF" === $data[ $pos + 1 ] ? 1 : 2 + unpack( 'n', substr( $data, $pos + 2, 2 ) )[1];
-		}
-
-		return false;
-	}
-
-	/**
-	 * Whether a GIF has its end mark after the last picture. Bytes behind the
-	 * mark do no harm, so the parts are walked instead of reading the last byte.
-	 *
-	 * @param string $path Path of the GIF.
-	 * @return bool
-	 */
-	private static function is_whole_gif( $path ) {
-		$data   = (string) file_get_contents( $path );
-		$length = strlen( $data );
-
-		// The bytes a color table takes, from the flags in front of it.
-		$colors = static function ( $flags ) {
-			return $flags & 0x80 ? 3 * ( 2 << ( $flags & 7 ) ) : 0;
-		};
-
-		if ( $length < 13 ) {
-			return false;
-		}
-
-		$pos = 13 + $colors( ord( $data[10] ) );
-
-		while ( $pos < $length ) {
-			$mark = $data[ $pos ];
-
-			if ( ';' === $mark ) {
-				return true;
-			}
-
-			if ( '!' === $mark ) {
-				$pos += 2; // An extension: mark and label.
-			} elseif ( ',' === $mark && $pos + 9 < $length ) {
-				$pos += 11 + $colors( ord( $data[ $pos + 9 ] ) ); // A picture: its head, colors and code size.
-			} elseif ( "\0" === $mark ) {
-				$pos++;
-				continue;
-			} else {
-				return false;
-			}
-
-			// The data follows in pieces, each after its own length, up to an empty one.
-			while ( $pos < $length && "\0" !== $data[ $pos ] ) {
-				$pos += 1 + ord( $data[ $pos ] );
-			}
-
-			$pos++;
-		}
-
-		return false;
-	}
-
-	/**
-	 * Whether a photo is complete. A file cut off during the upload still has
-	 * a valid size at its start.
-	 *
-	 * @param string $path Path of the photo.
-	 * @param int    $type One of the IMAGETYPE constants.
-	 * @return bool
-	 */
-	private static function is_whole_photo( $path, $type ) {
-		switch ( $type ) {
-			case IMAGETYPE_PNG:
-				return self::is_whole_png( $path );
-			case IMAGETYPE_WEBP:
-				return self::is_whole_webp( $path );
-			case IMAGETYPE_JPEG:
-				return self::is_whole_jpeg( $path );
-			case IMAGETYPE_GIF:
-				return self::is_whole_gif( $path );
-		}
-
-		return true;
-	}
-
-	/**
-	 * What is wrong with a sent photo, in words for the visitor.
+	 * Checks a sent photo and takes out its hidden data, such as the place.
 	 *
 	 * @param array $file One uploaded file.
-	 * @return string Empty when the photo can be saved.
+	 * @return string What is wrong, in words for the visitor. Empty when the photo can be saved.
 	 */
-	public static function photo_error( $file ) {
+	public static function prepare_photo( $file ) {
 		$error = (int) ( $file['error'] ?? UPLOAD_ERR_OK );
 
 		if ( in_array( $error, [ UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE ], true ) || (int) ( $file['size'] ?? 0 ) > self::MAX_IMAGE_BYTES ) {
@@ -458,8 +325,15 @@ class BPBTB_Form_Security {
 			);
 		}
 
-		if ( ! self::is_whole_photo( $file['tmp_name'], $size[2] ) ) {
+		// A file cut off during the upload still has a valid size at its start.
+		$clean = BPBTB_Photo_Cleaner::clean( (string) file_get_contents( $file['tmp_name'] ), $size[2] );
+
+		if ( '' === $clean ) {
 			return __( 'The photo file is damaged or incomplete. Please choose another one, or send your review without it.', 'b-testimonials-block' );
+		}
+
+		if ( strlen( $clean ) !== file_put_contents( $file['tmp_name'], $clean ) ) {
+			return __( 'The photo could not be uploaded. Please try again, or send your review without it.', 'b-testimonials-block' );
 		}
 
 		return '';

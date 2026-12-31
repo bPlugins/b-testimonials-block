@@ -146,7 +146,7 @@ Once a review platform below other than Google is connected, your site also asks
 
 Apart from the services above, the plugin sends nothing to other sites and does not track visitors.
 
-The **Testimonial Form** stores what a visitor enters on your own site: name, email address, job title, company, rating, review text and an optional photo. The email address is never shown, nothing is published until you approve it, and the IP address is not stored. To stop spam, the form and the **Feedback & NPS Poll** count submissions per visitor for one hour under a salted hash of the visitor's network, never the IP address itself. A Google badge counts its requests the same way for one day.
+The **Testimonial Form** stores what a visitor enters on your own site: name, email address, job title, company, rating, review text and an optional photo. Hidden data in the photo, such as the place where it was taken, is removed before it is saved. The email address is never shown, nothing is published until you approve it, and the IP address is not stored. To stop spam, the form and the **Feedback & NPS Poll** count submissions per visitor for one hour under a salted hash of the visitor's network, never the IP address itself. A Google badge counts its requests the same way for one day.
 
 **Tools > Export Personal Data** and **Tools > Erase Personal Data** cover this data. Erasing keeps the review text without a name. Suggested privacy policy text is under **Settings > Privacy > Policy Guide**.
 
@@ -190,6 +190,7 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 = 1.0.9 =
 * Security: visitors who are not logged in can no longer list testimonials, testimonial blocks or categories through the REST API.
 * Data saved by 1.0.7 and older from the review platforms is cleaned before it is used.
+* The place, the time and other hidden data are removed from a photo sent with the Testimonial Form. Photos already on your site do not change.
 * Changing the layout keeps the testimonials you typed and their colours. If the new layout cannot show them, the editor asks first.
 * A second copy of the plugin in another folder no longer stops the site with a critical error, in whichever order the two copies load.
 * Names with bold or italic text show correctly in every layout.

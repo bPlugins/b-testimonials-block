@@ -116,7 +116,7 @@ function bpbtb_handle_form_submit( $request ) {
 
 		// Before check(), which counts the attempt and remembers the text.
 		$has_photo   = BPBTB_Form_Security::has_photo( $request );
-		$photo_error = $has_photo ? BPBTB_Form_Security::photo_error( $files['image'] ) : '';
+		$photo_error = $has_photo ? BPBTB_Form_Security::prepare_photo( $files['image'] ) : '';
 
 		if ( $photo_error ) {
 			return new WP_REST_Response(

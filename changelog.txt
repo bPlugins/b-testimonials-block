@@ -7,6 +7,7 @@ The readme shows only the latest release. This file has every release.
 * Visitors who are not logged in can no longer list testimonials, testimonial blocks or categories through the REST API.
 * Data that 1.0.7 and older saved from the review platforms is cleaned before it is used.
 * The alignment of a block accepts only the values WordPress knows.
+* Hidden data such as the place, the time and the camera is removed from a photo sent with the Testimonial Form before it is saved. Photos already on your site do not change.
 
 **Fix**
 * Changing the layout keeps the testimonials you typed and their colours. If the new layout cannot show them, the editor asks first. One Undo brings the old layout back.

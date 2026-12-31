@@ -83,6 +83,7 @@ class BPBTB_Testimonials_Block{
         require_once __DIR__ . '/display-cpt.php';
         require_once __DIR__ . '/schema.php';
         require_once __DIR__ . '/patterns.php';
+        require_once __DIR__ . '/photo-cleaner.php';
         require_once __DIR__ . '/form-security.php';
         require_once __DIR__ . '/form.php';
         require_once __DIR__ . '/privacy.php';

@@ -155,9 +155,9 @@ The **Testimonial Form** stores what a visitor enters on your own site: name, em
 The non-minified source code is public on GitHub:
 
 * **Plugin source:** [github.com/bPlugins/b-testimonials-block](https://github.com/bPlugins/b-testimonials-block), version [1.0.8](https://github.com/bPlugins/b-testimonials-block/tree/v1.0.8). Each release has a tag, except 1.0.1, which was made outside this repository. The tags of versions before 1.0.8 can differ slightly from the files on WordPress.org.
-* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version 3.2.1, commit [93af000](https://github.com/bPlugins/bpl-tools/tree/93af000)
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version 3.2.1, commit [0d99103](https://github.com/bPlugins/bpl-tools/tree/0d99103)
 
-To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder, and run `git checkout 93af000` in `bpl-tools`. Then run `npm ci` and `npm run build` in the plugin folder. The packages that `bpl-tools` code needs come from the plugin's `package-lock.json`, so `bpl-tools` needs no install of its own. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
+To build it, clone both repositories into the same parent folder, so `bpl-tools` sits next to the plugin folder, and run `git checkout 0d99103` in `bpl-tools`. Then run `npm ci` and `npm run build` in the plugin folder. The packages that `bpl-tools` code needs come from the plugin's `package-lock.json`, so `bpl-tools` needs no install of its own. The build uses @wordpress/scripts (Webpack, Babel, PostCSS) and writes the production files to `build/`.
 
 == Third-Party Libraries ==
 

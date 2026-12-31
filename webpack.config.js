@@ -188,6 +188,12 @@ const dropProIcons = {
   loader: path.resolve(__dirname, "scripts/drop-pro-icons.js"),
 };
 
+const dropUnusedFetch = {
+  test: /bpl-tools[\\/]utils[\\/]common\.js$/,
+  enforce: "pre",
+  loader: path.resolve(__dirname, "scripts/drop-unused-fetch.js"),
+};
+
 const wording = {
   test: /bpl-tools[\\/]Admin[\\/](Welcome[\\/]GettingStarted|Settings)[\\/]index\.js$/,
   enforce: "pre",
@@ -203,6 +209,7 @@ const libraryNames = {
 
 const rules = [
   dropProIcons,
+  dropUnusedFetch,
   wording,
   libraryNames,
   ...defaultConfig.module.rules.map((rule) =>

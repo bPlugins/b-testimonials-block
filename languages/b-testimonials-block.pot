@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Testimonials Block – Customer Reviews, Ratings, Badges & Video Testimonials 1.0.8\n"
+"Project-Id-Version: Testimonials Block – Customer Reviews, Ratings, Badges & Video Testimonials 1.0.9\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-testimonials-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-30T03:22:22+00:00\n"
+"POT-Creation-Date: 2026-12-31T02:19:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -34,79 +34,79 @@ msgstr ""
 msgid "https://bplugins.com/"
 msgstr ""
 
-#: includes/admin-facebook-connect.php:45
+#: includes/admin-facebook-connect.php:44
 msgid "Disconnect Facebook"
 msgstr ""
 
-#: includes/admin-facebook-connect.php:55
+#: includes/admin-facebook-connect.php:54
 msgid "Reconnect with Facebook"
 msgstr ""
 
-#: includes/admin-facebook-connect.php:56
+#: includes/admin-facebook-connect.php:55
 msgid "Connect with Facebook"
 msgstr ""
 
-#: includes/admin-facebook-connect.php:62
+#: includes/admin-facebook-connect.php:61
 msgid "or disconnect"
 msgstr ""
 
-#: includes/admin-facebook-connect.php:65
+#: includes/admin-facebook-connect.php:64
 msgid "Sign-in goes through api.bplugins.com."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:100
+#: includes/admin-facebook-connect.php:99
 msgid "Opening Facebook..."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:101
+#: includes/admin-facebook-connect.php:100
 msgid "Waiting for Facebook..."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:102
+#: includes/admin-facebook-connect.php:101
 msgid "Finishing up..."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:103
+#: includes/admin-facebook-connect.php:102
 msgid "The popup was blocked. Allow popups for this site and try again."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:104
+#: includes/admin-facebook-connect.php:103
 msgid "Could not connect."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:105
+#: includes/admin-facebook-connect.php:104
 msgid "Connected. Reloading..."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:141
+#: includes/admin-facebook-connect.php:140
 msgid "That login attempt has expired. Press Connect and try again."
 msgstr ""
 
 #. translators: %s: transport error
-#: includes/admin-facebook-connect.php:156
+#: includes/admin-facebook-connect.php:155
 msgid "Could not reach the authorisation service: %s"
 msgstr ""
 
-#: includes/admin-facebook-connect.php:168
+#: includes/admin-facebook-connect.php:167
 msgid "The authorisation service returned something unreadable."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:180
+#: includes/admin-facebook-connect.php:179
 msgid "Facebook rejected the request."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:191
+#: includes/admin-facebook-connect.php:190
 msgid "Facebook did not return a Page. The account you logged in with needs to administer at least one Page, and the Page needs recommendations switched on."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:231
-#: includes/admin-facebook-connect.php:258
-#: includes/admin-source-health.php:203
-#: includes/review-import.php:207
+#: includes/admin-facebook-connect.php:230
+#: includes/admin-facebook-connect.php:257
+#: includes/admin-source-health.php:202
+#: includes/review-import.php:227
 msgid "You are not allowed to do that."
 msgstr ""
 
-#: includes/admin-facebook-connect.php:264
+#: includes/admin-facebook-connect.php:263
 msgid "This page has been open too long. Reload it and try again."
 msgstr ""
 
@@ -298,8 +298,8 @@ msgstr ""
 
 #: includes/admin-menu.php:69
 #: includes/admin-menu.php:71
-#: includes/admin-source-health.php:235
-#: includes/class-plugin.php:177
+#: includes/admin-source-health.php:234
+#: includes/class-plugin.php:182
 #: includes/cpt.php:32
 #: includes/cpt.php:43
 #: includes/privacy.php:30
@@ -619,7 +619,7 @@ msgstr ""
 #. translators: %s: human-readable time difference, e.g. "20 mins"
 #. translators: %s: time since the review, e.g. "3 days"
 #: includes/admin-review-sources.php:128
-#: includes/review-sources.php:869
+#: includes/review-sources.php:907
 msgid "%s ago"
 msgstr ""
 
@@ -723,68 +723,68 @@ msgstr ""
 msgid "How to get these details"
 msgstr ""
 
-#: includes/admin-source-health.php:143
+#: includes/admin-source-health.php:142
 msgid "Testimonials Block: a review platform stopped answering."
 msgstr ""
 
-#: includes/admin-source-health.php:149
+#: includes/admin-source-health.php:148
 msgid "A badge has no figure from its platform. A platform badge stays hidden on your pages until the platform answers or you type a score."
 msgstr ""
 
-#: includes/admin-source-health.php:150
+#: includes/admin-source-health.php:149
 msgid "Nothing on your pages is broken: the badge is showing the last figure it managed to fetch, or the one you entered by hand. It is just no longer current."
 msgstr ""
 
-#: includes/admin-source-health.php:160
+#: includes/admin-source-health.php:159
 msgid "(the badge is still showing the last figure that did arrive from this platform)"
 msgstr ""
 
-#: includes/admin-source-health.php:162
+#: includes/admin-source-health.php:161
 msgid "(the badge is showing the rating you entered by hand, which is the intended fallback)"
 msgstr ""
 
-#: includes/admin-source-health.php:164
+#: includes/admin-source-health.php:163
 msgid "(this platform has never answered, so its badge stays hidden until you type a score)"
 msgstr ""
 
-#: includes/admin-source-health.php:171
-#: includes/admin-source-health.php:287
+#: includes/admin-source-health.php:170
+#: includes/admin-source-health.php:286
 msgid "Check Review Sources"
 msgstr ""
 
-#: includes/admin-source-health.php:174
+#: includes/admin-source-health.php:173
 msgid "Dismiss"
 msgstr ""
 
-#: includes/admin-source-health.php:224
+#: includes/admin-source-health.php:223
 msgid "Testimonials Block review platforms"
 msgstr ""
 
-#: includes/admin-source-health.php:232
+#: includes/admin-source-health.php:231
 msgid "Your review platforms are answering"
 msgstr ""
 
-#: includes/admin-source-health.php:238
+#: includes/admin-source-health.php:237
 msgid "Every review platform you have connected returned its rating on the last check."
 msgstr ""
 
-#: includes/admin-source-health.php:259
+#: includes/admin-source-health.php:258
 msgid "No review platforms are connected"
 msgstr ""
 
-#: includes/admin-source-health.php:260
+#: includes/admin-source-health.php:259
 msgid "Nothing to check. Platform badges show the score you typed, and stay hidden without one. This is not a problem: it is only worth knowing if you expected a live score."
 msgstr ""
 
-#: includes/admin-source-health.php:278
+#: includes/admin-source-health.php:277
 msgid "A review platform is not answering"
 msgstr ""
 
-#: includes/admin-source-health.php:281
+#: includes/admin-source-health.php:280
 msgid "A rating badge could not read its platform. A platform badge stays hidden on your pages until the platform answers or you type a score."
 msgstr ""
 
-#: includes/admin-source-health.php:282
+#: includes/admin-source-health.php:281
 msgid "A rating badge could not read its platform and is falling back to the last figure it had, or to the one you entered by hand. Nothing on the page is broken; the number is just not current."
 msgstr ""
 
@@ -1298,7 +1298,7 @@ msgstr ""
 
 #: includes/patterns.php:156
 #: includes/review-sources.php:86
-#: includes/review-sources.php:897
+#: includes/review-sources.php:935
 #: build/blocks/index.js build/blocks/view.js
 msgid "Trustpilot"
 msgstr ""
@@ -1383,16 +1383,16 @@ msgid "Status"
 msgstr ""
 
 #: includes/privacy.php:130
-#: includes/schema.php:276
+#: includes/schema.php:288
 #: build/blocks/index.js
 msgid "Anonymous"
 msgstr ""
 
-#: includes/privacy.php:139
+#: includes/privacy.php:141
 msgid "Testimonials: the review text was kept without the sender's name."
 msgstr ""
 
-#: includes/privacy.php:141
+#: includes/privacy.php:143
 msgid "Testimonials: a photo was kept because the site also uses it elsewhere. Delete it in the Media Library if it shows this person."
 msgstr ""
 
@@ -1404,25 +1404,25 @@ msgstr ""
 msgid "Facebook recommendations"
 msgstr ""
 
-#: includes/review-import.php:125
+#: includes/review-import.php:145
 msgid "Facebook is not connected."
 msgstr ""
 
-#: includes/review-import.php:151
+#: includes/review-import.php:171
 msgid "Facebook returned something that was not JSON."
 msgstr ""
 
-#: includes/review-import.php:163
+#: includes/review-import.php:183
 msgid "Facebook returned no recommendations. The Page needs recommendations switched on, and the token must be a Page access token for a Page you administer."
 msgstr ""
 
-#: includes/review-import.php:180
-#: includes/review-sources.php:862
+#: includes/review-import.php:200
+#: includes/review-sources.php:900
 msgid "Facebook user"
 msgstr ""
 
 #: includes/review-sources.php:34
-#: includes/review-sources.php:643
+#: includes/review-sources.php:677
 #: build/blocks/index.js build/blocks/view.js
 msgid "Google"
 msgstr ""
@@ -1476,8 +1476,8 @@ msgid "Optional. The badge title links here so a visitor can check the rating."
 msgstr ""
 
 #: includes/review-sources.php:69
-#: includes/review-sources.php:708
-#: includes/review-sources.php:839
+#: includes/review-sources.php:742
+#: includes/review-sources.php:877
 #: build/blocks/index.js build/blocks/view.js
 msgid "Facebook"
 msgstr ""
@@ -1536,9 +1536,9 @@ msgid "Trustpilot page URL"
 msgstr ""
 
 #: includes/review-sources.php:121
-#: includes/review-sources.php:970
-#: includes/review-sources.php:986
-#: includes/review-sources.php:999
+#: includes/review-sources.php:1008
+#: includes/review-sources.php:1024
+#: includes/review-sources.php:1037
 #: build/blocks/index.js build/blocks/view.js
 msgid "G2"
 msgstr ""
@@ -1596,122 +1596,122 @@ msgstr ""
 msgid "Capterra product page URL"
 msgstr ""
 
-#: includes/review-sources.php:363
-#: includes/review-sources.php:449
+#: includes/review-sources.php:397
+#: includes/review-sources.php:483
 msgid "Not connected. Add this platform's details under Testimonials > Review Sources."
 msgstr ""
 
-#: includes/review-sources.php:465
+#: includes/review-sources.php:499
 msgid "Today's Google request limit is used up. It resets at midnight UTC."
 msgstr ""
 
-#: includes/review-sources.php:546
-#: includes/review-sources.php:1354
+#: includes/review-sources.php:580
+#: includes/review-sources.php:1392
 msgid "Unknown review platform."
 msgstr ""
 
 #. translators: 1: service name, 2: error message.
-#: includes/review-sources.php:572
+#: includes/review-sources.php:606
 msgid "Could not reach %1$s: %2$s"
 msgstr ""
 
 #. translators: 1: platform name, 2: HTTP status code
-#: includes/review-sources.php:579
+#: includes/review-sources.php:613
 msgid "%1$s returned an unreadable response (HTTP %2$d)."
 msgstr ""
 
 #. translators: 1: platform name, 2: error message from the platform
-#: includes/review-sources.php:590
+#: includes/review-sources.php:624
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: platform name, 2: error message from the platform
-#: includes/review-sources.php:590
+#: includes/review-sources.php:624
 msgid "request rejected"
 msgstr ""
 
 #. translators: 1: platform name, 2: HTTP status code
-#: includes/review-sources.php:596
+#: includes/review-sources.php:630
 msgid "%1$s returned HTTP %2$d."
 msgstr ""
 
-#: includes/review-sources.php:652
+#: includes/review-sources.php:686
 msgid "Google returned no rating for this Place ID: the listing may have no reviews yet."
 msgstr ""
 
-#: includes/review-sources.php:725
+#: includes/review-sources.php:759
 msgid "Facebook returned no star rating. The Page needs recommendations switched on, and at least one recommendation."
 msgstr ""
 
-#: includes/review-sources.php:903
+#: includes/review-sources.php:941
 msgid "Trustpilot did not accept the API key. Copy it again from your Trustpilot Business account."
 msgstr ""
 
-#: includes/review-sources.php:904
+#: includes/review-sources.php:942
 msgid "Trustpilot refused the request. It often blocks requests from web hosts, so a typed TrustScore is the safer choice."
 msgstr ""
 
-#: includes/review-sources.php:905
+#: includes/review-sources.php:943
 msgid "Trustpilot found no business for this domain. Use the domain your Trustpilot page is listed under, e.g. example.com."
 msgstr ""
 
-#: includes/review-sources.php:920
+#: includes/review-sources.php:958
 msgid "Trustpilot returned no TrustScore for this domain."
 msgstr ""
 
 #. translators: %s: product slug
-#: includes/review-sources.php:982
+#: includes/review-sources.php:1020
 msgid "G2 returned no product for the slug \"%s\". Either the slug is wrong (it is the last part of your G2 product URL), or this token's account has no G2 product listing attached to it. Check that the token's Resource Owner is your organization rather than your user."
 msgstr ""
 
-#: includes/review-sources.php:998
+#: includes/review-sources.php:1036
 msgid "G2 returned no star rating for that product: it may have no reviews yet."
 msgstr ""
 
-#: includes/review-sources.php:1009
+#: includes/review-sources.php:1047
 msgid "Read live from the G2 API."
 msgstr ""
 
 #. translators: %s: service name.
-#: includes/review-sources.php:1021
+#: includes/review-sources.php:1059
 msgid "Showing the fallback rating: the %s API could not be read."
 msgstr ""
 
 #. translators: %s: transport error
-#: includes/review-sources.php:1030
+#: includes/review-sources.php:1068
 msgid "Could not reach the G2 API: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/review-sources.php:1038
+#: includes/review-sources.php:1076
 msgid "The G2 API returned an unreadable response (HTTP %d)."
 msgstr ""
 
 #. translators: %s: error message from G2
-#: includes/review-sources.php:1053
+#: includes/review-sources.php:1091
 msgid "G2: %s"
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: includes/review-sources.php:1055
-#: includes/review-sources.php:1061
+#: includes/review-sources.php:1093
+#: includes/review-sources.php:1099
 msgid "The G2 API returned HTTP %d."
 msgstr ""
 
 #. translators: %s: platform name
-#: includes/review-sources.php:1069
+#: includes/review-sources.php:1107
 msgid "No %s rating has been entered yet."
 msgstr ""
 
-#: includes/review-sources.php:1077
+#: includes/review-sources.php:1115
 msgid "Entered by hand on the Review Sources screen."
 msgstr ""
 
-#: includes/review-sources.php:1163
+#: includes/review-sources.php:1201
 msgid "This platform is not connected properly. An administrator can check Testimonials > Review Sources."
 msgstr ""
 
-#: includes/review-sources.php:1164
+#: includes/review-sources.php:1202
 msgid "See Testimonials > Review Sources for details."
 msgstr ""
 
@@ -1719,7 +1719,7 @@ msgstr ""
 msgid "Shows sample reviews"
 msgstr ""
 
-#: includes/schema.php:324
+#: includes/schema.php:336
 msgid "Our service"
 msgstr ""
 
@@ -1803,7 +1803,7 @@ msgstr ""
 msgid "Required"
 msgstr ""
 
-#: build/admin-dashboard.js
+#: build/admin-dashboard.js build/bpl-icon-library.js
 msgid "Loading..."
 msgstr ""
 
@@ -2879,10 +2879,6 @@ msgstr ""
 
 #: build/blocks/index.js
 msgid "Published Summary"
-msgstr ""
-
-#: build/blocks/index.js
-msgid "Heading"
 msgstr ""
 
 #: build/blocks/index.js
@@ -4420,7 +4416,7 @@ msgid "Time Label"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Notification message text"
+msgid "Shown when a review has no text of its own."
 msgstr ""
 
 #: build/blocks/index.js
@@ -4556,7 +4552,7 @@ msgid "Maximum Mark"
 msgstr ""
 
 #: build/blocks/index.js
-msgid "Ending mark option (e.g. 5, 10, 15, 20)"
+msgid "Ending mark option, 10 at most (default: 10)"
 msgstr ""
 
 #: build/blocks/index.js
@@ -4640,6 +4636,10 @@ msgid "Review / Content"
 msgstr ""
 
 #: build/blocks/index.js
+msgid "Great product and excellent support!"
+msgstr ""
+
+#: build/blocks/index.js
 msgid "Add New Row"
 msgstr ""
 
@@ -4703,6 +4703,10 @@ msgstr ""
 
 #: build/blocks/index.js
 msgid "Company / Designation"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Not shown in the toast. Search engines get it when the review schema is on."
 msgstr ""
 
 #: build/blocks/index.js
@@ -5444,6 +5448,10 @@ msgstr ""
 
 #: build/blocks/index.js
 msgid "This layout cannot show the content you added here, so it will be removed from the block. Switch anyway?"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "The page shows nothing here until you pick a new layout, and the layout you have now is removed. Switch anyway?"
 msgstr ""
 
 #: build/blocks/index.js
@@ -7026,4 +7034,680 @@ msgstr ""
 #: src/blocks/video-testimonials/block.json
 msgctxt "block keyword"
 msgid "vimeo"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#: build/admin-dashboard.js
+#, js-format
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Questions and Answers"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Common questions about this plugin, answered on WordPress.org."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Read the FAQ →"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Request a Feature"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Submit Request →"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Leave a Review"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Live Demos"
+msgstr ""
+
+#: build/admin-dashboard.js
+#, js-format
+msgid "See the %s in action"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Search demos…"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "No demos found"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Open demo"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Failed to save setting."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "All plugin posts and custom post types"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Plugin settings and options"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Layout configuration and meta data"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Taxonomy terms and associations"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "All tracking and analytics data"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Manage plugin preferences"
+msgstr ""
+
+#: build/admin-dashboard.js
+#, js-format
+msgid "Control how %s behaves on your site. Destructive options live in their own clearly-marked zone."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Data deletion is enabled"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Your data is protected"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "The data listed below will be permanently removed if the plugin is uninstalled."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Your settings and data stay if you deactivate or uninstall the plugin. Uninstalling removes only API keys, access tokens and temporary data."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Danger Zone"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Delete plugin data on uninstall"
+msgstr ""
+
+#: build/admin-dashboard.js
+#, js-format
+msgid "When enabled, the %s data listed below is deleted when the plugin is uninstalled."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "What will be permanently deleted:"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "This action cannot be undone. Deactivating the plugin alone is non-destructive — your data is only deleted when you also click \"Delete\" on the plugins screen."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Toggle data deletion on uninstall"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Deletion is ON"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Deletion is OFF"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Data will be removed on uninstall"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Data will be preserved on uninstall"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Saving…"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Enable data deletion on uninstall?"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Switching this on means that the next time this plugin is uninstalled, all data, configurations, and settings will be permanently removed from your database."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "There is no recovery once data is deleted. Make sure you have a recent backup."
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Type <code>DELETE</code> to confirm"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Cancel"
+msgstr ""
+
+#: build/admin-dashboard.js
+msgid "Enable deletion"
+msgstr ""
+
+#: build/admin-dashboard.js
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js
+#, js-format
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js
+#, js-format
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/blocks/index.js
+msgid "Palette"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Custom"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Global Colors"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Customize"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Theme Colors"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Reset"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Color:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Options"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Solid"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Dashed"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Dotted"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Double"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Groove"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Inset"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Outset"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Ridge"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "All Sides"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Top Bottom"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Top Right Left"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Right Bottom"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Right Left"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Rose Pink"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Sky Blue"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Emerald Green"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Lavender Red"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Violet Purple"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Gradient"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Auto"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Hidden"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Visible"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Scroll"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "None"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Fade Up"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Fade Down"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Fade Left"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Fade Right"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Flip Left"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Flip Right"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Flip Up"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Flip Down"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Zoom In"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Zoom Out"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Zoom Out Left"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Italic"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Oblique"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Capitalize"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Uppercase"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Lowercase"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Underline"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Overline"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Line Through"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/blocks/index.js
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Typography:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Font Family:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Weight:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Search Font"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Load Google Font"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Font Size:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Font Style:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Text Transform:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Text Decoration:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Line Height:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Letter Spacing:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Enter URL"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Shadow"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Horizontal Offset:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Vertical Offset:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Blur:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Blur cannot be negative value!"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Spreed:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Shadow Inset?"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Border:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Top-left"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Top-right"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Bottom-right"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Bottom-left"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Style:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Sides:"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Radius:"
+msgstr ""
+
+#: build/bpl-icon-library.js
+msgid "Icon Library"
+msgstr ""
+
+#: build/bpl-icon-library.js
+msgid "All Icons"
+msgstr ""
+
+#: build/bpl-icon-library.js
+msgid "Filter by name..."
+msgstr ""
+
+#: build/bpl-icon-library.js
+msgid "Could not load the icons. Please close and reopen the library to try again."
+msgstr ""
+
+#: build/bpl-icon-library.js
+msgid "Loading icons..."
+msgstr ""
+
+#: build/bpl-icon-library.js
+msgid "No icons found matching your search."
+msgstr ""
+
+#: build/bpl-icon-library.js
+msgid "Insert"
 msgstr ""

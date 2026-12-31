@@ -74,7 +74,7 @@ class BPBTB_Review_Import {
 			$cached = get_transient( $key );
 
 			if ( is_array( $cached ) ) {
-				return $cached;
+				return array_values( array_map( [ __CLASS__, 'clean_row' ], array_filter( $cached, 'is_array' ) ) );
 			}
 		}
 
@@ -92,6 +92,26 @@ class BPBTB_Review_Import {
 		set_transient( $key, $rows, self::CACHE_TTL );
 
 		return $rows;
+	}
+
+	/**
+	 * A saved row, cleaned again: versions up to 1.0.7 saved parts of it as they came.
+	 */
+	private static function clean_row( $row ) {
+		$text = static function ( $key ) use ( $row ) {
+			return BPBTB_Review_Sources::text( $row[ $key ] ?? '' );
+		};
+
+		return [
+			'source_id' => sanitize_text_field( $text( 'source_id' ) ),
+			'name'      => sanitize_text_field( $text( 'name' ) ),
+			'content'   => wp_kses_post( $text( 'content' ) ),
+			'job'       => sanitize_text_field( $text( 'job' ) ),
+			'company'   => sanitize_text_field( $text( 'company' ) ),
+			'rating'    => max( 0, min( 5, (float) $text( 'rating' ) ) ),
+			'image_id'  => 0,
+			'date'      => sanitize_text_field( $text( 'date' ) ),
+		];
 	}
 
 	public static function remember_error( $platform, $set = null ) {

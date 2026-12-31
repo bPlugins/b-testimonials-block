@@ -210,6 +210,7 @@ const Settings = ({
         ? select("core").getEntityRecords("taxonomy", "testimonial_category", {
             per_page: -1,
             hide_empty: false,
+            context: "view",
             orderby: "name",
             order: "asc",
           })
@@ -1068,7 +1069,7 @@ const Settings = ({
                         desc: __("Time Label", "b-testimonials-block"),
                         score: "",
                         count: "",
-                        titleHelp: __("Notification message text", "b-testimonials-block"),
+                        titleHelp: __("Shown when a review has no text of its own.", "b-testimonials-block"),
                         descHelp:
                           __('Timestamp text (e.g. "Just now", "2 min ago")', "b-testimonials-block"),
                       },
@@ -1275,7 +1276,7 @@ const Settings = ({
                                 })
                               }
                               help={__(
-                                "Ending mark option (e.g. 5, 10, 15, 20)",
+                                "Ending mark option, 10 at most (default: 10)",
                                 "b-testimonials-block",
                               )}
                             />
@@ -1590,10 +1591,9 @@ const Settings = ({
                                 const newItems = [
                                   ...items,
                                   {
-                                    name: "Customer Name",
+                                    name: __("Customer Name", "b-testimonials-block"),
                                     rating: 5,
-                                    reviewText:
-                                      "Great product and excellent support!",
+                                    reviewText: __("Great product and excellent support!", "b-testimonials-block"),
                                     ...newItemFlag(attributes),
                                   },
                                 ];
@@ -1629,10 +1629,9 @@ const Settings = ({
                                 })
                               }
                               newItem={{
-                                name: "What is your refund policy?",
-                                reviewText:
-                                  "We offer a 30-day money-back guarantee with no questions asked.",
-                                deg: "Customer Support",
+                                name: "",
+                                reviewText: "",
+                                deg: "",
                               }}
                               itemLabel={__("FAQ", "b-testimonials-block")}
                               label={__(
@@ -1821,6 +1820,11 @@ const Settings = ({
                               )}
                               value={deg}
                               onChange={(val) => updateItem("deg", val)}
+                              help={
+                                "social-proof-toast" === layout
+                                  ? __("Not shown in the toast. Search engines get it when the review schema is on.", "b-testimonials-block")
+                                  : undefined
+                              }
                             />
 
                             {"undefined" !== typeof attributes.showFilter && (
@@ -2036,6 +2040,11 @@ const Settings = ({
                                   min={0}
                                   max={5}
                                   step={0.1}
+                                  help={
+                                    "social-proof-toast" === layout
+                                      ? __("Not shown in the toast. Search engines get it when the review schema is on.", "b-testimonials-block")
+                                      : undefined
+                                  }
                                 />
                               )}
 

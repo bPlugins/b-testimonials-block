@@ -4,7 +4,7 @@
 4. Pick one of the 39 layouts from the placeholder.
 5. Type your reviews and open the sidebar to customise.
 6. Open the Testimonial Block Switcher to browse every layout.
-7. Switching layouts replaces the block with that layout's own default content.
+7. Switching layouts keeps your testimonials.
 8. Keep editing your content, then Publish.
 9. Centered Cards Grid — Layout panel (arrangement, columns, gaps) and Elements panel (toggle image, name, designation, review text, rating).
 10. Centered Cards Grid — Card style (background, corner wash, padding, border, shadow) and Name typography & colour.

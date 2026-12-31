@@ -17,7 +17,7 @@ import '../../shared/styles/frontend.scss';
 
 const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
 	const setAttributes = useOwnNumbers( attributes, saveAttributes );
-	const { rating, outOf, count, showCount, countText, starColor, stacked, badgeTitle, badgeScore, badgeCount } = attributes;
+	const { rating, outOf, count, showCount, countText, starColor, stacked, badgeScore, badgeCount } = attributes;
 
 	useEffect( () => {
 		clientId && setAttributes( { cId: clientId.substring( 0, 10 ) } );
@@ -48,7 +48,6 @@ const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
 						  * testimonials when those exist.
 						  */ }
 						<PanelBody className="bPlPanelBody" title={ __( 'Published Summary', 'b-testimonials-block' ) } initialOpen={ false }>
-							<TextControl label={ __( 'Heading', 'b-testimonials-block' ) } value={ badgeTitle || '' } onChange={ ( val ) => setAttributes( { badgeTitle: val } ) } />
 							<TextControl label={ __( 'Score', 'b-testimonials-block' ) } help={ __( 'Leave empty to use the Rating settings above.', 'b-testimonials-block' ) } value={ badgeScore || '' } onChange={ ( val ) => setAttributes( { badgeScore: val } ) } />
 							<TextControl label={ __( 'Count text', 'b-testimonials-block' ) } help={ __( 'Leave empty to use the Rating settings above.', 'b-testimonials-block' ) } value={ badgeCount || '' } onChange={ ( val ) => setAttributes( { badgeCount: val } ) } />
 

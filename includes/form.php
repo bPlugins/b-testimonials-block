@@ -179,11 +179,11 @@ function bpbtb_handle_form_submit( $request ) {
 	};
 
 	if ( ! empty( $params['designation'] ) ) {
-		update_post_meta( $post_id, 'bpbtb_designation', $bpbtb_cap( sanitize_text_field( $params['designation'] ), 'designation' ) );
+		update_post_meta( $post_id, 'bpbtb_designation', wp_slash( $bpbtb_cap( sanitize_text_field( $params['designation'] ), 'designation' ) ) );
 	}
 
 	if ( ! empty( $params['company'] ) ) {
-		update_post_meta( $post_id, 'bpbtb_company', $bpbtb_cap( sanitize_text_field( $params['company'] ), 'company' ) );
+		update_post_meta( $post_id, 'bpbtb_company', wp_slash( $bpbtb_cap( sanitize_text_field( $params['company'] ), 'company' ) ) );
 	}
 
 	if ( ! empty( $params['email'] ) && is_string( $params['email'] ) ) {

@@ -40,7 +40,7 @@ const walk = (dir) => {
 		const p = path.join(dir, e.name);
 		if (e.isDirectory()) {
 			walk(p);
-		} else if (e.name.endsWith('.js') && !/^bpl-icon|\.min\.js$/.test(e.name)) {
+		} else if (e.name.endsWith('.js') && !/^bpl-icons-|\.min\.js$/.test(e.name)) {
 			built.push(path.relative(root, p).split(path.sep).join('/'));
 		}
 	}
@@ -136,5 +136,42 @@ const out = entries.map((entry) => {
 	}
 	return kept.join('\n');
 });
-fs.writeFileSync(pot, out.join('\n\n'));
+
+// 5. The shared components (bpl-tools) are only in the built files, not in src/. Their
+// strings get this text domain in the build, so they are read from there.
+const known = new Set();
+for (const entry of out) {
+	const lines = entry.split(/\r?\n/);
+	const idAt = lines.findIndex((l) => l.startsWith('msgid '));
+	if (idAt < 0) continue;
+	const idLines = [lines[idAt].replace(/^msgid /, '')];
+	for (let j = idAt + 1; j < lines.length && lines[j].startsWith('"'); j++) idLines.push(lines[j]);
+	known.add(unescapePo(idLines));
+}
+const LITERAL = '("(?:[^"\\\\]|\\\\.)*"|\'(?:[^\'\\\\]|\\\\.)*\'|`(?:[^`\\\\$]|\\\\.)*`)';
+const DOMAIN = ',\\s*["\']' + name + '["\']';
+const single = new RegExp('\\b__\\)?\\(' + LITERAL + DOMAIN, 'g');
+const plural = new RegExp('\\b_n\\)?\\(' + LITERAL + ',' + LITERAL + ',[^"\'`]{1,80}?' + DOMAIN, 'g');
+const more = new Map(); // string -> { plural, files }
+for (const f of built) {
+	const s = fs.readFileSync(path.join(root, f), 'utf8');
+	for (const re of [single, plural]) {
+		for (const m of s.matchAll(re)) {
+			const text = unescapeJs(m[1].slice(1, -1));
+			if (!text || known.has(text)) continue;
+			if (!more.has(text)) more.set(text, { plural: re === plural ? unescapeJs(m[2].slice(1, -1)) : '', files: new Set() });
+			more.get(text).files.add(f);
+		}
+	}
+}
+const quotePo = (s) => '"' + s.split(BS).join(BS + BS).replace(/"/g, BS + '"').replace(/\n/g, BS + 'n').replace(/\t/g, BS + 't') + '"';
+const added = [...more].map(([text, { plural: many, files }]) => {
+	const lines = ['#: ' + [...files].join(' ')];
+	if (/%(\d\$)?[sd]/.test(text)) lines.push('#, js-format');
+	lines.push('msgid ' + quotePo(text));
+	return lines.concat(many ? ['msgid_plural ' + quotePo(many), 'msgstr[0] ""', 'msgstr[1] ""'] : ['msgstr ""']).join('\n');
+});
+
+fs.writeFileSync(pot, [out.join('\n\n').trimEnd(), ...added].join('\n\n') + '\n');
+console.log('make-pot.js: ' + added.length + ' strings of the shared components added');
 console.log('make-pot.js: ' + matched + ' strings tied to build files, ' + fallback + ' without a build reference');

@@ -1,4 +1,6 @@
 
+import { reducedMotion } from '../../shared/utils/reducedMotion';
+
 const format = ( num, decimals ) =>
 	decimals > 0 ? num.toFixed( decimals ) : Math.round( num ).toLocaleString();
 
@@ -23,6 +25,11 @@ const animateEl = ( el ) => {
 };
 
 const initStats = () => {
+	// Less movement asked for: the final numbers are on the page already.
+	if ( reducedMotion() ) {
+		return;
+	}
+
 	const numbers = [ ...document.querySelectorAll( '.bpbtb-testimonial-stats[data-animate="1"] .bpbtb-ts-number' ) ]
 		.filter( ( el ) => ! el.dataset.bound );
 

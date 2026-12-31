@@ -5,12 +5,31 @@ The readme shows only the latest release. This file has every release.
 = 1.0.9 =
 **Security**
 * Visitors who are not logged in can no longer list testimonials, testimonial blocks or categories through the REST API.
+* Data that 1.0.7 and older saved from the review platforms is cleaned before it is used.
+* The alignment of a block accepts only the values WordPress knows.
 
 **Fix**
 * Changing the layout keeps the testimonials you typed and their colours. If the new layout cannot show them, the editor asks first. One Undo brings the old layout back.
 * Poll votes count wherever the poll is shown, also in a list of posts, a widget, the footer or a synced pattern.
 * Add New Row in a Comparison Table made with 1.0.8 or later adds a sample row that stays off the live page until you edit it, and its sample text stays out of the review schema.
-* A second copy of the plugin in another folder no longer stops the site with a critical error. Deleting one of the copies keeps the API keys and testimonials.
+* A second copy of the plugin in another folder no longer stops the site with a critical error, in whichever order the two copies load. If one of them is older, the older one runs until you delete it. Deleting one of the copies keeps the API keys and testimonials.
+* Bold and italic names show correctly in the Avatar List, Comparison Table, FAQ, Social Proof Toast, Case Study, Popup, Bubbles and Video Testimonials layouts.
+* The marquee is no longer empty and the testimonial form no longer makes the page wider on right-to-left sites.
+* The review schema leaves out blocks that are switched off and reviews of a layout that was replaced.
+* A backslash in a job title or company name is kept.
+* Add New Question in the FAQ layout adds an empty question instead of sample text that showed on the live page.
+* A case study, toast or popup without a name no longer shows "John Doe".
+* The editor asks before the layout inside a block is removed.
+* Change Block on a block in classic mode puts the new layout in at once, so the page is not empty until a second choice.
+* The poll tells a screen reader which mark is chosen and what the answer is.
+* Authors and Contributors see the category list in the editor.
+* Erasing personal data also removes the name from the address kept for a testimonial in the trash.
+* The Rating Summary sidebar no longer offers a heading that never showed, and the Social Proof Toast says which fields it does not show.
+* Switching to classic mode or back to the layout choice is one Undo step.
+* The Maximum Mark help of the poll names the highest mark that works, 10.
+* Review Sources shows as many stars as the rating has, not always five.
+* Testimonial Stats shows its numbers at once when the visitor's device asks for less movement.
+* The sample text of a new Comparison Table row can be translated.
 * Names, designations and reviews no longer offer links in the editor, because a link never showed on the page. Bold, italic, strikethrough, subscript and superscript still work.
 * The review request, the submissions notice and the review source warning show only on the plugin's own screens, not on the Plugins page.
 * The dashboard, the item cards in the editor and the slider loading spinner use class and animation names that start with the plugin prefix.

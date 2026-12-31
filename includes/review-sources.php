@@ -313,10 +313,46 @@ class BPBTB_Review_Sources {
 		];
 	}
 
-	private static function read_cache() {
+	/**
+	 * Versions up to 1.0.7 saved the answers of a platform as they came, so
+	 * every saved entry is cleaned here, before it is used or saved again.
+	 */
+	public static function read_cache() {
 		$cache = get_option( self::CACHE, [] );
 
-		return is_array( $cache ) ? $cache : [];
+		return is_array( $cache ) ? array_map( [ __CLASS__, 'clean_entry' ], array_filter( $cache, 'is_array' ) ) : [];
+	}
+
+	private static function clean_entry( $entry ) {
+		$entry = array_merge( self::blank(), $entry );
+		$score = self::number( $entry['score'] );
+
+		return [
+			'score'   => null === $score ? null : max( 0, min( 5, $score ) ),
+			'count'   => self::whole_number( $entry['count'] ),
+			'title'   => sanitize_text_field( self::text( $entry['title'] ) ),
+			'url'     => esc_url_raw( self::text( $entry['url'] ) ),
+			'fetched' => absint( self::text( $entry['fetched'] ) ),
+			'error'   => sanitize_text_field( self::text( $entry['error'] ) ),
+			'note'    => sanitize_text_field( self::text( $entry['note'] ) ),
+			'detail'  => sanitize_text_field( self::text( $entry['detail'] ) ),
+			'live'    => true === $entry['live'],
+			'stale'   => true === $entry['stale'],
+			'reviews' => is_array( $entry['reviews'] ) ? array_values( array_map( [ __CLASS__, 'clean_review' ], array_filter( $entry['reviews'], 'is_array' ) ) ) : [],
+		];
+	}
+
+	private static function clean_review( $review ) {
+		return [
+			'id'                 => sanitize_text_field( self::text( $review['id'] ?? '' ) ),
+			'author'             => sanitize_text_field( self::text( $review['author'] ?? '' ) ),
+			'rating'             => self::stars( $review['rating'] ?? null ),
+			'recommendationType' => sanitize_key( self::text( $review['recommendationType'] ?? '' ) ),
+			'text'               => sanitize_textarea_field( self::text( $review['text'] ?? '' ) ),
+			'time'               => sanitize_text_field( self::text( $review['time'] ?? '' ) ),
+			'avatarUrl'          => esc_url_raw( self::text( $review['avatarUrl'] ?? '' ) ),
+			'authorUrl'          => esc_url_raw( self::text( $review['authorUrl'] ?? '' ) ),
+		];
 	}
 
 	private static function write_cache( $platform, $data ) {
@@ -353,9 +389,7 @@ class BPBTB_Review_Sources {
 		}
 
 		$cache  = self::read_cache();
-		$stored = isset( $cache[ $platform ] ) && is_array( $cache[ $platform ] )
-			? array_merge( self::blank(), $cache[ $platform ] )
-			: null;
+		$stored = $cache[ $platform ] ?? null;
 
 		if ( ! self::is_connected( $platform ) ) {
 			$out = $stored ? $stored : self::blank();
@@ -783,8 +817,12 @@ class BPBTB_Review_Sources {
 		$for    = md5( $page_id . '|' . $token );
 		$cached = get_transient( self::FB_PAGE_TOKEN );
 
-		if ( is_array( $cached ) && ( $cached['for'] ?? '' ) === $for && ! empty( $cached['token'] ) ) {
-			return (string) $cached['token'];
+		if ( is_array( $cached ) && ( $cached['for'] ?? '' ) === $for ) {
+			$saved = self::clean_value( 'access_token', self::text( $cached['token'] ?? '' ) );
+
+			if ( '' !== $saved ) {
+				return $saved;
+			}
 		}
 
 		$response = wp_remote_get(

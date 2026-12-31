@@ -3,18 +3,24 @@
 // printed as HTML.
 const ALLOWED = ["STRONG", "B", "EM", "I", "CODE"];
 
+// Read from the prototype: a <form> with a field named "childNodes" or "tagName"
+// answers with that field instead.
+const childrenOf = (node) => Array.from(Object.getOwnPropertyDescriptor(Node.prototype, "childNodes").get.call(node));
+const typeOf = (node) => Object.getOwnPropertyDescriptor(Node.prototype, "nodeType").get.call(node);
+const tagOf = (node) => Object.getOwnPropertyDescriptor(Element.prototype, "tagName").get.call(node);
+
 const clean = (node, doc) => {
   const out = [];
-  node.childNodes.forEach((child) => {
-    if (child.nodeType === Node.TEXT_NODE) {
+  childrenOf(node).forEach((child) => {
+    if (typeOf(child) === Node.TEXT_NODE) {
       out.push(doc.createTextNode(child.textContent));
-    } else if (child.nodeType === Node.ELEMENT_NODE) {
+    } else if (typeOf(child) === Node.ELEMENT_NODE) {
       const inner = clean(child, doc);
-      if (ALLOWED.includes(child.tagName)) {
-        const el = doc.createElement(child.tagName);
+      if (ALLOWED.includes(tagOf(child))) {
+        const el = doc.createElement(tagOf(child));
         inner.forEach((n) => el.appendChild(n));
         out.push(el);
-      } else if (!["SCRIPT", "STYLE"].includes(child.tagName)) {
+      } else if (!["SCRIPT", "STYLE"].includes(tagOf(child))) {
         out.push(...inner);
       }
     }

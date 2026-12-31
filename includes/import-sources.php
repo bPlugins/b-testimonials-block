@@ -358,11 +358,11 @@ class BPBTB_Import_Sources {
 		update_post_meta( $post_id, 'bpbtb_rating', bpbtb_sanitize_rating( $rating ) );
 
 		if ( ! empty( $row['job'] ) ) {
-			update_post_meta( $post_id, 'bpbtb_designation', sanitize_text_field( (string) $row['job'] ) );
+			update_post_meta( $post_id, 'bpbtb_designation', wp_slash( sanitize_text_field( (string) $row['job'] ) ) );
 		}
 
 		if ( ! empty( $row['company'] ) ) {
-			update_post_meta( $post_id, 'bpbtb_company', sanitize_text_field( (string) $row['company'] ) );
+			update_post_meta( $post_id, 'bpbtb_company', wp_slash( sanitize_text_field( (string) $row['company'] ) ) );
 		}
 
 		/*

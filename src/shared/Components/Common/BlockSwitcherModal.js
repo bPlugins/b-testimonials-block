@@ -6,7 +6,7 @@ import { getBlockType } from '@wordpress/blocks';
 import { getLayoutSvgIcon } from '../../utils/icons';
 import { clickable } from '../../utils/a11y';
 import DemoLink from './DemoLink';
-import { createLayoutBlock } from '../../utils/createLayoutBlock';
+import { createLayoutBlock, createMainBlock } from '../../utils/createLayoutBlock';
 import { losesContent } from '../../utils/carryContent';
 
 // Moved to utils/childBlocks so it can be shared with the inserter icons.
@@ -82,28 +82,21 @@ const BlockSwitcherModal = ({ isOpen, onRequestClose, clientId, currentBlockName
 			return;
 		}
 
-		// Only a block in classic mode needs this. It would be one more Undo step.
-		const leaveClassic = (block) => {
-			if (block.attributes.useClassicEditor || block.attributes.isLegacyBlock) {
-				dispatch('core/block-editor').updateBlockAttributes(block.clientId, {
-					useClassicEditor: false,
-					isLegacyBlock: false,
-				});
-			}
-		};
+		const isClassic = (block) => block.attributes.useClassicEditor || block.attributes.isLegacyBlock;
 
 		try {
 			const newChildBlock = createLayoutBlock(targetBlockName, source);
 
 			if (currentBlock && currentBlock.name === 'bptmb/b-testimonials') {
-				leaveClassic(currentBlock);
-				if (innerBlocks && innerBlocks.length > 0) {
+				if (isClassic(currentBlock)) {
+					// A block in classic mode cannot take a layout yet, so a new one goes in with the layout inside.
+					dispatch('core/block-editor').replaceBlock(clientId, createMainBlock(currentBlock.attributes, false, [newChildBlock]));
+				} else if (innerBlocks && innerBlocks.length > 0) {
 					dispatch('core/block-editor').replaceBlock(innerBlocks[0].clientId, newChildBlock);
 				} else {
 					dispatch('core/block-editor').insertBlock(newChildBlock, 0, clientId);
 				}
 			} else if (parentBlock && parentBlock.name === 'bptmb/b-testimonials') {
-				leaveClassic(parentBlock);
 				dispatch('core/block-editor').replaceBlock(clientId, newChildBlock);
 			} else {
 				dispatch('core/block-editor').replaceBlock(clientId, newChildBlock);

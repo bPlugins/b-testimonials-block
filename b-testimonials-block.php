@@ -15,14 +15,29 @@
 // ABS PATH
 if ( ! defined('ABSPATH') ) { exit; }
 
-// A second copy in another folder stays quiet while the first one runs.
-if ( defined( 'BPBTB_PLUGIN_VERSION' ) ) {
-	return;
+/*
+ * Starts after every plugin file is read. Another copy in a second folder may be
+ * read later, and copies up to 1.0.8 stop the site when their names exist already.
+ * So nothing is named here before it is known that no other copy runs.
+ */
+$bpbtb_start = static function () {
+	// A second copy in another folder stays quiet while the first one runs.
+	if ( defined( 'BPBTB_PLUGIN_VERSION' ) ) {
+		return;
+	}
+
+	// Asset version stays fixed between loads, so browsers can cache the files.
+	define( 'BPBTB_PLUGIN_VERSION', '1.0.8' );
+	define( 'BPBTB_PLUGIN_FILE', __FILE__ );
+
+	require_once __DIR__ . '/includes/class-plugin.php';
+	BPBTB_Testimonials_Block::get_instance();
+};
+
+// WordPress reads a plugin that is being activated after this hook.
+if ( did_action( 'plugins_loaded' ) ) {
+	$bpbtb_start();
+} else {
+	add_action( 'plugins_loaded', $bpbtb_start, 0 );
 }
-
-// Asset version stays fixed between loads, so browsers can cache the files.
-define( 'BPBTB_PLUGIN_VERSION', '1.0.8' );
-define( 'BPBTB_PLUGIN_FILE', __FILE__ );
-
-require_once __DIR__ . '/includes/class-plugin.php';
-BPBTB_Testimonials_Block::get_instance();
+unset( $bpbtb_start );

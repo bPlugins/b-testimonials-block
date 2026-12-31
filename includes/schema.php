@@ -196,11 +196,23 @@ function bpbtb_schema_collect_block( $block_content, $block ) {
 		return $block_content;
 	}
 
+	// A block that prints nothing, such as one switched off under All Blocks, has no reviews on the page.
+	if ( '' === trim( (string) $block_content ) ) {
+		return $block_content;
+	}
+
 	if ( in_array( $name, bpbtb_schema_excluded_blocks(), true ) ) {
 		return $block_content;
 	}
 
 	$attrs = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : [];
+
+	// Outside classic mode the page shows the layout inside, or an empty wrapper, but not the reviews saved here.
+	$is_classic  = ! empty( $attrs['useClassicEditor'] ) || ! empty( $attrs['isLegacyBlock'] );
+	$prints_none = ! empty( $block['innerBlocks'] ) || false === strpos( $block_content, 'data-attributes=' );
+	if ( 'bptmb/b-testimonials' === $name && ! $is_classic && $prints_none ) {
+		return $block_content;
+	}
 
 	if ( 'bptmb/rating-summary' === $name && empty( $attrs['sample'] ) ) {
 		$declared_rating = isset( $attrs['rating'] ) && is_numeric( $attrs['rating'] ) ? (float) $attrs['rating'] : 0;

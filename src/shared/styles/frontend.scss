@@ -814,6 +814,10 @@ $brandColor: #146ef5;
 
 			// Marquee: continuously scrolling "wall of love".
 			&.bpbtb-as-marquee {
+				// The animation moves the track to the left, so the track starts at the
+				// left edge in every language. The cards keep the direction of the page.
+				direction: ltr;
+
 				display: block;
 				overflow: hidden;
 
@@ -851,6 +855,10 @@ $brandColor: #146ef5;
 				.bpbtb-marquee-item {
 					flex: 0 0 auto;
 					width: 320px;
+
+					[dir="rtl"] & {
+						direction: rtl;
+					}
 				}
 
 				// Less movement asked for: the cards stand still and scroll by hand.
@@ -2522,10 +2530,11 @@ $brandColor: #146ef5;
    and skipping it is exactly what we do not want them to do. */
 .bpbtb-tform-trap {
 	position: absolute !important;
-	left: -9999px;
 	width: 1px;
 	height: 1px;
 	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 
 // Avatars anchor what is laid over them, such as the upload button in the editor.

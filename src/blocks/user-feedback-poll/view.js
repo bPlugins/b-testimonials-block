@@ -32,9 +32,11 @@ document.addEventListener('click', (e) => {
 	const buttons = pollWrapper.querySelectorAll('.bpbtb-poll-num-btn');
 	buttons.forEach((b) => {
 		b.classList.remove('is-selected');
+		b.setAttribute('aria-pressed', 'false');
 		b.disabled = true;
 	});
 	btn.classList.add('is-selected');
+	btn.setAttribute('aria-pressed', 'true');
 
 	const msgEl = pollWrapper.querySelector('.bpbtb-poll-response-msg');
 	if (msgEl) {
@@ -54,6 +56,7 @@ document.addEventListener('click', (e) => {
 			b.disabled = false;
 		});
 		btn.classList.remove('is-selected');
+		btn.setAttribute('aria-pressed', 'false');
 	};
 
 	const restUrl = ownEndpoint(window.bpbtbPollEndpoint, pollWrapper.dataset.endpoint, 'bptmb/v1/submit-nps');

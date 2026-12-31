@@ -266,7 +266,7 @@ function bpbtb_render_review_sources_page() {
 								<?php if ( $has_data ) : ?>
 									<div class="bpbtb-source-figures">
 										<strong><?php echo esc_html( number_format_i18n( (float) $state['score'], 1 ) ); ?></strong>
-										<span class="bpbtb-source-stars">★★★★★</span>
+										<span class="bpbtb-source-stars"><?php echo esc_html( str_repeat( '★', max( 0, min( 5, (int) round( (float) $state['score'] ) ) ) ) ); ?></span>
 										<?php if ( null !== $state['count'] ) : ?>
 											<span>
 												<?php

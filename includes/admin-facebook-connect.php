@@ -28,8 +28,7 @@ class BPBTB_Facebook_Connect {
 			return false;
 		}
 
-		$cache = get_option( BPBTB_Review_Sources::CACHE, [] );
-		$cache = is_array( $cache ) ? $cache : [];
+		$cache = BPBTB_Review_Sources::read_cache();
 
 		return ! empty( $cache['facebook']['error'] );
 	}

@@ -193,11 +193,11 @@ function bpbtb_save_testimonial_meta( $post_id ) {
 	}
 
 	if ( isset( $_POST['bpbtb_designation'] ) ) {
-		update_post_meta( $post_id, 'bpbtb_designation', sanitize_text_field( wp_unslash( $_POST['bpbtb_designation'] ) ) );
+		update_post_meta( $post_id, 'bpbtb_designation', wp_slash( sanitize_text_field( wp_unslash( $_POST['bpbtb_designation'] ) ) ) );
 	}
 
 	if ( isset( $_POST['bpbtb_company'] ) ) {
-		update_post_meta( $post_id, 'bpbtb_company', sanitize_text_field( wp_unslash( $_POST['bpbtb_company'] ) ) );
+		update_post_meta( $post_id, 'bpbtb_company', wp_slash( sanitize_text_field( wp_unslash( $_POST['bpbtb_company'] ) ) ) );
 	}
 }
 add_action( 'save_post_testimonial', 'bpbtb_save_testimonial_meta' );

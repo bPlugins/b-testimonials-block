@@ -2,6 +2,23 @@ import { createBlock, getBlockType, getBlockVariations } from '@wordpress/blocks
 import { __ } from '@wordpress/i18n';
 import { carriedAttributes } from './carryContent';
 
+// The editor would set the ID right after and make it an Undo step of its own.
+const withId = ( block ) => {
+	block.attributes.cId = block.clientId.substring( 0, 10 );
+
+	return block;
+};
+
+/**
+ * Create the outer Testimonials block.
+ *
+ * @param {Object}  attributes Its attributes.
+ * @param {boolean} isClassic  Classic mode, or the layout choice.
+ * @param {Array}   children   The layout inside.
+ */
+export const createMainBlock = ( attributes, isClassic, children = [] ) =>
+	withId( createBlock( 'bptmb/b-testimonials', { ...attributes, useClassicEditor: isClassic, isLegacyBlock: isClassic }, children ) );
+
 /**
  * Create a layout block with its labels in the site's language.
  *
@@ -61,9 +78,5 @@ export const createLayoutBlock = ( name, source ) => {
 		};
 	}
 
-	const block = createBlock( name, { ...attributes, ...carriedAttributes( source, name ) } );
-	// The editor would set this right after and make it an Undo step of its own.
-	block.attributes.cId = block.clientId.substring( 0, 10 );
-
-	return block;
+	return withId( createBlock( name, { ...attributes, ...carriedAttributes( source, name ) } ) );
 };

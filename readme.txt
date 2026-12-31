@@ -79,7 +79,7 @@ In the WordPress.org support forum or at [bPlugins Support](https://bplugins.com
 4. Pick a layout.
 5. Type your reviews and open the sidebar.
 6. The Block Switcher with every layout.
-7. Switching layouts loads that layout's sample content.
+7. Switching layouts keeps your testimonials.
 8. Edit and publish.
 9. Centered Cards Grid: Layout and Elements panels.
 10. Centered Cards Grid: Card style and Name typography.
@@ -140,7 +140,7 @@ Once a review platform below other than Google is connected, your site also asks
 * **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`): off until an administrator turns on "Google Fonts" on the dashboard Settings page. While it is on, a Google font picked in a block's Typography settings is loaded from Google in the visitor's browser and in the editor. Google then receives the visitor's IP address and browser details. While it is off, system fonts are used. The plugin's admin screens never use Google Fonts. [Terms](https://policies.google.com/terms) | [Privacy Policy](https://policies.google.com/privacy)
 * **Live demos** (`bblockswp.com`): when an administrator clicks a Live Demo card on the **Demo & Help** page, or a user who can edit posts clicks a demo link in a block's layout picker in the editor, the demo opens in a new tab on bPlugins' demo site. The browser sends its IP address and browser details to that site. No data about your site is sent. [Terms](https://bplugins.com/terms-of-service/) | [Privacy Policy](https://bplugins.com/privacy-policy/)
 * **Facebook group** (`facebook.com`): only when you click the community link in the dashboard. The group opens in a new browser tab. [Terms](https://www.facebook.com/terms.php) | [Privacy Policy](https://www.facebook.com/privacy/policy/)
-* **YouTube and Vimeo**: the **Video Testimonials** block embeds a YouTube or Vimeo video only for a card where you added such a link, and only after a visitor clicks play. MP4 videos and the sample video, which ships with the plugin, make no outside request. [YouTube Terms](https://www.youtube.com/t/terms) | [YouTube Privacy Policy](https://policies.google.com/privacy) | [Vimeo Terms](https://vimeo.com/terms) | [Vimeo Privacy Policy](https://vimeo.com/privacy)
+* **YouTube and Vimeo** (`www.youtube.com`, `player.vimeo.com`): the **Video Testimonials** block embeds a YouTube or Vimeo video only for a card where you added such a link, and only after a visitor clicks play. MP4 videos and the sample video, which ships with the plugin, make no outside request. [YouTube Terms](https://www.youtube.com/t/terms) | [YouTube Privacy Policy](https://policies.google.com/privacy) | [Vimeo Terms](https://vimeo.com/terms) | [Vimeo Privacy Policy](https://vimeo.com/privacy)
 
 == Privacy ==
 
@@ -186,6 +186,16 @@ Every testimonial block on a page adds to one Schema.org JSON-LD document, print
 The most Google Places requests in a day is 30. Change it with the `bpbtb_google_daily_limit` filter.
 
 == Changelog ==
+
+= 1.0.9 =
+* Security: visitors who are not logged in can no longer list testimonials, testimonial blocks or categories through the REST API.
+* Data saved by 1.0.7 and older from the review platforms is cleaned before it is used.
+* Changing the layout keeps the testimonials you typed and their colours. If the new layout cannot show them, the editor asks first.
+* A second copy of the plugin in another folder no longer stops the site with a critical error, in whichever order the two copies load.
+* Names with bold or italic text show correctly in every layout.
+* The marquee and the testimonial form work on right-to-left sites.
+* The review schema leaves out blocks that are switched off and reviews of a layout that was replaced.
+* Poll votes count wherever the poll is shown.
 
 = 1.0.8 - 28 December 2026 =
 * Security: A testimonial form typed into block markup can no longer send visitors' details to another site.

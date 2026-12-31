@@ -1,4 +1,4 @@
-import { INLINE_FORMATS } from "../../../utils/sanitizeInlineHtml";
+import { INLINE_FORMATS, sanitizeInlineHtml } from "../../../utils/sanitizeInlineHtml";
 import { lazy, Suspense, useState, useEffect, useRef } from "react";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { columnCount } from "../../../utils/columnCount";
@@ -125,12 +125,15 @@ const FeedbackPoll = ({ attributes = {}, isBackend, bt, bd }) => {
         </div>
         {highLbl && <span className="bpbtb-poll-label-high">{highLbl}</span>}
       </div>
-      <div
-        className="bpbtb-poll-response-msg"
-        style={{ display: previewing ? "block" : "none" }}>
-        {previewing
-          ? __("Preview only: votes are recorded on the published page.", "b-testimonials-block")
-          : ""}
+      {/* Always on the page, so a screen reader reads the message put in it. */}
+      <div role="status">
+        <div
+          className="bpbtb-poll-response-msg"
+          style={{ display: previewing ? "block" : "none" }}>
+          {previewing
+            ? __("Preview only: votes are recorded on the published page.", "b-testimonials-block")
+            : ""}
+        </div>
       </div>
     </div>
   );
@@ -199,7 +202,7 @@ const SocialProofToast = ({
               currentItem.img?.url ||
               DEFAULT_AVATAR
             }
-            alt={currentItem.name || ""}
+            alt={htmlTagsStrip(currentItem.name)}
           />
         </div>
         <div className="bpbtb-toast-body">
@@ -209,7 +212,9 @@ const SocialProofToast = ({
               __("Someone just left a 5-star review!", "b-testimonials-block")}
           </p>
           <span className="bpbtb-toast-meta">
-            {currentItem.name || "John Doe"}, {bd || __("Just now", "b-testimonials-block")}
+            {currentItem.name && <span dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(currentItem.name) }} />}
+            {currentItem.name && ", "}
+            {bd || __("Just now", "b-testimonials-block")}
           </span>
         </div>
       </div>
@@ -1331,7 +1336,7 @@ const Layout = ({
           <tbody>
             {items.map((item, i) => (
               <tr key={i}>
-                <td className="bpbtb-ct-name">{item.name || ""}</td>
+                <td className="bpbtb-ct-name" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(item.name) }} />
                 <td className="bpbtb-ct-rating">
                   {"★".repeat(starCountOf(itemRating(item)))}
                 </td>
@@ -1359,14 +1364,19 @@ const Layout = ({
             className="bpbtb-faq-item"
             name={groupName}
             open={faqFirstOpen && 0 === i ? true : undefined}>
-            <summary className="bpbtb-faq-question">
-              {item.name ||
-                /* translators: %d: question number */
-                sprintf(__("Question %d", "b-testimonials-block"), i + 1)}
-            </summary>
+            <summary
+              className="bpbtb-faq-question"
+              dangerouslySetInnerHTML={{
+                __html: sanitizeInlineHtml(
+                  item.name ||
+                    /* translators: %d: question number */
+                    sprintf(__("Question %d", "b-testimonials-block"), i + 1),
+                ),
+              }}
+            />
             <div className="bpbtb-faq-answer">
               {itemsEls?.[i]?.reviewText}
-              <span className="bpbtb-faq-author">- {item.deg || __("Customer", "b-testimonials-block")}</span>
+              <span className="bpbtb-faq-author">- <span dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(item.deg || __("Customer", "b-testimonials-block")) }} /></span>
             </div>
           </details>
         ))}
@@ -1399,7 +1409,7 @@ const Layout = ({
           {items.map((it, idx) => (
             <div
               key={idx}
-              {...clickable(() => handleAvatarClick(idx), it.name || "")}
+              {...clickable(() => handleAvatarClick(idx), htmlTagsStrip(it.name))}
               aria-pressed={currentActiveIdx === idx ? "true" : "false"}
               className={`bpbtb-avatar-thumb ${
                 currentActiveIdx === idx ? "bpbtb-active" : ""
@@ -1409,7 +1419,7 @@ const Layout = ({
                   it.img?.url ||
                   DEFAULT_AVATAR
                 }
-                alt={it.name || ""}
+                alt={htmlTagsStrip(it.name)}
               />
               {itemsEls?.[idx]?.img}
             </div>
@@ -1451,8 +1461,8 @@ const Layout = ({
               <p className="bpbtb-avatar-review">
                 &quot;{htmlTagsStrip(activeItem.reviewText)}&quot;
               </p>
-              <h4 className="bpbtb-avatar-name">{activeItem.name || ""}</h4>
-              <span className="bpbtb-avatar-deg">{activeItem.deg || ""}</span>
+              <h4 className="bpbtb-avatar-name" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(activeItem.name) }} />
+              <span className="bpbtb-avatar-deg" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(activeItem.deg) }} />
             </>
           )}
         </div>
@@ -1607,16 +1617,14 @@ const Layout = ({
                       item.img?.url ||
                       DEFAULT_AVATAR
                     }
-                    alt={item.name}
+                    alt={htmlTagsStrip(item.name)}
                     className="bpbtb-cs-avatar"
                   />
                   {itemsEls?.[index]?.img}
                 </div>
                 <div>
-                  <h4 className="bpbtb-cs-name">{item.name || "John Doe"}</h4>
-                  <span className="bpbtb-cs-deg">
-                    {item.deg || ("cpt" === attributes.dataSource ? "" : "Developer")}
-                  </span>
+                  <h4 className="bpbtb-cs-name" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(item.name) }} />
+                  <span className="bpbtb-cs-deg" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(item.deg) }} />
                 </div>
               </div>
               <div className="bpbtb-cs-body">
@@ -1661,7 +1669,7 @@ const Layout = ({
                   item.img?.url ||
                   DEFAULT_AVATAR
                 }
-                alt={item.name || item.img?.alt || ""}
+                alt={htmlTagsStrip(item.name) || item.img?.alt || ""}
               />
             );
             return (
@@ -1720,7 +1728,7 @@ const Layout = ({
             <div
               key={index}
               className="bpbtb-popup-modal-card-trigger"
-              {...clickable(() => setActiveModalItem(item), item?.name || "")}
+              {...clickable(() => setActiveModalItem(item), htmlTagsStrip(item?.name))}
               style={{ cursor: "pointer" }}>
               {themeSelect(item, index)}
             </div>
@@ -1740,7 +1748,7 @@ const Layout = ({
               role="dialog"
               aria-modal="true"
               aria-label={
-                activeModalItem?.name ||
+                htmlTagsStrip(activeModalItem?.name) ||
                 __("Testimonial", "b-testimonials-block")
               }>
               <button
@@ -1757,15 +1765,11 @@ const Layout = ({
                     activeModalItem.img?.url ||
                     DEFAULT_AVATAR
                   }
-                  alt={activeModalItem.name || ""}
+                  alt={htmlTagsStrip(activeModalItem.name)}
                 />
                 <div className="bpbtb-modal-meta">
-                  <h3 className="bpbtb-modal-name">
-                    {activeModalItem.name || "John Doe"}
-                  </h3>
-                  <span className="bpbtb-modal-deg">
-                    {activeModalItem.deg || ""}
-                  </span>
+                  <h3 className="bpbtb-modal-name" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(activeModalItem.name) }} />
+                  <span className="bpbtb-modal-deg" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(activeModalItem.deg) }} />
                   {!!itemRating(activeModalItem) && (
                     <div
                       className="bpbtb-modal-rating"
@@ -1806,13 +1810,13 @@ const Layout = ({
                   item.img?.url ||
                   DEFAULT_AVATAR
                 }
-                alt={item.name}
+                alt={htmlTagsStrip(item.name)}
               />
               {itemsEls?.[index]?.img}
             </div>
             <div className="bpbtb-bubble-content">
               {itemsEls?.[index]?.reviewText}
-              <span className="bpbtb-bubble-name">{item.name}</span>
+              <span className="bpbtb-bubble-name" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(item.name) }} />
             </div>
           </div>
         ))}

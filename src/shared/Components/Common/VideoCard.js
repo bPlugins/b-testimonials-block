@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { __, sprintf } from "@wordpress/i18n";
 import BlockIcon from "./BlockIcon";
-import { getVideoEmbed } from "../../utils/functions";
+import { getVideoEmbed, htmlTagsStrip } from "../../utils/functions";
+import { sanitizeInlineHtml } from "../../utils/sanitizeInlineHtml";
 import { safeCssUrl } from "../../utils/safeCssUrl";
 import sampleVideo from "../../assets/sample-video.mp4";
 import samplePoster from "../../assets/sample-poster.jpg";
@@ -151,7 +152,7 @@ const VideoCard = ({
                 title={
                 item?.name
                   ? /* translators: %s: reviewer name */
-                    sprintf(__("%s video", "b-testimonials-block"), item.name)
+                    sprintf(__("%s video", "b-testimonials-block"), htmlTagsStrip(item.name))
                   : __("Video testimonial", "b-testimonials-block")
               }
               />
@@ -181,11 +182,14 @@ const VideoCard = ({
         )}
       </div>
       <div className="bpbtb-video-meta">
-        {item?.name && <h3 className="bpbtb-name">{item.name}</h3>}
+        {item?.name && <h3 className="bpbtb-name" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(item.name) }} />}
         {(item?.deg || item?.company) && (
-          <p className="bpbtb-deg">
-            {[item?.deg, item?.company].filter(Boolean).join(", ")}
-          </p>
+          <p
+            className="bpbtb-deg"
+            dangerouslySetInnerHTML={{
+              __html: sanitizeInlineHtml([item?.deg, item?.company].filter(Boolean).join(", ")),
+            }}
+          />
         )}
       </div>
     </div>

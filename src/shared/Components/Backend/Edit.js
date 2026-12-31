@@ -223,6 +223,7 @@ const Edit = (props) => {
         ? select("core").getEntityRecords("taxonomy", "testimonial_category", {
             slug: pinnedCategory,
             per_page: 1,
+            context: "view",
           })
         : undefined,
     [pinnedCategory],

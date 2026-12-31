@@ -133,6 +133,8 @@ class BPBTB_Privacy {
 				)
 			);
 			delete_post_meta( $id, '_wp_old_slug' );
+			// WordPress keeps the address of a trashed post here, and it holds the name.
+			delete_post_meta( $id, '_wp_desired_post_slug' );
 			$removed = true;
 		}
 

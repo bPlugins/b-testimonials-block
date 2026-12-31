@@ -16,8 +16,7 @@ class BPBTB_Source_Health {
 			return [];
 		}
 
-		$cache = get_option( BPBTB_Review_Sources::CACHE, [] );
-		$cache = is_array( $cache ) ? $cache : [];
+		$cache = BPBTB_Review_Sources::read_cache();
 		$settings = BPBTB_Review_Sources::get_settings();
 
 		$out = [];

@@ -13,11 +13,14 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// Not WP_UNINSTALL_PLUGIN: it keeps the name of the first plugin deleted in a request.
+$bpbtb_own_file = plugin_basename( __DIR__ . '/b-testimonials-block.php' );
+
 // Another copy of the plugin in a different folder still needs the data.
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 foreach ( array_keys( get_plugins() ) as $bpbtb_file ) {
 	if (
-		WP_UNINSTALL_PLUGIN !== $bpbtb_file
+		$bpbtb_own_file !== $bpbtb_file
 		&& 'b-testimonials-block.php' === basename( $bpbtb_file )
 		&& file_exists( WP_PLUGIN_DIR . '/' . $bpbtb_file ) // The list can be older than a delete in the same request.
 	) {
@@ -26,7 +29,12 @@ foreach ( array_keys( get_plugins() ) as $bpbtb_file ) {
 }
 
 // Deletes a photo sent through the form together with its testimonial.
-require_once __DIR__ . '/includes/form.php';
+// Another copy deleted in the same request may have loaded it already.
+if ( ! function_exists( 'bpbtb_delete_form_photo' ) ) {
+	require_once __DIR__ . '/includes/form.php';
+}
+
+// Closures, because two copies can be deleted in one request.
 
 /**
  * Whether a testimonial has this plugin's own fields. Other plugins use the
@@ -35,9 +43,9 @@ require_once __DIR__ . '/includes/form.php';
  * @param int $post_id Post ID.
  * @return bool
  */
-function bpbtb_uninstall_is_own_testimonial( $post_id ) {
+$bpbtb_uninstall_is_own_testimonial = static function ( $post_id ) {
 	return (bool) preg_grep( '/^_?bpbtb_/', (array) get_post_custom_keys( $post_id ) );
-}
+};
 
 /**
  * Delete this plugin's posts of one type, trash included.
@@ -45,7 +53,7 @@ function bpbtb_uninstall_is_own_testimonial( $post_id ) {
  * @param string $post_type    Post type.
  * @param bool   $testimonials Testimonials: only our own, with the photos sent through the form.
  */
-function bpbtb_uninstall_posts( $post_type, $testimonials ) {
+$bpbtb_uninstall_posts = static function ( $post_type, $testimonials ) use ( $bpbtb_uninstall_is_own_testimonial ) {
 	$ids = get_posts(
 		[
 			'post_type'        => $post_type,
@@ -57,24 +65,24 @@ function bpbtb_uninstall_posts( $post_type, $testimonials ) {
 	);
 
 	foreach ( $ids as $post_id ) {
-		if ( $testimonials && ! bpbtb_uninstall_is_own_testimonial( $post_id ) ) {
+		if ( $testimonials && ! $bpbtb_uninstall_is_own_testimonial( $post_id ) ) {
 			continue;
 		}
 
 		// Force delete skips the trash and takes the post meta with it.
 		wp_delete_post( $post_id, true );
 	}
-}
+};
 
 /**
  * Delete this plugin's testimonials, then the categories only they used.
  */
-function bpbtb_uninstall_testimonials() {
+$bpbtb_uninstall_testimonials = static function () use ( $bpbtb_uninstall_is_own_testimonial, $bpbtb_uninstall_posts ) {
 	$taxonomy = 'testimonial_category';
 
 	// Someone else's taxonomy: the testimonials go, its terms stay.
 	if ( taxonomy_exists( $taxonomy ) ) {
-		bpbtb_uninstall_posts( 'testimonial', true );
+		$bpbtb_uninstall_posts( 'testimonial', true );
 		return;
 	}
 
@@ -87,14 +95,14 @@ function bpbtb_uninstall_testimonials() {
 
 	foreach ( $terms as $term_id ) {
 		foreach ( (array) get_objects_in_term( $term_id, $taxonomy ) as $post_id ) {
-			if ( bpbtb_uninstall_is_own_testimonial( $post_id ) ) {
+			if ( $bpbtb_uninstall_is_own_testimonial( $post_id ) ) {
 				$used[] = $term_id;
 				break;
 			}
 		}
 	}
 
-	bpbtb_uninstall_posts( 'testimonial', true );
+	$bpbtb_uninstall_posts( 'testimonial', true );
 
 	foreach ( $used as $term_id ) {
 		if ( [] === get_objects_in_term( $term_id, $taxonomy ) ) {
@@ -103,20 +111,20 @@ function bpbtb_uninstall_testimonials() {
 	}
 
 	unregister_taxonomy( $taxonomy );
-}
+};
 
 /**
  * Remove the testimonials, votes and settings from one site.
  */
-function bpbtb_uninstall_site_data() {
+$bpbtb_uninstall_site_data = static function () use ( $bpbtb_uninstall_posts, $bpbtb_uninstall_testimonials ) {
 	// This plugin is inactive by now, so if a post type is still registered,
 	// a theme or another plugin owns it too. Its posts are left alone.
 	if ( ! post_type_exists( 'testimonial' ) ) {
-		bpbtb_uninstall_testimonials();
+		$bpbtb_uninstall_testimonials();
 	}
 
 	if ( ! post_type_exists( 'testimonials-block' ) ) {
-		bpbtb_uninstall_posts( 'testimonials-block', false );
+		$bpbtb_uninstall_posts( 'testimonials-block', false );
 	}
 
 	delete_option( 'bpbtb_nps_poll_votes' );
@@ -132,12 +140,12 @@ function bpbtb_uninstall_site_data() {
 	delete_option( 'bpbtb_review_schema' );
 	delete_option( 'bpbtb_old_names' );
 	delete_option( 'bpbtb_review_sources' );
-}
+};
 
 /**
  * Take the API keys and tokens out of the review sources. Typed ratings stay.
  */
-function bpbtb_uninstall_review_keys() {
+$bpbtb_uninstall_review_keys = static function () {
 	$sources = get_option( 'bpbtb_review_sources' );
 
 	if ( ! is_array( $sources ) ) {
@@ -151,15 +159,15 @@ function bpbtb_uninstall_review_keys() {
 	}
 
 	update_option( 'bpbtb_review_sources', $sources, false );
-}
+};
 
 /**
  * Remove API keys, tokens, caches and temporary data from one site.
  */
-function bpbtb_uninstall_credentials() {
+$bpbtb_uninstall_credentials = static function () use ( $bpbtb_uninstall_review_keys ) {
 	global $wpdb;
 
-	bpbtb_uninstall_review_keys();
+	$bpbtb_uninstall_review_keys();
 	delete_option( 'bpbtb_review_sources_cache' );
 	delete_option( 'bpbtb_review_sources_seen' );
 	delete_transient( 'bpbtb_fb_page_token' );
@@ -190,7 +198,7 @@ function bpbtb_uninstall_credentials() {
 			)
 		);
 	}
-}
+};
 
 if ( is_multisite() ) {
 	$bpbtb_sites = get_sites( [ 'fields' => 'ids', 'number' => 0 ] );
@@ -199,16 +207,16 @@ if ( is_multisite() ) {
 		switch_to_blog( $bpbtb_site_id );
 
 		if ( get_option( 'bpbtb_delete_data_on_uninstall', false ) ) {
-			bpbtb_uninstall_site_data();
+			$bpbtb_uninstall_site_data();
 		}
 
-		bpbtb_uninstall_credentials();
+		$bpbtb_uninstall_credentials();
 		restore_current_blog();
 	}
 } else {
 	if ( get_option( 'bpbtb_delete_data_on_uninstall', false ) ) {
-		bpbtb_uninstall_site_data();
+		$bpbtb_uninstall_site_data();
 	}
 
-	bpbtb_uninstall_credentials();
+	$bpbtb_uninstall_credentials();
 }

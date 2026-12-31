@@ -64,6 +64,25 @@ export const createLayoutBlock = ( name, source ) => {
 		attributes.badgeTitle = heading;
 	}
 
+	// Ready labels of Stats and Trust Badges, also matched by their English text.
+	const itemTexts = {
+		'Happy clients': __( 'Happy clients', 'b-testimonials-block' ),
+		'Average rating': __( 'Average rating', 'b-testimonials-block' ),
+		'Would recommend': __( 'Would recommend', 'b-testimonials-block' ),
+		'Verified reviews': __( 'Verified reviews', 'b-testimonials-block' ),
+		'100% authentic': __( '100% authentic', 'b-testimonials-block' ),
+		'Money-back': __( 'Money-back', 'b-testimonials-block' ),
+		'30-day guarantee': __( '30-day guarantee', 'b-testimonials-block' ),
+		Secure: __( 'Secure', 'b-testimonials-block' ),
+		'SSL protected': __( 'SSL protected', 'b-testimonials-block' ),
+	};
+	const items = defaults.items?.default;
+	if ( [ 'bptmb/testimonial-stats', 'bptmb/trust-badges' ].includes( name ) && Array.isArray( items ) ) {
+		attributes.items = items.map( ( item ) =>
+			Object.fromEntries( Object.entries( item ).map( ( [ key, value ] ) => [ key, itemTexts[ value ] || value ] ) )
+		);
+	}
+
 	const variation = getBlockVariations( name )?.find( ( { attributes: own } ) => undefined !== own?.sample );
 	if ( variation ) {
 		attributes.sample = variation.attributes.sample;

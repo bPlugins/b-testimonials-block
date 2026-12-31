@@ -28,9 +28,10 @@ const dropGoogleFontImports = {
 
 // bpl-tools' shared styles carry rules for parts this plugin never renders: plan badge,
 // upgrade button, demo gallery, calendar, icon colour, the media, url and colour popover controls,
-// and the dashboard's extra button styles, header links, chips and video banner caption.
+// the dashboard's extra button styles, header links, chips and video banner caption,
+// and the help links, small tabs and icon categories.
 const unusedPart =
-  /\.(planBadge|upgrade|bPlNowEditing|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon|rateUs|bPlMediaArea\w*|bPlUrlInput|bPlColorPopover|bPlCustomPopover\w*|bPlInspectorInfo|bPlDashboardContainer|bPlDashboardButtons|bPlMediaPlaceholder|flex[1-6]|navButtons|playBtn|bannerCaption|formatChip|ghostBtn|variant-secondary|variant-danger|size-medium|size-small|css-\w+-(BeforeIconWrapper|ThumbWrapper|Wrapper))\b/;
+  /\.(planBadge|upgrade|bPlNowEditing|bPlDashboardDemosGallery|CalendarDay\w*|DayPickerNavigation\w*|bPlAutoTab|helpTooltip|bPlBlockIcon|rateUs|bPlMediaArea\w*|bPlUrlInput|bPlColorPopover|bPlCustomPopover\w*|bPlInspectorInfo|bPlDashboardContainer|bPlDashboardButtons|bPlMediaPlaceholder|flex[1-6]|navButtons|playBtn|bannerCaption|formatChip|ghostBtn|variant-secondary|variant-danger|size-medium|size-small|helpItem|bPlTabPanel\.(mini|small)|bPl-icon-library-iconCategory|bPl-icon-singleCategory|css-\w+-(BeforeIconWrapper|ThumbWrapper|Wrapper))\b/;
 const dropUnusedRules = {
   postcssPlugin: "drop-unused-rules",
   Rule: (rule) => {

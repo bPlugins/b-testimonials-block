@@ -1596,6 +1596,16 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId, idPref
 			fill: ${withRole("--bpbtb-star", starIconColor)};
 		}`
       : "";
+  // The compact photo box is a fixed 44px. A size the author changed now sets it;
+  // the untouched 50 x 50 keeps the 44px box that lists show today.
+  const compactPhotoCSS =
+    "testimonials-compact" === layout && !(50 === image?.width && 50 === image?.height)
+      ? `${mainEl} .bpbtb-testimonials-compact-layout .bpbtb-top .bpbtb-authorImg {
+			width: fit-content;
+			height: auto;
+			max-width: 50%;
+		}`
+      : "";
   const starSizeCSS = isSet(starSize)
     ? `${mainEl} .bpbtbStar svg,
 		${mainEl} .bpbtb-rating svg {
@@ -2280,6 +2290,7 @@ const Style = ({ attributes: savedAttributes = {}, clientId: rawClientId, idPref
 		${starSizeCSS}
 
 		${compactStarCSS}
+		${compactPhotoCSS}
 
 		${sizeCSS("desktop")}
 

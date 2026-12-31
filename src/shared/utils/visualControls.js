@@ -132,7 +132,7 @@ export const LAYOUT_ROLES = {
 	// Accent and Bars & Tracks paint the prev/next buttons and the dots, which
 	// only exist with more than one review -- see ROLE_CONDITIONS.
 	'testimonials-card-stack': [ 'brandColor', 'surfaceColor', 'borderColor', 'borderWidth', 'titleColor', 'mutedColor', 'trackColor' ],
-	'testimonials-quote-box': [ 'brandColor', 'surfaceColor', 'trackColor' ],
+	'testimonials-quote-box': [ 'brandColor', 'surfaceColor' ],
 	'testimonials-speech-bubble': [ 'surfaceColor', 'borderColor', 'borderWidth' ],
 	'testimonials-compact': [ 'surfaceColor', 'borderColor', 'borderWidth', 'titleColor', 'bodyColor', 'mutedColor', 'ratingColor' ],
 	'slider-3d': [ 'brandColor' ],
@@ -184,12 +184,9 @@ export const ROLE_LABELS = {
 		trackColor: __( 'Nav Dots', 'b-testimonials-block' ),
 		brandColor: __( 'Nav Buttons & Active Dot', 'b-testimonials-block' ),
 	},
-	// frontend.scss: the card is
-	// `linear-gradient(135deg, var(--bpbtb-surface) 0%, var(--bpbtb-track) 100%)`
-	// with `border-left: 5px solid var(--bpbtb-accent)`.
+	// frontend.scss: `border-left: 5px solid var(--bpbtb-accent)`. The card is one
+	// colour, so its control keeps the general "Card Surface" name.
 	'testimonials-quote-box': {
-		surfaceColor: __( 'Card Gradient Start', 'b-testimonials-block' ),
-		trackColor: __( 'Card Gradient End', 'b-testimonials-block' ),
 		brandColor: __( 'Left Bar', 'b-testimonials-block' ),
 	},
 	// frontend.scss: the rail is

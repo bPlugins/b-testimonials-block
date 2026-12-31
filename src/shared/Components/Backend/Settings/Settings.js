@@ -3601,12 +3601,15 @@ const Settings = ({
                         produce={produce}
                       />
 
-                      <ColorControl
-                        className="bPlMB10"
-                        label={__("Color", "b-testimonials-block")}
-                        value={textColorValue("titleColor", nameColor)}
-                        onChange={setTextColor("titleColor", "nameColor")}
-                      />
+                      {/* The bubble paints the name in the accent colour. */}
+                      {"testimonials-floating-bubble" !== layout && (
+                        <ColorControl
+                          className="bPlMB10"
+                          label={__("Color", "b-testimonials-block")}
+                          value={textColorValue("titleColor", nameColor)}
+                          onChange={setTextColor("titleColor", "nameColor")}
+                        />
+                      )}
                     </PanelBody>
                   )}
 

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-31T02:19:12+00:00\n"
+"POT-Creation-Date: 2026-12-31T10:22:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: b-testimonials-block\n"
@@ -299,7 +299,7 @@ msgstr ""
 #: includes/admin-menu.php:69
 #: includes/admin-menu.php:71
 #: includes/admin-source-health.php:234
-#: includes/class-plugin.php:182
+#: includes/class-plugin.php:183
 #: includes/cpt.php:32
 #: includes/cpt.php:43
 #: includes/privacy.php:30
@@ -1168,25 +1168,26 @@ msgstr ""
 msgid "That review has already been submitted. Thank you."
 msgstr ""
 
-#: includes/form-security.php:439
+#: includes/form-security.php:306
 #: build/blocks/testimonial-form/view.js
 msgid "The photo is too large. Please choose one up to 2 MB, or send your review without it."
 msgstr ""
 
-#: includes/form-security.php:443
+#: includes/form-security.php:310
+#: includes/form-security.php:336
 msgid "The photo could not be uploaded. Please try again, or send your review without it."
 msgstr ""
 
-#: includes/form-security.php:450
+#: includes/form-security.php:317
 msgid "This photo type is not supported. Please choose a JPG, PNG, GIF or WebP image."
 msgstr ""
 
 #. translators: %d: number of pixels.
-#: includes/form-security.php:456
+#: includes/form-security.php:323
 msgid "The photo is too large. Its width and height can be up to %d pixels."
 msgstr ""
 
-#: includes/form-security.php:462
+#: includes/form-security.php:332
 msgid "The photo file is damaged or incomplete. Please choose another one, or send your review without it."
 msgstr ""
 
@@ -5968,6 +5969,42 @@ msgid "Based on {count} reviews"
 msgstr ""
 
 #: build/blocks/index.js
+msgid "Happy clients"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Average rating"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Would recommend"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Verified reviews"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "100% authentic"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Money-back"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "30-day guarantee"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Secure"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "SSL protected"
+msgstr ""
+
+#: build/blocks/index.js
 msgid "Expand"
 msgstr ""
 
@@ -6190,14 +6227,6 @@ msgstr ""
 
 #: build/blocks/index.js build/blocks/view.js
 msgid "Nav Buttons & Active Dot"
-msgstr ""
-
-#: build/blocks/index.js build/blocks/view.js
-msgid "Card Gradient Start"
-msgstr ""
-
-#: build/blocks/index.js build/blocks/view.js
-msgid "Card Gradient End"
 msgstr ""
 
 #: build/blocks/index.js build/blocks/view.js
@@ -7171,10 +7200,6 @@ msgid "Taxonomy terms and associations"
 msgstr ""
 
 #: build/admin-dashboard.js
-msgid "All tracking and analytics data"
-msgstr ""
-
-#: build/admin-dashboard.js
 msgid "Manage plugin preferences"
 msgstr ""
 
@@ -7297,6 +7322,62 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/blocks/index.js
+msgid "Primary"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Buttons, links, active states"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Secondary"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Hover states, badges"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "On Primary"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Text on Primary and Secondary"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Heading"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Titles and headings"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Text"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Body text, excerpts"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Meta text, icons, captions"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Surface"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Chips, date badges, light panels"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Borders, lines, dividers"
+msgstr ""
+
+#: build/blocks/index.js
 msgid "Palette"
 msgstr ""
 
@@ -7326,6 +7407,18 @@ msgstr ""
 
 #: build/blocks/index.js
 msgid "Options"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Desktop"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Tablet"
+msgstr ""
+
+#: build/blocks/index.js
+msgid "Mobile"
 msgstr ""
 
 #: build/blocks/index.js

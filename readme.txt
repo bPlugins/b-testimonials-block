@@ -197,6 +197,9 @@ The most Google Places requests in a day is 30. Change it with the `bpbtb_google
 * The marquee and the testimonial form work on right-to-left sites.
 * The review schema leaves out blocks that are switched off and reviews of a layout that was replaced.
 * Poll votes count wherever the poll is shown.
+* New Testimonial Stats and Trust Badges blocks start with their labels in the language of your site.
+* Quote Box Showcase no longer offers a second card colour that the card never used, and Floating Avatar Bubbles no longer offers a name colour (the bubble uses the accent colour).
+* Compact Reviews List: a photo size you set is now used. Lists where the size was never changed look the same.
 
 = 1.0.8 - 28 December 2026 =
 * Security: A testimonial form typed into block markup can no longer send visitors' details to another site.

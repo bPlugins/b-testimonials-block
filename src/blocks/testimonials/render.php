@@ -37,20 +37,7 @@ if ( ! $is_classic ) {
 	 * query, which renders through this same wrapper with no child block at
 	 * all -- is not fresh, so it falls through to render its real content.
 	 */
-	$btb_items = ( isset( $attributes['items'] ) && is_array( $attributes['items'] ) ) ? $attributes['items'] : array();
-	$btb_item  = ( 1 === count( $btb_items ) && is_array( $btb_items[0] ) ) ? $btb_items[0] : null;
-
-	$btb_is_fresh_item = null !== $btb_item
-		&& 'John Doe' === ( $btb_item['name'] ?? '' )
-		&& 'Developer' === ( $btb_item['deg'] ?? '' )
-		&& 'It is a long-established fact that a reader will be distracted by the readable content of a page when looking at its layout' === ( $btb_item['reviewText'] ?? '' );
-
-	$btb_is_fresh_block = $btb_is_fresh_item
-		&& in_array( $attributes['theme'] ?? 'default', array( '', 'default' ), true )
-		&& in_array( $attributes['layout'] ?? 'default', array( '', 'default' ), true )
-		&& in_array( $attributes['dataSource'] ?? 'manual', array( '', 'manual' ), true );
-
-	if ( $btb_is_fresh_block ) {
+	if ( bpbtb_is_empty_block( $attributes ) ) {
 		return;
 	}
 }
@@ -65,10 +52,8 @@ if ( empty( $btb_c_id ) ) {
 	$attributes['cId'] = $btb_c_id;
 }
 
-$btb_align     = $attributes['align'] ?? 'wide';
-$btb_extra_cls = $attributes['className'] ?? '';
-$btb_classes   = trim( 'bTestimonials wp-block-bptmb-testimonials wp-block-bptmb-b-testimonials ' . $btb_extra_cls . ' align' . $btb_align );
+$btb_classes = bpbtb_block_classes( $attributes, 'wp-block-bptmb-testimonials wp-block-bptmb-b-testimonials' );
 ?>
 
-<div class="<?php echo esc_attr( $btb_classes ); ?>" id="btbTestimonialsDir-<?php echo esc_attr( $btb_c_id ); ?>" data-attributes="<?php echo esc_attr( wp_json_encode( $attributes ) ); ?>"></div>
+<div class="<?php echo esc_attr( $btb_classes ); ?>" id="<?php echo esc_attr( bpbtb_block_id( $btb_c_id ) ); ?>" data-attributes="<?php echo esc_attr( bpbtb_block_json( $attributes ) ); ?>"></div>
 

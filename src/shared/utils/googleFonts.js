@@ -5,7 +5,7 @@ import { setGoogleFonts } from "../../../../bpl-tools/utils/googleFonts";
 // typography CSS or Typography control renders. Administrators also get the
 // Settings page link for the "Google Fonts are off" note.
 export const syncGoogleFonts = () => {
-  const on = !!window.bpbtbGoogleFonts;
+  const on = true === window.bpbtbGoogleFonts;
   setGoogleFonts({ enabled: on, settingsUrl: window.bpbtbGoogleFontsUrl || "" });
   return on;
 };

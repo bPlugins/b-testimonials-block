@@ -16,7 +16,20 @@
 		"reviews"
 	],
 	"textdomain": "b-testimonials-block",
+	"variations": [
+		{
+			"name": "sample",
+			"isDefault": true,
+			"scope": [ "inserter" ],
+			"attributes": {
+				"sample": false
+			}
+		}
+	],
 	"attributes": {
+		"sample": {
+			"type": "boolean"
+		},
 		"brandColor": {
 			"type": "string"
 		},
@@ -43,6 +56,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": ["", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"blockWidth": {
@@ -218,11 +232,10 @@
 	},
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
-		"file:./view.css"
+		"bpbtb-blocks-view"
 	],
 	"viewScript": [
-		"file:./view.js"
+		"bpbtb-blocks-view"
 	],
 	"render": "file:./render.php"
 }

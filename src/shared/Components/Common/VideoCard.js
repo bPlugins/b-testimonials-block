@@ -1,6 +1,8 @@
 import { useState } from "react";
+import { __, sprintf } from "@wordpress/i18n";
 import BlockIcon from "./BlockIcon";
-import { getVideoEmbed } from "../../utils/functions";
+import { getVideoEmbed, htmlTagsStrip } from "../../utils/functions";
+import { sanitizeInlineHtml } from "../../utils/sanitizeInlineHtml";
 import { safeCssUrl } from "../../utils/safeCssUrl";
 import sampleVideo from "../../assets/sample-video.mp4";
 import samplePoster from "../../assets/sample-poster.jpg";
@@ -74,7 +76,7 @@ const VideoCard = ({
    * file rendered at its intrinsic size in the corner of the card while the
    * published page, which never had SandBox, looked right.
    */
-  const isIframeEmbed = /^s*<iframe/i.test(embedHtml);
+  const isIframeEmbed = /^\s*<iframe/i.test(embedHtml);
   const useSandbox = Boolean(SandBox) && isIframeEmbed;
 
   const fillStyle = {
@@ -91,15 +93,14 @@ const VideoCard = ({
   };
 
   return (
-    <div className="video-item">
+    <div className="bpbtb-video-item">
       <div
-        className={`video-frame ${isPlaying ? "is-playing" : ""}`}
+        className={`bpbtb-video-frame ${isPlaying ? "is-playing" : ""}`}
         style={
           !isPlaying && safeCssUrl(item?.poster?.url)
             ? { backgroundImage: safeCssUrl(item.poster.url) }
             : undefined
         }
-        data-embed={embedHtml}
         onClick={play}
         tabIndex={0}
         role="button"
@@ -119,7 +120,7 @@ const VideoCard = ({
            * Caught in the editor as "Minified React error #60".)
            */
           useSandbox ? (
-            <div className="video-embed-container" style={fillStyle}>
+            <div className="bpbtb-video-embed-container" style={fillStyle}>
               {/* In the editor an iframe embed has to go through SandBox.
                   WordPress renders the canvas as an iframe whose document is a
                   `blob:` URL, and Chrome sends no Referer from a blob: document --
@@ -148,19 +149,24 @@ const VideoCard = ({
                 html={embedHtml}
                 allowSameOrigin
                 type="wp-has-aspect-ratio"
-                title={item?.name ? `${item.name} video` : "Video testimonial"}
+                title={
+                item?.name
+                  ? /* translators: %s: reviewer name */
+                    sprintf(__("%s video", "b-testimonials-block"), htmlTagsStrip(item.name))
+                  : __("Video testimonial", "b-testimonials-block")
+              }
               />
             </div>
           ) : (
             <div
-              className="video-embed-container"
+              className="bpbtb-video-embed-container"
               style={fillStyle}
               dangerouslySetInnerHTML={{ __html: embedHtml }}
             />
           )
         ) : (
           <span
-            className="video-play"
+            className="bpbtb-video-play"
             style={accentColor ? { color: accentColor } : undefined}>
             <BlockIcon
               icon={playIcon}
@@ -175,12 +181,15 @@ const VideoCard = ({
           </span>
         )}
       </div>
-      <div className="video-meta">
-        {item?.name && <h3 className="name">{item.name}</h3>}
+      <div className="bpbtb-video-meta">
+        {item?.name && <h3 className="bpbtb-name" dangerouslySetInnerHTML={{ __html: sanitizeInlineHtml(item.name) }} />}
         {(item?.deg || item?.company) && (
-          <p className="deg">
-            {[item?.deg, item?.company].filter(Boolean).join(", ")}
-          </p>
+          <p
+            className="bpbtb-deg"
+            dangerouslySetInnerHTML={{
+              __html: sanitizeInlineHtml([item?.deg, item?.company].filter(Boolean).join(", ")),
+            }}
+          />
         )}
       </div>
     </div>

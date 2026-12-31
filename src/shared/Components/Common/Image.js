@@ -16,14 +16,14 @@ const Image = ({ attributes = {}, children, img = {}, name = "" }) => {
 
 	return (
 		(elements?.img ?? true) && (
-			<div className="authorImg">
-				<div className="img">
+			<div className="bpbtb-authorImg">
+				<div className="bpbtb-img">
 					{url ? (
 						<img src={url} alt={img?.title || img?.alt || ""} />
 					) : (
 						// An empty src draws the browser's broken-image icon. An
 						// SVG letter scales with whatever size the avatar is set to.
-						<span className="btbAvatarFallback" aria-hidden="true">
+						<span className="bpbtbAvatarFallback" aria-hidden="true">
 							{initial && (
 								<svg viewBox="0 0 100 100" width="100%" height="100%">
 									<text

@@ -12,22 +12,39 @@ const ALLOWED_TAGS = new Set([
   "MARK", "SMALL", "SUB", "SUP", "BR", "SPAN",
 ]);
 
+// The formats the editor toolbar offers on these fields: only the ones that
+// survive the list above. A link or a colour would show in the editor and be
+// dropped on the page.
+export const INLINE_FORMATS = [
+  "core/bold",
+  "core/italic",
+  "core/strikethrough",
+  "core/subscript",
+  "core/superscript",
+];
+
+// Read from the prototype: a <form> with a field named "childNodes" or "tagName"
+// answers with that field instead.
+const childrenOf = (node) => Array.from(Object.getOwnPropertyDescriptor(Node.prototype, "childNodes").get.call(node));
+const typeOf = (node) => Object.getOwnPropertyDescriptor(Node.prototype, "nodeType").get.call(node);
+const tagOf = (node) => Object.getOwnPropertyDescriptor(Element.prototype, "tagName").get.call(node);
+
 const sanitizeNode = (sourceNode, doc) => {
   const out = [];
-  sourceNode.childNodes.forEach((child) => {
-    if (child.nodeType === Node.TEXT_NODE) {
+  childrenOf(sourceNode).forEach((child) => {
+    if (typeOf(child) === Node.TEXT_NODE) {
       out.push(doc.createTextNode(child.textContent));
       return;
     }
-    if (child.nodeType !== Node.ELEMENT_NODE) {
+    if (typeOf(child) !== Node.ELEMENT_NODE) {
       return;
     }
     const sanitizedChildren = sanitizeNode(child, doc);
-    if (ALLOWED_TAGS.has(child.tagName)) {
-      const clean = doc.createElement(child.tagName);
+    if (ALLOWED_TAGS.has(tagOf(child))) {
+      const clean = doc.createElement(tagOf(child));
       sanitizedChildren.forEach((n) => clean.appendChild(n));
       out.push(clean);
-    } else if (child.tagName !== "SCRIPT" && child.tagName !== "STYLE") {
+    } else if (!["SCRIPT", "STYLE"].includes(tagOf(child))) {
       sanitizedChildren.forEach((n) => out.push(n));
     }
   });

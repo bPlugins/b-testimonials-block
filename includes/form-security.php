@@ -1,34 +1,5 @@
 <?php
-/**
- * Guards on the public testimonial submission endpoint.
- *
- * `bptmb/v1/submit` has `permission_callback => __return_true`, which it must:
- * the whole point is that a stranger can leave a review. That makes it the one
- * place in the plugin where an anonymous request creates a database row, and it
- * had nothing in front of it but a nonce -- which any visitor can read off the
- * page. Measured before this file existed: six scripted submissions in a row,
- * all accepted, in under a second.
- *
- * A nonce stops a third-party site posting on a visitor's behalf. It does not
- * stop a script that has read the page, and that is the threat here, so the
- * defences are the ones that cost a bot something:
- *
- *   Honeypot     A field a person never sees and a form-filler always fills.
- *   Time gate    A signed mint-time; nobody reads a form and writes a review
- *                in under three seconds.
- *   Link cap     Paid-link spam is the reason this endpoint gets attacked.
- *   Rate limit   Per IP per hour, so a determined script gets a handful of
- *                rows rather than a filled disk.
- *   Duplicates   The same text twice from the same address is a retry loop.
- *   Length caps  post_content was unbounded.
- *   Upload gate  An upload was accepted even when the block had switched the
- *                photo field off, which is every block by default.
- *
- * No CAPTCHA, deliberately. It is the one measure that costs the honest
- * submitter more than the bot, and this form exists to be filled in.
- *
- * @package b-testimonials-block
- */
+
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -36,50 +7,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class BPBTB_Form_Security {
 
-	/**
-	 * The honeypot's field name.
-	 *
-	 * Plausible enough that a form-filler wants to complete it, and not a name
-	 * the real form uses anywhere.
-	 */
-	const HONEYPOT = 'btb_url';
-
-	/**
-	 * Seconds a form must have been on screen before a submission is believable.
-	 */
+	const HONEYPOT = 'bpbtb_url';
 	const MIN_AGE = 3;
-
-	/**
-	 * Seconds after which a form's token is stale. A tab left open all day is
-	 * legitimate; a token replayed a week later is not.
-	 */
 	const MAX_AGE = 43200; // 12 hours.
-
-	/**
-	 * Submissions allowed from one IP per hour.
-	 */
 	const RATE_LIMIT = 5;
-
-	/**
-	 * Links tolerated in a review body.
-	 */
 	const MAX_LINKS = 2;
-
-	/**
-	 * Largest photo accepted, in bytes.
-	 */
 	const MAX_IMAGE_BYTES = 2097152; // 2 MB.
-
-	/**
-	 * Longest side a photo may have, in pixels.
-	 */
 	const MAX_IMAGE_SIDE = 5000;
-
-	/**
-	 * Field length caps, in characters.
-	 *
-	 * @return array<string,int>
-	 */
+	const IMAGE_TYPES = [
+		'jpg|jpeg' => 'image/jpeg',
+		'png'      => 'image/png',
+		'gif'      => 'image/gif',
+		'webp'     => 'image/webp',
+	];
 	public static function limits() {
 		return (array) apply_filters(
 			'bpbtb_form_field_limits',
@@ -93,22 +33,10 @@ class BPBTB_Form_Security {
 		);
 	}
 
-	/**
-	 * Mint the signed token a rendered form carries.
-	 *
-	 * It states when the form was drawn and whether that form offered a photo
-	 * field. Both are things the server needs to trust and the browser must not
-	 * be able to change, so they are signed with the site's salts rather than
-	 * sent as plain values -- `wp_hash()` on a payload the client cannot forge
-	 * without knowing them.
-	 *
-	 * @param bool $allow_image Whether this form renders a photo field.
-	 * @return string
-	 */
-	public static function mint_token( $allow_image = false ) {
+	public static function mint_token( $allow_image = false, $age = 0 ) {
 		$payload = wp_json_encode(
 			[
-				't'   => time(),
+				't'   => time() - $age,
 				'img' => $allow_image ? 1 : 0,
 			]
 		);
@@ -119,12 +47,6 @@ class BPBTB_Form_Security {
 		return $body . '.' . wp_hash( $body );
 	}
 
-	/**
-	 * Read a token back, or false if it was not minted here.
-	 *
-	 * @param string $token Token as posted.
-	 * @return array|false
-	 */
 	private static function read_token( $token ) {
 		$token = is_scalar( $token ) ? (string) $token : '';
 
@@ -151,50 +73,44 @@ class BPBTB_Form_Security {
 		return is_array( $data ) && isset( $data['t'] ) ? $data : false;
 	}
 
+
 	/**
-	 * The submitter's address, as far as it can be known.
+	 * A new token for a form on a page that was cached too long. The old one
+	 * must be ours, and the new one keeps its photo setting.
 	 *
-	 * Only REMOTE_ADDR. The forwarding headers a reverse proxy sets are also
-	 * the headers a client can invent, so trusting them would hand any script
-	 * an unlimited supply of fresh rate-limit buckets. Sites behind a proxy that
-	 * rewrites REMOTE_ADDR can correct this through the filter.
-	 *
-	 * @return string
+	 * @param mixed $token Token the page was served with.
+	 * @return string Empty when there is nothing to renew.
 	 */
+	public static function renew_token( $token ) {
+		$old = self::read_token( $token );
+
+		if ( ! $old || time() - (int) $old['t'] <= self::MAX_AGE ) {
+			return '';
+		}
+
+		return self::mint_token( ! empty( $old['img'] ), self::MIN_AGE );
+	}
+
+
 	private static function client_ip() {
 		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 
 		return (string) apply_filters( 'bpbtb_form_client_ip', $ip );
 	}
 
-	/**
-	 * Transient key for one client, keyed by a hash rather than the address.
-	 *
-	 * An IP is personal data; a submission counter does not need to store one
-	 * to do its job.
-	 *
-	 * @param string $suffix Bucket name.
-	 * @return string
-	 */
-	private static function bucket( $suffix ) {
-		return 'bpbtb_fs_' . $suffix . '_' . substr( md5( self::client_network() . wp_salt() ), 0, 16 );
+
+	private static function bucket( $suffix, $user_id = 0 ) {
+		$who = $user_id ? 'user_' . $user_id : self::client_network();
+
+		return 'bpbtb_fs_' . $suffix . '_' . substr( md5( $who . wp_salt() ), 0, 16 );
 	}
 
-	/**
-	 * The address a limit is counted against.
-	 *
-	 * An IPv6 client usually holds a whole /64, which is more addresses than
-	 * anyone could use, so counting per address would give a bot a fresh
-	 * allowance for every one of them. The /64 is what one client really is.
-	 *
-	 * @return string
-	 */
+
 	private static function client_network() {
 		$ip = self::client_ip();
 
 		if ( false !== strpos( $ip, ':' ) ) {
 			$packed = @inet_pton( $ip ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- invalid input just falls back.
-
 			if ( false !== $packed && 16 === strlen( $packed ) ) {
 				return bin2hex( substr( $packed, 0, 8 ) ) . '::/64';
 			}
@@ -203,27 +119,11 @@ class BPBTB_Form_Security {
 		return $ip;
 	}
 
-	/**
-	 * Submissions allowed from everyone together, per hour.
-	 *
-	 * The per client limit stops one visitor. This stops a bot spread over
-	 * many addresses from filling the moderation queue.
-	 *
-	 * @return int
-	 */
+
 	private static function site_limit() {
 		return max( 1, (int) apply_filters( 'bpbtb_form_site_hourly_limit', 30 ) );
 	}
 
-	/**
-	 * Count the links in a body, however they are written.
-	 *
-	 * Bare hostnames count: spam that has learnt to drop the scheme is still
-	 * spam, and a genuine review rarely names three domains.
-	 *
-	 * @param string $text Review body.
-	 * @return int
-	 */
 	private static function count_links( $text ) {
 		$patterns = [
 			'#https?://#i',
@@ -241,17 +141,7 @@ class BPBTB_Form_Security {
 		return $total;
 	}
 
-	/**
-	 * Trim a field to its cap, without splitting a multibyte character.
-	 *
-	 * mb_substr where it exists: cutting a Bangla, Arabic or emoji string at a
-	 * byte offset leaves a broken character behind, which is both wrong and a
-	 * way to smuggle malformed input past a later check.
-	 *
-	 * @param string $value Field value.
-	 * @param int    $limit Characters allowed.
-	 * @return string
-	 */
+
 	public static function cap( $value, $limit ) {
 		$value = (string) $value;
 
@@ -263,22 +153,16 @@ class BPBTB_Form_Security {
 	}
 
 	/**
-	 * A general per-client throttle, for the other public endpoints.
+	 * Count one use, by user when an ID is given and by network otherwise.
 	 *
-	 * The submission form is not the only route in this plugin an anonymous
-	 * request can write through, and each of them wants the same counter with a
-	 * different name and allowance rather than its own copy of this.
-	 *
-	 * Consumes one unit when it allows the request, so the caller does not have
-	 * to remember to.
-	 *
-	 * @param string $name   Bucket name, e.g. 'nps'.
-	 * @param int    $max    Requests allowed per window.
-	 * @param int    $window Window length in seconds.
-	 * @return bool True when the request is within its allowance.
+	 * @param string $name    What is counted.
+	 * @param int    $max     Uses allowed in the window.
+	 * @param int    $window  Seconds.
+	 * @param int    $user_id User ID, 0 for a visitor.
+	 * @return bool False when the limit is reached.
 	 */
-	public static function throttle( $name, $max, $window = HOUR_IN_SECONDS ) {
-		$key   = self::bucket( sanitize_key( $name ) );
+	public static function throttle( $name, $max, $window = HOUR_IN_SECONDS, $user_id = 0 ) {
+		$key   = self::bucket( sanitize_key( $name ), $user_id );
 		$count = (int) get_transient( $key );
 
 		if ( $count >= (int) $max ) {
@@ -290,30 +174,16 @@ class BPBTB_Form_Security {
 		return true;
 	}
 
-	/**
-	 * Run every guard against a submission.
-	 *
-	 * @param WP_REST_Request $request Request.
-	 * @return true|WP_Error True when the submission may proceed.
-	 */
 	public static function check( $request ) {
 		$params = $request->get_params();
 
-		/**
-		 * Skip the guards entirely.
-		 *
-		 * For a site that has put its own protection in front of this route, or
-		 * an integration posting from trusted server-side code.
-		 *
-		 * @param bool            $bypass  Whether to skip the checks.
-		 * @param WP_REST_Request $request The request.
-		 */
 		if ( apply_filters( 'bpbtb_form_skip_security', false, $request ) ) {
 			return true;
 		}
 
 		// 1. Honeypot. A person cannot fill a field they cannot see.
-		if ( ! empty( $params[ self::HONEYPOT ] ) ) {
+		// A form cached before 1.0.8 sends the old name.
+		if ( ! empty( $params[ self::HONEYPOT ] ) || ! empty( $params['btb_url'] ) ) {
 			return new WP_Error(
 				'bpbtb_spam',
 				__( 'Your submission looked automated. Please try again.', 'b-testimonials-block' )
@@ -348,16 +218,20 @@ class BPBTB_Form_Security {
 
 		// 3. Link spam.
 		$review = isset( $params['review'] ) ? (string) $params['review'] : '';
+		$text   = $review;
 
-		if ( self::count_links( $review ) > self::MAX_LINKS ) {
+		foreach ( array( 'bpbtb_name', 'btb_name', 'name', 'designation', 'company' ) as $field ) {
+			if ( isset( $params[ $field ] ) && is_string( $params[ $field ] ) ) {
+				$text .= ' ' . $params[ $field ];
+			}
+		}
+
+		if ( self::count_links( $text ) > self::MAX_LINKS ) {
 			return new WP_Error(
 				'bpbtb_links',
 				__( 'Please remove the links from your review.', 'b-testimonials-block' )
 			);
 		}
-
-		// 4. Rate limit. Counted before the duplicate check so a retry loop
-		// still burns its allowance.
 		$rate_key = self::bucket( 'rate' );
 		$count    = (int) get_transient( $rate_key );
 
@@ -397,55 +271,71 @@ class BPBTB_Form_Security {
 		return true;
 	}
 
+
 	/**
-	 * Whether a submission may carry a photo, and whether this one is usable.
+	 * Whether an uploaded field holds one file. A field sent as `image[]` holds
+	 * arrays instead of strings.
 	 *
-	 * @param WP_REST_Request $request Request.
+	 * @param array $file One entry of the uploaded files.
 	 * @return bool
 	 */
-	public static function may_upload( $request ) {
+	public static function is_single_file( $file ) {
+		return is_string( $file['name'] ?? null ) && is_string( $file['tmp_name'] ?? null );
+	}
+
+	/**
+	 * Whether the visitor sent a photo through a form that asks for one.
+	 */
+	public static function has_photo( $request ) {
 		$token = self::read_token( $request->get_param( 'bpbtb_token' ) );
-
-		// The form that was rendered did not offer a photo field, so no upload
-		// is expected from it -- whatever the request says it is carrying.
-		if ( ! $token || empty( $token['img'] ) ) {
-			return false;
-		}
-
 		$files = $request->get_file_params();
 
-		if ( empty( $files['image']['name'] ) || empty( $files['image']['tmp_name'] ) ) {
-			return false;
+		return $token && ! empty( $token['img'] ) && ! empty( $files['image']['name'] );
+	}
+
+	/**
+	 * Checks a sent photo and takes out its hidden data, such as the place.
+	 *
+	 * @param array $file One uploaded file.
+	 * @return string What is wrong, in words for the visitor. Empty when the photo can be saved.
+	 */
+	public static function prepare_photo( $file ) {
+		$error = (int) ( $file['error'] ?? UPLOAD_ERR_OK );
+
+		if ( in_array( $error, [ UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE ], true ) || (int) ( $file['size'] ?? 0 ) > self::MAX_IMAGE_BYTES ) {
+			return __( 'The photo is too large. Please choose one up to 2 MB, or send your review without it.', 'b-testimonials-block' );
 		}
 
-		if ( (int) ( $files['image']['size'] ?? 0 ) > self::MAX_IMAGE_BYTES ) {
-			return false;
+		if ( UPLOAD_ERR_OK !== $error || empty( $file['tmp_name'] ) ) {
+			return __( 'The photo could not be uploaded. Please try again, or send your review without it.', 'b-testimonials-block' );
 		}
 
-		// The bytes must actually be an image, not merely be named like one.
-		// media_handle_upload() checks the mime as well; this rejects it before
-		// anything is written to the uploads directory.
-		$check = wp_check_filetype_and_ext(
-			$files['image']['tmp_name'],
-			(string) $files['image']['name'],
-			[
-				'jpg|jpeg' => 'image/jpeg',
-				'png'      => 'image/png',
-				'gif'      => 'image/gif',
-				'webp'     => 'image/webp',
-			]
-		);
+		$check = wp_check_filetype_and_ext( $file['tmp_name'], (string) $file['name'], self::IMAGE_TYPES );
+		$size  = @getimagesize( $file['tmp_name'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- an unreadable file is simply refused.
 
-		if ( empty( $check['ext'] ) || empty( $check['type'] ) ) {
-			return false;
+		if ( empty( $check['ext'] ) || empty( $check['type'] ) || ! is_array( $size ) || $size[0] < 1 || $size[1] < 1 ) {
+			return __( 'This photo type is not supported. Please choose a JPG, PNG, GIF or WebP image.', 'b-testimonials-block' );
 		}
 
-		// A small file can still decode to a huge image, and making thumbnails
-		// of it can run PHP out of memory. Far more than any avatar needs.
-		$size = @getimagesize( $files['image']['tmp_name'] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- an unreadable file is simply refused.
+		if ( $size[0] > self::MAX_IMAGE_SIDE || $size[1] > self::MAX_IMAGE_SIDE ) {
+			return sprintf(
+				/* translators: %d: number of pixels. */
+				__( 'The photo is too large. Its width and height can be up to %d pixels.', 'b-testimonials-block' ),
+				self::MAX_IMAGE_SIDE
+			);
+		}
 
-		return is_array( $size )
-			&& $size[0] > 0 && $size[1] > 0
-			&& $size[0] <= self::MAX_IMAGE_SIDE && $size[1] <= self::MAX_IMAGE_SIDE;
+		// A file cut off during the upload still has a valid size at its start.
+		$clean = BPBTB_Photo_Cleaner::clean( (string) file_get_contents( $file['tmp_name'] ), $size[2] );
+
+		if ( '' === $clean ) {
+			return __( 'The photo file is damaged or incomplete. Please choose another one, or send your review without it.', 'b-testimonials-block' );
+		}
+
+		if ( strlen( $clean ) !== file_put_contents( $file['tmp_name'], $clean ) ) {
+			return __( 'The photo could not be uploaded. Please try again, or send your review without it.', 'b-testimonials-block' );
+		}
+
+		return '';
 	}
 }

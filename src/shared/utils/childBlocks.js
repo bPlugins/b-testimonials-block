@@ -83,7 +83,7 @@ export const CHILD_BLOCKS_LIST = [
     category: "social",
     icon: "groups",
     desc: __(
-      "Showcase brand and client logos in grid or carousel.",
+      "Client and partner logos in a grid.",
       "b-testimonials-block",
     ),
   },
@@ -93,7 +93,7 @@ export const CHILD_BLOCKS_LIST = [
     category: "media",
     icon: "video-alt3",
     desc: __(
-      "Video reviews with lightbox popup playback.",
+      "Video reviews that play when clicked.",
       "b-testimonials-block",
     ),
     badge: __("Video", "b-testimonials-block"),
@@ -213,7 +213,7 @@ export const CHILD_BLOCKS_LIST = [
     category: "layouts",
     icon: "welcome-learn-more",
     desc: __(
-      "Detailed case study card with metrics & quote.",
+      "Challenge, solution and result of each customer.",
       "b-testimonials-block",
     ),
     badge: __("Popular", "b-testimonials-block"),
@@ -224,7 +224,7 @@ export const CHILD_BLOCKS_LIST = [
     category: "social",
     icon: "google",
     desc: __(
-      "Official style Google Business score badge.",
+      "Google rating and review count badge.",
       "b-testimonials-block",
     ),
     badge: __("Badge", "b-testimonials-block"),
@@ -246,7 +246,7 @@ export const CHILD_BLOCKS_LIST = [
     category: "social",
     icon: "awards",
     desc: __(
-      "G2 / Capterra software review score badge.",
+      "G2 rating and category badge.",
       "b-testimonials-block",
     ),
   },
@@ -256,7 +256,7 @@ export const CHILD_BLOCKS_LIST = [
     category: "social",
     icon: "sticky",
     desc: __(
-      "Corner / floating trust review badge widget.",
+      "Your rating and review count in one badge.",
       "b-testimonials-block",
     ),
   },
@@ -276,7 +276,7 @@ export const CHILD_BLOCKS_LIST = [
     category: "social",
     icon: "testimonial",
     desc: __(
-      "Live social proof popup notification toast.",
+      "Small popup that shows short messages one by one.",
       "b-testimonials-block",
     ),
     badge: __("New", "b-testimonials-block"),
@@ -307,7 +307,7 @@ export const CHILD_BLOCKS_LIST = [
     title: __("Comparison Review Table", "b-testimonials-block"),
     category: "interactive",
     icon: "table-col-after",
-    desc: __("Side-by-side customer comparison table.", "b-testimonials-block"),
+    desc: __("Customers, ratings and reviews in a table.", "b-testimonials-block"),
   },
   {
     name: "bptmb/faq-testimonial-accordion",
@@ -327,7 +327,7 @@ export const CHILD_BLOCKS_LIST = [
     category: "layouts",
     icon: "superhero",
     desc: __(
-      "High-impact hero banner with quote & CTA.",
+      "One large testimonial above a grid of smaller ones.",
       "b-testimonials-block",
     ),
     badge: __("Hero", "b-testimonials-block"),
@@ -359,7 +359,7 @@ export const CHILD_BLOCKS_LIST = [
     category: "social",
     icon: "bubbles",
     desc: __(
-      "Interactive floating customer avatar bubbles with popup tooltips.",
+      "Floating customer photos with their reviews in bubbles.",
       "b-testimonials-block",
     ),
   },
@@ -369,7 +369,7 @@ export const CHILD_BLOCKS_LIST = [
     category: "social",
     icon: "facebook",
     desc: __(
-      "Official style Facebook page recommendation & rating summary badge.",
+      "Facebook Page rating and recommendation badge.",
       "b-testimonials-block",
     ),
     badge: __("Badge", "b-testimonials-block"),
@@ -391,7 +391,7 @@ export const CHILD_BLOCKS_LIST = [
     category: "social",
     icon: "verified-seal",
     desc: __(
-      "E-commerce verified purchase seal & satisfaction guarantee widget.",
+      "A trust seal with your own title and text.",
       "b-testimonials-block",
     ),
   },
@@ -401,7 +401,7 @@ export const CHILD_BLOCKS_LIST = [
     category: "interactive",
     icon: "external",
     desc: __(
-      "Clickable badge/button that opens a full review popup modal.",
+      "Cards that open the full review in a popup.",
       "b-testimonials-block",
     ),
     badge: __("New", "b-testimonials-block"),

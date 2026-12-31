@@ -17,6 +17,9 @@ import {
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
 import { produce } from "immer";
+import { withOldStyle } from "../../shared/utils/oldClasses";
+import { useOldClasses } from "../../shared/utils/useOldClasses";
+import { columnCount } from "../../shared/utils/columnCount";
 import BlockSwitcher from "../../shared/Components/Common/BlockSwitcher";
 import SettingsTabs from "../../shared/Components/Backend/Settings/SettingsTabs";
 import ItemCards from "../../shared/Components/Backend/Settings/ItemCards";
@@ -30,6 +33,7 @@ import Device from "../../../../bpl-tools/Components/Device/Device";
 import { emUnit, perUnit, pxUnit } from "../../../../bpl-tools/utils/options";
 import ColorsPanel from "../../shared/Components/Backend/Settings/ColorsPanel";
 import SizeSpacingPanel from "../../shared/Components/Backend/Settings/SizeSpacingPanel";
+import SampleNote from "../../shared/Components/Backend/SampleNote";
 import Style from "../../shared/Components/Common/Style";
 import Typography from "../../../../bpl-tools/Components/Typography/Typography";
 import VideoCard from "../../shared/Components/Common/VideoCard";
@@ -37,18 +41,17 @@ import { ColorControl } from "../../../../bpl-tools/Components/ColorControl/Colo
 import IconSettings from "../../shared/Components/Backend/Settings/IconSettings";
 import { getIcon } from "../../shared/utils/blockIcons";
 
-import "./edit.scss";
 import "../../shared/styles/video.scss";
 
 const COLUMN_MAX = { desktop: 5, tablet: 4, mobile: 2 };
 
 const gridVars = ({ columns, columnGap, rowGap, accentColor }) => ({
-  "--cols-d": columns?.desktop || 3,
-  "--cols-t": columns?.tablet || 2,
-  "--cols-m": columns?.mobile || 1,
-  "--col-gap": columnGap,
-  "--row-gap": rowGap,
-  "--accent": accentColor,
+  "--bpbtb-cols-d": columnCount(columns?.desktop, 3),
+  "--bpbtb-cols-t": columnCount(columns?.tablet, 2),
+  "--bpbtb-cols-m": columnCount(columns?.mobile, 1),
+  "--bpbtb-col-gap": columnGap,
+  "--bpbtb-row-gap": rowGap,
+  "--bpbtb-item-accent": accentColor,
 });
 
 const Edit = ({ attributes, setAttributes, clientId }) => {
@@ -116,7 +119,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                   beforeIcon="grid-view"
                 />
                 <UnitControl
-                  className="mt20"
+                  className="bPlMT20"
                   label={__("Column Gap:", "b-testimonials-block")}
                   labelPosition="left"
                   value={columnGap}
@@ -125,7 +128,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                   isResetValueOnUnitChange={true}
                 />
                 <UnitControl
-                  className="mt20"
+                  className="bPlMT20"
                   label={__("Row Gap:", "b-testimonials-block")}
                   labelPosition="left"
                   value={rowGap}
@@ -202,7 +205,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                         and existing content is untouched.
                       */}
                       {/* Any edit ends the sample, so a cleared URL leaves an empty card. */}
-                      <Label className="mb5">
+                      <Label className="bPlMB5">
                         {__("Video URL", "b-testimonials-block")}
                       </Label>
                       <PanelRow className="bPlInlineMediaUpload">
@@ -280,7 +283,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                 />
               </PanelBody>
               {/* The caption under each video. Style.js now names
-      				     `.video-item .name` and `.video-item .deg`, but this block
+      				     `.bpbtb-video-item .bpbtb-name` and `.bpbtb-video-item .bpbtb-deg`, but this block
       				     renders its own editor, so nothing offered the controls --
       				     the stylesheet's 17px and 14px were the only values a user
       				     could ever get. Defaults match those, so an untouched block
@@ -290,14 +293,14 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                 title={__("Video Name", "b-testimonials-block")}
                 initialOpen={false}>
                 <Typography
-                  className="mt10"
+                  className="bPlMT10"
                   label={__("Typography", "b-testimonials-block")}
                   value={nameTypo}
                   onChange={(val) => setAttributes({ nameTypo: val })}
                   produce={produce}
                 />
                 <ColorControl
-                  className="mb10"
+                  className="bPlMB10"
                   label={__("Video Colors", "b-testimonials-block")}
                   value={nameColor}
                   onChange={(val) => setAttributes({ nameColor: val })}
@@ -308,14 +311,14 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                 title={__("Video Designation", "b-testimonials-block")}
                 initialOpen={false}>
                 <Typography
-                  className="mt10"
+                  className="bPlMT10"
                   label={__("Typography", "b-testimonials-block")}
                   value={degTypo}
                   onChange={(val) => setAttributes({ degTypo: val })}
                   produce={produce}
                 />
                 <ColorControl
-                  className="mb10"
+                  className="bPlMB10"
                   label={__("Video Colors", "b-testimonials-block")}
                   value={degColor}
                   onChange={(val) => setAttributes({ degColor: val })}
@@ -327,15 +330,16 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
       </InspectorControls>
 
       <div
-        {...useBlockProps({ className: "bVideoTestimonials" })}
-        id={`btbTestimonialsDir-${clientId}`}>
+        {...useBlockProps({ ref: useOldClasses(), className: "bpbtb-video-testimonials" })}
+        id={`bpbtbTestimonialsDir-${clientId}`}>
         <Style attributes={attributes} clientId={clientId} />
+        <SampleNote attributes={attributes} setAttributes={setAttributes} />
         <div
-          className="videos-grid"
-          style={{
+          className="bpbtb-videos-grid"
+          style={withOldStyle({
             ...gridVars(attributes),
-            "--cols-d": colsForDevice(attributes.columns, previewDevice, 3),
-          }}>
+            "--bpbtb-cols-d": colsForDevice(attributes.columns, previewDevice, 3),
+          })}>
           {/* The same component the front end renders. This was a
 					     hand-written copy of the markup with no state and no click
 					     handler, so the play button did nothing while editing --

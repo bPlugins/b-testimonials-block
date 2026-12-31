@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/testimonials-hero",
 	"title": "Hero Testimonial Spotlight",
-	"description": "High-impact banner layout featuring prominent customer quote, photo backdrop, and call-to-action details.",
+	"description": "One large testimonial above a grid of smaller ones.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"
@@ -16,6 +16,9 @@
 	],
 	"textdomain": "b-testimonials-block",
 	"attributes": {
+		"sample": {
+			"type": "boolean"
+		},
 		"borderWidth": {
 			"type": "number"
 		},
@@ -161,6 +164,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": ["", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"blockWidth": {
@@ -483,7 +487,6 @@
 	"viewScript": "bpbtb-blocks-view",
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
 		"bpbtb-blocks-view"
 	]
 }

@@ -16,7 +16,6 @@ import {
   LIVE_API_PLATFORMS,
   REVIEW_PLATFORM_OPTIONS,
   platformSupportsQuotes,
-  platformSupportsEmbed,
 } from "../../../utils/reviewSources";
 import ItemCards from "./ItemCards";
 import ReviewPicker from "./ReviewPicker";
@@ -110,14 +109,11 @@ const RatingSourcePanel = ({
   const isManualQuotesCapable = !isLiveMode;
   const isQuotesMode =
     "quotes" === displayMode && (supportsQuotes || isManualQuotesCapable);
-  const supportsEmbed = platformSupportsEmbed(platform);
-  const isEmbedMode = supportsEmbed && "embed" === displayMode;
   // Trustpilot, G2 and Capterra have no figure of their own until one is saved
   // under Review Sources. Until then there is nothing site-wide to pick, so the
-  // block offers its own fields and the embed only.
+  // block offers its own fields only.
   const typedOnly =
     !!platform && !LIVE_API_PLATFORMS.includes(platform) && !data?.connected;
-  const offersEmbed = supportsEmbed && (isLiveMode || typedOnly);
 
   // Forcing a refresh spends an API call, and the REST route only honours the
   // request for a user who owns the settings screen. Asking core the same
@@ -137,12 +133,13 @@ const RatingSourcePanel = ({
   // is a figure from the platform.
   const nothingTyped = isGeneric && !attributes.badgeScore;
   const hasOwnItems =
+    (undefined === attributes.sample || "cpt" === attributes.dataSource) &&
     Array.isArray(attributes.items) && attributes.items.length > 0;
 
   const status = () => {
-    if (!isLiveMode || (typedOnly && !isEmbedMode)) {
+    if (!isLiveMode || typedOnly) {
       return (
-        <p className="btbLiveNote">
+        <p className="bpbtbLiveNote">
           {isQuotesMode
             ? __(
                 "Showing the quotes typed in below.",
@@ -173,7 +170,7 @@ const RatingSourcePanel = ({
 
     if (!platform) {
       return (
-        <p className="btbLiveNote is-warn">
+        <p className="bpbtbLiveNote is-warn">
           {__(
             "Pick a platform above to use its rating from Review Sources.",
             "b-testimonials-block",
@@ -184,62 +181,16 @@ const RatingSourcePanel = ({
 
     if (loading && !data) {
       return (
-        <p className="btbLiveNote">
+        <p className="bpbtbLiveNote">
           <Spinner />
           {__("Checking...", "b-testimonials-block")}
         </p>
       );
     }
 
-    // An embed widget needs no score, no count and no API connection -- it is
-    // a snippet pasted once under Review Sources -- so its status is judged
-    // on whether that snippet exists, not on `data.connected`.
-    if (isEmbedMode) {
-      if (!data?.embedCode) {
-        return (
-          <p className="btbLiveNote is-warn">
-            {sprintf(
-              /* translators: %s: platform name, e.g. G2 */
-              __(
-                "Paste %s's embed widget code under Testimonials > Review Sources to show it here.",
-                "b-testimonials-block",
-              ),
-              platformLabel,
-            )}
-            {settingsUrl && (
-              <>
-                {" "}
-                <a href={settingsUrl} target="_blank" rel="noreferrer">
-                  {__("Open Review Sources", "b-testimonials-block")}
-                </a>
-              </>
-            )}
-          </p>
-        );
-      }
-
-      return (
-        <p className="btbLiveNote">
-          {sprintf(
-            /* translators: %s: platform name, e.g. G2 */
-            __("Showing %s's official embed widget.", "b-testimonials-block"),
-            platformLabel,
-          )}
-          {settingsUrl && (
-            <>
-              {" "}
-              <a href={settingsUrl} target="_blank" rel="noreferrer">
-                {__("Change it in Review Sources", "b-testimonials-block")}
-              </a>
-            </>
-          )}
-        </p>
-      );
-    }
-
     if (!data || !data.connected) {
       return (
-        <p className="btbLiveNote is-warn">
+        <p className="bpbtbLiveNote is-warn">
           {sprintf(
             /* translators: %s: platform name, e.g. Google */
             __(
@@ -261,9 +212,9 @@ const RatingSourcePanel = ({
     }
 
     return (
-      <div className="btbLiveStatus">
+      <div className="bpbtbLiveStatus">
         {null !== data.score && undefined !== data.score ? (
-          <p className="btbLiveFigures">
+          <p className="bpbtbLiveFigures">
             <strong>{Number(data.score).toFixed(1)}</strong>
             {null !== data.count && undefined !== data.count && (
               <span>
@@ -281,12 +232,12 @@ const RatingSourcePanel = ({
             )}
           </p>
         ) : (
-          <p className="btbLiveNote is-warn">
+          <p className="bpbtbLiveNote is-warn">
             {__("Connected, but nothing fetched yet.", "b-testimonials-block")}
           </p>
         )}
 
-        <p className="btbLiveNote">
+        <p className="bpbtbLiveNote">
           {data.title ? `${data.title} · ` : ""}
           {sprintf(
             /* translators: %s: how long ago, e.g. "2 hours ago" */
@@ -309,13 +260,13 @@ const RatingSourcePanel = ({
         {!!data.note && !data.error && (
           <p
             className={
-              data.api && !data.live ? "btbLiveNote is-warn" : "btbLiveNote"
+              data.api && !data.live ? "bpbtbLiveNote is-warn" : "bpbtbLiveNote"
             }>
             {data.note}
           </p>
         )}
 
-        {!!data.error && <p className="btbLiveNote is-error">{data.error}</p>}
+        {!!data.error && <p className="bpbtbLiveNote is-error">{data.error}</p>}
 
         {/* Retrying only means something where there is an API to retry. */}
         {canRefresh && data.api && (
@@ -332,7 +283,7 @@ const RatingSourcePanel = ({
         )}
 
         {settingsUrl && (
-          <p className="btbLiveNote">
+          <p className="bpbtbLiveNote">
             <a href={settingsUrl} target="_blank" rel="noreferrer">
               {data.api && !data.live
                 ? __("Why, and how to fix it", "b-testimonials-block")
@@ -351,7 +302,7 @@ const RatingSourcePanel = ({
       <Label>{__("Rating Source", "b-testimonials-block")}</Label>
 
       <SelectControl
-        className="mt10"
+        className="bPlMT10"
         value={ratingSource}
         options={[
           {
@@ -380,7 +331,7 @@ const RatingSourcePanel = ({
 
       {isGeneric && (
         <SelectControl
-          className="mt10"
+          className="bPlMT10"
           label={__("Platform", "b-testimonials-block")}
           value={attributes.ratingPlatform || ""}
           options={[
@@ -404,13 +355,12 @@ const RatingSourcePanel = ({
 
       {/* Manual quotes need no live API, so they are offered for any platform
           once Manual is picked and a platform is known -- not gated to
-          supportsQuotes/supportsEmbed the way the live options are. */}
+          supportsQuotes the way the live options are. */}
       {(supportsQuotes ||
-        supportsEmbed ||
         (isManualQuotesCapable && !!platform) ||
         typedOnly) && (
         <SelectControl
-          className="mt10"
+          className="bPlMT10"
           label={__("Display as", "b-testimonials-block")}
           value={displayMode}
           options={[
@@ -418,24 +368,12 @@ const RatingSourcePanel = ({
             ...(supportsQuotes || isManualQuotesCapable || typedOnly
               ? [{ label: __("Review quotes", "b-testimonials-block"), value: "quotes" }]
               : []),
-            ...(offersEmbed
-              ? [
-                  {
-                    label: __("Official embed widget", "b-testimonials-block"),
-                    value: "embed",
-                  },
-                ]
-              : []),
           ]}
           onChange={(val) =>
             setAttributes(
-              typedOnly
-                ? {
-                    displayMode: val,
-                    // Typed quotes live in Manual mode, the embed in the default one.
-                    ratingSource:
-                      "quotes" === val ? "manual" : "embed" === val ? "live" : ratingSource,
-                  }
+              // Typed quotes live in Manual mode.
+              typedOnly && "quotes" === val
+                ? { displayMode: val, ratingSource: "manual" }
                 : { displayMode: val },
             )
           }
@@ -452,13 +390,13 @@ const RatingSourcePanel = ({
         />
       )}
 
-      <div className="mt10">{status()}</div>
+      <div className="bPlMT10">{status()}</div>
 
       {/* Shared by both the live picker below and the manual typed-in list
           further down -- how a quote card looks is the same question whether
           the words came from an API or a keyboard. */}
       {isQuotesMode && (
-        <div className="mt10">
+        <div className="bPlMT10">
           <ToggleControl
             label={__("Show reviewer avatar", "b-testimonials-block")}
             checked={false !== attributes.showQuoteAvatar}
@@ -498,7 +436,7 @@ const RatingSourcePanel = ({
       )}
 
       {isQuotesMode && isLiveMode && !!data?.connected && (
-        <div className="mt10">
+        <div className="bPlMT10">
           <RangeControl
             label={__("Reviews to show", "b-testimonials-block")}
             value={Number(attributes.quoteCount) || 3}
@@ -534,7 +472,7 @@ const RatingSourcePanel = ({
       )}
 
       {isQuotesMode && !isLiveMode && (
-        <div className="mt10">
+        <div className="bPlMT10">
           <ItemCards
             items={
               Array.isArray(attributes.manualQuotes)
@@ -610,9 +548,9 @@ const RatingSourcePanel = ({
         </div>
       )}
 
-      {isLiveMode && !isEmbedMode && !!data?.url && (
+      {isLiveMode && !!data?.url && (
         <ToggleControl
-          className="mt10"
+          className="bPlMT10"
           label={
             isQuotesMode
               ? __(

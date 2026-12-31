@@ -6,6 +6,8 @@
  * case-sensitive attributes like `viewBox` survive; event handlers, `style`,
  * `href`/`xlink:href`, <script>, <foreignObject>, <use> etc. are dropped.
  */
+import { CAN_LOAD } from "./cssSafe";
+
 const ALLOWED_TAGS = new Set([
   "svg", "path", "g", "circle", "rect", "line", "polyline", "polygon", "ellipse",
 ]);
@@ -18,9 +20,20 @@ const ALLOWED_ATTRS = new Set([
   "d", "points", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2",
 ]);
 
+// A gradient in the same page is the only address a colour may point to.
+const LOCAL_REF = /^\s*url\(\s*["']?#[\w-]+["']?\s*\)\s*$/i;
+
+// Read from the prototype: a <form> with a field named "childNodes" or "tagName"
+// answers with that field instead.
+const childrenOf = (node) => Array.from(Object.getOwnPropertyDescriptor(Node.prototype, "childNodes").get.call(node));
+const typeOf = (node) => Object.getOwnPropertyDescriptor(Node.prototype, "nodeType").get.call(node);
+const tagOf = (node) => Object.getOwnPropertyDescriptor(Element.prototype, "tagName").get.call(node).toLowerCase();
+const attrsOf = (node) => Array.from(Object.getOwnPropertyDescriptor(Element.prototype, "attributes").get.call(node));
+
 const copyAllowedAttrs = (source, target) => {
-  Array.from(source.attributes).forEach((attr) => {
-    if (ALLOWED_ATTRS.has(attr.name.toLowerCase())) {
+  attrsOf(source).forEach((attr) => {
+    if (!ALLOWED_ATTRS.has(attr.name.toLowerCase())) return;
+    if (!CAN_LOAD.test(attr.value) || LOCAL_REF.test(attr.value)) {
       target.setAttribute(attr.name, attr.value);
     }
   });
@@ -28,9 +41,9 @@ const copyAllowedAttrs = (source, target) => {
 
 const sanitizeChildren = (sourceNode, doc) => {
   const out = [];
-  Array.from(sourceNode.childNodes).forEach((child) => {
-    if (child.nodeType !== 1) return;
-    const tag = child.tagName.toLowerCase();
+  childrenOf(sourceNode).forEach((child) => {
+    if (typeOf(child) !== 1) return;
+    const tag = tagOf(child);
     if (!ALLOWED_TAGS.has(tag)) return;
     const clean = doc.createElementNS("http://www.w3.org/2000/svg", tag);
     copyAllowedAttrs(child, clean);
@@ -55,7 +68,7 @@ export const sanitizeSvgIcon = (svg) => {
   if (parsed.querySelector("parsererror")) return "";
 
   const root = parsed.documentElement;
-  if (!root || root.tagName.toLowerCase() !== "svg") return "";
+  if (!root || tagOf(root) !== "svg") return "";
 
   const wrapper = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   copyAllowedAttrs(root, wrapper);

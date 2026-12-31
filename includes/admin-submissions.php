@@ -1,30 +1,14 @@
 <?php
-/**
- * Admin Submissions Management Page for Customer Testimonials & Feedback.
- *
- * Provides a dedicated modern dashboard for site admins to review, approve,
- * reject, or delete customer submissions collected via frontend form blocks.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Get count of pending customer submissions.
- *
- * @return int
- */
 function bpbtb_get_pending_submissions_count() {
 	$count_posts = wp_count_posts( 'testimonial' );
 	return isset( $count_posts->pending ) ? (int) $count_posts->pending : 0;
 }
 
-/**
- * Add "Submissions" submenu item under Testimonials in the WP admin menu.
- */
 function bpbtb_register_admin_submissions_menu() {
 	$pending_count = bpbtb_get_pending_submissions_count();
 	$badge         = '';
@@ -47,39 +31,18 @@ function bpbtb_register_admin_submissions_menu() {
 }
 add_action( 'admin_menu', 'bpbtb_register_admin_submissions_menu' );
 
-/**
- * User meta key holding the pending count this user last dismissed the
- * notice at.
- */
 if ( ! defined( 'BPBTB_SUBMISSIONS_NOTICE_DISMISSED_META' ) ) {
 	define( 'BPBTB_SUBMISSIONS_NOTICE_DISMISSED_META', 'bpbtb_submissions_notice_dismissed_count' );
 }
 
-/**
- * Display top dashboard notice when there are pending customer submissions.
- *
- * `is-dismissible` only ever removed the notice from that one page's DOM --
- * WordPress's own dismiss button has no server-side memory of its own, so the
- * next admin page load ran this function again, saw the same pending count,
- * and printed it right back. Measured: the button promised a dismissal it
- * never delivered.
- *
- * Fixed the way persistent WP admin notices normally are: the pending count
- * at the moment of dismissal is stored per-user (`bpbtb_ajax_dismiss_
- * submissions_notice()` below), and the notice stays hidden as long as the
- * current count has not grown past that. A newly arrived submission -- a
- * count higher than what was dismissed -- is different information and
- * surfaces again; the count dropping from someone being reviewed is not.
- */
 function bpbtb_pending_submissions_notice() {
-	// Only on the plugin's own screens and the Plugins page.
 	if ( ! current_user_can( 'manage_options' ) || ! BPBTB_Review_Request::on_our_screen() ) {
 		return;
 	}
 
 	$screen = get_current_screen();
 	if ( $screen && 'testimonial_page_bpbtb-submissions' === $screen->id ) {
-		return; // Already on the submissions page.
+		return;
 	}
 
 	$pending_count = bpbtb_get_pending_submissions_count();
@@ -100,7 +63,7 @@ function bpbtb_pending_submissions_notice() {
 	<div id="bpbtb-pending-submissions-notice" class="notice notice-warning is-dismissible" data-nonce="<?php echo esc_attr( $nonce ); ?>" data-count="<?php echo esc_attr( $pending_count ); ?>" style="border-left-color: #0b81ee; padding: 12px 16px;">
 		<p style="margin: 0; font-size: 14px; display: flex; align-items: center; justify-content: space-between;">
 			<span>
-				<strong style="color: #0f57c4;"><?php esc_html_e( 'B Testimonials Block:', 'b-testimonials-block' ); ?></strong>
+				<strong style="color: #0f57c4;"><?php esc_html_e( 'Testimonials Block:', 'b-testimonials-block' ); ?></strong>
 				<?php
 				printf(
 					/* translators: %d: number of pending submissions */
@@ -125,11 +88,11 @@ function bpbtb_ajax_dismiss_submissions_notice() {
 	$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 
 	if ( ! wp_verify_nonce( $nonce, 'bpbtb_dismiss_submissions_notice' ) ) {
-		wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'b-testimonials-block' ) ] );
+		wp_send_json_error( [ 'message' => __( 'Invalid security token.', 'b-testimonials-block' ) ], 403 );
 	}
 
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'b-testimonials-block' ) ] );
+		wp_send_json_error( [ 'message' => __( 'You do not have permission to perform this action.', 'b-testimonials-block' ) ], 403 );
 	}
 
 	$count = isset( $_POST['count'] ) ? absint( wp_unslash( $_POST['count'] ) ) : 0;
@@ -243,15 +206,18 @@ function bpbtb_render_admin_submissions_page() {
 
 	$query = new WP_Query( $args );
 
+	// Past the last page, such as an old link: show the last page instead.
+	if ( $args['paged'] > 1 && ! $query->have_posts() ) {
+		$first         = new WP_Query( array_merge( $args, [ 'paged' => 1, 'fields' => 'ids' ] ) );
+		$args['paged'] = max( 1, (int) $first->max_num_pages );
+		$query         = new WP_Query( $args );
+	}
+
 	$counts        = wp_count_posts( 'testimonial' );
 	$pending_num   = isset( $counts->pending ) ? (int) $counts->pending : 0;
 	$approved_num  = isset( $counts->publish ) ? (int) $counts->publish : 0;
 	$trash_num     = isset( $counts->trash ) ? (int) $counts->trash : 0;
 	$total_num     = $pending_num + $approved_num;
-	/*
-	 * The page's own labels, so the hero, the count line and the empty state all
-	 * name the same filter rather than each inventing a phrase for it.
-	 */
 	$btb_tabs = [
 		'pending' => [
 			'label'  => __( 'Pending Review', 'b-testimonials-block' ),
@@ -275,12 +241,22 @@ function bpbtb_render_admin_submissions_page() {
 		],
 	];
 
-	$btb_shown = $query->post_count;
+	$btb_found = (int) $query->found_posts;
+	$btb_pages = paginate_links(
+		[
+			'base'      => add_query_arg( 'paged', '%#%', admin_url( 'edit.php?post_type=testimonial&page=bpbtb-submissions&status=' . $status_filter ) ),
+			'format'    => '',
+			'current'   => $args['paged'],
+			'total'     => (int) $query->max_num_pages,
+			'prev_text' => __( 'Previous', 'b-testimonials-block' ),
+			'next_text' => __( 'Next', 'b-testimonials-block' ),
+		]
+	);
 	?>
 
 	<div class="bpbtb-admin-page">
 
-		<?php // The dashboard's header, so these screens read as part of it.
+		<?php
 		BPBTB_Admin_Menu::render_header(); ?>
 
 		<div class="bpbtb-admin-main">
@@ -342,7 +318,7 @@ function bpbtb_render_admin_submissions_page() {
 								<a
 									href="<?php echo esc_url( admin_url( 'edit.php?post_type=testimonial&page=bpbtb-submissions&status=' . $btb_slug ) ); ?>"
 									class="bpbtb-tab-link<?php echo $btb_slug === $status_filter ? ' is-active' : ''; ?>"
-									style="--accent: <?php echo esc_attr( $btb_tab['accent'] ); ?>;"
+									style="--bpbtb-accent: <?php echo esc_attr( $btb_tab['accent'] ); ?>;"
 								>
 									<?php echo esc_html( $btb_tab['label'] ); ?>
 									<span class="bpbtb-tab-count"><?php echo (int) $btb_tab['count']; ?></span>
@@ -368,9 +344,9 @@ function bpbtb_render_admin_submissions_page() {
 					<p class="bpbtb-count">
 						<?php
 						printf(
-							/* translators: 1: number of submissions on this page, 2: name of the active filter. */
-							esc_html( _n( '%1$s submission in %2$s', '%1$s submissions in %2$s', $btb_shown, 'b-testimonials-block' ) ),
-							'<strong>' . esc_html( number_format_i18n( $btb_shown ) ) . '</strong>',
+							/* translators: 1: number of submissions, 2: name of the active filter. */
+							esc_html( _n( '%1$s submission in %2$s', '%1$s submissions in %2$s', $btb_found, 'b-testimonials-block' ) ),
+							'<strong>' . esc_html( number_format_i18n( $btb_found ) ) . '</strong>',
 							esc_html( $btb_tabs[ $status_filter ]['label'] )
 						);
 						?>
@@ -380,7 +356,8 @@ function bpbtb_render_admin_submissions_page() {
 						<table class="bpbtb-modern-table">
 							<thead>
 								<tr>
-									<th style="width: 36px;"><input type="checkbox" id="cb-select-all-1"></th>
+									<?php // WordPress runs "select all" for cells with this class. ?>
+									<th class="check-column" style="width: 36px;"><input type="checkbox" id="cb-select-all-1" aria-label="<?php esc_attr_e( 'Select all', 'b-testimonials-block' ); ?>"></th>
 									<th style="width: 64px;"><?php esc_html_e( 'Photo', 'b-testimonials-block' ); ?></th>
 									<th><?php esc_html_e( 'Customer', 'b-testimonials-block' ); ?></th>
 									<th style="width: 120px;"><?php esc_html_e( 'Rating', 'b-testimonials-block' ); ?></th>
@@ -396,7 +373,7 @@ function bpbtb_render_admin_submissions_page() {
 									while ( $query->have_posts() ) :
 										$query->the_post();
 										$pid          = get_the_ID();
-										$rating       = (float) get_post_meta( $pid, 'bpbtb_rating', true ) ?: 5;
+										$rating       = bpbtb_get_rating( $pid );
 										$designation  = (string) get_post_meta( $pid, 'bpbtb_designation', true );
 										$company      = (string) get_post_meta( $pid, 'bpbtb_company', true );
 										$email        = (string) get_post_meta( $pid, 'bpbtb_email', true );
@@ -405,15 +382,16 @@ function bpbtb_render_admin_submissions_page() {
 										$action_nonce = wp_create_nonce( 'bpbtb_submission_action_' . $pid );
 										?>
 										<tr>
-											<td class="bpbtb-cell-check">
+											<td class="check-column bpbtb-cell-check">
 												<input type="checkbox" name="post_ids[]" value="<?php echo esc_attr( $pid ); ?>">
 											</td>
 											<td class="bpbtb-cell-photo">
 												<?php if ( $thumb_url ) : ?>
 													<img src="<?php echo esc_url( $thumb_url ); ?>" class="bpbtb-avatar-box" alt="">
 												<?php else : ?>
+													<?php $initial = mb_substr( get_the_title(), 0, 1 ); ?>
 													<div class="bpbtb-avatar-placeholder">
-														<?php echo esc_html( strtoupper( substr( get_the_title(), 0, 1 ) ) ); ?>
+														<?php echo esc_html( function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $initial ) : strtoupper( $initial ) ); ?>
 													</div>
 												<?php endif; ?>
 											</td>
@@ -429,7 +407,7 @@ function bpbtb_render_admin_submissions_page() {
 											</td>
 											<td data-label="<?php esc_attr_e( 'Rating', 'b-testimonials-block' ); ?>">
 												<div class="bpbtb-stars-wrap">
-													<?php echo esc_html( str_repeat( '★', (int) max( 1, min( 5, $rating ) ) ) ); ?>
+													<?php echo esc_html( $rating > 0 ? str_repeat( '★', (int) max( 1, $rating ) ) : __( 'No rating', 'b-testimonials-block' ) ); ?>
 												</div>
 											</td>
 											<?php // No label when the row has neither, so the stacked card skips the cell entirely. ?>
@@ -444,8 +422,6 @@ function bpbtb_render_admin_submissions_page() {
 											<td data-label="<?php esc_attr_e( 'Feedback Content', 'b-testimonials-block' ); ?>">
 												<div class="bpbtb-cell-body">
 													<?php
-													// The stored text, not the_content(): a visitor's [shortcode] or
-													// bare URL must not run or embed in an admin's session.
 													echo wp_kses_post( wpautop( get_post_field( 'post_content', get_the_ID() ) ) );
 													?>
 												</div>
@@ -487,6 +463,10 @@ function bpbtb_render_admin_submissions_page() {
 							</tbody>
 						</table>
 					</div>
+
+					<?php if ( $btb_pages ) : ?>
+						<nav class="bpbtb-pages" aria-label="<?php esc_attr_e( 'Submissions pages', 'b-testimonials-block' ); ?>"><?php echo wp_kses_post( $btb_pages ); ?></nav>
+					<?php endif; ?>
 				</form>
 			</div>
 		</div>

@@ -1,13 +1,4 @@
 <?php
-/**
- * Privacy tools for testimonials sent through the Testimonial Form block.
- *
- * Plugs the form's stored details into Tools > Export Personal Data and
- * Tools > Erase Personal Data, matched by the email the visitor gave, and
- * adds suggested text to the privacy policy guide.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -50,13 +41,6 @@ class BPBTB_Privacy {
 		return $erasers;
 	}
 
-	/**
-	 * Testimonials sent with this email, in any status.
-	 *
-	 * @param string $email Email address.
-	 * @param int    $page  Page number, from 1.
-	 * @return int[]
-	 */
 	private static function find( $email, $page ) {
 		$email = sanitize_email( $email );
 		if ( '' === $email ) {
@@ -119,19 +103,19 @@ class BPBTB_Privacy {
 		];
 	}
 
-	/**
-	 * Removes what identifies the sender and keeps the review text, the same
-	 * way WordPress erases comments. Matched posts lose their email, so the
-	 * next batch is always page 1.
-	 */
 	public static function erase( $email, $page = 1 ) {
 		$ids     = self::find( $email, 1 );
 		$removed = false;
+		$kept    = false;
 
 		foreach ( $ids as $id ) {
 			$photo = (int) get_post_thumbnail_id( $id );
 			if ( $photo && (int) wp_get_post_parent_id( $photo ) === (int) $id ) {
-				wp_delete_attachment( $photo, true );
+				if ( bpbtb_photo_used_elsewhere( $photo, $id ) ) {
+					$kept = true;
+				} else {
+					wp_delete_attachment( $photo, true );
+				}
 			}
 			delete_post_thumbnail( $id );
 
@@ -144,17 +128,25 @@ class BPBTB_Privacy {
 					[
 						'ID'         => $id,
 						'post_title' => __( 'Anonymous', 'b-testimonials-block' ),
+						'post_name'  => 'testimonial-' . $id,
 					]
 				)
 			);
-
+			delete_post_meta( $id, '_wp_old_slug' );
+			// WordPress keeps the address of a trashed post here, and it holds the name.
+			delete_post_meta( $id, '_wp_desired_post_slug' );
 			$removed = true;
+		}
+
+		$messages = $removed ? [ __( 'Testimonials: the review text was kept without the sender\'s name.', 'b-testimonials-block' ) ] : [];
+		if ( $kept ) {
+			$messages[] = __( 'Testimonials: a photo was kept because the site also uses it elsewhere. Delete it in the Media Library if it shows this person.', 'b-testimonials-block' );
 		}
 
 		return [
 			'items_removed'  => $removed,
-			'items_retained' => false,
-			'messages'       => $removed ? [ __( 'Testimonials: the review text was kept without the sender\'s name.', 'b-testimonials-block' ) ] : [],
+			'items_retained' => $kept,
+			'messages'       => $messages,
 			'done'           => count( $ids ) < self::PER_PAGE,
 		];
 	}

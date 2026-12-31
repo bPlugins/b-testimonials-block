@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { PanelBody, Button } from '@wordpress/components';
 import { dispatch, useSelect } from '@wordpress/data';
-import { createBlock } from '@wordpress/blocks';
 import { getLayoutSvgIcon, BRAND_COLOR } from '../../utils/icons';
+import { carriedAttributes, losesContent } from '../../utils/carryContent';
+import { createMainBlock } from '../../utils/createLayoutBlock';
 import BlockSwitcherModal from './BlockSwitcherModal';
 
 const BlockSwitcher = ({ clientId, currentBlockName, attributes = {} }) => {
@@ -36,100 +37,60 @@ const BlockSwitcher = ({ clientId, currentBlockName, attributes = {} }) => {
 
 	const isClassic = targetAttributes?.isLegacyBlock || targetAttributes?.useClassicEditor;
 
+	const layoutBlock = currentBlock?.name === 'bptmb/b-testimonials' ? innerBlocks?.[0] : currentBlock;
+
+	// One new block instead of several changes, so one Undo brings the old one back.
+	const replaceMain = (extra, toClassic) =>
+		dispatch('core/block-editor').replaceBlock(
+			mainParentClientId || clientId,
+			createMainBlock({ ...targetAttributes, ...extra }, toClassic)
+		);
+
 	const handleSwitchToClassic = () => {
-		try {
-			if (mainParentClientId) {
-				// Update parent block attributes to Classic mode
-				dispatch('core/block-editor').updateBlockAttributes(mainParentClientId, {
-					useClassicEditor: true,
-					isLegacyBlock: true,
-				});
-
-				// Remove any child blocks inside main parent
-				const targetChildren = currentBlock?.name === 'bptmb/b-testimonials'
-					? innerBlocks
-					: (parentBlock?.innerBlocks || []);
-
-				if (targetChildren && targetChildren.length > 0) {
-					targetChildren.forEach((child) => {
-						try {
-							dispatch('core/block-editor').removeBlock(child.clientId);
-						} catch (e) {
-							console.warn('Could not remove child block:', e);
-						}
-					});
-				}
-			} else {
-				// Standalone child block on canvas page: replace with bptmb/b-testimonials in classic mode
-				const newParent = createBlock('bptmb/b-testimonials', {
-					...(currentBlock?.attributes || {}),
-					useClassicEditor: true,
-					isLegacyBlock: true,
-				});
-				dispatch('core/block-editor').replaceBlock(clientId, newParent);
-			}
-		} catch (err) {
-			console.error('Failed to switch to classic mode:', err);
+		if (
+			mainParentClientId &&
+			losesContent(layoutBlock, 'bptmb/b-testimonials') &&
+			// eslint-disable-next-line no-alert
+			!window.confirm(__('This layout cannot show the content you added here, so it will be removed from the block. Switch anyway?', 'b-testimonials-block'))
+		) {
+			return;
 		}
+
+		replaceMain(mainParentClientId ? carriedAttributes(layoutBlock, 'bptmb/b-testimonials') : {}, true);
 	};
 
 	const handleSwitchToPlaceholder = () => {
-		try {
-			if (mainParentClientId) {
-				// Update parent block attributes to non-classic mode
-				dispatch('core/block-editor').updateBlockAttributes(mainParentClientId, {
-					useClassicEditor: false,
-					isLegacyBlock: false,
-				});
-
-				// Remove any child blocks inside main parent so placeholder displays
-				const targetChildren = currentBlock?.name === 'bptmb/b-testimonials'
-					? innerBlocks
-					: (parentBlock?.innerBlocks || []);
-
-				if (targetChildren && targetChildren.length > 0) {
-					targetChildren.forEach((child) => {
-						try {
-							dispatch('core/block-editor').removeBlock(child.clientId);
-						} catch (e) {
-							console.warn('Could not remove child block:', e);
-						}
-					});
-				}
-			} else {
-				// Standalone child block on canvas page: replace with bptmb/b-testimonials in placeholder mode
-				const newParent = createBlock('bptmb/b-testimonials', {
-					...(currentBlock?.attributes || {}),
-					useClassicEditor: false,
-					isLegacyBlock: false,
-				});
-				dispatch('core/block-editor').replaceBlock(clientId, newParent);
-			}
-		} catch (err) {
-			console.error('Failed to switch to placeholder mode:', err);
+		if (
+			(isClassic || (mainParentClientId && layoutBlock)) &&
+			// eslint-disable-next-line no-alert
+			!window.confirm(__('The page shows nothing here until you pick a new layout, and the layout you have now is removed. Switch anyway?', 'b-testimonials-block'))
+		) {
+			return;
 		}
+
+		replaceMain({}, false);
 	};
 
 	return (
 		<>
 			<PanelBody
-				className="bPlPanelBody btbSidebarSwitcherPanel"
+				className="bPlPanelBody bpbtbSidebarSwitcherPanel"
 				title={__('Select / Switch Block', 'b-testimonials-block')}
 				initialOpen={true}
 			>
-				<div className="btbSidebarSwitcherCard">
-					<div className="btbSidebarIconWrap">
+				<div className="bpbtbSidebarSwitcherCard">
+					<div className="bpbtbSidebarIconWrap">
 						{getLayoutSvgIcon('layout', 24, BRAND_COLOR)}
 					</div>
-					<div className="btbSidebarTextWrap">
-						<h4 className="btbSidebarTitle">{__('Change Block Layout', 'b-testimonials-block')}</h4>
-						<p className="btbSidebarDesc">
+					<div className="bpbtbSidebarTextWrap">
+						<h4 className="bpbtbSidebarTitle">{__('Change Block Layout', 'b-testimonials-block')}</h4>
+						<p className="bpbtbSidebarDesc">
 							{__('Click below to open the popup modal and switch to any layout.', 'b-testimonials-block')}
 						</p>
 					</div>
 					<Button
 						variant="secondary"
-						className="btbSidebarChangeBtn"
+						className="bpbtbSidebarChangeBtn"
 						onClick={() => setIsModalOpen(true)}
 					>
 						<span style={{ marginRight: '6px', display: 'inline-flex', alignItems: 'center' }}>
@@ -145,7 +106,7 @@ const BlockSwitcher = ({ clientId, currentBlockName, attributes = {} }) => {
 								style={{ fontSize: '11px', height: 'auto', padding: '4px 0', textDecoration: 'underline' }}
 								onClick={handleSwitchToPlaceholder}
 							>
-								{__('Switch to 40+ Layout Placeholder', 'b-testimonials-block')}
+								{__('Switch to 39 Layout Placeholder', 'b-testimonials-block')}
 							</Button>
 						) : (
 							<Button

@@ -1,11 +1,12 @@
 import { Outlet, Link, useLocation } from 'react-router-dom';
+import { __ } from '@wordpress/i18n';
 import Header from './Header';
 
 const navigation = [
-	{ name: 'Welcome', href: '/welcome' },
-	{ name: 'All Blocks', href: '/all-blocks' },
-	{ name: 'Demos', href: '/demos' },
-	{ name: 'Settings', href: '/settings' },
+	{ name: __( 'Welcome', 'b-testimonials-block' ), href: '/welcome' },
+	{ name: __( 'All Blocks', 'b-testimonials-block' ), href: '/all-blocks' },
+	{ name: __( 'Demos', 'b-testimonials-block' ), href: '/demos' },
+	{ name: __( 'Settings', 'b-testimonials-block' ), href: '/settings' },
 ];
 
 const Layout = (props) => {

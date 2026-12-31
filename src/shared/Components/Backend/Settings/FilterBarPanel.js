@@ -12,7 +12,7 @@ import { ColorControl } from "../../../../../../bpl-tools/Components/ColorContro
  * panel of its own, SearchBoxPanel, keeping its values in the same object.
  *
  * Every value is optional. Style.js turns each one that is set into a
- * --btb-filter-* or --btb-search-* custom property, and frontend.scss falls
+ * --bpbtb-filter-* or --bpbtb-search-* custom property, and frontend.scss falls
  * back to the original look for the rest, so an untouched block is unchanged.
  * Everything is kept in the one filterStyle object, so adding a control here
  * never needs a new block attribute.
@@ -33,7 +33,7 @@ const FilterBarPanel = ({
   const update = (key, val) =>
     setAttributes({ filterStyle: { ...style, [key]: val } });
 
-  const color = (label, key, className = "mt10") => (
+  const color = (label, key, className = "bPlMT10") => (
     <ColorControl
       className={className}
       label={label}
@@ -55,7 +55,7 @@ const FilterBarPanel = ({
   );
 
   const heading = (text) => (
-    <p className="btbPanelHeading">
+    <p className="bpbtbPanelHeading">
       <strong>{text}</strong>
     </p>
   );
@@ -70,14 +70,14 @@ const FilterBarPanel = ({
           {heading(__("Button Colors", "b-testimonials-block"))}
 
           <TabPanel
-            className="btbStateTabs"
+            className="bpbtbStateTabs"
             tabs={[
               { name: "normal", title: __("Normal", "b-testimonials-block") },
               { name: "hover", title: __("Hover", "b-testimonials-block") },
               { name: "active", title: __("Selected", "b-testimonials-block") },
             ]}>
             {(tab) => (
-              <div className="btbStateTabBody">
+              <div className="bpbtbStateTabBody">
                 {"normal" === tab.name && (
                   <>
                     {color(__("Text Color:", "b-testimonials-block"), "color", "")}
@@ -99,7 +99,7 @@ const FilterBarPanel = ({
                     {color(__("Text Color:", "b-testimonials-block"), "activeColor", "")}
                     {color(__("Background:", "b-testimonials-block"), "activeBg")}
                     {color(__("Border Color:", "b-testimonials-block"), "activeBorder")}
-                    <p className="btbHint">
+                    <p className="bpbtbHint">
                       {__(
                         "This is the button the visitor just clicked. If you leave it alone, it uses the accent color with white text.",
                         "b-testimonials-block",
@@ -212,7 +212,7 @@ const FilterBarPanel = ({
       )}
 
       {showSearch && (
-        <p className="btbHint">
+        <p className="bpbtbHint">
           {__(
             "Looking for the search box options? They are in the Search Box panel below.",
             "b-testimonials-block",
@@ -233,7 +233,7 @@ const FilterBarPanel = ({
         ),
       )}
 
-      <p className="btbHint">
+      <p className="bpbtbHint">
         {__(
           "You do not have to set everything. Whatever you skip keeps the normal look.",
           "b-testimonials-block",

@@ -8,6 +8,9 @@ import {
   PanelRow,
   __experimentalUnitControl as UnitControl,
 } from "@wordpress/components";
+import { withOldStyle } from "../../shared/utils/oldClasses";
+import { useOldClasses } from "../../shared/utils/useOldClasses";
+import { columnCount } from "../../shared/utils/columnCount";
 import BlockSwitcher from "../../shared/Components/Common/BlockSwitcher";
 import SettingsTabs from "../../shared/Components/Backend/Settings/SettingsTabs";
 import ItemCards from "../../shared/Components/Backend/Settings/ItemCards";
@@ -23,25 +26,27 @@ import ColorsPanel from "../../shared/Components/Backend/Settings/ColorsPanel";
 import SizeSpacingPanel from "../../shared/Components/Backend/Settings/SizeSpacingPanel";
 import TrustBadgePanel from "../../shared/Components/Backend/Settings/TrustBadgePanel";
 import Style from "../../shared/Components/Common/Style";
+import SampleNote from "../../shared/Components/Backend/SampleNote";
+import { useOwnNumbers } from "../../shared/utils/sampleData";
 import IconSettings from "../../shared/Components/Backend/Settings/IconSettings";
 import BlockIcon from "../../shared/Components/Common/BlockIcon";
 import { getIcon } from "../../shared/utils/blockIcons";
 import { getTrustBadgeArt } from "../../shared/utils/trustBadgeArt";
 
-import "./edit.scss";
 import "../../shared/styles/trust-badges.scss";
 
 const COLUMN_MAX = { desktop: 6, tablet: 4, mobile: 2 };
 
 const gridVars = ({ columns, columnGap, rowGap }) => ({
-  "--cols-d": columns?.desktop || 3,
-  "--cols-t": columns?.tablet || 3,
-  "--cols-m": columns?.mobile || 1,
-  "--col-gap": columnGap,
-  "--row-gap": rowGap,
+  "--bpbtb-cols-d": columnCount(columns?.desktop, 3),
+  "--bpbtb-cols-t": columnCount(columns?.tablet, 3),
+  "--bpbtb-cols-m": columnCount(columns?.mobile, 1),
+  "--bpbtb-col-gap": columnGap,
+  "--bpbtb-row-gap": rowGap,
 });
 
-const Edit = ({ attributes, setAttributes, clientId }) => {
+const Edit = ({ attributes, setAttributes: saveAttributes, clientId }) => {
+  const setAttributes = useOwnNumbers(attributes, saveAttributes);
   const {
     items = [],
     columns,
@@ -107,7 +112,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                   beforeIcon="grid-view"
                 />
                 <UnitControl
-                  className="mt20"
+                  className="bPlMT20"
                   label={__("Column Gap:", "b-testimonials-block")}
                   labelPosition="left"
                   value={columnGap}
@@ -116,7 +121,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                   isResetValueOnUnitChange={true}
                 />
                 <UnitControl
-                  className="mt20"
+                  className="bPlMT20"
                   label={__("Row Gap:", "b-testimonials-block")}
                   labelPosition="left"
                   value={rowGap}
@@ -180,18 +185,19 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
       </InspectorControls>
 
       <div
-        {...useBlockProps({ className: "bTrustBadges" })}
-        id={`btbTestimonialsDir-${clientId}`}>
+        {...useBlockProps({ ref: useOldClasses(), className: "bpbtb-trust-badges" })}
+        id={`bpbtbTestimonialsDir-${clientId}`}>
         <Style attributes={attributes} clientId={clientId} />
+        <SampleNote attributes={attributes} setAttributes={setAttributes} />
         <div
-          className="badges-grid"
-          style={{
+          className="bpbtb-badges-grid"
+          style={withOldStyle({
             ...gridVars(attributes),
-            "--cols-d": colsForDevice(attributes.columns, previewDevice, 3),
-          }}>
+            "--bpbtb-cols-d": colsForDevice(attributes.columns, previewDevice, 3),
+          })}>
           {items.map((item, i) => (
             <div
-              className={`badge-item${
+              className={`bpbtb-badge-item${
                 "top" === badgeIconPosition ? " is-icon-top" : ""
               }`}
               key={i}>
@@ -205,7 +211,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
 							    three identical blue shields while you were editing it. */}
               {item?.img?.url ? (
                 <img
-                  className="badge-icon"
+                  className="bpbtb-badge-icon"
                   src={item.img.url}
                   alt={item?.img?.alt || ""}
                 />
@@ -217,7 +223,7 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                   defaultColor={getTrustBadgeArt(i).color}
                   renderFallback={(color) => (
                     <svg
-                      className="badge-icon"
+                      className="bpbtb-badge-icon"
                       viewBox="0 0 24 24"
                       width={iconBox}
                       height={iconBox}>
@@ -226,10 +232,10 @@ const Edit = ({ attributes, setAttributes, clientId }) => {
                   )}
                 />
               )}
-              <div className="badge-text">
-                {item?.title && <h4 className="badge-title">{item.title}</h4>}
+              <div className="bpbtb-badge-text">
+                {item?.title && <h4 className="bpbtb-badge-item-title">{item.title}</h4>}
                 {item?.subtitle && (
-                  <p className="badge-subtitle">{item.subtitle}</p>
+                  <p className="bpbtb-badge-subtitle">{item.subtitle}</p>
                 )}
               </div>
             </div>

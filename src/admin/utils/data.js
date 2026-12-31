@@ -187,36 +187,22 @@ const phpTabIcon = (
   </svg>
 );
 
+import { __ } from "@wordpress/i18n";
+import { safeHtml } from "./safeHtml";
 import welcomeBanner from "../assets/welcomeBanner";
 import { CHILD_BLOCKS_LIST } from "../../shared/utils/childBlocks";
 import { blockIcon, getLayoutSvgIcon } from "../../shared/utils/icons";
 
 const slug = "b-testimonials-block";
 
-/**
- * The icon for one demo card, by preview slug.
- *
- * Each card used to draw its category's icon, so all seven Grids & Lists demos
- * carried the same four-square glyph and the tile told you nothing the category
- * chip underneath it did not already say. These come from CHILD_BLOCKS_LIST --
- * the same list the block inserter and the canvas picker draw from -- so a block
- * looks like itself everywhere it appears.
- *
- * `b-testimonials` is the parent container and has no entry in that list, so it
- * takes the icon the block API already gives it in the inserter. Left to the
- * component's fallback it drew its category's four-square glyph -- the same icon
- * as the Minimalist Reviews Grid card two along from it.
- *
- * @param {string} demoSlug Preview slug, i.e. the block name after `bptmb/`.
- * @return {JSX.Element} Icon element.
- */
+const changeLine = (kind, text) => safeHtml(`<strong>${kind}</strong> ${text}`);
+
+
 const demoBlockIcon = (demoSlug) => {
   const child = CHILD_BLOCKS_LIST.find(
     (block) => block.name === `bptmb/${demoSlug}`,
   );
 
-  // 20px to match the category icons this replaces, which the card's own CSS
-  // then sizes to 22px alongside them.
   return child ? getLayoutSvgIcon(child.icon, 20) : blockIcon.src;
 };
 
@@ -237,43 +223,23 @@ export const dashboardInfo = (info) => {
   } = info;
 
   return {
-    /*
-     * "Testimonials", not the plugin's registered "B Testimonials Block".
-     *
-     * This is the name the dashboard prints in three places -- the header
-     * wordmark, "Welcome to {name}" on the Welcome page, and "See the {name} in
-     * action" on Demos -- and next to the bPlugins mark in every one of them the
-     * "B" and the "Block" are saying what the surrounding chrome already says.
-     * The plugin's real name is untouched everywhere it identifies the plugin
-     * rather than decorates a heading: the Plugin Name header, the readme title,
-     * the block titles and `slug` below.
-     */
     name: "Testimonials",
     displayName: "B Testimonials Block - Show Customer Reviews, Ratings, Badges & Video Testimonials",
     description:
-      "Testimonials is a WordPress plugin that lets you showcase customer reviews, star ratings, video testimonials, trust badges, and interactive feedback forms.",
+      __("Testimonials is a WordPress plugin that lets you showcase customer reviews, star ratings, video testimonials, trust badges, and interactive feedback forms.", "b-testimonials-block"),
     slug,
     version,
     media: {
-      // Shipped in assets/, so the dashboard makes no request to wordpress.org.
       logo,
-      // The Welcome hero's artwork. Vector and bundled -- see the module
-      // for why it is a string rather than an imported .svg.
       thumbnail: welcomeBanner,
       // video: 'https://www.youtube.com/watch?v=DOvUG5ArWHE&t=3s',
       isYoutube: true,
     },
     pages: {
       org: `https://wordpress.org/plugins/${slug}/`,
-      docs: `https://bplugins.com/docs/${slug}/`,
+      docs: "https://wordpress.org/plugins/b-testimonials-block/#faq",
     },
     adminUrl,
-    // Reach App, which hands them to demoInfo() and allBlocksInfo().
-    // Resolved in PHP by bpbtb_demo_url() rather than assembled here: that is
-    // the one place that decides where a demo lives, so pointing the plugin at
-    // a hosted demo site later is a filter rather than an edit in every screen
-    // that links to one -- and a filter may change the shape of the URL, not
-    // only its host, which a base plus a pattern in JS could not follow.
     demoUrls,
     demoIndex,
     deleteDataOnUninstall,
@@ -282,181 +248,114 @@ export const dashboardInfo = (info) => {
     googleFontsNonce,
     reviewSchema,
     reviewSchemaNonce,
-    // The All Blocks page's starting state, straight from the option.
     disabledBlocks,
     startButton: {
-      label: "Add Testimonial Block",
+      label: __("Add Testimonial Block", "b-testimonials-block"),
       url: `${adminUrl}post-new.php?post_type=page`,
     },
   };
 };
 
-/**
- * Live demos, one per block.
- *
- * Every block the plugin registers is listed here -- the page previously showed
- * 9 hand-picked demos out of 40, so most blocks had no entry at all.
- *
- * Each slug is the block name after the `bptmb/` prefix, which is how
- * includes/demo-links.php keys the demo pages. That is usually the directory
- * name under src/blocks/, but not always: `src/blocks/testimonials` registers
- * `bptmb/b-testimonials`.
- */
+
 const demoGroups = [
   {
     icon: gridIcon,
-    title: "Grids & Lists",
+    title: __("Grids & Lists", "b-testimonials-block"),
     blocks: [
-      // `bptmb/b-testimonials`, not `bptmb/testimonials` -- the one block
-      // whose registered name differs from its directory.
-      //
-      // "Testimonials" rather than the registered "B Testimonials Block", for
-      // the reason the dashboard's own `name` gives: beside the plugin's
-      // wordmark and inside a page listing this plugin's blocks, the "B" and the
-      // "Block" repeat what the surrounding chrome already says. The block's
-      // registered title is untouched -- this is the label these two screens
-      // print, not the name it identifies itself by.
-      ["b-testimonials", "Testimonials"],
-      ["testimonials-grid-2", "Centered Cards Grid"],
-      ["testimonials-grid-3", "Gradient Border Grid"],
-      ["testimonials-grid-minimal", "Minimalist Reviews Grid"],
-      ["testimonials-list", "Testimonials List"],
-      ["testimonials-compact", "Compact Reviews List"],
-      ["testimonials-avatar-list", "Avatar Reviews List"],
+      ["b-testimonials", __("Testimonials", "b-testimonials-block")],
+      ["testimonials-grid-2", __("Centered Cards Grid", "b-testimonials-block")],
+      ["testimonials-grid-3", __("Gradient Border Grid", "b-testimonials-block")],
+      ["testimonials-grid-minimal", __("Minimalist Reviews Grid", "b-testimonials-block")],
+      ["testimonials-list", __("Testimonials List", "b-testimonials-block")],
+      ["testimonials-compact", __("Compact Reviews List", "b-testimonials-block")],
+      ["testimonials-avatar-list", __("Avatar Reviews List", "b-testimonials-block")],
     ],
   },
   {
     icon: masonryIcon,
-    title: "Masonry & Stacks",
+    title: __("Masonry & Stacks", "b-testimonials-block"),
     blocks: [
-      ["testimonials-masonry", "Testimonials Masonry"],
-      ["testimonials-card-stack", "Stacked Review Cards"],
-      ["testimonials-floating-bubble", "Floating Avatar Bubbles"],
+      ["testimonials-masonry", __("Testimonials Masonry", "b-testimonials-block")],
+      ["testimonials-card-stack", __("Stacked Review Cards", "b-testimonials-block")],
+      ["testimonials-floating-bubble", __("Floating Avatar Bubbles", "b-testimonials-block")],
     ],
   },
   {
     icon: sliderIcon,
-    title: "Sliders & Carousels",
+    title: __("Sliders & Carousels", "b-testimonials-block"),
     blocks: [
-      ["testimonials-slider", "Testimonials Slider"],
-      ["testimonials-carousel-2", "Coverflow Carousel"],
-      ["testimonials-slider-3d", "3D Flip Perspective Carousel"],
+      ["testimonials-slider", __("Testimonials Slider", "b-testimonials-block")],
+      ["testimonials-carousel-2", __("Coverflow Carousel", "b-testimonials-block")],
+      ["testimonials-slider-3d", __("3D Flip Perspective Carousel", "b-testimonials-block")],
     ],
   },
   {
     icon: tickerIcon,
-    title: "Marquee & Toasts",
+    title: __("Marquee & Toasts", "b-testimonials-block"),
     blocks: [
-      ["testimonials-marquee", "Testimonials Marquee"],
-      ["social-proof-toast", "Social Proof Toast"],
+      ["testimonials-marquee", __("Testimonials Marquee", "b-testimonials-block")],
+      ["social-proof-toast", __("Social Proof Toast", "b-testimonials-block")],
     ],
   },
   {
     icon: quoteIcon,
-    title: "Spotlight & Story",
+    title: __("Spotlight & Story", "b-testimonials-block"),
     blocks: [
-      ["testimonials-hero", "Hero Testimonial Spotlight"],
-      ["testimonials-quote-box", "Quote Box Showcase"],
-      ["testimonials-speech-bubble", "Speech Bubble Cards"],
-      ["testimonials-timeline", "Customer Journey Timeline"],
-      ["case-study-card", "Customer Case Study"],
+      ["testimonials-hero", __("Hero Testimonial Spotlight", "b-testimonials-block")],
+      ["testimonials-quote-box", __("Quote Box Showcase", "b-testimonials-block")],
+      ["testimonials-speech-bubble", __("Speech Bubble Cards", "b-testimonials-block")],
+      ["testimonials-timeline", __("Customer Journey Timeline", "b-testimonials-block")],
+      ["case-study-card", __("Customer Case Study", "b-testimonials-block")],
     ],
   },
   {
     icon: mediaIcon,
-    title: "Video & Audio",
+    title: __("Video & Audio", "b-testimonials-block"),
     blocks: [
-      ["video-testimonials", "Video Testimonials"],
-      ["audio-testimonials", "Audio Testimonials"],
-      ["before-after", "Before / After"],
+      ["video-testimonials", __("Video Testimonials", "b-testimonials-block")],
+      ["audio-testimonials", __("Audio Testimonials", "b-testimonials-block")],
+      ["before-after", __("Before / After", "b-testimonials-block")],
     ],
   },
   {
     icon: chartIcon,
-    title: "Ratings & Stats",
+    title: __("Ratings & Stats", "b-testimonials-block"),
     blocks: [
-      ["rating-summary", "Rating Summary"],
-      ["star-rating-bars", "Star Rating Progress Bars"],
-      ["testimonial-stats", "Testimonial Stats"],
-      ["comparison-testimonial-table", "Comparison Review Table"],
+      ["rating-summary", __("Rating Summary", "b-testimonials-block")],
+      ["star-rating-bars", __("Star Rating Progress Bars", "b-testimonials-block")],
+      ["testimonial-stats", __("Testimonial Stats", "b-testimonials-block")],
+      ["comparison-testimonial-table", __("Comparison Review Table", "b-testimonials-block")],
     ],
   },
   {
     icon: shieldIcon,
-    title: "Badges & Trust",
+    title: __("Badges & Trust", "b-testimonials-block"),
     blocks: [
-      ["google-review-badge", "Google Reviews Badge"],
-      ["facebook-review-badge", "Facebook Recommendation Badge"],
-      ["g2-review-badge", "G2 Review Badge"],
-      ["capterra-review-badge", "Capterra Score Badge"],
-      ["trustpilot-review-badge", "Trustpilot Score Badge"],
-      ["review-badge-widget", "Floating Review Badge"],
-      ["verified-buyer-badge", "Verified Buyer Trust Seal"],
-      ["trust-badges", "Trust Badges"],
-      ["client-logos", "Client Logos"],
+      ["google-review-badge", __("Google Reviews Badge", "b-testimonials-block")],
+      ["facebook-review-badge", __("Facebook Recommendation Badge", "b-testimonials-block")],
+      ["g2-review-badge", __("G2 Review Badge", "b-testimonials-block")],
+      ["capterra-review-badge", __("Capterra Score Badge", "b-testimonials-block")],
+      ["trustpilot-review-badge", __("Trustpilot Score Badge", "b-testimonials-block")],
+      ["review-badge-widget", __("Floating Review Badge", "b-testimonials-block")],
+      ["verified-buyer-badge", __("Verified Buyer Trust Seal", "b-testimonials-block")],
+      ["trust-badges", __("Trust Badges", "b-testimonials-block")],
+      ["client-logos", __("Client Logos", "b-testimonials-block")],
     ],
   },
   {
     icon: feedbackIcon,
-    title: "Feedback & Forms",
+    title: __("Feedback & Forms", "b-testimonials-block"),
     blocks: [
-      ["testimonial-form", "Testimonial Form"],
-      ["user-feedback-poll", "Feedback & NPS Poll"],
-      ["faq-testimonial-accordion", "FAQ Review Accordion"],
-      ["testimonials-popup-modal", "Popup Modal Review Trigger"],
+      ["testimonial-form", __("Testimonial Form", "b-testimonials-block")],
+      ["user-feedback-poll", __("Feedback & NPS Poll", "b-testimonials-block")],
+      ["faq-testimonial-accordion", __("FAQ Review Accordion", "b-testimonials-block")],
+      ["testimonials-popup-modal", __("Popup Modal Review Trigger", "b-testimonials-block")],
     ],
   },
 ];
 
-/**
- * Where one block's demo lives.
- *
- * The map comes from PHP's bpbtb_demo_url(). A block switched off on the All
- * Blocks screen is not in it, so it gets '' and no demo link is shown.
- *
- * @param {Object} demoUrls Block slug => URL.
- * @param {string} slug     Block slug.
- * @return {string} Absolute URL, or ''.
- */
-const blockDemoUrl = (demoUrls, slug) => demoUrls?.[slug] || "";
 
-/**
- * A demo group whose `icon` answers with the icon of the child being read.
- *
- * The Demos screen draws one glyph per card, and it takes it from the group
- * rather than the card: `processCard` sets `categoryIcon: demo.icon` for every
- * child, and the card renders `categoryIcon`. The child's own `icon` -- the one
- * `demoInfo` sets below, the one the block shows in the inserter -- is spread
- * onto the card and then never read. So all seven Grids & Lists cards drew the
- * same four-square glyph, and the tile said nothing the category chip under it
- * did not already say.
- *
- * The fix belongs in that component (`categoryIcon: cardData.icon || demo.icon`,
- * one line, and every bPlugins dashboard gets it at once). Until that lands this
- * does it from our side, without touching bpl-tools.
- *
- * `children` is a Proxy: reading an index records which child it handed over,
- * and `icon` is a getter that answers with that child's icon. The screen reads
- * them in exactly that order --
- *
- *     demo.children.forEach( child => cards.push( processCard( child ) ) )
- *
- * -- so `children[i]` is always read immediately before the `demo.icon` that
- * describes it. The answer is keyed to the child that was handed over, not to a
- * running count, so a second read of `icon` for the same card repeats that
- * card's icon instead of shuffling the group out of step. Anything reading
- * `icon` before touching a child at all gets the group icon, which is what the
- * screen drew before this existed.
- *
- * The group is built here and returned whole rather than spread into a literal
- * at the call site: spreading an object reads its getters, which would freeze
- * `icon` at the fallback before the screen ever saw a card.
- *
- * @param {string}      title     The category name, printed on the card's chip.
- * @param {JSX.Element} groupIcon The group's own glyph, and the fallback.
- * @param {Array}       children  Demo cards, each carrying its own `icon`.
- * @return {Object} One entry for `demoInfo().demos`.
- */
+const blockDemoUrl = (demoUrls, slug) => demoUrls?.[slug] || "";
 const perCardIcons = (title, groupIcon, children) => {
   let current = null;
 
@@ -465,8 +364,6 @@ const perCardIcons = (title, groupIcon, children) => {
     children: new Proxy(children, {
       get(target, prop, receiver) {
         const value = Reflect.get(target, prop, receiver);
-        // Array indices arrive as strings; `length`, `forEach` and the iterator
-        // symbol must not count as handing over a card.
         if ("string" === typeof prop && String(Number(prop)) === prop) {
           current = value;
         }
@@ -483,8 +380,7 @@ const perCardIcons = (title, groupIcon, children) => {
   return group;
 };
 
-// Each card is a plain link that opens the demo in a new tab. A block that is
-// switched off has no URL, so it gets no card.
+
 export const demoInfo = (demoUrls = {}) => ({
   demos: demoGroups.map(({ icon, title, blocks }) =>
     perCardIcons(
@@ -493,35 +389,13 @@ export const demoInfo = (demoUrls = {}) => ({
       blocks.filter(([slug]) => blockDemoUrl(demoUrls, slug)).map(([slug, label]) => ({
         title: label,
         url: blockDemoUrl(demoUrls, slug),
-        // The block's own icon rather than this group's -- see demoBlockIcon().
         icon: demoBlockIcon(slug),
       })),
     ),
   ),
 });
 
-/**
- * Every block, grouped, in the shape bpl-tools' Admin/Blocks expects.
- *
- * Built from the same `demoGroups` the Demos route uses, so the two screens
- * cannot disagree about what exists or what it is called, and each block carries
- * the icon it shows in the inserter rather than its category's.
- *
- * `name` is the registered block name -- `bptmb/` plus the preview slug for all
- * but the parent, whose directory and registered name differ, which is why the
- * list stores the slug and the name is derived here in one place.
- *
- * `demo` is the block's demo page; the component renders it as the card's demo
- * button and opens it in a new tab.
- *
- * The parent block is marked `required`: every other block is its child, so
- * switching it off would take all forty with it and leave this page unable to
- * switch any of them back on. The component locks a required block's toggle on
- * and badges it, and Deactivate All skips it.
- *
- * @param {Object} demoUrls Block slug => URL, resolved in PHP.
- * @return {Array} Groups with `title` and `children`.
- */
+
 export const allBlocksInfo = (demoUrls = {}) =>
   demoGroups.map(({ title, blocks }) => ({
     title,
@@ -535,125 +409,125 @@ export const allBlocksInfo = (demoUrls = {}) =>
   }));
 
 export const welcomeInfo = (adminUrl) => ({
-  keywords: ["Grid", "Slider", "Video", "Form", "Badges"],
-  keywordsLabel: "Select Testimonial Layout",
+  keywords: [__("Grid", "b-testimonials-block"), __("Slider", "b-testimonials-block"), __("Video", "b-testimonials-block"), __("Form", "b-testimonials-block"), __("Badges", "b-testimonials-block")],
+  keywordsLabel: __("Select Testimonial Layout", "b-testimonials-block"),
   gettingStarted: {
     tabs: [
       {
         key: "gutenberg",
-        label: "Gutenberg",
+        label: __("Gutenberg", "b-testimonials-block"),
         icon: gutenbergTabIcon,
         steps: [
           {
             num: 1,
-            title: "Add the Testimonials",
-            body: "Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/b testimonials</strong> to find and insert the B Testimonials block.",
+            title: __("Add the Testimonials", "b-testimonials-block"),
+            body: safeHtml(__("Open the block editor on any post or page. Click the <strong>+</strong> icon in the top-left corner or type <strong>/b testimonials</strong> to find and insert the B Testimonials block.", "b-testimonials-block")),
             link: {
               url: `${adminUrl}post-new.php?post_type=page`,
-              label: "Open Editor",
+              label: __("Open Editor", "b-testimonials-block"),
             },
           },
           {
             num: 2,
-            title: "Choose Layout & Child Block",
-            body: "Select from <strong>40+ modern layouts</strong> (Grid, Slider, Video, Marquee, Rating Summary, Feedback Form) on the canvas or via the Popup Modal.",
+            title: __("Choose Layout & Child Block", "b-testimonials-block"),
+            body: safeHtml(__("Select from <strong>39 modern layouts</strong> (Grid, Slider, Video, Marquee, Rating Summary, Feedback Form) on the canvas or via the Popup Modal.", "b-testimonials-block")),
           },
           {
             num: 3,
-            title: "Configure Content Source",
-            body: "Choose between <strong>Manual Items</strong> or <strong>Testimonials CPT</strong> (reusable testimonials managed under Testimonials menu).",
+            title: __("Configure Content Source", "b-testimonials-block"),
+            body: safeHtml(__("Choose between <strong>Manual Items</strong> or <strong>Testimonials CPT</strong> (reusable testimonials managed under Testimonials menu).", "b-testimonials-block")),
           },
           {
             num: 4,
-            title: "Publish",
-            body: "Once everything is configured, click Publish. Make sure you have entered the <strong>Name</strong>, <strong>Designation</strong>, <strong>Review Text</strong>, and <strong>Rating</strong>.",
+            title: __("Publish", "b-testimonials-block"),
+            body: safeHtml(__("Once everything is configured, click Publish. Make sure you have entered the <strong>Name</strong>, <strong>Designation</strong>, <strong>Review Text</strong>, and <strong>Rating</strong>.", "b-testimonials-block")),
           },
         ],
       },
       {
         key: "shortcode",
-        label: "ShortCode",
+        label: __("ShortCode", "b-testimonials-block"),
         icon: shortcodeTabIcon,
         steps: [
           {
             num: 1,
-            title: "Create & Publish a Testimonial",
-            body: "Go to <strong>Testimonials &rsaquo; All Testimonials</strong>, click <strong>Add New</strong>, fill in the review details, and publish.",
+            title: __("Create & Publish a Testimonial", "b-testimonials-block"),
+            body: safeHtml(__("Go to <strong>Testimonials &rsaquo; All Testimonials</strong>, click <strong>Add New</strong>, fill in the review details, and publish.", "b-testimonials-block")),
             link: {
               url: `${adminUrl}edit.php?post_type=testimonial`,
-              label: "All Testimonials",
+              label: __("All Testimonials", "b-testimonials-block"),
             },
           },
           {
             num: 2,
-            title: "Copy the Classic Shortcode",
-            body: "In the <strong>All Testimonials</strong> list, click the shortcode in the <strong>Classic Shortcode</strong> column to copy it (e.g. <code>[bpbtb_testimonial id=123]</code>). It renders that single review.",
+            title: __("Copy the Classic Shortcode", "b-testimonials-block"),
+            body: safeHtml(__("In the <strong>All Testimonials</strong> list, click the shortcode in the <strong>Classic Shortcode</strong> column to copy it (e.g. <code>[bpbtb_testimonial id=123]</code>). It renders that single review.", "b-testimonials-block")),
           },
           {
             num: 3,
-            title: "Or Copy a Block Shortcode",
-            body: "Go to <strong>Testimonials &rsaquo; Shortcode</strong>, pick a layout (grid, slider, video, and more), publish it, then copy the <strong>Block Shortcode</strong> shown above the block (e.g. <code>[bpbtb_testimonials_block id=456]</code>): it renders that whole saved layout.",
+            title: __("Or Copy a Block Shortcode", "b-testimonials-block"),
+            body: safeHtml(__("Go to <strong>Testimonials &rsaquo; Shortcode</strong>, pick a layout (grid, slider, video, and more), publish it, then copy the <strong>Block Shortcode</strong> shown above the block (e.g. <code>[bpbtb_testimonials_block id=456]</code>): it renders that whole saved layout.", "b-testimonials-block")),
             link: {
               url: `${adminUrl}edit.php?post_type=testimonials-block`,
-              label: "Testimonials Shortcode",
+              label: __("Testimonials Shortcode", "b-testimonials-block"),
             },
           },
           {
             num: 4,
-            title: "Paste It Anywhere",
-            body: "Drop either shortcode into any post, page, widget, or page-builder row. Edit the source once and every copy updates.",
+            title: __("Paste It Anywhere", "b-testimonials-block"),
+            body: safeHtml(__("Drop either shortcode into any post, page, widget, or page-builder row. Edit the source once and every copy updates.", "b-testimonials-block")),
           },
         ],
       },
       {
         key: "elementor",
-        label: "Elementor",
+        label: __("Elementor", "b-testimonials-block"),
         icon: elementorTabIcon,
         steps: [
           {
             num: 1,
-            title: "Create Testimonials",
-            body: "Go to <strong>Testimonials &rsaquo; All Testimonials</strong>, click <strong>Add New</strong>, fill in the details (name, rating, review, designation), and publish.",
+            title: __("Create Testimonials", "b-testimonials-block"),
+            body: safeHtml(__("Go to <strong>Testimonials &rsaquo; All Testimonials</strong>, click <strong>Add New</strong>, fill in the details (name, rating, review, designation), and publish.", "b-testimonials-block")),
             link: {
               url: `${adminUrl}edit.php?post_type=testimonial`,
-              label: "All Testimonials",
+              label: __("All Testimonials", "b-testimonials-block"),
             },
           },
           {
             num: 2,
-            title: "Add a Shortcode Widget",
-            body: "Open the Elementor editor on any page. Search for the <strong>Shortcode</strong> widget and drag it to your desired location on the canvas.",
+            title: __("Add a Shortcode Widget", "b-testimonials-block"),
+            body: safeHtml(__("Open the Elementor editor on any page. Search for the <strong>Shortcode</strong> widget and drag it to your desired location on the canvas.", "b-testimonials-block")),
           },
           {
             num: 3,
-            title: "Enter & Preview",
-            body: "Paste the block shortcode or use the <strong>Gutenberg Block</strong> widget in Elementor to embed the B Testimonials block directly.",
+            title: __("Enter & Preview", "b-testimonials-block"),
+            body: safeHtml(__("Paste the block shortcode into the widget, then preview and update the page.", "b-testimonials-block")),
           },
         ],
       },
       {
         key: "php",
-        label: "Theme / PHP",
+        label: __("Theme / PHP", "b-testimonials-block"),
         icon: phpTabIcon,
         steps: [
           {
             num: 1,
-            title: "Create Testimonials",
-            body: "Go to <strong>Testimonials &rsaquo; All Testimonials</strong>, click <strong>Add New</strong>, configure your testimonial details, then publish.",
+            title: __("Create Testimonials", "b-testimonials-block"),
+            body: safeHtml(__("Go to <strong>Testimonials &rsaquo; All Testimonials</strong>, click <strong>Add New</strong>, configure your testimonial details, then publish.", "b-testimonials-block")),
             link: {
               url: `${adminUrl}edit.php?post_type=testimonial`,
-              label: "All Testimonials",
+              label: __("All Testimonials", "b-testimonials-block"),
             },
           },
           {
             num: 2,
-            title: "Open Your Template",
-            body: "Open the theme template file where you want to display testimonials: for example <code>single.php</code>, <code>page.php</code>, or a custom template part.",
+            title: __("Open Your Template", "b-testimonials-block"),
+            body: safeHtml(__("Open the theme template file where you want to display testimonials: for example <code>single.php</code>, <code>page.php</code>, or a custom template part.", "b-testimonials-block")),
           },
           {
             num: 3,
-            title: "Use WP_Query",
-            body: "Query testimonials with <code>&lt;?php $testimonials = get_posts(['post_type' =&gt; 'testimonial', 'posts_per_page' =&gt; 6]); ?&gt;</code> and loop through them to render in your custom HTML template.",
+            title: __("Use WP_Query", "b-testimonials-block"),
+            body: safeHtml(__("Query testimonials with <code>&lt;?php $testimonials = get_posts(['post_type' =&gt; 'testimonial', 'posts_per_page' =&gt; 6]); ?&gt;</code> and loop through them to render in your custom HTML template.", "b-testimonials-block")),
           },
         ],
       },
@@ -661,104 +535,156 @@ export const welcomeInfo = (adminUrl) => ({
   },
   changelogs: [
     {
-      version: "1.0.8 - 10 December 2026",
+      version: "1.0.9",
       type: "fix",
       list: [
-        "<strong>Fix</strong> All review platforms work. Trustpilot, G2 and Capterra are no longer hidden, including ratings you enter by hand.",
-        "<strong>Fix</strong> Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page.",
-        "<strong>Fix</strong> Opening the dashboard after activation loads nothing from other sites.",
-        "<strong>Fix</strong> The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.",
-        "<strong>Fix</strong> The plugin's files keep the same version on every page load, so browsers can cache them.",
-        "<strong>Improvement</strong> The Immer library is updated to its latest version.",
-        "<strong>Fix</strong> The Welcome page no longer shows an upgrade box, an Upgrade to Pro link or a Free Plan badge. There is no Pro version of this plugin.",
-        "<strong>Fix</strong> Backslashes in a submitted or imported review are kept.",
-        "<strong>Fix</strong> The review source warning no longer shows on the main WordPress Dashboard. It shows on the Plugins page and the plugin's own screens.",
-        "<strong>Fix</strong> Half star ratings no longer cause a PHP notice in the testimonial list.",
-        "<strong>Fix</strong> Deactivating the plugin stops the hourly review refresh. Deleting it also removes its last saved notice settings.",
-        "<strong>Fix</strong> The readme lists every outside service with its Terms and Privacy links.",
-        "<strong>Fix</strong> Demos in the dashboard now open in a new browser tab.",
-        "<strong>Fix</strong> The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.",
+        changeLine(__("Security", "b-testimonials-block"), __("Visitors who are not logged in can no longer list testimonials, testimonial blocks or categories through the REST API.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Changing the layout keeps the testimonials you typed and their colours. If the new layout cannot show them, the editor asks first. One Undo brings the old layout back.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Poll votes count wherever the poll is shown, also in a list of posts, a widget, the footer or a synced pattern.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Add New Row in a Comparison Table made with 1.0.8 or later adds a sample row that stays off the live page until you edit it, and its sample text stays out of the review schema.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("A second copy of the plugin in another folder no longer stops the site with a critical error. Deleting one of the copies keeps the API keys and testimonials.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Names, designations and reviews no longer offer links in the editor, because a link never showed on the page. Bold, italic, strikethrough, subscript and superscript still work.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The review request, the submissions notice and the review source warning show only on the plugin's own screens, not on the Plugins page.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The dashboard, the item cards in the editor and the slider loading spinner use class and animation names that start with the plugin prefix.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The readme and the Import / Export screen name only the sources that work: Strong Testimonials and WooCommerce product reviews.", "b-testimonials-block")),
+        changeLine(__("Improvement", "b-testimonials-block"), __("The dashboard texts, its menu and the labels of new items can be translated.", "b-testimonials-block")),
       ],
     },
     {
-      version: "1.0.7 - 25 October 2026",
+      version: "1.0.8 - 28 December 2026",
       type: "fix",
       list: [
-        "<strong>Security</strong> Sanitized testimonial text, icons and poster image URLs.",
+        changeLine(__("Security", "b-testimonials-block"), __("Sanitized testimonial text, icons, poster image URLs and data from review platforms.", "b-testimonials-block")),
+        changeLine(__("Security", "b-testimonials-block"), __("Visitor input can no longer run shortcodes or change block settings.", "b-testimonials-block")),
+        changeLine(__("Security", "b-testimonials-block"), __("Removed the TrustBox and G2 Badge embed code fields. Set a typed or API score for those badges.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("All review platforms work. Trustpilot, G2 and Capterra are no longer hidden, including ratings you enter by hand.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page, also on sites that used the plugin before.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Opening the dashboard after activation loads nothing from other sites.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The plugin's files keep the same version on every page load, so browsers can cache them.", "b-testimonials-block")),
+        changeLine(__("Improvement", "b-testimonials-block"), __("The Immer library is updated to its latest version.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The Welcome page no longer shows an upgrade box, an Upgrade to Pro link or a Free Plan badge. There is no Pro version of this plugin.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Backslashes in a submitted or imported review are kept.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The review source warning no longer shows on the main WordPress Dashboard. It shows on the Plugins page and the plugin's own screens.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Half star ratings no longer cause a PHP notice in the testimonial list.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Deactivating the plugin stops the hourly review refresh. Deleting it also removes its last saved notice settings.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The readme lists every outside service with its Terms and Privacy links.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Demos in the dashboard now open in a new browser tab.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("New Video Testimonials blocks keep their sample card off the live page until you add your own video. Blocks you already use do not change.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Copying a shortcode copies all of it. The closing bracket was cut off for longer post IDs.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The NPS Poll settings and the review warning no longer stop with an error when they get data in an unexpected format.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The old [testimonial] and [testimonials_block] shortcodes no longer replace the same shortcode of another plugin.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The Testimonial Form and the poll work for logged-in visitors on a cached page.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Permanently deleting a testimonial also deletes the photo sent with it, unless the site uses the photo elsewhere.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("A review that comes without a rating shows no stars instead of five.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("CSV export and import keep the status of each testimonial.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The Testimonial Form works on pages cached for more than 12 hours.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Deleting the plugin with its data keeps images the site uses elsewhere.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Rating Summary and Star Rating Bars never mix sample numbers with your saved testimonials.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Uninstalling removes saved API keys and keeps the ratings you typed, unless you chose to delete the data.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The All Blocks page fits small screens.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Editing one item of a new toast, comparison table or trust badges block no longer shows the other sample items to visitors.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("CSV export and import keep scheduled testimonials and passwords, and the same file is not imported twice.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The Testimonial Form says when a photo is too large or of the wrong type.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The Submissions page has page links.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("A new Customer Case Study block keeps its sample text off the live page.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("A new Review Badge Widget no longer adds a review count you did not type.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("CSV import turns ratings out of 10 or 100 into stars out of 5.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("CSV import accepts files with a link in a review on every PHP version.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("A review platform that answers in an unexpected format no longer breaks the page.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The Testimonial Form refuses a PNG photo that is cut off.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The Masonry layout no longer stops with an error when a column number was saved as text.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The sample reviews in the block patterns stay off the live page until you change them.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("A wrong review count from a platform is ignored, and an unknown Facebook recommendation gets no stars.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Review schema is also off on the sites of a multisite network when the plugin is new there.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The Ask for a Review pattern lists the reviews you approve.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("A space or Enter typed into a review in the editor is no longer lost.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Erasing personal data keeps a photo the site also uses elsewhere.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("CSV import adds a row that is twice in the same file once, and reads 4,5, 8/10 and 4 stars.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Sliders, the marquee, the card stack and the floating bubbles stand still for visitors whose device asks for less motion.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The daily Google request limit also holds when many visitors come at the same moment.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The slider arrows sit on both sides on right to left sites.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("A Trustpilot or G2 badge keeps its last live rating when the platform cannot be read for a while.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The styles of the sliders, the editor panels and the dashboard no longer reach other plugins.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The lists of pages and posts mark a page that still shows sample reviews, and the block says so in the editor.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Class names and CSS variables on the page start with bpbtb. A site that already had the plugin keeps the old names too, so your own CSS keeps working.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("New trust, verified and review badge blocks stay off the live page until you add your own text or score.", "b-testimonials-block")),
+        changeLine(__("Tweak", "b-testimonials-block"), __("The help buttons on this page open the FAQ of the plugin.", "b-testimonials-block")),
       ],
     },
     {
       version: "1.0.6 - 30 September 2026",
       type: "new",
       list: [
-        "<strong>New</strong> Category dropdown under Content Source. You can now pin a block to one category. 1.0.5 said it could do this but the setting was missing.",
-        "<strong>New</strong> Show More button for the grid, list, masonry, timeline, audio and video layouts. It shows the first few testimonials and each click adds more. It works with the filter and the search.",
-        "<strong>New</strong> Show More Button style panel: colors, hover colors, font size, roundness, border, width, spacing and alignment.",
-        "<strong>New</strong> Filter bar buttons now have 20 style options instead of 6. This includes Normal, Hover and Selected colors, text, shape, layout and spacing.",
-        "<strong>New</strong> Search box has its own Style panel: colors, placeholder color, font size, padding, border, roundness, width and position.",
-        "<strong>New</strong> A testimonial with no photo now shows a circle with the first letter of the name, instead of a broken image.",
-        "<strong>Fix</strong> The editor always showed five stars on every testimonial. It now shows the real rating, and the designation and company as well.",
-        "<strong>Fix</strong> The black outline around the search box when you click it is gone. The border turns the accent color instead.",
-        "<strong>Improvement</strong> Changing Category, Number, Order By or Order in the editor now shows an \"Updating preview\" label and a status line, so you can tell it is working.",
-        "<strong>Improvement</strong> The Number slider waits until you stop dragging before it loads testimonials.",
-        "<strong>Improvement</strong> The Slug and Custom Fields boxes are removed from the testimonial screen. Nothing used them.",
-        "<strong>Improvement</strong> Trustpilot, G2 and Capterra are hidden from the Review Sources page for now, because their data cannot be read on a free plan. Those blocks still work with the figures you type in.",
-        "<strong>Improvement</strong> The \"How to get these details\" link now opens the Google or Facebook steps directly.",
+        changeLine(__("New", "b-testimonials-block"), __("Category dropdown under Content Source. You can now pin a block to one category. 1.0.5 said it could do this but the setting was missing.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Show More button for the grid, list, masonry, timeline, audio and video layouts. It shows the first few testimonials and each click adds more. It works with the filter and the search.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Show More Button style panel: colors, hover colors, font size, roundness, border, width, spacing and alignment.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Filter bar buttons now have 20 style options instead of 6. This includes Normal, Hover and Selected colors, text, shape, layout and spacing.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Search box has its own Style panel: colors, placeholder color, font size, padding, border, roundness, width and position.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("A testimonial with no photo now shows a circle with the first letter of the name, instead of a broken image.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The editor always showed five stars on every testimonial. It now shows the real rating, and the designation and company as well.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("The black outline around the search box when you click it is gone. The border turns the accent color instead.", "b-testimonials-block")),
+        changeLine(__("Improvement", "b-testimonials-block"), __("Changing Category, Number, Order By or Order in the editor now shows an \"Updating preview\" label and a status line, so you can tell it is working.", "b-testimonials-block")),
+        changeLine(__("Improvement", "b-testimonials-block"), __("The Number slider waits until you stop dragging before it loads testimonials.", "b-testimonials-block")),
+        changeLine(__("Improvement", "b-testimonials-block"), __("The Slug and Custom Fields boxes are removed from the testimonial screen. Nothing used them.", "b-testimonials-block")),
+        changeLine(__("Improvement", "b-testimonials-block"), __("Trustpilot, G2 and Capterra are hidden from the Review Sources page for now, because their data cannot be read on a free plan. Those blocks still work with the figures you type in.", "b-testimonials-block")),
+        changeLine(__("Improvement", "b-testimonials-block"), __("The \"How to get these details\" link now opens the Google or Facebook steps directly.", "b-testimonials-block")),
       ],
     },
     {
       version: "1.0.5 - 10 September 2026",
       type: "new",
       list: [
-        "<strong>New</strong> Schema.org structured data. Every testimonial block now feeds Review and AggregateRating JSON-LD, which is what Google reads to show star ratings in search results. It is on by default and needs no setup.",
-        "<strong>New</strong> One consolidated document per page rather than one per block, so a page carrying a grid and a slider no longer publishes two competing aggregate ratings, which search engines treat as a markup error rather than as two ratings.",
-        "<strong>New</strong> A Rating Summary block carrying a real average and review count declares the page's aggregate rating outright, in preference to averaging whichever testimonials happen to be on screen.",
-        "<strong>New</strong> Six filters for developers: see the Developers section.",
-        "<strong>Performance</strong> The editor bundle is 81% smaller: 3.89 MB down to 723 KB. The icon picker's three icon sets (Font Awesome, Bootstrap and Lucid) come to 3.35 MB of JSON, and they were compiled into the bundle every one of the forty blocks shares. Opening the editor downloaded and parsed all of it before a single block was on the canvas, whether or not anyone went near an icon. They are now fetched on demand, when the Icon panel is actually opened.",
-        "<strong>Performance</strong> No change to what the picker does or how icons are stored: the same three sets, still saved as inline SVG.",
-        "<strong>Block patterns</strong> Seven ready-made sections, under \"Testimonials & Social Proof\" in the inserter: Wall of Love, SaaS Hero with Rating, E-commerce Social Proof, Agency Results & Testimonials, Review Platform Trust Bar, Scrolling Testimonial Marquee and Ask for a Review.",
-        "<strong>Block patterns</strong> Each arrives as a finished section (heading, layout, spacing and sample testimonials) rather than as a single default block to build out by hand.",
+        changeLine(__("New", "b-testimonials-block"), __("Schema.org structured data. Every testimonial block now feeds Review and AggregateRating JSON-LD, which is what Google reads to show star ratings in search results. It is on by default and needs no setup.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("One consolidated document per page rather than one per block, so a page carrying a grid and a slider no longer publishes two competing aggregate ratings, which search engines treat as a markup error rather than as two ratings.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("A Rating Summary block carrying a real average and review count declares the page's aggregate rating outright, in preference to averaging whichever testimonials happen to be on screen.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Six filters for developers: see the Developers section.", "b-testimonials-block")),
+        changeLine(__("Performance", "b-testimonials-block"), __("The editor bundle is 81% smaller: 3.89 MB down to 723 KB. The icon picker's three icon sets (Font Awesome, Bootstrap and Lucid) come to 3.35 MB of JSON, and they were compiled into the bundle every one of the forty blocks shares. Opening the editor downloaded and parsed all of it before a single block was on the canvas, whether or not anyone went near an icon. They are now fetched on demand, when the Icon panel is actually opened.", "b-testimonials-block")),
+        changeLine(__("Performance", "b-testimonials-block"), __("No change to what the picker does or how icons are stored: the same three sets, still saved as inline SVG.", "b-testimonials-block")),
+        changeLine(__("Block patterns", "b-testimonials-block"), __("Seven ready-made sections, under \"Testimonials & Social Proof\" in the inserter: Wall of Love, SaaS Hero with Rating, E-commerce Social Proof, Agency Results & Testimonials, Review Platform Trust Bar, Scrolling Testimonial Marquee and Ask for a Review.", "b-testimonials-block")),
+        changeLine(__("Block patterns", "b-testimonials-block"), __("Each arrives as a finished section (heading, layout, spacing and sample testimonials) rather than as a single default block to build out by hand.", "b-testimonials-block")),
       ],
     },
     {
       version: "1.0.4 - 19 August 2026",
       type: "new",
       list: [
-        "<strong>New</strong> Popup panel for the Popup Modal Review Trigger: the modal was inline styles no panel could reach.",
-        "<strong>New</strong> Poll Style, Badge Score, FAQ row box and Trust Badges box/icon/text panels.",
-        "<strong>New</strong> Field label, placeholder and input styling controls for the Testimonial Form and NPS Poll.",
-        "<strong>New</strong> Badge Logo size control for the Google, Capterra, Facebook, Trustpilot and G2 marks.",
-        "<strong>New</strong> Alignment control for the review badges and Social Proof Toast.",
-        "<strong>New</strong> Corner wash, card hover, header strip, avatar ring and card corner tint controls.",
-        "<strong>Improvement</strong> Gradient Border Grid now draws the gradient border and star badges it is named for.",
-        "<strong>Improvement</strong> Trust Badges Icon panel follows the Badges repeater, one slot per badge.",
-        "<strong>Improvement</strong> Speech Bubble tail colour pickers show the colour actually in use.",
-        "<strong>Fix</strong> Trust Badges editor preview now draws the same icon and colour per badge as the page.",
-        "<strong>Fix</strong> Corner wash and card hover now reach every card the Card panel paints.",
-        "<strong>Fix</strong> Client Logos hover restores colour inside the editor.",
-        "<strong>Fix</strong> Before / After slider releases from the pointer when the drag ends.",
+        changeLine(__("New", "b-testimonials-block"), __("Popup panel for the Popup Modal Review Trigger: the modal was inline styles no panel could reach.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Poll Style, Badge Score, FAQ row box and Trust Badges box/icon/text panels.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Field label, placeholder and input styling controls for the Testimonial Form and NPS Poll.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Badge Logo size control for the Google, Capterra, Facebook, Trustpilot and G2 marks.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Alignment control for the review badges and Social Proof Toast.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Corner wash, card hover, header strip, avatar ring and card corner tint controls.", "b-testimonials-block")),
+        changeLine(__("Improvement", "b-testimonials-block"), __("Gradient Border Grid now draws the gradient border and star badges it is named for.", "b-testimonials-block")),
+        changeLine(__("Improvement", "b-testimonials-block"), __("Trust Badges Icon panel follows the Badges repeater, one slot per badge.", "b-testimonials-block")),
+        changeLine(__("Improvement", "b-testimonials-block"), __("Speech Bubble tail colour pickers show the colour actually in use.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Trust Badges editor preview now draws the same icon and colour per badge as the page.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Corner wash and card hover now reach every card the Card panel paints.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Client Logos hover restores colour inside the editor.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Before / After slider releases from the pointer when the drag ends.", "b-testimonials-block")),
       ],
     },
     {
       version: "1.0.3",
       type: "new",
       list: [
-        "<strong>New</strong> Expanded to 40+ child block layouts, plus social proof and rating badges.",
-        "<strong>New</strong> Testimonials CPT, Customer Submissions dashboard and NPS Poll dashboard.",
-        "<strong>New</strong> Block Switcher: change layout from the sidebar without losing content.",
-        "<strong>Fix</strong> Security hardening: output escaping, input sanitization and nonce verification.",
+        changeLine(__("New", "b-testimonials-block"), __("Expanded to 39 child block layouts, plus social proof and rating badges.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Testimonials CPT, Customer Submissions dashboard and NPS Poll dashboard.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Block Switcher: change the layout from the sidebar.", "b-testimonials-block")),
+        changeLine(__("Fix", "b-testimonials-block"), __("Security hardening: output escaping, input sanitization and nonce verification.", "b-testimonials-block")),
       ],
     },
     {
       version: "1.0.2 - 24 July 2026",
       type: "new",
       list: [
-        "<strong>New</strong> Added modern React Admin Dashboard.",
-        "<strong>New</strong> Added 28 new child blocks (40 total child blocks).",
-        "<strong>New</strong> Added Customer Submissions Management System.",
+        changeLine(__("New", "b-testimonials-block"), __("Added modern React Admin Dashboard.", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Added 28 new child blocks (40 total child blocks).", "b-testimonials-block")),
+        changeLine(__("New", "b-testimonials-block"), __("Added Customer Submissions Management System.", "b-testimonials-block")),
       ],
     },
   ],
   changelogsLimit: 5,
-  changelogsReadMoreLabel: "View More Changelogs",
+  changelogsReadMoreLabel: __("View More Changelogs", "b-testimonials-block"),
 });

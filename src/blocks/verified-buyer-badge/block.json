@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/verified-buyer-badge",
 	"title": "Verified Buyer Trust Seal",
-	"description": "E-commerce verified purchase seal & satisfaction guarantee widget.",
+	"description": "A trust seal with your own title and text.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"
@@ -16,7 +16,20 @@
 		"trust"
 	],
 	"textdomain": "b-testimonials-block",
+	"variations": [
+		{
+			"name": "sample",
+			"isDefault": true,
+			"scope": [ "inserter" ],
+			"attributes": {
+				"sample": true
+			}
+		}
+	],
 	"attributes": {
+		"sample": {
+			"type": "boolean"
+		},
 		"borderWidth": {
 			"type": "number"
 		},
@@ -299,6 +312,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": ["", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"blockWidth": {
@@ -454,7 +468,6 @@
 	"viewScript": "bpbtb-blocks-view",
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
 		"bpbtb-blocks-view"
 	]
 }

@@ -2,13 +2,140 @@ Testimonials Block changelog
 
 The readme shows only the latest release. This file has every release.
 
-= 1.0.8 - 10 December 2026 =
+= 1.0.9 =
+**Security**
+* Visitors who are not logged in can no longer list testimonials, testimonial blocks or categories through the REST API.
+* Data that 1.0.7 and older saved from the review platforms is cleaned before it is used.
+* The alignment of a block accepts only the values WordPress knows.
+* Hidden data such as the place, the time and the camera is removed from a photo sent with the Testimonial Form before it is saved. Photos already on your site do not change.
+
 **Fix**
+* Changing the layout keeps the testimonials you typed and their colours. If the new layout cannot show them, the editor asks first. One Undo brings the old layout back.
+* Poll votes count wherever the poll is shown, also in a list of posts, a widget, the footer or a synced pattern.
+* New Testimonial Stats and Trust Badges blocks start with their labels in the language of your site.
+* Quote Box Showcase no longer offers a second card colour that the card never used, and Floating Avatar Bubbles no longer offers a name colour (the bubble uses the accent colour).
+* Compact Reviews List: a photo size you set is now used. Lists where the size was never changed look the same.
+* Add New Row in a Comparison Table made with 1.0.8 or later adds a sample row that stays off the live page until you edit it, and its sample text stays out of the review schema.
+* A second copy of the plugin in another folder no longer stops the site with a critical error, in whichever order the two copies load. If one of them is older, the older one runs until you delete it. Deleting one of the copies keeps the API keys and testimonials.
+* Bold and italic names show correctly in the Avatar List, Comparison Table, FAQ, Social Proof Toast, Case Study, Popup, Bubbles and Video Testimonials layouts.
+* The marquee is no longer empty and the testimonial form no longer makes the page wider on right-to-left sites.
+* The review schema leaves out blocks that are switched off and reviews of a layout that was replaced.
+* A backslash in a job title or company name is kept.
+* Add New Question in the FAQ layout adds an empty question instead of sample text that showed on the live page.
+* A case study, toast or popup without a name no longer shows "John Doe".
+* The editor asks before the layout inside a block is removed.
+* Change Block on a block in classic mode puts the new layout in at once, so the page is not empty until a second choice.
+* The poll tells a screen reader which mark is chosen and what the answer is.
+* Authors and Contributors see the category list in the editor.
+* Erasing personal data also removes the name from the address kept for a testimonial in the trash.
+* The Rating Summary sidebar no longer offers a heading that never showed, and the Social Proof Toast says which fields it does not show.
+* Switching to classic mode or back to the layout choice is one Undo step.
+* The Maximum Mark help of the poll names the highest mark that works, 10.
+* Review Sources shows as many stars as the rating has, not always five.
+* Testimonial Stats shows its numbers at once when the visitor's device asks for less movement.
+* The sample text of a new Comparison Table row can be translated.
+* Names, designations and reviews no longer offer links in the editor, because a link never showed on the page. Bold, italic, strikethrough, subscript and superscript still work.
+* The review request, the submissions notice and the review source warning show only on the plugin's own screens, not on the Plugins page.
+* The dashboard, the item cards in the editor and the slider loading spinner use class and animation names that start with the plugin prefix.
+* The readme and the Import / Export screen name only the sources that work: Strong Testimonials and WooCommerce product reviews. The Real Testimonials and Site Reviews imports were taken out because they did not read those plugins correctly.
+* changelog.txt lists every release again, including 1.0.7, 1.0.2 and 1.0.1.
+
+**Improvement**
+* The dashboard texts, its menu and the labels of new items can be translated.
+
+= 1.0.8 - 28 December 2026 =
+**Security**
+* Sanitized testimonial text, icons and poster image URLs.
+* Block colours and other style settings can no longer load files from other sites.
+* Facebook Page IDs and tokens are checked for allowed characters, and ratings from review platforms are kept between 0 and 5.
+* Data received from review platforms is sanitized before it is saved.
+* Review text and other visitor input can no longer run shortcodes or change block settings.
+* Feedback and NPS Poll votes are sent only to your own site, with a site-wide hourly limit.
+* The Testimonial Form and the poll send only to the plugin's own address on your site.
+* A form or CSV upload sent in an unexpected format is refused before anything is saved.
+* Custom SVG icons can no longer load files from other sites.
+* CSV export and import keep a cell with a backslash in one piece, so it cannot turn into a spreadsheet formula.
+* Erasing personal data also removes the name from the testimonial address.
+* The form link limit also covers name, job title and company.
+* Front end labels such as the star rows, audio player and before and after slider can be translated.
+* Review platform warnings now say the badge is hidden instead of mentioning sample figures.
+* Removed the TrustBox and G2 Badge embed code fields. Badges that used a widget show your typed or API rating, so check that a score is set on the Review Sources screen.
+
+**Change**
+* Google ratings and reviews are no longer saved, as Google's terms require. Badges read them when shown, up to 30 times a day, then show the rating typed on the Review Sources screen.
+* Removed the Google review import. Testimonials already imported stay.
+
+**Fix**
+* A page with several blocks loads their shared styles and scripts once instead of once per block.
+* The front end no longer loads the block editor styles.
+* Copying a shortcode copies all of it. The closing bracket was cut off for longer post IDs.
+* The NPS Poll settings and the review warning no longer stop with an error when they get data in an unexpected format.
+* The old `[testimonial]` and `[testimonials_block]` shortcodes no longer replace the same shortcode of another plugin.
+* The Testimonial Form and the poll work for logged-in visitors on a cached page.
+* Permanently deleting a testimonial also deletes the photo sent with it through the form, unless the site uses the photo elsewhere. Photos sent before this version stay in the Media Library.
+* A review that comes without a rating shows no stars instead of five, and is left out of averages and schema. Set the rating of a testimonial to 0 for the same.
+* CSV export has a status column, and import keeps drafts, pending and private testimonials that way.
+* The Testimonial Form works on pages cached for more than 12 hours.
+* Deleting the plugin with its data removes only photos sent through the form, and only when the site does not use them elsewhere.
+* Rating Summary schema is correct when the rating is out of a number other than 5.
+* Rating Summary and Star Rating Bars never mix sample numbers with your saved testimonials, and stay off the live page when none of them has a rating.
+* Uninstalling the plugin removes saved API keys and keeps the ratings you typed, unless you chose to delete the data.
+* A photo sent with a testimonial is also kept when it is used in a gallery, a widget, a category or the site settings.
+* A wrong character in a font or color setting no longer breaks the styles of the block.
+* The All Blocks page of the dashboard fits small screens.
+* Editing one item of a new Social Proof Toast, Comparison Review Table or Trust Badges block no longer puts the other sample items on the live page. Blocks you already use do not change.
+* CSV export and import keep scheduled testimonials and passwords, and importing the same file again adds nothing twice.
+* The Testimonial Form says when a photo is too large or of a type it cannot use, instead of leaving it out without a word.
+* The Submissions page has page links, and its select all box works.
+* A new Customer Case Study block keeps its sample text off the live page until you change it. Blocks you already use do not change.
+* A new Review Badge Widget with only a typed score no longer adds "Based on 1 review".
+* CSV import turns ratings out of 10 or 100 into stars out of 5, and says so.
+* A logged-in user who is not an administrator can use at most 10 of the day's 30 Google requests.
+* A block that is on a page twice, such as a synced pattern, gets its own id each time.
+* CSV import accepts files with a link in a review on every PHP version. Some servers called them not a CSV.
+* A review platform that answers in an unexpected format no longer breaks the page with the badge.
+* The Testimonial Form refuses a PNG photo that is cut off, and says so.
+* An old link past the last page of Submissions opens the last page.
+* The Masonry layout no longer stops with an error when a column number was saved as text.
+* A review count below zero or far too large from a platform is ignored, and a Facebook recommendation of an unknown kind gets no stars instead of one.
+* Review schema is also off on the sites of a multisite network when the plugin is new there.
+* The Ask for a Review pattern lists the reviews you approve instead of sample ones.
+* A space or Enter typed into a review in the editor is no longer lost.
+* Erasing personal data keeps a photo the site also uses elsewhere, and says so.
+* Importing from another plugin keeps the password of a protected testimonial, and WooCommerce reviews of products that are not public wait for approval.
+* CSV import adds a row that is twice in the same file once, and reads 4,5 as 4.5 stars, 8/10 as 4 stars and "4 stars" as 4.
+* CSV import keeps accented letters of a file saved by Excel on Windows.
+* The styles of the sliders, the editor panels and the dashboard no longer reach other plugins.
+* Class names and CSS variables on the page start with `bpbtb`. A site that already had the plugin keeps the old names too, so your own CSS keeps working.
+* The slider and grid layouts work when a column number was saved as text.
+* The Testimonial Form also refuses a JPG, WebP or GIF photo that is cut off.
+* Sliders, the marquee, the card stack and the floating bubbles stand still for visitors whose device asks for less motion.
+* The daily Google request limit also holds when many visitors come at the same moment.
+* The slider arrows sit on both sides on right to left sites.
+* A Trustpilot or G2 badge keeps its last live rating when the platform cannot be read for a while.
+* Review schema leaves out sample reviews, sample numbers and reviews without stars, and shows the & sign correctly.
+* Activating the plugin for a whole network no longer leaves Network Admin.
+* The Case Study Card shows only the review of a saved testimonial, without sample challenge and result texts.
+* New Review Badge Widget, Verified Buyer Trust Seal and Trust Badges blocks keep their sample content off the live page until you add your own. Setting your rating in a new Rating Summary or Testimonial Stats block clears the other sample numbers. Blocks you already use do not change.
+* Facebook ratings and reviews use a current version of the Facebook API.
+* Block descriptions say what each block does.
+* Animated statistics also count up on slow devices.
+* Deleting the plugin with "delete data" on also removes its testimonial categories. Rate limit counters are always removed.
+* The Testimonials block works on the Widgets screen again.
+* The block icons of other plugins keep their own colour, and the Testimonials category comes after the WordPress ones in the block list.
+* One damaged block no longer stops the other testimonial blocks on the page.
+* Activating the plugin from WP-CLI no longer redirects the next admin screen to the dashboard.
 * The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video. A YouTube link you added yourself keeps working.
+* New Video Testimonials blocks keep their sample card off the live page until you add your own video. Blocks you already use do not change.
 * Notices from WordPress and other plugins are no longer hidden on the plugin's admin pages.
 * The Testimonial Form and Feedback & NPS Poll messages can now be translated.
 * Connected review platforms are only refreshed in the background when a badge has shown them in the last 7 days, so unused connections spend no API quota.
-* Deleting the plugin with "delete data" on no longer removes testimonials when a theme or another plugin also uses the testimonial post type.
+* Deleting the plugin with "delete data" on removes only testimonials made with this plugin. Those of another plugin or theme that uses the same post type stay.
+* New Rating Summary, Testimonial Stats, Star Rating Bars and Social Proof Toast blocks keep their sample content off the live page until you edit it or choose to show it. Blocks you already use do not change.
+* The Review Platform Trust Bar and SaaS Hero with Rating patterns no longer come with sample scores.
+* The sample reviews in the block patterns stay off the live page until you change them. Patterns already on your pages do not change: if you left their sample reviews and scores in, visitors still see them, so replace them with your own. The lists of pages and posts mark such a page with "Shows sample reviews", and the block says so in the editor. Trust Badges, Verified Buyer Trust Seal, Video Testimonials and Review Badge Widget blocks that still show what they came with are marked too.
+* One visitor can use at most 10 of the day's Google rating requests.
+* The dashboard opens only after the first activation, not every time.
 * Review quote cards show the reviewer initial when a Google or Facebook photo can no longer be loaded.
 * Connect with Facebook saves the Page again, and the review source warning shows again when a connected platform stops answering.
 * Disconnecting or reconnecting Facebook, saving Review Sources or deleting the plugin removes the cached Facebook Page token.
@@ -16,15 +143,15 @@ The readme shows only the latest release. This file has every release.
 * Removed the Our Plugins tab and button from the dashboard, so the admin screens no longer ask api.wordpress.org for a plugin list.
 * New: Review schema switch on the Settings page. It is off on new installs. Sites that used the plugin before keep their schema on.
 * New: `[bpbtb_testimonial]` and `[bpbtb_testimonials_block]` shortcodes. The admin screens now show these names. The old `[testimonial]` and `[testimonials_block]` keep working.
-* All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again, with their API key, typed rating and embed code fields, so nothing in the plugin is hidden or limited.
+* All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again, with their API key and typed rating fields, so nothing in the plugin is hidden or limited.
 * The Refresh Window setting is gone from Review Sources. Ratings read from an API refresh every 12 hours. A value saved earlier keeps working, and developers can change it with the `bpbtb_review_sources_cache_hours` filter.
-* **Fixed:** A pasted TrustBox code without Trustpilot's loader script showed only a "Trustpilot" link. The block now loads the loader itself, so the widget appears.
 * The Review Sources screen no longer has the "Using this in a block" box. It only repeated what the block settings already say.
 * **Fixed:** The Review Badge Widget with a platform picked no longer shows the number of testimonials on your site as that platform's review count.
 * **Fixed:** With no score typed, the Floating Review Badge settings now say the badge shows the average of its own testimonials, or a sample, instead of claiming it shows a typed score.
 * The plugin no longer tries to read ratings from G2 or Capterra product pages. The page URL is only the badge link.
-* Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page. While off, the font note in the block settings links there for administrators.
+* Dashboard fonts are bundled with the plugin. Google Fonts are off until you turn them on in the dashboard Settings page, also on sites that used the plugin before. While off, the font note in the block settings links there for administrators.
 * All texts in the block settings can now be translated, including the shared controls.
+* Labels in newly added blocks, such as the form button and table headings, follow the site language. Blocks you already have keep their wording.
 * The Google Fonts option on the Settings page is now a card with an on/off switch, like the rest of the page.
 * Opening the dashboard after activation loads nothing from other sites.
 * The plugin no longer adds styles or scripts to admin screens other than its own pages and the block editor.
@@ -45,9 +172,20 @@ The readme shows only the latest release. This file has every release.
 * Pages and the editor load the plugin's shared stylesheet and script once, not once for every block type, so they load faster.
 * Swiper, the slider library, is updated to the latest version and loads only on pages that show a slider. The slider arrows look the same, and the arrows in the Coverflow and 3D layouts now move one card at a time.
 
-= 1.0.7 - 25 October 2026 =
-**Security**
-* Sanitized testimonial text, icons and poster image URLs.
+= 1.0.7 - 10 December 2026 =
+* Testimonial text, icons and poster image URLs are sanitized.
+* All review platforms work on every site. Review Sources shows Trustpilot, G2 and Capterra again.
+* Nothing is loaded from other sites on activation or in the dashboard. On new installs Google Fonts stay off until you turn them on in Settings. Sites that used the plugin before keep their fonts.
+* The plugin loads its files only on its own admin pages and in the block editor, and its notices show only there and on the Plugins page.
+* New: Review schema switch on the Settings page. It is off on new installs. Sites that used the plugin before keep their schema on.
+* New: [bpbtb_testimonial] and [bpbtb_testimonials_block] shortcodes. The old [testimonial] and [testimonials_block] keep working.
+* Removed the Our Plugins tab and the local demo preview. Demos open on bblockswp.com in a new tab.
+* Review badges no longer show a sample score on the live page, and the Review Badge Widget no longer shows your testimonial count as a platform count.
+* Connect with Facebook saves the Page again, and a TrustBox code without the loader script now shows the widget.
+* Testimonials sent through the form are part of the WordPress privacy export and erase tools.
+* Every text in the plugin can be translated.
+* The Video Testimonials sample card plays a short video that ships with the plugin instead of a YouTube video.
+* Swiper and Immer are updated, and several small fixes.
 
 = 1.0.6 - 30 September 2026 =
 **New**
@@ -116,7 +254,7 @@ The readme shows only the latest release. This file has every release.
 * **A Connect with Facebook button on the Review Sources screen.** No Page access token to find, no Graph API Explorer, no Facebook app to register. Log in, choose your Page, done.
 * This is the other half of the problem above. Graph API Explorer hands out a **short-lived** token by default, and a long-lived Page token takes three steps nobody should have to know about - a user token with the right permissions, exchanged for a long-lived one, then traded at /me/accounts for the Page's own. A Page token obtained properly does not expire; a pasted one usually dies within hours.
 * A connection that has stopped working offers **Reconnect** rather than only Disconnect, so fixing an expired token is one click and not two.
-* **Your access token never passes through your browser.** The exchange happens entirely in PHP and the page is told the Page name and nothing else.
+* **Your site collects the Page access token in PHP.** The Review Sources screen itself is never given the token. The login popup, which runs on api.bplugins.com, does handle it.
 * Each login attempt uses a single-use key issued by your own site, tied to the administrator who pressed the button and valid for fifteen minutes. A request carrying anything else is refused before any outbound call is made.
 * The plugin ships no Facebook app id and no app secret. The login is handled by the authorisation service bPlugins already runs, at api.bplugins.com - the same one Business Reviews uses. See the Privacy section below.
 * Pasting a token by hand still works exactly as before, for anyone who prefers it.
@@ -205,7 +343,7 @@ The readme shows only the latest release. This file has every release.
 * **New:** Added **Customer Submissions Dashboard** (`Testimonials > Submissions`) with approve, reject, and bulk action workflow.
 * **New:** Added **Feedback & NPS Poll** admin dashboard for tracking Net Promoter Score responses.
 * **New:** Added modern React-based **Demo & Help** admin page under Testimonials menu with first-activation redirect.
-* **New:** Added **Block Switcher** - switch between any child block layout instantly from the sidebar without losing content.
+* **New:** Added **Block Switcher** - switch between any child block layout from the sidebar.
 * **New:** Added **Star Rating Bars**, **Rating Summary**, **Comparison Table**, **Case Study Card**, **FAQ Accordion**, **Social Proof Toast**, and **Testimonial Stats** blocks.
 * **New:** Introduced **Testimonials Custom Post Type (CPT)** for centralized testimonial management with dynamic block sourcing.
 * **Improvement:** Full responsive device controls - columns, column gap, and row gap adjustable independently for Desktop, Tablet, and Mobile.
@@ -216,6 +354,12 @@ The readme shows only the latest release. This file has every release.
 * **Fix:** Resolved WordPress Plugin Check (PCP) compliance - fixed all errors and warnings for internationalization, variable prefixing, and escape output standards.
 * **Fix:** Ensured 100% backward compatibility - existing legacy blocks and user data are seamlessly preserved after update.
 * **Fix:** Corrected CSS selector scoping in dynamic styles to prevent leaking into parent containers.
+
+= 1.0.2 - 12 April 2025 =
+* Some issues fixed.
+
+= 1.0.1 - 26 February 2025 =
+* Added screenshots, logo, banner, and feature list.
 
 = 1.0.0 =
 * Initial public release with a single Testimonials block.

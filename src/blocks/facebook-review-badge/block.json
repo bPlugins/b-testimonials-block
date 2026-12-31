@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/facebook-review-badge",
 	"title": "Facebook Recommendation Badge",
-	"description": "Official style Facebook page recommendation & rating summary badge.",
+	"description": "Facebook Page rating and recommendation badge.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"
@@ -316,6 +316,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": ["", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"blockWidth": {
@@ -517,7 +518,6 @@
 	"viewScript": "bpbtb-blocks-view",
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
 		"bpbtb-blocks-view"
 	]
 }

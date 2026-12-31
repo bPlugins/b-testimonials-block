@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/google-review-badge",
 	"title": "Google Reviews Badge",
-	"description": "Official style Google Business score badge.",
+	"description": "Google rating and review count badge.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"
@@ -314,6 +314,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": ["", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"blockWidth": {
@@ -510,7 +511,6 @@
 	"viewScript": "bpbtb-blocks-view",
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
 		"bpbtb-blocks-view"
 	]
 }

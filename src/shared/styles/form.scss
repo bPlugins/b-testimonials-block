@@ -1,24 +1,24 @@
-.bTestimonialForm {
+.bpbtb-testimonial-form {
 	* {
 		box-sizing: border-box;
 	}
 
-	.btb-tform {
+	.bpbtb-tform {
 		max-width: 560px;
 		margin: 0 auto;
 		display: grid;
 		gap: 14px;
 	}
 
-	.btb-tform-title {
+	.bpbtb-tform-title {
 		margin: 0;
 		padding: 0;
 
 		// Headings is offered for this layout and had nothing to paint.
-		color: var(--btb-title, inherit);
+		color: var(--bpbtb-title, inherit);
 	}
 
-	.btb-tform-field {
+	.bpbtb-tform-field {
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
@@ -33,10 +33,10 @@
 		select {
 			width: 100%;
 			padding: 10px 12px;
-			border: var(--btb-border-width, 1px) solid var(--btb-border, #d5d8dc);
+			border: var(--bpbtb-border-width, 1px) solid var(--bpbtb-border, #d5d8dc);
 			border-radius: 6px;
 			font: inherit;
-			background: var(--btb-surface, #fff);
+			background: var(--bpbtb-surface, #fff);
 		}
 
 		textarea {
@@ -49,7 +49,7 @@
 	// Submit Button panel via Style.js now, so only what has no control stays
 	// here. They used to be pinned in this rule, which is why the button was the
 	// one part of the form nobody could restyle.
-	.btb-tform-submit {
+	.bpbtb-tform-submit {
 		border: 0;
 		cursor: pointer;
 
@@ -59,21 +59,21 @@
 		}
 	}
 
-	.btb-tform-msg {
+	.bpbtb-tform-msg {
 		display: none;
 		padding: 10px 12px;
 		border-radius: 6px;
 
 		&.is-success {
 			display: block;
-			background: var(--btb-success-bg, #edfaef);
-			color: var(--btb-success, #1a7f37);
+			background: var(--bpbtb-success-bg, #edfaef);
+			color: var(--bpbtb-success, #1a7f37);
 		}
 
 		&.is-error {
 			display: block;
-			background: var(--btb-error-bg, #fcebec);
-			color: var(--btb-error, #b32d2e);
+			background: var(--bpbtb-error-bg, #fcebec);
+			color: var(--bpbtb-error, #b32d2e);
 		}
 
 		// The editor's "preview only" note. Without a modifier of its own it

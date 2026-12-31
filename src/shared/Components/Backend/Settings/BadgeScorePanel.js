@@ -7,7 +7,7 @@ import Typography from "../../../../../../bpl-tools/Components/Typography/Typogr
 /**
  * The review badges' score and star row.
  *
- * Six of the seven badges render `.btb-badge-rating`: a bold score, five star
+ * Six of the seven badges render `.bpbtb-badge-rating`: a bold score, five star
  * glyphs and a review count. The count is the Designation role and the heading
  * above it the Name role, both of which reach the badges now -- but the score
  * and the stars map onto nothing shared, so they stayed at the stylesheet's
@@ -18,8 +18,8 @@ import Typography from "../../../../../../bpl-tools/Components/Typography/Typogr
  * glyph rather than style it; how big they are is the only question worth
  * asking, and it is the one that had no answer.
  *
- * Colours are deliberately absent. The score already reads `--btb-title` and the
- * stars `--btb-star`, so the Colors panel's Title and Rating Stars roles paint
+ * Colours are deliberately absent. The score already reads `--bpbtb-title` and the
+ * stars `--bpbtb-star`, so the Colors panel's Title and Rating Stars roles paint
  * both; a picker here would be a second control for the same pixel.
  *
  * @param {Object}   props.attributes    Block attributes.
@@ -34,7 +34,7 @@ const BadgeScorePanel = ({ attributes = {}, setAttributes }) => {
       title={__("Badge Score", "b-testimonials-block")}
       initialOpen={false}>
       <Typography
-        className="mt10"
+        className="bPlMT10"
         label={__("Score", "b-testimonials-block")}
         value={badgeScoreTypo}
         onChange={(val) => setAttributes({ badgeScoreTypo: val })}
@@ -42,7 +42,7 @@ const BadgeScorePanel = ({ attributes = {}, setAttributes }) => {
       />
 
       <RangeControl
-        className="mt20 mb10"
+        className="bPlMT20 bPlMB10"
         label={__("Stars Size (px)", "b-testimonials-block")}
         value={badgeStarsSize}
         onChange={(val) => setAttributes({ badgeStarsSize: val })}

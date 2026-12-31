@@ -28,7 +28,7 @@ const BadgeLogoPanel = ({ attributes = {}, setAttributes }) => {
       title={__("Badge Logo", "b-testimonials-block")}
       initialOpen={false}>
       <RangeControl
-        className="mt10 mb10"
+        className="bPlMT10 bPlMB10"
         label={__("Logo Size (px)", "b-testimonials-block")}
         value={badgeLogoSize}
         onChange={(val) => setAttributes({ badgeLogoSize: val })}

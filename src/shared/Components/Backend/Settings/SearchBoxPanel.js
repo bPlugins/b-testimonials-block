@@ -13,7 +13,7 @@ import { ColorControl } from "../../../../../../bpl-tools/Components/ColorContro
  *
  * Its values share the filterStyle object with the Filter Bar panel, under
  * search* keys, so no new block attribute is needed. Every value is optional:
- * Style.js turns each one that is set into a --btb-search-* custom property
+ * Style.js turns each one that is set into a --bpbtb-search-* custom property
  * and frontend.scss falls back to the original look for the rest.
  *
  * @param {Object}   props.filterStyle   The block's filterStyle attribute.
@@ -34,7 +34,7 @@ const SearchBoxPanel = ({
   const update = (key, val) =>
     setAttributes({ filterStyle: { ...style, [key]: val } });
 
-  const color = (label, key, className = "mt10") => (
+  const color = (label, key, className = "bPlMT10") => (
     <ColorControl
       className={className}
       label={label}
@@ -56,7 +56,7 @@ const SearchBoxPanel = ({
   );
 
   const heading = (text) => (
-    <p className="btbPanelHeading">
+    <p className="bpbtbPanelHeading">
       <strong>{text}</strong>
     </p>
   );
@@ -69,13 +69,13 @@ const SearchBoxPanel = ({
       {heading(__("Colors", "b-testimonials-block"))}
 
       <TabPanel
-        className="btbStateTabs"
+        className="bpbtbStateTabs"
         tabs={[
           { name: "normal", title: __("Normal", "b-testimonials-block") },
           { name: "focus", title: __("When Typing", "b-testimonials-block") },
         ]}>
         {(tab) => (
-          <div className="btbStateTabBody">
+          <div className="bpbtbStateTabBody">
             {"normal" === tab.name && (
               <>
                 {color(
@@ -106,7 +106,7 @@ const SearchBoxPanel = ({
                   __("Border Color:", "b-testimonials-block"),
                   "searchFocusBorder",
                 )}
-                <p className="btbHint">
+                <p className="bpbtbHint">
                   {__(
                     "Applies once someone clicks into the box. Skip it and the border turns your accent color.",
                     "b-testimonials-block",
@@ -231,7 +231,7 @@ const SearchBoxPanel = ({
         </>
       )}
 
-      <p className="btbHint">
+      <p className="bpbtbHint">
         {__(
           "The hint text inside the box (the one that says Search reviews) is set on the General tab, under Filter & Search.",
           "b-testimonials-block",

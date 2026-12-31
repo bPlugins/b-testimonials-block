@@ -30,7 +30,7 @@ import { getDemoUrl } from '../../utils/demoUrl';
 const DemoLink = ( {
 	blockName,
 	title = '',
-	className = 'btbDemoLink',
+	className = 'bpbtbDemoLink',
 	label = __( 'Live Demo', 'b-testimonials-block' ),
 	iconSize = 13,
 } ) => {

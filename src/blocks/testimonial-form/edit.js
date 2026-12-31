@@ -3,6 +3,7 @@ import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, SelectControl, TextControl, TextareaControl, ToggleControl, __experimentalUnitControl as UnitControl, __experimentalBoxControl as BoxControl } from '@wordpress/components';
 import Typography from '../../../../bpl-tools/Components/Typography/Typography';
+import { useOldClasses } from '../../shared/utils/useOldClasses';
 import BlockSwitcher from '../../shared/Components/Common/BlockSwitcher';
 import SettingsTabs from '../../shared/Components/Backend/Settings/SettingsTabs';
 import ColorsPanel from '../../shared/Components/Backend/Settings/ColorsPanel';
@@ -213,7 +214,7 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 				/>
 			</InspectorControls>
 
-			<div { ...useBlockProps() } id={ `btbTestimonialsDir-${ clientId }` }>
+			<div { ...useBlockProps( { ref: useOldClasses() } ) } id={ `bpbtbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
 				{/* Same component the front end renders, so the preview cannot drift
 				    away from the published form again. */}

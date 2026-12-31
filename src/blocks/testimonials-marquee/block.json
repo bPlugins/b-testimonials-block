@@ -17,6 +17,9 @@
 	],
 	"textdomain": "b-testimonials-block",
 	"attributes": {
+		"sample": {
+			"type": "boolean"
+		},
 		"arrangement": {
 			"type": "string"
 		},
@@ -138,6 +141,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": ["", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"blockWidth": {
@@ -478,12 +482,10 @@
 	},
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
 		"bpbtb-blocks-view"
 	],
 	"render": "file:./render.php",
 	"viewScript": [
-		"bpbtb-blocks-view",
-		"jquery"
+		"bpbtb-blocks-view"
 	]
 }

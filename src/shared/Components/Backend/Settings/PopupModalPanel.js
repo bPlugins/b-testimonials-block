@@ -57,7 +57,7 @@ const PopupModalPanel = ({ attributes = {}, setAttributes }) => {
       title={__("Popup", "b-testimonials-block")}
       initialOpen={false}>
       <ColorControl
-        className="mb10"
+        className="bPlMB10"
         label={__("Overlay Color", "b-testimonials-block")}
         value={modalOverlayColor}
         onChange={set("modalOverlayColor")}
@@ -66,7 +66,7 @@ const PopupModalPanel = ({ attributes = {}, setAttributes }) => {
       {/* 0 is a real choice -- it turns the frosting off and leaves the overlay
           a flat wash, which is what a page with busy imagery behind it wants. */}
       <RangeControl
-        className="mb10"
+        className="bPlMB10"
         label={__("Overlay Blur (px)", "b-testimonials-block")}
         value={modalOverlayBlur}
         onChange={set("modalOverlayBlur")}
@@ -78,7 +78,7 @@ const PopupModalPanel = ({ attributes = {}, setAttributes }) => {
       />
 
       <ColorControl
-        className="mt20 mb10"
+        className="bPlMT20 bPlMB10"
         label={__("Panel Background", "b-testimonials-block")}
         value={modalBg}
         onChange={set("modalBg")}
@@ -89,7 +89,7 @@ const PopupModalPanel = ({ attributes = {}, setAttributes }) => {
       />
 
       <RangeControl
-        className="mb10"
+        className="bPlMB10"
         label={__("Max Width (px)", "b-testimonials-block")}
         value={modalWidth}
         onChange={set("modalWidth")}
@@ -108,7 +108,7 @@ const PopupModalPanel = ({ attributes = {}, setAttributes }) => {
       />
 
       <RangeControl
-        className="mb10"
+        className="bPlMB10"
         label={__("Panel Radius (px)", "b-testimonials-block")}
         value={modalRadius}
         onChange={set("modalRadius")}
@@ -119,10 +119,10 @@ const PopupModalPanel = ({ attributes = {}, setAttributes }) => {
         resetFallbackValue={undefined}
       />
 
-      <Label className="mt20">{__("Close Button", "b-testimonials-block")}</Label>
+      <Label className="bPlMT20">{__("Close Button", "b-testimonials-block")}</Label>
 
       <RangeControl
-        className="mb10"
+        className="bPlMB10"
         label={__("Size (px)", "b-testimonials-block")}
         value={modalCloseSize}
         onChange={set("modalCloseSize")}
@@ -134,7 +134,7 @@ const PopupModalPanel = ({ attributes = {}, setAttributes }) => {
       />
 
       <ColorControl
-        className="mb10"
+        className="bPlMB10"
         label={__("Color", "b-testimonials-block")}
         value={modalCloseColor}
         onChange={set("modalCloseColor")}
@@ -145,10 +145,10 @@ const PopupModalPanel = ({ attributes = {}, setAttributes }) => {
           be the larger presentation of the same testimonial -- 18px against the
           card's 16px, an italic 15px review against a plain one -- and sharing
           one control would collapse that the moment either was touched. */}
-      <Label className="mt20">{__("Popup Text", "b-testimonials-block")}</Label>
+      <Label className="bPlMT20">{__("Popup Text", "b-testimonials-block")}</Label>
 
       <RangeControl
-        className="mb10"
+        className="bPlMB10"
         label={__("Avatar Size (px)", "b-testimonials-block")}
         value={modalAvatarSize}
         onChange={set("modalAvatarSize")}
@@ -160,7 +160,7 @@ const PopupModalPanel = ({ attributes = {}, setAttributes }) => {
       />
 
       <RangeControl
-        className="mb10"
+        className="bPlMB10"
         label={__("Name Size (px)", "b-testimonials-block")}
         value={modalNameSize}
         onChange={set("modalNameSize")}
@@ -172,7 +172,7 @@ const PopupModalPanel = ({ attributes = {}, setAttributes }) => {
       />
 
       <RangeControl
-        className="mb10"
+        className="bPlMB10"
         label={__("Designation Size (px)", "b-testimonials-block")}
         value={modalDegSize}
         onChange={set("modalDegSize")}
@@ -184,7 +184,7 @@ const PopupModalPanel = ({ attributes = {}, setAttributes }) => {
       />
 
       <RangeControl
-        className="mb10"
+        className="bPlMB10"
         label={__("Stars Size (px)", "b-testimonials-block")}
         value={modalStarsSize}
         onChange={set("modalStarsSize")}
@@ -196,7 +196,7 @@ const PopupModalPanel = ({ attributes = {}, setAttributes }) => {
       />
 
       <RangeControl
-        className="mb10"
+        className="bPlMB10"
         label={__("Review Size (px)", "b-testimonials-block")}
         value={modalReviewSize}
         onChange={set("modalReviewSize")}

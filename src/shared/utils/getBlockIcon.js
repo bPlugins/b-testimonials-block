@@ -31,7 +31,7 @@ export const getBlockIcon = (name) => {
   // logos) looking right.
   return {
     src: cloneElement(icon, {
-      className: "btb-inserter-icon",
+      className: "bpbtb-inserter-icon",
       style: { fill: icon.props?.fill ?? "none" },
     }),
     foreground: BRAND_COLOR,

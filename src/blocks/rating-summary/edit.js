@@ -2,18 +2,22 @@ import { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, TextControl, ToggleControl } from '@wordpress/components';
+import { useOldClasses } from '../../shared/utils/useOldClasses';
 import BlockSwitcher from '../../shared/Components/Common/BlockSwitcher';
 import SettingsTabs from '../../shared/Components/Backend/Settings/SettingsTabs';
 import ColorsPanel from '../../shared/Components/Backend/Settings/ColorsPanel';
 import SizeSpacingPanel from '../../shared/Components/Backend/Settings/SizeSpacingPanel';
 import Style from '../../shared/Components/Common/Style';
 import Layout from '../../shared/Components/Common/Layout/Layout';
+import SampleNote from '../../shared/Components/Backend/SampleNote';
+import { useOwnNumbers } from '../../shared/utils/sampleData';
 import { ColorControl } from '../../../../bpl-tools/Components/ColorControl/ColorControl';
 
 import '../../shared/styles/frontend.scss';
 
-const Edit = ( { attributes, setAttributes, clientId } ) => {
-	const { rating, outOf, count, showCount, countText, starColor, stacked, badgeTitle, badgeScore, badgeCount } = attributes;
+const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
+	const setAttributes = useOwnNumbers( attributes, saveAttributes );
+	const { rating, outOf, count, showCount, countText, starColor, stacked, badgeScore, badgeCount } = attributes;
 
 	useEffect( () => {
 		clientId && setAttributes( { cId: clientId.substring( 0, 10 ) } );
@@ -44,10 +48,10 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 						  * testimonials when those exist.
 						  */ }
 						<PanelBody className="bPlPanelBody" title={ __( 'Published Summary', 'b-testimonials-block' ) } initialOpen={ false }>
-							<TextControl label={ __( 'Heading', 'b-testimonials-block' ) } value={ badgeTitle || '' } onChange={ ( val ) => setAttributes( { badgeTitle: val } ) } />
 							<TextControl label={ __( 'Score', 'b-testimonials-block' ) } help={ __( 'Leave empty to use the Rating settings above.', 'b-testimonials-block' ) } value={ badgeScore || '' } onChange={ ( val ) => setAttributes( { badgeScore: val } ) } />
 							<TextControl label={ __( 'Count text', 'b-testimonials-block' ) } help={ __( 'Leave empty to use the Rating settings above.', 'b-testimonials-block' ) } value={ badgeCount || '' } onChange={ ( val ) => setAttributes( { badgeCount: val } ) } />
 
+							{ false === attributes.sample && <p>{ __( 'The star bars show once you fill in these percentages.', 'b-testimonials-block' ) }</p> }
 							{ [ 5, 4, 3, 2, 1 ].map( ( star ) => (
 								<RangeControl
 									key={ star }
@@ -79,8 +83,9 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 			    It used to be a compact score-and-stars of its own, which is why
 			    the two drifted: the Rating panel styled this preview while the page
 			    rendered a different summary that ignored it. */}
-			<div { ...useBlockProps() } id={ `btbTestimonialsDir-${ clientId }` }>
+			<div { ...useBlockProps( { ref: useOldClasses() } ) } id={ `bpbtbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
+				<SampleNote attributes={ attributes } setAttributes={ setAttributes } />
 				<Layout attributes={ attributes } isBackend={ true } __={ __ } />
 			</div>
 		</>

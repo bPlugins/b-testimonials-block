@@ -2,6 +2,9 @@ import { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, TextControl, ToggleControl, PanelRow, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { withOldStyle } from '../../shared/utils/oldClasses';
+import { useOldClasses } from '../../shared/utils/useOldClasses';
+import { columnCount } from '../../shared/utils/columnCount';
 import BlockSwitcher from '../../shared/Components/Common/BlockSwitcher';
 import SettingsTabs from '../../shared/Components/Backend/Settings/SettingsTabs';
 import ItemCards from '../../shared/Components/Backend/Settings/ItemCards';
@@ -12,23 +15,25 @@ import { emUnit, perUnit, pxUnit } from '../../../../bpl-tools/utils/options';
 import ColorsPanel from '../../shared/Components/Backend/Settings/ColorsPanel';
 import SizeSpacingPanel from '../../shared/Components/Backend/Settings/SizeSpacingPanel';
 import Style from '../../shared/Components/Common/Style';
+import SampleNote from '../../shared/Components/Backend/SampleNote';
+import { useOwnNumbers } from '../../shared/utils/sampleData';
 import { ColorControl } from '../../../../bpl-tools/Components/ColorControl/ColorControl';
 
-import './edit.scss';
 import '../../shared/styles/stats.scss';
 
 const COLUMN_MAX = { desktop: 6, tablet: 4, mobile: 2 };
 
 const gridVars = ( { columns, columnGap, rowGap, accentColor } ) => ( {
-	'--cols-d': columns?.desktop || 3,
-	'--cols-t': columns?.tablet || 3,
-	'--cols-m': columns?.mobile || 1,
-	'--col-gap': columnGap,
-	'--row-gap': rowGap,
-	'--accent': accentColor,
+	'--bpbtb-cols-d': columnCount(columns?.desktop, 3),
+	'--bpbtb-cols-t': columnCount(columns?.tablet, 3),
+	'--bpbtb-cols-m': columnCount(columns?.mobile, 1),
+	'--bpbtb-col-gap': columnGap,
+	'--bpbtb-row-gap': rowGap,
+	'--bpbtb-item-accent': accentColor,
 } );
 
-const Edit = ( { attributes, setAttributes, clientId } ) => {
+const Edit = ( { attributes, setAttributes: saveAttributes, clientId } ) => {
+	const setAttributes = useOwnNumbers( attributes, saveAttributes );
 	const { items = [], columns, columnGap, rowGap, accentColor, animate } = attributes;
 
 	// The device switch below is the editor's own preview device, so picking a
@@ -63,8 +68,8 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 								<Device className="" />
 							</PanelRow>
 							<RangeControl label={ __( 'Columns:', 'b-testimonials-block' ) } value={ columns?.[ device ] } onChange={ ( v ) => setColumn( device, v ) } min={ 1 } max={ COLUMN_MAX[ device ] } step={ 1 } beforeIcon="grid-view" />
-							<UnitControl className="mt20" label={ __( 'Column Gap:', 'b-testimonials-block' ) } labelPosition="left" value={ columnGap } onChange={ ( v ) => setAttributes( { columnGap: v } ) } units={ [ pxUnit( 30 ), perUnit( 3 ), emUnit( 2 ) ] } isResetValueOnUnitChange={ true } />
-							<UnitControl className="mt20" label={ __( 'Row Gap:', 'b-testimonials-block' ) } labelPosition="left" value={ rowGap } onChange={ ( v ) => setAttributes( { rowGap: v } ) } units={ [ pxUnit( 40 ), perUnit( 3 ), emUnit( 2.5 ) ] } isResetValueOnUnitChange={ true } />
+							<UnitControl className="bPlMT20" label={ __( 'Column Gap:', 'b-testimonials-block' ) } labelPosition="left" value={ columnGap } onChange={ ( v ) => setAttributes( { columnGap: v } ) } units={ [ pxUnit( 30 ), perUnit( 3 ), emUnit( 2 ) ] } isResetValueOnUnitChange={ true } />
+							<UnitControl className="bPlMT20" label={ __( 'Row Gap:', 'b-testimonials-block' ) } labelPosition="left" value={ rowGap } onChange={ ( v ) => setAttributes( { rowGap: v } ) } units={ [ pxUnit( 40 ), perUnit( 3 ), emUnit( 2.5 ) ] } isResetValueOnUnitChange={ true } />
 							<ToggleControl label={ __( 'Animate count', 'b-testimonials-block' ) } checked={ animate } onChange={ ( v ) => setAttributes( { animate: v } ) } />
 						</PanelBody>
 
@@ -73,14 +78,14 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 							<ItemCards
 								items={ items }
 								onChange={ ( next ) => setAttributes( { items: next } ) }
-								newItem={ { number: 100, prefix: '', suffix: '+', label: 'Label' } }
+								newItem={ { number: 100, prefix: '', suffix: '+', label: __( 'Label', 'b-testimonials-block' ) } }
 								itemLabel={ __( 'Stat', 'b-testimonials-block' ) }
 								addLabel={ __( 'Add New Stat', 'b-testimonials-block' ) }
 							>
 								{ ( item, i, update ) => (
 									<>
-										<TextControl label={ __( 'Number', 'b-testimonials-block' ) } type="number" value={ item?.number } onChange={ ( v ) => update( 'number', Number( v ) ) } />
-										<div className="btb-stat-inline">
+										<TextControl label={ __( 'Number', 'b-testimonials-block' ) } type="number" value={ item?.number } help={ '' === item?.number ? __( 'This stat shows on the page once it has a number.', 'b-testimonials-block' ) : undefined } onChange={ ( v ) => update( 'number', Number( v ) ) } />
+										<div className="bpbtb-stat-inline">
 											<TextControl label={ __( 'Prefix', 'b-testimonials-block' ) } value={ item?.prefix || '' } onChange={ ( v ) => update( 'prefix', v ) } />
 											<TextControl label={ __( 'Suffix', 'b-testimonials-block' ) } value={ item?.suffix || '' } onChange={ ( v ) => update( 'suffix', v ) } />
 										</div>
@@ -104,17 +109,18 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 				/>
 			</InspectorControls>
 
-			<div { ...useBlockProps( { className: 'bTestimonialStats' } ) } id={ `btbTestimonialsDir-${ clientId }` }>
+			<div { ...useBlockProps( { ref: useOldClasses(), className: 'bpbtb-testimonial-stats' } ) } id={ `bpbtbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
-				<div className={ `stats-grid btb-ts-grid ${ attributes.surfaceColor || attributes.borderColor ? 'has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 3 ) } }>
+				<SampleNote attributes={ attributes } setAttributes={ setAttributes } />
+				<div className={ `bpbtb-ts-grid ${ attributes.surfaceColor || attributes.borderColor ? 'bpbtb-has-surface' : '' }` } style={ withOldStyle( { ...gridVars( attributes ), '--bpbtb-cols-d': colsForDevice( attributes.columns, previewDevice, 3 ) } ) }>
 					{ items.map( ( item, i ) => (
-						<div className="stat-item btb-ts-item" key={ i }>
-							<div className="stat-value btb-ts-value" style={ { color: accentColor } }>
-								<span className="stat-prefix btb-ts-prefix">{ item?.prefix }</span>
-								<span className="stat-number btb-ts-number">{ Number( item?.number ).toLocaleString() }</span>
-								<span className="stat-suffix btb-ts-suffix">{ item?.suffix }</span>
+						<div className="bpbtb-ts-item" key={ i }>
+							<div className="bpbtb-ts-value" style={ { color: accentColor } }>
+								<span className="bpbtb-ts-prefix">{ item?.prefix }</span>
+								<span className="bpbtb-ts-number">{ '' === item?.number ? '–' : Number( item?.number ).toLocaleString() }</span>
+								<span className="bpbtb-ts-suffix">{ item?.suffix }</span>
 							</div>
-							<div className="stat-label btb-ts-label">{ item?.label }</div>
+							<div className="bpbtb-ts-label">{ item?.label }</div>
 						</div>
 					) ) }
 				</div>

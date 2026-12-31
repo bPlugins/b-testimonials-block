@@ -1,52 +1,19 @@
 <?php
-/**
- * Schema.org structured data (JSON-LD) for testimonial blocks.
- *
- * Review / AggregateRating markup is what Google reads for rich results, and it
- * is the one thing every paid competitor in this niche leads with. This emits it
- * for all forty blocks without touching a single render.php or any saved block
- * markup, so existing content keeps validating.
- *
- * How it works: `render_block` collects reviews from every testimonial block on
- * the page into one bucket, and `wp_footer` prints a single consolidated
- * JSON-LD document at the end. One document rather than one per block is
- * deliberate -- a page with a grid and a slider on it would otherwise publish
- * two competing aggregateRatings for the same site, which Google treats as a
- * markup error rather than as two ratings.
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/**
- * Option behind the "Review schema" switch on the dashboard Settings page.
- */
-const BPBTB_SCHEMA_OPTION = 'bpbtb_review_schema';
+const BPBTB_SCHEMA_OPTION    = 'bpbtb_review_schema';
+const BPBTB_OLD_NAMES_OPTION = 'bpbtb_old_names';
 
-/**
- * The saved "Review schema" choice.
- *
- * Sites that had the plugin before 1.0.8 never saved one and keep the schema
- * they always had. New installs save off on activation, see
- * bpbtb_schema_default_for_new_install().
- *
- * @return bool
- */
 function bpbtb_schema_setting() {
 	$value = get_option( BPBTB_SCHEMA_OPTION, null );
 
 	return null === $value ? true : (bool) $value;
 }
 
-/**
- * On activation, save the schema switch as off unless the site already has
- * testimonials or our blocks, so a site that deleted and re-uploaded the
- * plugin to update keeps its schema.
- */
-function bpbtb_schema_default_for_new_install() {
+function bpbtb_new_install_defaults() {
 	global $wpdb;
 
 	if ( null !== get_option( BPBTB_SCHEMA_OPTION, null ) ) {
@@ -58,25 +25,56 @@ function bpbtb_schema_default_for_new_install() {
 
 	if ( ! $has_blocks ) {
 		add_option( BPBTB_SCHEMA_OPTION, '0' );
+
+		// The admin sets this one on its first load, so an earlier install has it.
+		if ( ! get_option( BPBTB_Review_Request::INSTALLED_OPTION ) ) {
+			add_option( BPBTB_OLD_NAMES_OPTION, '0' );
+		}
 	}
 }
 
 /**
- * Whether JSON-LD output is enabled.
- *
- * Follows the Settings switch. Sites that need to force it can still filter:
- *
- *     add_filter( 'bpbtb_schema_enabled', '__return_false' );
+ * Whether blocks keep the class names and id from before 1.0.8 beside the new ones.
+ * Only a new site has the option, so every other site's own CSS keeps working.
  *
  * @return bool
  */
+function bpbtb_keeps_old_names() {
+	return '0' !== get_option( BPBTB_OLD_NAMES_OPTION, '1' );
+}
+
+/**
+ * Set the defaults on every site when the plugin is activated for a network.
+ */
+function bpbtb_network_install_defaults() {
+	foreach ( get_sites( [ 'fields' => 'ids', 'number' => 0 ] ) as $site_id ) {
+		switch_to_blog( $site_id );
+		bpbtb_new_install_defaults();
+		restore_current_blog();
+	}
+}
+
+/**
+ * The same for a site added to the network later.
+ *
+ * @param WP_Site $site New site.
+ */
+function bpbtb_new_site_defaults( $site ) {
+	$active = (array) get_site_option( 'active_sitewide_plugins', [] );
+
+	if ( isset( $active[ plugin_basename( dirname( __DIR__ ) . '/b-testimonials-block.php' ) ] ) ) {
+		switch_to_blog( $site->blog_id );
+		bpbtb_new_install_defaults();
+		restore_current_blog();
+	}
+}
+add_action( 'wp_initialize_site', 'bpbtb_new_site_defaults', 100 );
+
 function bpbtb_schema_enabled() {
 	if ( is_admin() || is_feed() ) {
 		return false;
 	}
 
-	// The editor renders blocks through the REST block-renderer. Nothing is
-	// crawled there, and wp_footer never fires, so there is nothing to collect.
 	if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
 		return false;
 	}
@@ -84,20 +82,6 @@ function bpbtb_schema_enabled() {
 	return (bool) apply_filters( 'bpbtb_schema_enabled', bpbtb_schema_setting() );
 }
 
-/**
- * Blocks whose `items` attribute is NOT genuine review content.
- *
- * Every block in the plugin inherits the same `items` attribute from the shared
- * schema, but for these it is unused boilerplate (the badge blocks show a
- * third-party score, not reviews of their own) or it holds something that is not
- * a review at all (logos, stat counters, poll options). Publishing those as
- * Review markup would be fabricating reviews, so they are skipped.
- *
- * A denylist rather than an allowlist so that a new testimonial block added
- * later is covered the day it ships, without anyone remembering to list it.
- *
- * @return string[]
- */
 function bpbtb_schema_excluded_blocks() {
 	return (array) apply_filters(
 		'bpbtb_schema_excluded_blocks',
@@ -120,24 +104,6 @@ function bpbtb_schema_excluded_blocks() {
 	);
 }
 
-/**
- * Whether a review body is sample content rather than a customer's words.
- *
- * Two kinds of sample reach a published page: the demo testimonial every block
- * ships as its default, and the testimonials a bundled pattern brings with it.
- * Publishing either as review markup would tell Google that a person who does
- * not exist left a real review -- precisely the fabricated-review case that gets
- * structured data penalised.
- *
- * Matched on the review body, because that is the field an author always
- * rewrites and never re-types by accident. Compared on a prefix so that a body
- * an author has extended -- keeping the sample opening and adding to it -- is
- * still treated as a sample; the surrounding whitespace and case are ignored
- * because a paste rarely preserves them exactly.
- *
- * @param string $body Review body.
- * @return bool
- */
 function bpbtb_schema_is_sample_body( $body ) {
 	$body = strtolower( trim( $body ) );
 
@@ -155,15 +121,11 @@ function bpbtb_schema_is_sample_body( $body ) {
 		}
 	}
 
-	return false;
+	// The shorter ones from before 1.0.8 count only as a whole, a real review may start the same.
+	return in_array( $body, array_map( 'strtolower', array_filter( bpbtb_old_samples()['texts'], 'is_string' ) ), true );
 }
 
-/**
- * The page-wide review bucket.
- *
- * @param array|null $add Review to append, or null to read the bucket.
- * @return array
- */
+
 function bpbtb_schema_bucket( $add = null ) {
 	static $reviews = [];
 
@@ -174,16 +136,7 @@ function bpbtb_schema_bucket( $add = null ) {
 	return $reviews;
 }
 
-/**
- * The explicit aggregate a Rating Summary block declares, if one is on the page.
- *
- * That block states the average and the review count outright (typically copied
- * from Google or Trustpilot), which is more accurate than averaging whatever
- * handful of testimonials happen to be displayed. When present it wins.
- *
- * @param array|null $set Aggregate to store, or null to read.
- * @return array|null
- */
+
 function bpbtb_schema_declared_aggregate( $set = null ) {
 	static $aggregate = null;
 
@@ -194,36 +147,29 @@ function bpbtb_schema_declared_aggregate( $set = null ) {
 	return $aggregate;
 }
 
-/**
- * Normalise one block item into the review shape used below.
- *
- * @param array $item Block item.
- * @return array|null Review, or null when the item carries nothing to publish.
- */
+
+// Plain text for search engines, where "&amp;" would be read as written.
+function bpbtb_schema_text( $value ) {
+	return html_entity_decode( wp_strip_all_tags( $value ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+}
+
+
 function bpbtb_schema_normalise_item( $item ) {
 	if ( ! is_array( $item ) ) {
 		return null;
 	}
 
 	$str = static function ( $value ) {
-		return is_scalar( $value ) ? wp_strip_all_tags( (string) $value ) : '';
+		return is_scalar( $value ) ? bpbtb_schema_text( (string) $value ) : '';
 	};
-
 	$body = trim( $str( $item['reviewText'] ?? '' ) );
 	$name = trim( $str( $item['name'] ?? '' ) );
-
-	// Demo or pattern sample content -- see bpbtb_schema_is_sample_body().
 	if ( bpbtb_schema_is_sample_body( $body ) ) {
 		return null;
 	}
 
 	$rating = isset( $item['rating'] ) && is_numeric( $item['rating'] ) ? (float) $item['rating'] : 0;
 
-	/*
-	 * A Review needs something reviewed. An item with only a name attached --
-	 * a video testimonial with no transcript, a logo row -- is an author and
-	 * nothing else, and Google rejects those rather than ignoring them.
-	 */
 	if ( '' === $body && $rating <= 0 ) {
 		return null;
 	}
@@ -238,13 +184,7 @@ function bpbtb_schema_normalise_item( $item ) {
 	];
 }
 
-/**
- * Collect reviews from each testimonial block as it renders.
- *
- * @param string $block_content Rendered block HTML.
- * @param array  $block         Parsed block.
- * @return string Unchanged; this filter only observes.
- */
+
 function bpbtb_schema_collect_block( $block_content, $block ) {
 	$name = $block['blockName'] ?? '';
 
@@ -256,39 +196,48 @@ function bpbtb_schema_collect_block( $block_content, $block ) {
 		return $block_content;
 	}
 
+	// A block that prints nothing, such as one switched off under All Blocks, has no reviews on the page.
+	if ( '' === trim( (string) $block_content ) ) {
+		return $block_content;
+	}
+
 	if ( in_array( $name, bpbtb_schema_excluded_blocks(), true ) ) {
 		return $block_content;
 	}
 
 	$attrs = isset( $block['attrs'] ) && is_array( $block['attrs'] ) ? $block['attrs'] : [];
 
-	// A Rating Summary carrying a real average declares the page aggregate.
-	if ( 'bptmb/rating-summary' === $name ) {
+	// Outside classic mode the page shows the layout inside, or an empty wrapper, but not the reviews saved here.
+	$is_classic  = ! empty( $attrs['useClassicEditor'] ) || ! empty( $attrs['isLegacyBlock'] );
+	$prints_none = ! empty( $block['innerBlocks'] ) || false === strpos( $block_content, 'data-attributes=' );
+	if ( 'bptmb/b-testimonials' === $name && ! $is_classic && $prints_none ) {
+		return $block_content;
+	}
+
+	if ( 'bptmb/rating-summary' === $name && empty( $attrs['sample'] ) ) {
 		$declared_rating = isset( $attrs['rating'] ) && is_numeric( $attrs['rating'] ) ? (float) $attrs['rating'] : 0;
 		$declared_count  = isset( $attrs['count'] ) && is_numeric( $attrs['count'] ) ? (int) $attrs['count'] : 0;
 
-		if ( $declared_rating > 0 && $declared_count > 0 ) {
+		$declared_scale  = isset( $attrs['outOf'] ) && is_numeric( $attrs['outOf'] ) && $attrs['outOf'] > 0 ? (float) $attrs['outOf'] : 5;
+
+		$is_sample = ! isset( $attrs['sample'] ) && in_array( [ $declared_rating, $declared_count ], bpbtb_old_samples()['summary'], true );
+
+		if ( ! $is_sample && $declared_rating > 0 && $declared_count > 0 && 'cpt' !== ( $attrs['dataSource'] ?? 'manual' ) ) {
 			bpbtb_schema_declared_aggregate(
 				[
-					'rating' => min( 5, $declared_rating ),
+					'rating' => min( 5, $declared_rating / $declared_scale * 5 ),
 					'count'  => $declared_count,
 				]
 			);
 		}
 	}
 
-	/*
-	 * Resolve the CPT the same way the block itself does, so a block reading
-	 * from Testimonials publishes the testimonials it actually shows. Attribute
-	 * defaults are not filled in for us here -- render_block hands over only
-	 * what the block comment stored -- which is exactly what we want: a block
-	 * nobody has edited has no `items` key at all and contributes nothing.
-	 */
 	if ( 'cpt' === ( $attrs['dataSource'] ?? 'manual' ) && function_exists( 'bpbtb_get_testimonial_items' ) ) {
 		$query = isset( $attrs['query'] ) && is_array( $attrs['query'] ) ? $attrs['query'] : [];
 		$items = bpbtb_get_testimonial_items( $query );
 	} else {
-		$items = isset( $attrs['items'] ) && is_array( $attrs['items'] ) ? $attrs['items'] : [];
+		// The rating summary shows figures only, none of its items.
+		$items = 'bptmb/rating-summary' === $name ? [] : bpbtb_own_items( $attrs );
 	}
 
 	foreach ( $items as $item ) {
@@ -303,21 +252,15 @@ function bpbtb_schema_collect_block( $block_content, $block ) {
 }
 add_filter( 'render_block', 'bpbtb_schema_collect_block', 10, 2 );
 
-/**
- * Build the JSON-LD document from the collected reviews.
- *
- * @param array $reviews Normalised reviews.
- * @return array|null
- */
 function bpbtb_schema_build( $reviews ) {
-	/*
-	 * The same testimonial often appears twice on a page -- a grid above the
-	 * fold and a slider below it, both reading the same CPT. Publishing it twice
-	 * would double its weight in the average and inflate reviewCount.
-	 */
 	$seen      = [];
 	$deduped   = [];
 	foreach ( $reviews as $review ) {
+		// Google does not accept a review without a rating.
+		if ( $review['rating'] <= 0 || $review['rating'] > 5 ) {
+			continue;
+		}
+
 		$key = md5( strtolower( $review['name'] . '|' . $review['body'] ) );
 
 		if ( isset( $seen[ $key ] ) ) {
@@ -328,22 +271,16 @@ function bpbtb_schema_build( $reviews ) {
 		$deduped[]    = $review;
 	}
 
-	/**
-	 * Cap on how many reviews go into one document. Google reads a sample; a
-	 * wall-of-love page with 400 testimonials would otherwise add hundreds of
-	 * kilobytes to every page load for no additional benefit.
-	 *
-	 * @param int $max Maximum reviews.
-	 */
 	$max     = (int) apply_filters( 'bpbtb_schema_max_reviews', 50 );
 	$deduped = $max > 0 ? array_slice( $deduped, 0, $max ) : $deduped;
 
-	if ( empty( $deduped ) ) {
+	$declared = bpbtb_schema_declared_aggregate();
+
+	if ( ! $reviews || ( ! $deduped && ! $declared ) ) {
 		return null;
 	}
 
 	$structured = [];
-	$rated      = [];
 
 	foreach ( $deduped as $review ) {
 		$author = [
@@ -379,51 +316,29 @@ function bpbtb_schema_build( $reviews ) {
 			}
 		}
 
-		if ( $review['rating'] > 0 && $review['rating'] <= 5 ) {
-			$rated[]               = $review['rating'];
-			$entry['reviewRating'] = [
-				'@type'       => 'Rating',
-				'ratingValue' => round( $review['rating'], 1 ),
-				'bestRating'  => 5,
-				'worstRating' => 1,
-			];
-		}
+		$entry['reviewRating'] = [
+			'@type'       => 'Rating',
+			'ratingValue' => round( $review['rating'], 1 ),
+			'bestRating'  => 5,
+			'worstRating' => 1,
+		];
 
 		$structured[] = $entry;
 	}
 
-	$item_name = wp_strip_all_tags( (string) get_bloginfo( 'name' ) );
-
-	/**
-	 * The thing being reviewed.
-	 *
-	 * Defaults to the site name. A shop showing testimonials on a product page
-	 * will want the product's name instead.
-	 *
-	 * @param string $item_name Name of the reviewed item.
-	 */
+	$item_name = bpbtb_schema_text( (string) get_bloginfo( 'name' ) );
 	$item_name = (string) apply_filters( 'bpbtb_schema_item_name', $item_name );
-
-	/**
-	 * The schema.org type wrapping the reviews.
-	 *
-	 * Product by default, because that is the type Google grants review rich
-	 * results to. Note that Google does not show rich results for reviews an
-	 * organisation writes about itself, so a site using this on an Organization
-	 * or LocalBusiness type will see valid markup and no stars.
-	 *
-	 * @param string $type Schema.org type.
-	 */
 	$type = (string) apply_filters( 'bpbtb_schema_item_type', 'Product' );
 
 	$data = [
 		'@context' => 'https://schema.org',
 		'@type'    => $type,
 		'name'     => '' !== $item_name ? $item_name : __( 'Our service', 'b-testimonials-block' ),
-		'review'   => $structured,
 	];
 
-	$declared = bpbtb_schema_declared_aggregate();
+	if ( $structured ) {
+		$data['review'] = $structured;
+	}
 
 	if ( $declared ) {
 		$data['aggregateRating'] = [
@@ -433,9 +348,9 @@ function bpbtb_schema_build( $reviews ) {
 			'bestRating'  => 5,
 			'worstRating' => 1,
 		];
-	} elseif ( ! empty( $rated ) ) {
-		// Only when something was actually rated -- Google rejects an
-		// aggregateRating with no ratings behind it.
+	} else {
+		$rated = array_column( $deduped, 'rating' );
+
 		$data['aggregateRating'] = [
 			'@type'       => 'AggregateRating',
 			'ratingValue' => round( array_sum( $rated ) / count( $rated ), 1 ),
@@ -444,19 +359,9 @@ function bpbtb_schema_build( $reviews ) {
 			'worstRating' => 1,
 		];
 	}
-
-	/**
-	 * The finished JSON-LD document, before encoding.
-	 *
-	 * @param array $data    Structured data.
-	 * @param array $reviews Reviews it was built from.
-	 */
 	return (array) apply_filters( 'bpbtb_schema_data', $data, $deduped );
 }
 
-/**
- * Print the consolidated JSON-LD once, at the end of the page.
- */
 function bpbtb_schema_print() {
 	if ( ! bpbtb_schema_enabled() ) {
 		return;
@@ -467,20 +372,12 @@ function bpbtb_schema_print() {
 	if ( ! $data ) {
 		return;
 	}
-
-	/*
-	 * Slashes stay escaped and < > are written as \u003C \u003E. A
-	 * testimonial containing the literal text "</script>" would otherwise
-	 * close this tag and turn review text into
-	 * markup; `<\/script>` inside JSON is both safe and read identically by
-	 * every parser.
-	 */
-	$json = wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG );
+	$json = wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP );
 
 	if ( ! $json ) {
 		return;
 	}
 
-	echo '<script type="application/ld+json">' . $json . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_json_encode output, slashes escaped above.
+	wp_print_inline_script_tag( $json, array( 'type' => 'application/ld+json' ) );
 }
 add_action( 'wp_footer', 'bpbtb_schema_print', 20 );

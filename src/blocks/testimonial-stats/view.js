@@ -1,6 +1,5 @@
-import '../../shared/styles/frontend.scss';
-import '../../shared/view';
-import '../../shared/styles/stats.scss';
+
+import { reducedMotion } from '../../shared/utils/reducedMotion';
 
 const format = ( num, decimals ) =>
 	decimals > 0 ? num.toFixed( decimals ) : Math.round( num ).toLocaleString();
@@ -26,7 +25,12 @@ const animateEl = ( el ) => {
 };
 
 const initStats = () => {
-	const numbers = [ ...document.querySelectorAll( '.bTestimonialStats[data-animate="1"] .btb-ts-number' ) ]
+	// Less movement asked for: the final numbers are on the page already.
+	if ( reducedMotion() ) {
+		return;
+	}
+
+	const numbers = [ ...document.querySelectorAll( '.bpbtb-testimonial-stats[data-animate="1"] .bpbtb-ts-number' ) ]
 		.filter( ( el ) => ! el.dataset.bound );
 
 	if ( ! numbers.length ) {
@@ -54,14 +58,23 @@ const initStats = () => {
 	numbers.forEach( ( el ) => io.observe( el ) );
 };
 
-// The stats grid is rendered by React (shared/view), and createRoot().render()
-// commits asynchronously, so the numbers are not always in the DOM on
-// DOMContentLoaded. The retries catch that; `dataset.bound` above keeps a number
-// from being observed -- and counted up -- twice.
+// The stats grid is rendered by React (shared/view) at its own pace, so wait for
+// each block's numbers instead of guessing how long a slow device needs.
 const bindStats = () => {
 	initStats();
-	setTimeout( initStats, 100 );
-	setTimeout( initStats, 500 );
+
+	document.querySelectorAll( '.wp-block-bptmb-testimonial-stats' ).forEach( ( block ) => {
+		if ( block.querySelector( '.bpbtb-ts-number' ) ) {
+			return;
+		}
+
+		new MutationObserver( ( changes, observer ) => {
+			if ( block.querySelector( '.bpbtb-ts-number' ) ) {
+				observer.disconnect();
+				initStats();
+			}
+		} ).observe( block, { childList: true, subtree: true } );
+	} );
 };
 
 if ( 'loading' === document.readyState ) {

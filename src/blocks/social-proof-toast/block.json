@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/social-proof-toast",
 	"title": "Social Proof Toast",
-	"description": "Live social proof popup notification toast.",
+	"description": "Small popup that shows short messages one by one.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"
@@ -13,7 +13,20 @@
 		"social-proof-toast"
 	],
 	"textdomain": "b-testimonials-block",
+	"variations": [
+		{
+			"name": "sample",
+			"isDefault": true,
+			"scope": [ "inserter" ],
+			"attributes": {
+				"sample": true
+			}
+		}
+	],
 	"attributes": {
+		"sample": {
+			"type": "boolean"
+		},
 		"borderWidth": {
 			"type": "number"
 		},
@@ -317,6 +330,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": ["", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"blockWidth": {
@@ -441,7 +455,6 @@
 	"viewScript": "bpbtb-blocks-view",
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
 		"bpbtb-blocks-view"
 	]
 }

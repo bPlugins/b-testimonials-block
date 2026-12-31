@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/review-badge-widget",
 	"title": "Floating Review Badge",
-	"description": "Corner / floating trust review badge widget.",
+	"description": "Your rating and review count in one badge.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"
@@ -13,7 +13,20 @@
 		"review-badge-widget"
 	],
 	"textdomain": "b-testimonials-block",
+	"variations": [
+		{
+			"name": "sample",
+			"isDefault": true,
+			"scope": [ "inserter" ],
+			"attributes": {
+				"sample": true
+			}
+		}
+	],
 	"attributes": {
+		"sample": {
+			"type": "boolean"
+		},
 		"borderWidth": {
 			"type": "number"
 		},
@@ -311,6 +324,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": ["", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"blockWidth": {
@@ -511,7 +525,6 @@
 	"viewScript": "bpbtb-blocks-view",
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
 		"bpbtb-blocks-view"
 	]
 }

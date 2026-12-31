@@ -40,7 +40,7 @@ const ColorsPanel = ({ attributes = {}, setAttributes, layout, exclude = [] }) =
         "width" === type ? (
           <RangeControl
             key={attr}
-            className="mb10"
+            className="bPlMB10"
             label={label}
             value={attributes[attr]}
             onChange={(val) => setAttributes({ [attr]: val })}
@@ -52,7 +52,7 @@ const ColorsPanel = ({ attributes = {}, setAttributes, layout, exclude = [] }) =
         ) : (
           <ColorControl
             key={attr}
-            className="mb10"
+            className="bPlMB10"
             label={label}
             value={attributes[attr]}
             onChange={(val) => setAttributes({ [attr]: val })}

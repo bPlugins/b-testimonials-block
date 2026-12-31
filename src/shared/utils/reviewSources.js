@@ -43,7 +43,7 @@ export const GENERIC_BADGE_LAYOUT = "review-badge-widget";
 /**
  * Platforms whose fetch also returns individual review text.
  *
- * Mirror of BPBTB_Review_Sources::PLATFORMS_WITH_REVIEWS. Facebook's own
+ * The platforms whose reviews can be shown. Facebook's own
  * `/ratings` edge hands over real reviews the same way Google does, once the
  * stored token has been traded for a Page token (PHP's
  * facebook_page_token()). Trustpilot and G2's badge scope never exposes
@@ -56,7 +56,8 @@ export const PLATFORMS_WITH_QUOTES = ["google", "facebook"];
  * Platforms whose site-wide figure comes from their API. The others use the
  * figure typed into the block.
  *
- * Mirror of the platforms without 'manual' in BPBTB_Review_Sources::platforms().
+ * The platforms in BPBTB_Review_Sources::platforms() that are read from an API
+ * without a separate developer plan.
  */
 export const LIVE_API_PLATFORMS = ["google", "facebook"];
 
@@ -68,27 +69,6 @@ export const LIVE_API_PLATFORMS = ["google", "facebook"];
  */
 export const platformSupportsQuotes = (platform) =>
   PLATFORMS_WITH_QUOTES.includes(platform);
-
-/**
- * Platforms that publish their own official embeddable widget (a badge or
- * TrustBox-style script, pasted once under Testimonials → Review Sources) as
- * an alternative to a typed score.
- *
- * G2's badge and Trustpilot's TrustBox are both documented, self-contained
- * widgets that need no credentials.
- *
- * Mirror of BPBTB_Review_Sources::PLATFORMS_WITH_EMBED.
- */
-export const PLATFORMS_WITH_EMBED = ["g2", "trustpilot"];
-
-/**
- * Does this platform offer an official embed widget as an alternative to Live?
- *
- * @param {string} platform Platform slug.
- * @return {boolean}
- */
-export const platformSupportsEmbed = (platform) =>
-  PLATFORMS_WITH_EMBED.includes(platform);
 
 /**
  * The five platforms, for the inspector's select.
@@ -359,7 +339,11 @@ export const resolveBadge = (layout, attributes = {}, stats = {}) => {
   const manualScore = attributes.badgeScore || "";
   const manualCount = attributes.badgeCount || "";
 
-  const total = preset.thirdParty ? 0 : Number(stats.total) || 0;
+  // A new badge counts saved testimonials only: its own item is a sample.
+  const noOwnTotal =
+    preset.thirdParty ||
+    (undefined !== attributes.sample && "cpt" !== attributes.dataSource);
+  const total = noOwnTotal ? 0 : Number(stats.total) || 0;
   const localAvg = stats.avg;
 
   // Live only when the block asked for it. `ratingSource` defaults to "live",
@@ -480,7 +464,7 @@ export const resolveBadge = (layout, attributes = {}, stats = {}) => {
  * saved attribute, since there is no live fetch to inject it on every request.
  * It is a flat list, typed in by hand for a platform whose API never hands
  * over review text (Facebook, Trustpilot, G2, Capterra -- see
- * PLATFORMS_WITH_REVIEWS), so there is nothing to curate or cap: every quote
+ * PLATFORMS_WITH_QUOTES), so there is nothing to curate or cap: every quote
  * with text is shown, in the order the author put them in.
  *
  * @param {Object} attributes Block attributes, with `liveReviews` merged in.

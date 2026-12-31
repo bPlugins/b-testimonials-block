@@ -21,8 +21,8 @@ import { __ } from "@wordpress/i18n";
  *                 not.
  *   Style.js   -- which selector the control's CSS lands on. The card, image,
  *                 name, designation and review-text rules are all scoped to
- *                 `.layoutSection .single`, and the grid-gap rule to
- *                 `.layoutSection`, so a layout that builds its own wrapper gets
+ *                 `.bpbtb-layoutSection .bpbtb-single`, and the grid-gap rule to
+ *                 `.bpbtb-layoutSection`, so a layout that builds its own wrapper gets
  *                 none of them however it renders its cards.
  *
  * A control is offered only where both agree it moves a pixel.
@@ -47,10 +47,10 @@ const THEMED = {
 };
 
 /**
- * What a layout gets for wrapping its cards in `.layoutSection`.
+ * What a layout gets for wrapping its cards in `.bpbtb-layoutSection`.
  *
  * Everything here is a Style.js rule scoped to that wrapper or to
- * `.layoutSection .single`, plus the column classes the wrapper's grid reads.
+ * `.bpbtb-layoutSection .bpbtb-single`, plus the column classes the wrapper's grid reads.
  */
 const SECTIONED = {
   columns: true,
@@ -67,8 +67,8 @@ const SECTIONED = {
 const FULL = { ...THEMED, ...SECTIONED };
 
 /**
- * The card-level half of SECTIONED: everything Style.js writes against `.single`
- * itself, with none of the rules that need the `.layoutSection` wrapper (the
+ * The card-level half of SECTIONED: everything Style.js writes against `.bpbtb-single`
+ * itself, with none of the rules that need the `.bpbtb-layoutSection` wrapper (the
  * column tracks and the grid gap).
  */
 const CARD_STYLE = {
@@ -81,7 +81,7 @@ const CARD_STYLE = {
 };
 
 /**
- * The single-widget blocks whose whole widget is `.btb-badge-card`, which is one
+ * The single-widget blocks whose whole widget is `.bpbtb-badge-card`, which is one
  * of the seven selectors the Card panel's background/padding/border/shadow rule
  * names.
  *
@@ -89,8 +89,8 @@ const CARD_STYLE = {
  * stylesheet literal: the heading at 17px/700, the secondary line at 13px, the
  * score at 18px/800 and the star row at 16px, none of them reachable from the
  * sidebar. Two of those four map onto shared roles -- Style.js names
- * `.btb-badge-title` alongside the other Name parts and `.btb-badge-desc` /
- * `.btb-badge-rating .count` alongside the Designation ones -- so those two
+ * `.bpbtb-badge-title` alongside the other Name parts and `.bpbtb-badge-desc` /
+ * `.bpbtb-badge-rating .bpbtb-badge-count` alongside the Designation ones -- so those two
  * panels are offered here. The score and the stars have no shared role and get
  * their own panel instead.
  *
@@ -100,7 +100,7 @@ const CARD_STYLE = {
 const BADGE = { cardBox: true, nameStyle: true, degStyle: true };
 
 export const LAYOUT_CONTROLS = {
-  // -- Themed cards in `.layoutSection` -------------------------------------
+  // -- Themed cards in `.bpbtb-layoutSection` -------------------------------------
   // The five interchangeable arrangements, the slider variants, and the three
   // CSS-only variations of the default card list.
   default: FULL,
@@ -119,15 +119,15 @@ export const LAYOUT_CONTROLS = {
   "testimonials-popup-modal": FULL,
 
   // -- Themed cards in a bespoke wrapper ------------------------------------
-  // `.btb-timeline-card`, `.btb-hero-card` and `.btb-stacked-card` hold a real
-  // `.single` with no `.layoutSection` above it. That used to cost them the
+  // `.bpbtb-timeline-card`, `.bpbtb-hero-card` and `.bpbtb-stacked-card` hold a real
+  // `.bpbtb-single` with no `.bpbtb-layoutSection` above it. That used to cost them the
   // Card, Image, Name, Designation and Review Text panels, because every rule
-  // behind those panels was scoped to `.layoutSection .single` and so reached
+  // behind those panels was scoped to `.bpbtb-layoutSection .bpbtb-single` and so reached
   // nothing here -- the hero card's avatar in particular ignored the Image
   // width and height entirely and rendered at its natural size.
   //
-  // Style.js names `.single` on its own now, so all five reach these three. The
-  // grid-gap rule is still scoped to `.layoutSection`, which is why `gaps` stays
+  // Style.js names `.bpbtb-single` on its own now, so all five reach these three. The
+  // grid-gap rule is still scoped to `.bpbtb-layoutSection`, which is why `gaps` stays
   // off.
   "testimonials-timeline": { ...THEMED, ...CARD_STYLE },
   // The secondary grid below the hero card carries the `columns-*` classes,
@@ -136,22 +136,22 @@ export const LAYOUT_CONTROLS = {
   "testimonials-card-stack": { ...THEMED, ...CARD_STYLE },
 
   // -- Bespoke markup ------------------------------------------------------
-  // Renders its own `.btb-avatar-*` parts, which Style.js names alongside the
-  // `.single` ones for exactly this reason, and `.btb-avatar-list-wrapper` is
+  // Renders its own `.bpbtb-avatar-*` parts, which Style.js names alongside the
+  // `.bpbtb-single` ones for exactly this reason, and `.bpbtb-avatar-list-wrapper` is
   // in the Card rule. Its three parts are always rendered, so no toggle for
   // them would do anything.
   // Every entry below gained controls when Style.js stopped naming only
-  // `.single .name` and friends and started naming each layout's own classes as
+  // `.bpbtb-single .bpbtb-name` and friends and started naming each layout's own classes as
   // well. Before that the stylesheet's hardcoded font sizes and avatar sizes
   // were the only values in play, which is what made the panels look dead; those
   // values now live in each block's attribute defaults, so an untouched block
   // renders as it always did and the control owns the property from there.
   //
   // None of the four below sets `imageBorder`. Avatar *size* reaches their own
-  // classes, but the border rule is still scoped to `.single .img`, so the Image
+  // classes, but the border rule is still scoped to `.bpbtb-single .bpbtb-img`, so the Image
   // panel's Border control moved nothing on them -- measured on each. Widening
   // that rule would repaint rings these layouts define themselves (the avatar
-  // list's `--btb-border` ring, the bubble's accent ring), so the control is
+  // list's `--bpbtb-border` ring, the bubble's accent ring), so the control is
   // hidden rather than left half-working.
   "testimonials-avatar-list": {
     cardBox: true,
@@ -160,8 +160,8 @@ export const LAYOUT_CONTROLS = {
     degStyle: true,
     textStyle: true,
   },
-  // `.btb-toast-text` and `.btb-toast-meta` are the message and its byline, and
-  // `.btb-toast-avatar` the photo beside them.
+  // `.bpbtb-toast-text` and `.bpbtb-toast-meta` are the message and its byline, and
+  // `.bpbtb-toast-avatar` the photo beside them.
   "social-proof-toast": {
     cardBox: true,
     image: true,
@@ -176,7 +176,7 @@ export const LAYOUT_CONTROLS = {
     degStyle: true,
     textStyle: true,
   },
-  // `.btb-case-study-grid` takes its track count from the global `columns-*`
+  // `.bpbtb-case-study-grid` takes its track count from the global `columns-*`
   // classes, but its gap is the stylesheet's own.
   "case-study-card": {
     columns: true,
@@ -193,7 +193,7 @@ export const LAYOUT_CONTROLS = {
   // The bubble's name is accent-coloured by design, so it takes the Name
   // typography without the Name colour; no Designation part is rendered.
   //
-  // `gaps` is on despite the missing `.layoutSection`: the bubbles sit in a
+  // `gaps` is on despite the missing `.bpbtb-layoutSection`: the bubbles sit in a
   // wrapping flex row spaced by a gap, so both controls have something real to
   // move, and Style.js names that wrapper directly. The block's own gap
   // defaults were lowered to the 20px the stylesheet had been using, so an
@@ -216,7 +216,7 @@ export const LAYOUT_CONTROLS = {
   },
   // Question / answer / author map onto Name, Review Text and Designation.
   //
-  // No Card panel: `.btb-faq-item` is where it would land, and the stylesheet
+  // No Card panel: `.bpbtb-faq-item` is where it would land, and the stylesheet
   // recolours that border on `[open]` to mark the expanded row. An ID-scoped
   // border from the Card panel outranks the `[open]` rule, so offering it would
   // trade the open-state indicator for a box control.
@@ -349,7 +349,7 @@ export const SCORED_BADGE_LAYOUTS = [
  * The layouts whose widget is narrower than the column it sits in.
  *
  * A review badge paints around 280px and the toast 380px, both shrink-to-fit --
- * `.btb-badge-card` is `display: inline-flex` and `.btb-toast-card` carries a
+ * `.bpbtb-badge-card` is `display: inline-flex` and `.bpbtb-toast-card` carries a
  * 380px max-width -- so in a full-width column they sit against the left edge
  * with empty space beside them, and nothing in the sidebar moved them. Every
  * other layout is a grid, a slider or a card that fills its column, where an

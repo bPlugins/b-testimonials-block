@@ -2,7 +2,7 @@
 	"name": "b-testimonials",
 	"version": "1.0.8",
 	"description": "Boost your website's credibility with B Testimonials Block, effortlessly showcasing customer ratings and reviews.",
-	"license": "GPL-2.0-or-later",
+	"license": "GPL-3.0-or-later",
 	"main": "build/index.js",
 	"scripts": {
 		"packages-update": "wp-scripts packages-update",
@@ -22,9 +22,9 @@
 		"clean": "node -e \"require('fs').rmSync('build',{recursive:true,force:true})\""
 	},
 	"dependencies": {
-		"immer": "^11.2.14",
-		"react-responsive-masonry": "~2.9.0",
-		"react-router-dom": "^7.18.7",
+		"immer": "^11.2.26",
+		"react-responsive-masonry": "~2.9.1",
+		"react-router-dom": "^7.18.8",
 		"swiper": "^14.5.0"
 	},
 	"devDependencies": {

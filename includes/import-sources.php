@@ -1,52 +1,15 @@
 <?php
-/**
- * Bringing testimonials in from somewhere else.
- *
- * The three plugins that dominate this niche between them hold several hundred
- * thousand sites' testimonials, and all three charge for the importer that would
- * let someone leave. That is the moat, and this is the bridge over it: reading
- * their storage is free, it is one-way, and it changes nothing on their side.
- *
- * Nothing here deletes, edits or deactivates anything belonging to another
- * plugin. A migration that breaks the thing you migrated from is not a
- * migration, it is a hostage situation -- and someone who tries this and does
- * not like the result must be able to simply carry on as before.
- *
- * Re-running an import is safe. Every testimonial created here remembers where
- * it came from, and a row already imported is skipped rather than duplicated, so
- * "import" doubles as "import whatever has been added since".
- *
- * @package b-testimonials-block
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 class BPBTB_Import_Sources {
-
-	/**
-	 * Meta recording which plugin a testimonial was imported from.
-	 */
 	const SOURCE_META = '_bpbtb_import_source';
-
-	/**
-	 * Meta recording the post or comment ID it was imported from.
-	 */
 	const SOURCE_ID_META = '_bpbtb_import_source_id';
+	const STATUSES = [ 'publish', 'future', 'draft', 'pending', 'private' ];
 
-	/**
-	 * Post-type sources, as data.
-	 *
-	 * Each entry says where a plugin keeps its testimonials and which meta keys
-	 * hold the parts we need. Several keys per field, tried in order, because
-	 * these plugins have renamed their meta across major versions and a site
-	 * that has been upgraded in place can hold either -- Site Reviews in
-	 * particular has moved its storage more than once, so its keys are listed
-	 * oldest-last and the first one that answers wins.
-	 *
-	 * Adding a fourth source is one array entry, not a new method.
-	 */
+
 	private static function post_type_sources() {
 		return [
 			'strong-testimonials' => [
@@ -58,32 +21,10 @@ class BPBTB_Import_Sources {
 				'rating'    => [ 'star_rating', 'rating' ],
 				'plugin'    => 'strong-testimonials/strong-testimonials.php',
 			],
-			'real-testimonials'   => [
-				'label'     => 'Real Testimonials',
-				'post_type' => 'sp_testimonial',
-				'name'      => [ 'sp_testimonial_client_name' ],
-				'job'       => [ 'sp_testimonial_client_designation' ],
-				'company'   => [ 'sp_testimonial_client_company' ],
-				'rating'    => [ 'sp_testimonial_client_rating', 'sp_testimonial_rating' ],
-				'plugin'    => 'testimonial-free/testimonial-free.php',
-			],
-			'site-reviews'        => [
-				'label'     => 'Site Reviews',
-				'post_type' => 'site-review',
-				'name'      => [ '_author', '_review_author', 'author' ],
-				'job'       => [],
-				'company'   => [],
-				'rating'    => [ '_rating', '_review_rating', 'rating' ],
-				'plugin'    => 'site-reviews/site-reviews.php',
-			],
 		];
 	}
 
-	/**
-	 * Every source that can be imported from, post types and WooCommerce alike.
-	 *
-	 * @return array[]
-	 */
+
 	public static function all() {
 		$sources = self::post_type_sources();
 
@@ -93,32 +34,15 @@ class BPBTB_Import_Sources {
 			'plugin'    => 'woocommerce/woocommerce.php',
 		];
 
-		/**
-		 * Sources offered on the import screen.
-		 *
-		 * @param array[] $sources Source definitions keyed by slug.
-		 */
+
 		return (array) apply_filters( 'bpbtb_import_sources', $sources );
 	}
 
-	/**
-	 * How many testimonials a source is holding, and how many we already took.
-	 *
-	 * Counts rather than a boolean, because "Strong Testimonials: 42 found, 42
-	 * already imported" is the only version of this screen that tells someone
-	 * whether pressing the button will do anything.
-	 *
-	 * @return array[] Keyed by slug: label, available, imported.
-	 */
+
 	public static function survey() {
 		$out = [];
 
 		foreach ( self::all() as $slug => $source ) {
-			/*
-			 * A source that lives somewhere other than a post type -- a remote
-			 * platform, say -- says how to count itself. Everything on this site
-			 * falls through to the post-type count as before.
-			 */
 			if ( isset( $source['count_callback'] ) && is_callable( $source['count_callback'] ) ) {
 				$available = (int) call_user_func( $source['count_callback'] );
 			} else {
@@ -141,17 +65,7 @@ class BPBTB_Import_Sources {
 		return $out;
 	}
 
-	/**
-	 * Published posts of a type, without registering the type ourselves.
-	 *
-	 * wp_count_posts() needs the post type registered, and a source plugin that
-	 * has been deactivated no longer registers its own -- which is exactly the
-	 * case someone migrating is most likely to be in. Counted directly so that
-	 * the testimonials of a switched-off plugin are still reachable.
-	 *
-	 * @param string $post_type Post type.
-	 * @return int
-	 */
+
 	private static function count_posts( $post_type ) {
 		global $wpdb;
 
@@ -168,11 +82,7 @@ class BPBTB_Import_Sources {
 		);
 	}
 
-	/**
-	 * Approved WooCommerce product reviews.
-	 *
-	 * @return int
-	 */
+
 	private static function count_woo_reviews() {
 		global $wpdb;
 
@@ -182,12 +92,7 @@ class BPBTB_Import_Sources {
 		);
 	}
 
-	/**
-	 * How many testimonials we already hold from a given source.
-	 *
-	 * @param string $slug Source slug.
-	 * @return int
-	 */
+
 	public static function count_imported( $slug ) {
 		global $wpdb;
 
@@ -203,16 +108,7 @@ class BPBTB_Import_Sources {
 		);
 	}
 
-	/**
-	 * The source IDs already imported from one source.
-	 *
-	 * Fetched in one query and held for the length of the import, rather than a
-	 * lookup per row: importing four hundred reviews should not mean four
-	 * hundred round trips to answer a question one query answers.
-	 *
-	 * @param string $slug Source slug.
-	 * @return array Map of source ID => true.
-	 */
+
 	private static function already_imported( $slug ) {
 		global $wpdb;
 
@@ -232,13 +128,6 @@ class BPBTB_Import_Sources {
 		return $ids ? array_fill_keys( array_map( 'strval', $ids ), true ) : [];
 	}
 
-	/**
-	 * First non-empty value among several meta keys.
-	 *
-	 * @param int      $post_id Post ID.
-	 * @param string[] $keys    Candidate meta keys, best first.
-	 * @return string
-	 */
 	private static function meta( $post_id, $keys ) {
 		foreach ( (array) $keys as $key ) {
 			$value = get_post_meta( $post_id, $key, true );
@@ -256,26 +145,11 @@ class BPBTB_Import_Sources {
 		return '';
 	}
 
-	/**
-	 * Read one source into our own testimonial shape.
-	 *
-	 * @param string $slug Source slug.
-	 * @return array[] Rows: source_id, name, content, job, company, rating, image_id.
-	 */
 	public static function read( $slug ) {
 		if ( 'woocommerce' === $slug ) {
 			return self::read_woo();
 		}
 
-		/**
-		 * Rows for a source that is not a local post type.
-		 *
-		 * Returning an array here short-circuits the post-type reader below, so
-		 * a remote platform can be added without this file knowing anything
-		 * about it. Null means "not mine, carry on".
-		 *
-		 * @param array|null $rows Normalised rows, or null.
-		 */
 		$external = apply_filters( 'bpbtb_import_read_' . sanitize_key( $slug ), null );
 
 		if ( is_array( $external ) ) {
@@ -292,13 +166,10 @@ class BPBTB_Import_Sources {
 
 		global $wpdb;
 
-		// Direct, not get_posts(): a deactivated source plugin no longer
-		// registers its post type, and WP_Query returns nothing for one it does
-		// not know.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- see count_posts().
 		$posts = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT ID, post_title, post_content, post_excerpt, post_date, post_status FROM {$wpdb->posts}
+				"SELECT ID, post_title, post_content, post_excerpt, post_date, post_status, post_password FROM {$wpdb->posts}
 				 WHERE post_type = %s AND post_status IN ( 'publish', 'draft', 'pending', 'private' )
 				 ORDER BY post_date ASC",
 				$source['post_type']
@@ -310,13 +181,6 @@ class BPBTB_Import_Sources {
 		foreach ( $posts as $post ) {
 			$name = self::meta( $post->ID, $source['name'] );
 
-			/*
-			 * Whether the title is the person or the review is not consistent
-			 * between these plugins, or even between two rows of the same one.
-			 * When no name meta answered, the title is the best candidate for
-			 * the name -- unless the body is empty, in which case the title is
-			 * evidently the review itself and there is no name to be had.
-			 */
 			$content = trim( (string) $post->post_content );
 
 			if ( '' === $content ) {
@@ -346,21 +210,14 @@ class BPBTB_Import_Sources {
 				'date'      => (string) $post->post_date,
 				// Kept so an unmoderated review stays unmoderated here.
 				'status'    => 'publish' === $post->post_status ? 'publish' : ( 'private' === $post->post_status ? 'private' : 'pending' ),
+				'password'  => (string) $post->post_password,
 			];
 		}
 
 		return $rows;
 	}
 
-	/**
-	 * Read approved WooCommerce product reviews.
-	 *
-	 * The product being reviewed becomes the company line, which is what makes a
-	 * shop's reviews readable once they are out of their product context and
-	 * sitting together in a grid.
-	 *
-	 * @return array[]
-	 */
+
 	private static function read_woo() {
 		$comments = get_comments(
 			[
@@ -383,34 +240,28 @@ class BPBTB_Import_Sources {
 
 			$rating   = get_comment_meta( $comment->comment_ID, 'rating', true );
 			$verified = get_comment_meta( $comment->comment_ID, 'verified', true );
-			$product  = get_the_title( $comment->comment_post_ID );
+			$product  = get_post( $comment->comment_post_ID );
+			$public   = $product && 'publish' === $product->post_status && '' === $product->post_password;
 
 			$rows[] = [
 				'source_id' => (string) $comment->comment_ID,
 				'name'      => trim( (string) $comment->comment_author ),
 				'content'   => $content,
 				'job'       => $verified ? __( 'Verified buyer', 'b-testimonials-block' ) : '',
-				'company'   => (string) $product,
+				'company'   => $product ? $product->post_title : '',
 				'rating'    => is_numeric( $rating ) ? (float) $rating : 0,
 				// Product reviews carry no photo of the reviewer.
 				'image_id'  => 0,
 				'date'      => (string) $comment->comment_date,
+				// A review of a product visitors cannot open waits for approval.
+				'status'    => $public ? 'publish' : 'pending',
 			];
 		}
 
 		return $rows;
 	}
 
-	/**
-	 * Create testimonials from a source, skipping anything already taken.
-	 *
-	 * @param string $slug Source slug.
-	 * @return array {
-	 *     @type int $imported Newly created.
-	 *     @type int $skipped  Already present.
-	 *     @type int $total    Rows read.
-	 * }
-	 */
+
 	public static function import( $slug ) {
 		$rows    = self::read( $slug );
 		$seen    = self::already_imported( $slug );
@@ -436,34 +287,63 @@ class BPBTB_Import_Sources {
 	}
 
 	/**
-	 * Create one testimonial from a normalised row.
-	 *
-	 * @param string $slug Source slug, or '' for a CSV row.
-	 * @param array  $row  Normalised row.
-	 * @return int|false New post ID, or false.
+	 * A testimonial without a name is titled with its first words.
 	 */
+	private static function title( $name, $content ) {
+		return '' !== $name ? $name : wp_trim_words( wp_strip_all_tags( $content ), 6, '...' );
+	}
+
+	/**
+	 * One name with one review, however it is spaced or encoded.
+	 */
+	private static function fingerprint( $title, $content ) {
+		$text = html_entity_decode( wp_strip_all_tags( $title . '|' . $content ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+		return md5( strtolower( (string) preg_replace( '/\s+/', '', $text ) ) );
+	}
+
+	/**
+	 * Fingerprints of the testimonials already here, trashed ones left out.
+	 */
+	private static function existing_fingerprints() {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- see count_posts().
+		$posts = $wpdb->get_results( "SELECT post_title, post_content FROM {$wpdb->posts} WHERE post_type = 'testimonial' AND post_status IN ( 'publish', 'future', 'draft', 'pending', 'private' )" );
+		$seen  = [];
+
+		foreach ( $posts as $post ) {
+			$seen[ self::fingerprint( $post->post_title, $post->post_content ) ] = true;
+		}
+
+		return $seen;
+	}
+
 	public static function create( $slug, $row ) {
 		$name    = sanitize_text_field( (string) ( $row['name'] ?? '' ) );
 		$content = wp_kses_post( (string) ( $row['content'] ?? '' ) );
+		$status  = $row['status'] ?? '';
 
 		if ( '' === trim( wp_strip_all_tags( $content ) ) && '' === $name ) {
 			return false;
 		}
 
-		// Slashed, because wp_insert_post() unslashes and would drop backslashes.
+		$time = ! empty( $row['date'] ) && is_string( $row['date'] ) ? strtotime( $row['date'] ) : false;
+
+		// Without a date there is nothing to schedule it for.
+		if ( 'future' === $status && ! $time ) {
+			$status = 'pending';
+		}
+
 		$post_id = wp_insert_post(
 			wp_slash(
 				[
-					'post_type'    => 'testimonial',
-					// A testimonial with no name still needs a title to be findable
-					// in the admin list, so the opening words of the review stand in.
-					'post_title'   => '' !== $name ? $name : wp_trim_words( wp_strip_all_tags( $content ), 6, '...' ),
-					'post_content' => $content,
-					// CSV and review-site rows carry no status and are published, as
-					// before. Rows from another plugin keep theirs: a review still
-					// waiting for approval there must not go live here.
-					'post_status'  => in_array( $row['status'] ?? '', [ 'pending', 'private' ], true ) ? $row['status'] : 'publish',
-					'post_date'    => ! empty( $row['date'] ) ? (string) $row['date'] : '',
+					'post_type'     => 'testimonial',
+					'post_title'    => self::title( $name, $content ),
+					'post_content'  => $content,
+					'post_status'   => in_array( $status, self::STATUSES, true ) ? $status : 'publish',
+					'post_date'     => $time ? gmdate( 'Y-m-d H:i:s', $time ) : '',
+					'post_password' => 'private' === $status ? '' : substr( (string) ( $row['password'] ?? '' ), 0, 255 ),
 				]
 			),
 			true
@@ -475,16 +355,14 @@ class BPBTB_Import_Sources {
 
 		$rating = isset( $row['rating'] ) && is_numeric( $row['rating'] ) ? (float) $row['rating'] : 0;
 
-		if ( $rating > 0 ) {
-			update_post_meta( $post_id, 'bpbtb_rating', round( min( 5, max( 0, $rating ) ), 1 ) );
-		}
+		update_post_meta( $post_id, 'bpbtb_rating', bpbtb_sanitize_rating( $rating ) );
 
 		if ( ! empty( $row['job'] ) ) {
-			update_post_meta( $post_id, 'bpbtb_designation', sanitize_text_field( (string) $row['job'] ) );
+			update_post_meta( $post_id, 'bpbtb_designation', wp_slash( sanitize_text_field( (string) $row['job'] ) ) );
 		}
 
 		if ( ! empty( $row['company'] ) ) {
-			update_post_meta( $post_id, 'bpbtb_company', sanitize_text_field( (string) $row['company'] ) );
+			update_post_meta( $post_id, 'bpbtb_company', wp_slash( sanitize_text_field( (string) $row['company'] ) ) );
 		}
 
 		/*
@@ -504,25 +382,16 @@ class BPBTB_Import_Sources {
 		return $post_id;
 	}
 
-	/**
-	 * The CSV column order, used for both export and import.
-	 *
-	 * @return string[]
-	 */
 	public static function csv_columns() {
-		return [ 'name', 'designation', 'company', 'rating', 'review', 'image_url', 'date' ];
+		return [ 'name', 'designation', 'company', 'rating', 'review', 'image_url', 'date', 'status', 'password' ];
 	}
 
-	/**
-	 * Every testimonial as CSV rows, header first.
-	 *
-	 * @return array[]
-	 */
+
 	public static function export_rows() {
 		$posts = get_posts(
 			[
 				'post_type'      => 'testimonial',
-				'post_status'    => [ 'publish', 'draft', 'pending', 'private' ],
+				'post_status'    => self::STATUSES,
 				'posts_per_page' => -1,
 				'orderby'        => 'date',
 				'order'          => 'ASC',
@@ -533,24 +402,22 @@ class BPBTB_Import_Sources {
 
 		foreach ( $posts as $post ) {
 			$rows[] = [
-				get_the_title( $post ),
+				$post->post_title,
 				(string) get_post_meta( $post->ID, 'bpbtb_designation', true ),
 				(string) get_post_meta( $post->ID, 'bpbtb_company', true ),
-				(string) get_post_meta( $post->ID, 'bpbtb_rating', true ),
+				(string) bpbtb_get_rating( $post->ID ),
 				$post->post_content,
 				(string) get_the_post_thumbnail_url( $post->ID, 'full' ),
 				$post->post_date,
+				$post->post_status,
+				$post->post_password,
 			];
 		}
 
-		/*
-		 * Names and reviews come from visitors. A cell that starts with =, +,
-		 * -, @, a tab or a return is run as a formula by Excel and Sheets, so
-		 * it gets a leading quote and opens as plain text.
-		 */
 		foreach ( $rows as $r => $row ) {
 			foreach ( $row as $c => $cell ) {
-				if ( is_string( $cell ) && '' !== $cell && false !== strpos( "=+-@\t\r", $cell[0] ) ) {
+				// A cell that already starts with the guard gets one more, as import takes one off.
+				if ( is_string( $cell ) && preg_match( "/^'*[=+\\-@\t\r]/", $cell ) ) {
 					$rows[ $r ][ $c ] = "'" . $cell;
 				}
 			}
@@ -559,17 +426,6 @@ class BPBTB_Import_Sources {
 		return $rows;
 	}
 
-	/**
-	 * Map a CSV header to our field names.
-	 *
-	 * People export from all sorts of places, and a column called "Author",
-	 * "Client" or "Reviewer" means the same thing. Matching on a normalised
-	 * label rather than an exact string is the difference between an import that
-	 * works and a support ticket.
-	 *
-	 * @param array $header Raw header cells.
-	 * @return array Position => field name.
-	 */
 	public static function map_header( $header ) {
 		$aliases = [
 			'name'          => 'name',
@@ -609,6 +465,10 @@ class BPBTB_Import_Sources {
 			'date'          => 'date',
 			'created'       => 'date',
 			'published'     => 'date',
+			'status'        => 'status',
+			'post_status'   => 'status',
+			'password'      => 'password',
+			'post_password' => 'password',
 		];
 
 		$map = [];
@@ -627,16 +487,7 @@ class BPBTB_Import_Sources {
 		return $map;
 	}
 
-	/**
-	 * Create testimonials from parsed CSV rows.
-	 *
-	 * @param array[] $rows Rows, header included.
-	 * @return array {
-	 *     @type int    $imported Created.
-	 *     @type int    $skipped  Rows with nothing usable in them.
-	 *     @type string $error    Reason the file could not be used at all.
-	 * }
-	 */
+
 	public static function import_csv_rows( $rows ) {
 		$rows = array_values( array_filter( (array) $rows, 'is_array' ) );
 
@@ -644,7 +495,7 @@ class BPBTB_Import_Sources {
 			return [
 				'imported' => 0,
 				'skipped'  => 0,
-				'error'    => __( 'That file has no rows under its header.', 'b-testimonials-block' ),
+				'error'    => 'no-rows',
 			];
 		}
 
@@ -654,12 +505,14 @@ class BPBTB_Import_Sources {
 			return [
 				'imported' => 0,
 				'skipped'  => 0,
-				'error'    => __( 'No column in that file looks like a name or a review. Expected a header row with columns such as Name, Review and Rating.', 'b-testimonials-block' ),
+				'error'    => 'no-columns',
 			];
 		}
 
 		$imported = 0;
 		$skipped  = 0;
+		$seen     = self::existing_fingerprints();
+		$out_of   = self::rating_scale( $rows, $map );
 
 		foreach ( $rows as $cells ) {
 			$row = [
@@ -683,7 +536,12 @@ class BPBTB_Import_Sources {
 					continue;
 				}
 
-				$row[ $field ] = $value;
+				if ( 'rating' === $field ) {
+					$number = self::csv_number( $value );
+					$value  = is_numeric( $number ) && ! self::names_scale( $value ) ? (float) $number * 5 / $out_of : $number;
+				}
+
+				$row[ $field ] = 'status' === $field ? self::csv_status( $value ) : $value;
 			}
 
 			if ( '' === $row['name'] && '' === $row['content'] ) {
@@ -691,7 +549,18 @@ class BPBTB_Import_Sources {
 				continue;
 			}
 
+			$name    = sanitize_text_field( $row['name'] );
+			$content = wp_kses_post( $row['content'] );
+
+			$print   = self::fingerprint( self::title( $name, $content ), $content );
+
+			if ( isset( $seen[ $print ] ) ) {
+				$skipped++;
+				continue;
+			}
+
 			if ( self::create( '', $row ) ) {
+				$seen[ $print ] = true;
 				$imported++;
 			} else {
 				$skipped++;
@@ -702,19 +571,104 @@ class BPBTB_Import_Sources {
 			'imported' => $imported,
 			'skipped'  => $skipped,
 			'error'    => '',
+			'out_of'   => $out_of,
 		];
 	}
 
 	/**
-	 * Resolve a media-library URL back to its attachment.
+	 * The scale the ratings of a CSV file use: 5, 10 or 100. A file reads as
+	 * out of 100 only when every rating is above 5, so one typing mistake in a
+	 * file of stars does not shrink the others.
 	 *
-	 * Only local attachments. A CSV from another site can name any URL at all,
-	 * and downloading one on the strength of a spreadsheet cell would let an
-	 * uploaded file reach out to an arbitrary host from the server.
-	 *
-	 * @param string $url Image URL.
-	 * @return int Attachment ID, or 0.
+	 * @param array $rows Data rows.
+	 * @param array $map  Column number to field name.
+	 * @return int
 	 */
+	private static function rating_scale( $rows, $map ) {
+		$ratings = [];
+
+		foreach ( array_keys( $map, 'rating', true ) as $column ) {
+			foreach ( $rows as $cells ) {
+				$value  = trim( (string) ( $cells[ $column ] ?? '' ) );
+				$number = self::csv_number( $value );
+
+				if ( is_numeric( $number ) && $number > 0 && ! self::names_scale( $value ) ) {
+					$ratings[] = (float) $number;
+				}
+			}
+		}
+
+		$highest = $ratings ? max( $ratings ) : 0;
+
+		if ( $highest > 5 && $highest <= 10 ) {
+			return 10;
+		}
+
+		return $highest > 10 && $highest <= 100 && min( $ratings ) > 5 ? 100 : 5;
+	}
+
+	// "8/10" and "4 stars" say what they are out of, so the scale of the file is not for them.
+	private static function names_scale( $value ) {
+		return 1 === preg_match( '~(?:/|out of)\s*0*[1-9]|star~i', $value );
+	}
+
+	/**
+	 * A rating cell as a number: "4,5" is 4.5, "4 stars" is 4, and "8/10" or
+	 * "8 out of 10" is 4, as such a cell names its own scale.
+	 *
+	 * @param string $value Cell value.
+	 * @return string The cell itself when it is something else.
+	 */
+	private static function csv_number( $value ) {
+		if ( ! preg_match( '~^(\d+(?:[.,]\d+)?)\s*(?:(?:/|out of)\s*(\d+))?\s*(?:stars?)?$~i', $value, $part ) ) {
+			return $value;
+		}
+
+		$number = str_replace( ',', '.', $part[1] );
+		$scale  = (int) ( $part[2] ?? 0 );
+
+		return $scale ? (string) ( (float) $number * 5 / $scale ) : $number;
+	}
+
+	/**
+	 * Text as UTF-8. Excel on Windows saves a plain CSV in Windows-1252.
+	 *
+	 * @param string $text Cell value.
+	 * @return string
+	 */
+	public static function utf8( $text ) {
+		if ( preg_match( '//u', $text ) ) {
+			return $text;
+		}
+
+		if ( function_exists( 'mb_convert_encoding' ) ) {
+			return (string) mb_convert_encoding( $text, 'UTF-8', 'Windows-1252' );
+		}
+
+		return function_exists( 'iconv' ) ? (string) iconv( 'Windows-1252', 'UTF-8//IGNORE', $text ) : $text;
+	}
+
+	/**
+	 * The post status for a CSV row. A file without a status column publishes,
+	 * and a status this plugin does not know waits for review.
+	 *
+	 * @param string $status Cell value.
+	 * @return string
+	 */
+	private static function csv_status( $status ) {
+		$status = strtolower( $status );
+
+		if ( in_array( $status, [ '', 'publish', 'published', 'approved', 'active' ], true ) ) {
+			return 'publish';
+		}
+
+		if ( 'scheduled' === $status ) {
+			return 'future';
+		}
+
+		return in_array( $status, self::STATUSES, true ) ? $status : 'pending';
+	}
+
 	private static function attachment_id_from_url( $url ) {
 		$url = esc_url_raw( $url );
 

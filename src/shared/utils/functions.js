@@ -22,11 +22,11 @@ export const getStar = (value, color) => {
         const filled = Math.max(0, Math.min(1, score - (i - 1))) * 100;
 
         rating.push(
-            <span key={i} className="btbStar">
+            <span key={i} className="bpbtbStar">
                 {star('#ccc')}
 
                 {filled > 0 && (
-                    <span className="btbStarFill" style={{ width: `${filled}%` }}>
+                    <span className="bpbtbStarFill" style={{ width: `${filled}%` }}>
                         {star(color)}
                     </span>
                 )}

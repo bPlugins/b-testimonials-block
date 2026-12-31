@@ -1,5 +1,5 @@
 @use './devices' as *;
-.bTestimonialStats {
+.bpbtb-testimonial-stats {
 	// minmax(0, 1fr) rather than a bare 1fr.
 	//
 	// A `1fr` track is really `minmax(auto, 1fr)`, so it refuses to shrink below
@@ -8,56 +8,56 @@
 	// pushed this block 130px past a 420px viewport and gave the whole page a
 	// horizontal scrollbar. Measured, and measured again at 0 after the change.
 	//
-	// Selectors here were the bare `.stats-grid`/`.stat-item`/`.stat-value`/
-	// `.stat-label` -- generic enough that a site running another stats/counter
+	// Selectors here were the bare `.bpbtb-ts-grid`/`.bpbtb-ts-item`/`.bpbtb-ts-value`/
+	// `.bpbtb-ts-label` -- generic enough that a site running another stats/counter
 	// widget under the same names could either bleed our grid onto its markup
 	// or, just as easily, have its own typography rule (very plausibly
 	// `!important`, which counter widgets favour to beat a theme's own text
 	// styles) land on top of ours and hollow out the big accent number, which
-	// is what happened live. `btb-ts-*` twins now carry the styling; the bare
+	// is what happened live. `bpbtb-ts-*` twins now carry the styling; the bare
 	// classes stay in the markup only for anyone who may already target them.
-	.btb-ts-grid {
+	.bpbtb-ts-grid {
 		display: grid;
-		gap: var(--row-gap, 30px) var(--col-gap, 30px);
-		grid-template-columns: repeat(var(--cols-d, 3), minmax(0, 1fr));
+		gap: var(--bpbtb-row-gap, 30px) var(--bpbtb-col-gap, 30px);
+		grid-template-columns: repeat(var(--bpbtb-cols-d, 3), minmax(0, 1fr));
 	}
 
 	// Card Surface, Border Color and Border Width are offered for this layout but
 	// had nothing to paint here -- they only ever reached the old front-end
 	// markup. Transparent and zero defaults leave a plain grid plain.
-	.btb-ts-item {
+	.bpbtb-ts-item {
 		text-align: center;
-		background: var(--btb-surface, transparent);
-		border: var(--btb-border-width, 0px) solid var(--btb-border, transparent);
+		background: var(--bpbtb-surface, transparent);
+		border: var(--bpbtb-border-width, 0px) solid var(--bpbtb-border, transparent);
 	}
 
-	.btb-ts-grid.has-surface .btb-ts-item {
+	.bpbtb-ts-grid.bpbtb-has-surface .bpbtb-ts-item {
 		padding: 20px 12px;
 		border-radius: 12px;
 	}
 
-	.btb-ts-value {
+	.bpbtb-ts-value {
 		font-size: 44px;
 		font-weight: 800;
 		line-height: 1.1;
-		color: var(--accent, #0575e6);
+		color: var(--bpbtb-item-accent, #0575e6);
 	}
 
-	.btb-ts-label {
+	.bpbtb-ts-label {
 		margin-top: 6px;
 		font-size: 16px;
-		color: var(--btb-muted, #7b7b7b);
+		color: var(--bpbtb-muted, #7b7b7b);
 	}
 
 	@media ( max-width: $tablet-max ) {
-		.btb-ts-grid {
-			grid-template-columns: repeat(var(--cols-t, 3), minmax(0, 1fr));
+		.bpbtb-ts-grid {
+			grid-template-columns: repeat(var(--bpbtb-cols-t, 3), minmax(0, 1fr));
 		}
 	}
 
 	@media ( max-width: $mobile-max ) {
-		.btb-ts-grid {
-			grid-template-columns: repeat(var(--cols-m, 1), minmax(0, 1fr));
+		.bpbtb-ts-grid {
+			grid-template-columns: repeat(var(--bpbtb-cols-m, 1), minmax(0, 1fr));
 		}
 	}
 }

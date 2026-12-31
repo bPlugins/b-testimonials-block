@@ -1,20 +1,23 @@
-import '../../shared/styles/frontend.scss';
-import '../../shared/view';
-import '../../shared/styles/form.scss';
 import { __ } from '@wordpress/i18n';
+import { fetchFreshNonces, isNonceError } from '../../shared/freshNonces';
+import ownEndpoint from '../../shared/utils/ownEndpoint';
 
 const setMessage = ( form, text, type ) => {
-	const msg = form.querySelector( '.btb-tform-msg' );
+	const msg = form.querySelector( '.bpbtb-tform-msg' );
 	if ( ! msg ) {
 		return;
 	}
 	msg.textContent = text;
-	msg.className = `btb-tform-msg is-${ type }`;
+	msg.className = `bpbtb-tform-msg is-${ type }`;
 };
 
+// The same limit as in includes/form-security.php. Checked here as well, because
+// a server can drop the whole request when the photo is over its own limit.
+const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
+
 const submitForm = async ( form ) => {
-	const submitBtn = form.querySelector( '.btb-tform-submit' );
-	const endpoint = form.dataset.endpoint;
+	const submitBtn = form.querySelector( '.bpbtb-tform-submit' );
+	const endpoint = ownEndpoint( window.bpbtbFormEndpoint, form.dataset.endpoint, 'bptmb/v1/submit' );
 
 	// Nothing to post to: render.php fills this in, so an empty value means
 	// stale cached markup rather than a visitor mistake.
@@ -24,19 +27,33 @@ const submitForm = async ( form ) => {
 	}
 
 	const data = new FormData( form );
-	if ( ! data.has( 'nonce' ) ) {
-		data.append( 'nonce', form.dataset.nonce || '' );
+	if ( data.get( 'image' )?.size > MAX_PHOTO_BYTES ) {
+		setMessage( form, __( 'The photo is too large. Please choose one up to 2 MB, or send your review without it.', 'b-testimonials-block' ), 'error' );
+		return;
 	}
+
+	// WordPress also reads the route from a field with this name.
+	Array.from( data.keys() )
+		.filter( ( key ) => /^\s*rest.route/i.test( key ) )
+		.forEach( ( key ) => data.delete( key ) );
+	const formNonce = data.get( 'nonce' ) || form.dataset.nonce || '';
 
 	// Cookie-authenticated REST requests must carry the REST nonce, or
 	// WordPress drops the current user to 0 for the duration of the
 	// request -- which makes the form's own nonce fail to verify for
 	// anyone logged in. Anonymous visitors are unaffected either way.
-	const restNonce =
-		form.dataset.restNonce ||
-		( window.wpApiSettings && window.wpApiSettings.nonce ) ||
-		'';
-	const headers = restNonce ? { 'X-WP-Nonce': restNonce } : {};
+	const restNonce = form.dataset.restNonce || '';
+
+	const send = async ( nonce, rest, credentials = 'same-origin' ) => {
+		data.set( 'nonce', nonce );
+		const res = await fetch( endpoint, {
+			method: 'POST',
+			body: data,
+			headers: rest ? { 'X-WP-Nonce': rest } : {},
+			credentials,
+		} );
+		return { res, json: await res.json() };
+	};
 
 	if ( submitBtn ) {
 		submitBtn.disabled = true;
@@ -44,16 +61,22 @@ const submitForm = async ( form ) => {
 	setMessage( form, '', '' );
 
 	try {
-		const res = await fetch( endpoint, {
-			method: 'POST',
-			body: data,
-			headers,
-			credentials: 'same-origin',
-		} );
-		const json = await res.json();
+		let { res, json } = await send( formNonce, restNonce );
+
+		// A cached page can hold expired nonces and an expired form token:
+		// get new ones and retry once.
+		if ( isNonceError( json.code ) || 'bpbtb_stale' === json.code ) {
+			const fresh = await fetchFreshNonces( endpoint, data.get( 'bpbtb_token' ) );
+			if ( fresh ) {
+				if ( fresh.token ) {
+					data.set( 'bpbtb_token', fresh.token );
+				}
+				( { res, json } = await send( fresh.form, fresh.rest, 'omit' ) );
+			}
+		}
 
 		if ( res.ok && json.success ) {
-			setMessage( form, form.dataset.success || json.message, 'success' );
+			setMessage( form, ( ! json.photoLost && form.dataset.success ) || json.message, 'success' );
 			form.reset();
 		} else if ( 'rest_cookie_invalid_nonce' === json.code ) {
 			// A page cached long enough for the nonce to expire. WordPress's
@@ -87,7 +110,7 @@ const submitForm = async ( form ) => {
 document.addEventListener(
 	'submit',
 	( e ) => {
-		const form = e.target?.closest?.( '.btb-tform' );
+		const form = e.target?.closest?.( '.bpbtb-tform' );
 		if ( ! form ) {
 			return;
 		}

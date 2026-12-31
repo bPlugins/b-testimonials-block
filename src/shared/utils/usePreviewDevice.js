@@ -1,4 +1,5 @@
 import { useSelect } from '@wordpress/data';
+import { columnCount } from './columnCount';
 
 /**
  * The device the editor's preview buttons are set to.
@@ -53,12 +54,12 @@ export const useDeviceKey = () => usePreviewDevice().toLowerCase();
  */
 export const colsForDevice = ( columns = {}, device = 'Desktop', rest = 3 ) => {
 	if ( 'Tablet' === device ) {
-		return columns?.tablet || rest;
+		return columnCount( columns?.tablet, rest );
 	}
 	if ( 'Mobile' === device ) {
-		return columns?.mobile || rest;
+		return columnCount( columns?.mobile, rest );
 	}
-	return columns?.desktop || rest;
+	return columnCount( columns?.desktop, rest );
 };
 
 export default usePreviewDevice;

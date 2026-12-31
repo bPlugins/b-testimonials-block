@@ -17,41 +17,41 @@ import { __ } from '@wordpress/i18n';
  */
 
 export const ROLES = {
-	brandColor: { cssVar: '--btb-accent', label: __( 'Accent', 'b-testimonials-block' ) },
-	surfaceColor: { cssVar: '--btb-surface', label: __( 'Card Surface', 'b-testimonials-block' ) },
+	brandColor: { cssVar: '--bpbtb-accent', label: __( 'Accent', 'b-testimonials-block' ) },
+	surfaceColor: { cssVar: '--bpbtb-surface', label: __( 'Card Surface', 'b-testimonials-block' ) },
 
 	// Outlines and separators were one role, so restyling a card's outline also
 	// restyled every table rule and section divider. They are independent now,
 	// each with its own width.
-	borderColor: { cssVar: '--btb-border', label: __( 'Border Color', 'b-testimonials-block' ) },
-	borderWidth: { cssVar: '--btb-border-width', label: __( 'Border Width', 'b-testimonials-block' ), type: 'width' },
-	dividerColor: { cssVar: '--btb-divider', label: __( 'Divider Color', 'b-testimonials-block' ) },
-	dividerWidth: { cssVar: '--btb-divider-width', label: __( 'Divider Width', 'b-testimonials-block' ), type: 'width' },
+	borderColor: { cssVar: '--bpbtb-border', label: __( 'Border Color', 'b-testimonials-block' ) },
+	borderWidth: { cssVar: '--bpbtb-border-width', label: __( 'Border Width', 'b-testimonials-block' ), type: 'width' },
+	dividerColor: { cssVar: '--bpbtb-divider', label: __( 'Divider Color', 'b-testimonials-block' ) },
+	dividerWidth: { cssVar: '--bpbtb-divider-width', label: __( 'Divider Width', 'b-testimonials-block' ), type: 'width' },
 
-	titleColor: { cssVar: '--btb-title', label: __( 'Headings', 'b-testimonials-block' ) },
-	bodyColor: { cssVar: '--btb-body', label: __( 'Body Text', 'b-testimonials-block' ) },
-	mutedColor: { cssVar: '--btb-muted', label: __( 'Secondary Text', 'b-testimonials-block' ) },
+	titleColor: { cssVar: '--bpbtb-title', label: __( 'Headings', 'b-testimonials-block' ) },
+	bodyColor: { cssVar: '--bpbtb-body', label: __( 'Body Text', 'b-testimonials-block' ) },
+	mutedColor: { cssVar: '--bpbtb-muted', label: __( 'Secondary Text', 'b-testimonials-block' ) },
 
 	// Separate from the classic `starIconColor`, which the Review Text panel
 	// owns and which these single-item layouts never show a control for.
-	ratingColor: { cssVar: '--btb-star', label: __( 'Rating Stars', 'b-testimonials-block' ) },
-	trackColor: { cssVar: '--btb-track', label: __( 'Bars & Tracks', 'b-testimonials-block' ) },
+	ratingColor: { cssVar: '--bpbtb-star', label: __( 'Rating Stars', 'b-testimonials-block' ) },
+	trackColor: { cssVar: '--bpbtb-track', label: __( 'Bars & Tracks', 'b-testimonials-block' ) },
 
-	successColor: { cssVar: '--btb-success', label: __( 'Thank-you Message', 'b-testimonials-block' ) },
+	successColor: { cssVar: '--bpbtb-success', label: __( 'Thank-you Message', 'b-testimonials-block' ) },
 
 	// The testimonial form's own result banners. form.scss has always read these
 	// four custom properties, and the block has always declared the attributes,
 	// but no layout claimed the roles -- so the banners were stuck on their
 	// literals and three of the attributes were unreachable dead weight.
-	successBg: { cssVar: '--btb-success-bg', label: __( 'Thank-you Background', 'b-testimonials-block' ) },
-	errorColor: { cssVar: '--btb-error', label: __( 'Error Message', 'b-testimonials-block' ) },
-	errorBg: { cssVar: '--btb-error-bg', label: __( 'Error Background', 'b-testimonials-block' ) },
+	successBg: { cssVar: '--bpbtb-success-bg', label: __( 'Thank-you Background', 'b-testimonials-block' ) },
+	errorColor: { cssVar: '--bpbtb-error', label: __( 'Error Message', 'b-testimonials-block' ) },
+	errorBg: { cssVar: '--bpbtb-error-bg', label: __( 'Error Background', 'b-testimonials-block' ) },
 
 	// The before/after slider's drag handle already follows `accentColor`; only
 	// its two corner labels were stuck on a fixed translucent black.
-	labelBgColor: { cssVar: '--btb-ba-label-bg', label: __( 'Label Background', 'b-testimonials-block' ) },
-	labelTextColor: { cssVar: '--btb-ba-label-color', label: __( 'Label Text', 'b-testimonials-block' ) },
-	gripIconColor: { cssVar: '--btb-ba-grip', label: __( 'Handle Arrow', 'b-testimonials-block' ) },
+	labelBgColor: { cssVar: '--bpbtb-ba-label-bg', label: __( 'Label Background', 'b-testimonials-block' ) },
+	labelTextColor: { cssVar: '--bpbtb-ba-label-color', label: __( 'Label Text', 'b-testimonials-block' ) },
+	gripIconColor: { cssVar: '--bpbtb-ba-grip', label: __( 'Handle Arrow', 'b-testimonials-block' ) },
 };
 
 /**
@@ -68,7 +68,7 @@ export const ROLES = {
 export const LAYOUT_ROLES = {
 	// Each role below was checked in the browser rather than read off the source:
 	// with the block on a page, every CSS rule matching anything inside it was
-	// scanned for the `var(--btb-*)` it references. A role no rule asks for is a
+	// scanned for the `var(--bpbtb-*)` it references. A role no rule asks for is a
 	// control that cannot move a pixel, so it is not offered -- see the removals
 	// noted through this list, and ROLE_CONDITIONS for the ones that depend on
 	// what the block is currently rendering.
@@ -82,7 +82,7 @@ export const LAYOUT_ROLES = {
 	'verified-buyer-badge': [ 'brandColor', 'surfaceColor', 'borderColor', 'borderWidth', 'titleColor', 'mutedColor' ],
 	'review-badge-widget': [ 'brandColor', 'surfaceColor', 'borderColor', 'borderWidth', 'titleColor', 'mutedColor', 'ratingColor' ],
 	// Secondary Text was missing while trust-badges.scss has always painted the
-	// badge subtitle `var(--btb-muted, #7b7b7b)` -- so the variable was declared
+	// badge subtitle `var(--bpbtb-muted, #7b7b7b)` -- so the variable was declared
 	// by nothing and the subtitle colour could not be changed at all. The
 	// attribute was already in block.json; only the role was absent.
 	'trust-badges': [ 'surfaceColor', 'borderColor', 'borderWidth', 'bodyColor', 'mutedColor' ],
@@ -93,7 +93,7 @@ export const LAYOUT_ROLES = {
 	'star-rating-bars': [ 'surfaceColor', 'borderColor', 'borderWidth', 'titleColor', 'bodyColor', 'mutedColor', 'ratingColor', 'trackColor' ],
 	'testimonial-stats': [ 'brandColor', 'surfaceColor', 'borderColor', 'borderWidth', 'mutedColor' ],
 	'social-proof-toast': [ 'surfaceColor', 'borderColor', 'borderWidth', 'titleColor', 'mutedColor' ],
-	// No Accent: nothing in the table's stylesheet reads `--btb-accent`. Its
+	// No Accent: nothing in the table's stylesheet reads `--bpbtb-accent`. Its
 	// section colour comes from Headings, its rules from Divider.
 	'comparison-testimonial-table': [ 'surfaceColor', 'borderColor', 'borderWidth', 'dividerColor', 'dividerWidth', 'titleColor', 'bodyColor', 'ratingColor', 'trackColor' ],
 	'faq-testimonial-accordion': [ 'brandColor', 'borderColor', 'borderWidth', 'titleColor', 'bodyColor', 'mutedColor' ],
@@ -105,15 +105,15 @@ export const LAYOUT_ROLES = {
 	'case-study-card': [ 'brandColor', 'surfaceColor', 'borderColor', 'borderWidth', 'dividerColor', 'dividerWidth', 'titleColor', 'bodyColor', 'mutedColor' ],
 	'client-logos': [ 'borderColor', 'borderWidth', 'trackColor' ],
 	// No Accent: the hero is a themed card in a plain wrapper and its stylesheet
-	// reads no `--btb-accent`.
+	// reads no `--bpbtb-accent`.
 	'testimonials-hero': [ 'borderColor', 'borderWidth' ],
 	// The popup modal used to sit here with the hero, on the grounds that "the
 	// popup's modal is styled inline rather than through the palette". That was
 	// true and is the reason the block shipped with an unstyleable popup: every
 	// value was an inline style, which outranks the palette variables entirely.
 	//
-	// The modal is CSS now and its five parts read `--btb-surface`, `--btb-title`,
-	// `--btb-body`, `--btb-muted` and `--btb-star`, so those roles reach inside
+	// The modal is CSS now and its five parts read `--bpbtb-surface`, `--bpbtb-title`,
+	// `--bpbtb-body`, `--bpbtb-muted` and `--bpbtb-star`, so those roles reach inside
 	// the popup -- which is what stops a dark palette from opening a white popup
 	// out of a dark trigger card. Each one was checked against the declaration
 	// that consumes it in frontend.scss, not assumed.
@@ -132,7 +132,7 @@ export const LAYOUT_ROLES = {
 	// Accent and Bars & Tracks paint the prev/next buttons and the dots, which
 	// only exist with more than one review -- see ROLE_CONDITIONS.
 	'testimonials-card-stack': [ 'brandColor', 'surfaceColor', 'borderColor', 'borderWidth', 'titleColor', 'mutedColor', 'trackColor' ],
-	'testimonials-quote-box': [ 'brandColor', 'surfaceColor', 'trackColor' ],
+	'testimonials-quote-box': [ 'brandColor', 'surfaceColor' ],
 	'testimonials-speech-bubble': [ 'surfaceColor', 'borderColor', 'borderWidth' ],
 	'testimonials-compact': [ 'surfaceColor', 'borderColor', 'borderWidth', 'titleColor', 'bodyColor', 'mutedColor', 'ratingColor' ],
 	'slider-3d': [ 'brandColor' ],
@@ -153,55 +153,52 @@ export const LAYOUT_ROLES = {
  *
  * A role is one CSS custom property shared by every stylesheet, so its default
  * label has to be generic -- but what it paints is not. On the video block
- * `--btb-surface` is the round play button and nothing else; calling that
+ * `--bpbtb-surface` is the round play button and nothing else; calling that
  * control "Card Surface" describes a card the layout never draws. The same
- * happens to `--btb-track`, which is a bar track on the rating widgets but a
+ * happens to `--bpbtb-track`, which is a bar track on the rating widgets but a
  * logo tile, a table header row, a chat bubble or a row of nav dots elsewhere.
  *
  * Each override below was read off the declaration that consumes the variable,
  * quoted beside it, so the label and the pixel cannot drift apart.
  */
 export const ROLE_LABELS = {
-	// video.scss: `.video-play { background: var(--btb-surface, #fff) }`
+	// video.scss: `.bpbtb-video-play { background: var(--bpbtb-surface, #fff) }`
 	'video-testimonials': {
 		surfaceColor: __( 'Play Button', 'b-testimonials-block' ),
 	},
-	// logos.scss: `.logo-item { background: var(--btb-track, transparent) }`
+	// logos.scss: `.bpbtb-logo-item { background: var(--bpbtb-track, transparent) }`
 	'client-logos': {
 		trackColor: __( 'Logo Tile Background', 'b-testimonials-block' ),
 	},
-	// frontend.scss: `.btb-ct-table th { background: var(--btb-track, #f8fafc) }`
+	// frontend.scss: `.bpbtb-ct-table th { background: var(--bpbtb-track, #f8fafc) }`
 	'comparison-testimonial-table': {
 		trackColor: __( 'Header Row', 'b-testimonials-block' ),
 	},
-	// frontend.scss: `.btb-bubble-content { background: var(--btb-track, #f1f5f9) }`
+	// frontend.scss: `.bpbtb-bubble-content { background: var(--bpbtb-track, #f1f5f9) }`
 	'testimonials-floating-bubble': {
 		trackColor: __( 'Bubble Background', 'b-testimonials-block' ),
 	},
-	// frontend.scss: `.btb-stack-dot { background: var(--btb-track) }`, and the
+	// frontend.scss: `.bpbtb-stack-dot { background: var(--bpbtb-track) }`, and the
 	// accent covers both the active dot and the prev/next buttons on hover.
 	'testimonials-card-stack': {
 		trackColor: __( 'Nav Dots', 'b-testimonials-block' ),
 		brandColor: __( 'Nav Buttons & Active Dot', 'b-testimonials-block' ),
 	},
-	// frontend.scss: the card is
-	// `linear-gradient(135deg, var(--btb-surface) 0%, var(--btb-track) 100%)`
-	// with `border-left: 5px solid var(--btb-accent)`.
+	// frontend.scss: `border-left: 5px solid var(--bpbtb-accent)`. The card is one
+	// colour, so its control keeps the general "Card Surface" name.
 	'testimonials-quote-box': {
-		surfaceColor: __( 'Card Gradient Start', 'b-testimonials-block' ),
-		trackColor: __( 'Card Gradient End', 'b-testimonials-block' ),
 		brandColor: __( 'Left Bar', 'b-testimonials-block' ),
 	},
 	// frontend.scss: the rail is
-	// `linear-gradient(180deg, var(--btb-accent) 0%, var(--btb-track) 100%)`,
+	// `linear-gradient(180deg, var(--bpbtb-accent) 0%, var(--bpbtb-track) 100%)`,
 	// and the accent also fills the dots along it.
 	'testimonials-timeline': {
 		trackColor: __( 'Timeline Rail End', 'b-testimonials-block' ),
 		brandColor: __( 'Timeline Rail Start & Dots', 'b-testimonials-block' ),
 	},
 	// frontend.scss:
-	// `.btb-poll-wrapper { background: var(--btb-track, #f8fafc) }` and
-	// `.btb-poll-num-btn { background: var(--btb-surface, #fff) }`.
+	// `.bpbtb-poll-wrapper { background: var(--bpbtb-track, #f8fafc) }` and
+	// `.bpbtb-poll-num-btn { background: var(--bpbtb-surface, #fff) }`.
 	//
 	// The poll draws no bar, no track and no card, so both generic names
 	// described something that is not on the page -- "Bars & Tracks" is the box
@@ -260,9 +257,8 @@ export const PALETTE_ALIASES = {
 	// avoid.
 	//
 	// The alias stays regardless. `accentColor` is still the button's fallback,
-	// so a form saved with an accent and no button background keeps its colour,
-	// and `--btb-accent` still reaches the `.btb-form-wrapper` rules that a page
-	// cached before the markup changed is still using. Keeping the role aliased
+	// so a form saved with an accent and no button background keeps its colour.
+	// Keeping the role aliased
 	// is also what keeps the Colors panel from offering an Accent control that
 	// paints nothing in the current markup.
 	'testimonial-form': { brandColor: 'accentColor' },

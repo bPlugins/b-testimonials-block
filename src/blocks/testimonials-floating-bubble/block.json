@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/testimonials-floating-bubble",
 	"title": "Floating Avatar Bubbles",
-	"description": "Interactive floating customer avatar bubbles with popup quote tooltips.",
+	"description": "Floating customer photos with their reviews in bubbles.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"
@@ -161,6 +161,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": ["", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"blockWidth": {
@@ -460,7 +461,6 @@
 	"viewScript": "bpbtb-blocks-view",
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
 		"bpbtb-blocks-view"
 	]
 }

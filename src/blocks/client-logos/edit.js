@@ -2,6 +2,9 @@ import { useEffect } from 'react';
 import { __ } from '@wordpress/i18n';
 import { useBlockProps, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, RangeControl, ToggleControl, TextControl, PanelRow, __experimentalUnitControl as UnitControl } from '@wordpress/components';
+import { withOldStyle } from '../../shared/utils/oldClasses';
+import { useOldClasses } from '../../shared/utils/useOldClasses';
+import { columnCount } from '../../shared/utils/columnCount';
 import BlockSwitcher from '../../shared/Components/Common/BlockSwitcher';
 import SettingsTabs from '../../shared/Components/Backend/Settings/SettingsTabs';
 import ItemCards from '../../shared/Components/Backend/Settings/ItemCards';
@@ -16,18 +19,17 @@ import Style from '../../shared/Components/Common/Style';
 import { safeHttpUrl } from '../../shared/utils/functions';
 import { DEFAULT_AVATAR } from '../../shared/utils/defaultAvatar';
 
-import './edit.scss';
 import '../../shared/styles/logos.scss';
 
 const COLUMN_MAX = { desktop: 8, tablet: 6, mobile: 4 };
 
 const gridVars = ( { columns, columnGap, rowGap, logoHeight } ) => ( {
-	'--cols-d': columns?.desktop || 4,
-	'--cols-t': columns?.tablet || 3,
-	'--cols-m': columns?.mobile || 2,
-	'--col-gap': columnGap,
-	'--row-gap': rowGap,
-	'--logo-h': `${ logoHeight }px`,
+	'--bpbtb-cols-d': columnCount(columns?.desktop, 4),
+	'--bpbtb-cols-t': columnCount(columns?.tablet, 3),
+	'--bpbtb-cols-m': columnCount(columns?.mobile, 2),
+	'--bpbtb-col-gap': columnGap,
+	'--bpbtb-row-gap': rowGap,
+	'--bpbtb-logo-h': `${ logoHeight }px`,
 } );
 
 const Edit = ( { attributes, setAttributes, clientId } ) => {
@@ -66,8 +68,8 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 								<Device className="" />
 							</PanelRow>
 							<RangeControl label={ __( 'Columns:', 'b-testimonials-block' ) } value={ columns?.[ device ] } onChange={ ( val ) => setColumn( device, val ) } min={ 1 } max={ COLUMN_MAX[ device ] } step={ 1 } beforeIcon="grid-view" />
-							<UnitControl className="mt20" label={ __( 'Column Gap:', 'b-testimonials-block' ) } labelPosition="left" value={ columnGap } onChange={ ( val ) => setAttributes( { columnGap: val } ) } units={ [ pxUnit( 30 ), perUnit( 3 ), emUnit( 2 ) ] } isResetValueOnUnitChange={ true } />
-							<UnitControl className="mt20" label={ __( 'Row Gap:', 'b-testimonials-block' ) } labelPosition="left" value={ rowGap } onChange={ ( val ) => setAttributes( { rowGap: val } ) } units={ [ pxUnit( 40 ), perUnit( 3 ), emUnit( 2.5 ) ] } isResetValueOnUnitChange={ true } />
+							<UnitControl className="bPlMT20" label={ __( 'Column Gap:', 'b-testimonials-block' ) } labelPosition="left" value={ columnGap } onChange={ ( val ) => setAttributes( { columnGap: val } ) } units={ [ pxUnit( 30 ), perUnit( 3 ), emUnit( 2 ) ] } isResetValueOnUnitChange={ true } />
+							<UnitControl className="bPlMT20" label={ __( 'Row Gap:', 'b-testimonials-block' ) } labelPosition="left" value={ rowGap } onChange={ ( val ) => setAttributes( { rowGap: val } ) } units={ [ pxUnit( 40 ), perUnit( 3 ), emUnit( 2.5 ) ] } isResetValueOnUnitChange={ true } />
 						</PanelBody>
 
 						<PanelBody className="bPlPanelBody" title={ __( 'Logos', 'b-testimonials-block' ) } initialOpen={ false }>
@@ -110,9 +112,9 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 				/>
 			</InspectorControls>
 
-			<div { ...useBlockProps( { className: 'bClientLogos' } ) } id={ `btbTestimonialsDir-${ clientId }` }>
+			<div { ...useBlockProps( { ref: useOldClasses(), className: 'bpbtb-client-logos' } ) } id={ `bpbtbTestimonialsDir-${ clientId }` }>
 				<Style attributes={ attributes } clientId={ clientId } />
-				<div className={ `logos-grid ${ grayscale ? 'is-grayscale' : '' } ${ attributes.trackColor || attributes.borderColor ? 'has-surface' : '' }` } style={ { ...gridVars( attributes ), '--cols-d': colsForDevice( attributes.columns, previewDevice, 4 ) } }>
+				<div className={ `bpbtb-logos-grid ${ grayscale ? 'is-grayscale' : '' } ${ attributes.trackColor || attributes.borderColor ? 'bpbtb-has-surface' : '' }` } style={ withOldStyle( { ...gridVars( attributes ), '--bpbtb-cols-d': colsForDevice( attributes.columns, previewDevice, 4 ) } ) }>
 					{ logos.map( ( logo, index ) => {
 						/*
 						 * The same markup the front end builds -- see the `client-logos`
@@ -137,7 +139,7 @@ const Edit = ( { attributes, setAttributes, clientId } ) => {
 						);
 
 						return (
-							<div className="logo-item" key={ index }>
+							<div className="bpbtb-logo-item" key={ index }>
 								{ safeHttpUrl( logo?.link, [ 'mailto:' ] ) ? (
 									<a href={ safeHttpUrl( logo.link, [ 'mailto:' ] ) } target="_blank" rel="noopener noreferrer">
 										{ img }

@@ -1,3 +1,4 @@
+import { safeColor } from "../../utils/cssSafe";
 import { BRAND_COLOR } from "../../utils/icons";
 import { sanitizeSvgIcon } from "../../utils/sanitizeSvgIcon";
 
@@ -11,7 +12,7 @@ import { sanitizeSvgIcon } from "../../utils/sanitizeSvgIcon";
 export const resolveIconColor = (icon = {}, fallback = BRAND_COLOR) => {
   const { color } = icon || {};
 
-  return color && "inherit" !== color ? color : fallback;
+  return color && "inherit" !== color ? safeColor(color) : fallback;
 };
 
 /**
@@ -19,7 +20,7 @@ export const resolveIconColor = (icon = {}, fallback = BRAND_COLOR) => {
  *
  * The picked icon is inline SVG markup stored by bpl-tools' IconLibrary, so it
  * needs no icon font on the front end. Colour is applied via `color` and the
- * `fill: currentColor` rule on `.btb-custom-icon svg`: fill inherits, so paths
+ * `fill: currentColor` rule on `.bpbtb-custom-icon svg`: fill inherits, so paths
  * carrying their own fill (Lucid's `fill="none"` outlines) keep it while the
  * Font Awesome and Bootstrap paths, which declare no fill, pick up the colour.
  *
@@ -58,8 +59,8 @@ const BlockIcon = ({
 }) => {
   const svg = icon?.svg;
   const strokeColor = icon?.strokeColor;
-  const strokeClass = strokeColor ? " btb-icon-stroke" : "";
-  const strokeVar = strokeColor ? { "--btb-icon-stroke": strokeColor } : {};
+  const strokeClass = strokeColor ? " bpbtb-icon-stroke" : "";
+  const strokeVar = strokeColor ? { "--bpbtb-icon-stroke": safeColor(strokeColor) } : {};
 
   // The slot's own size wins, since it is the more specific of the two -- but
   // `lockSize` turns that off for a block whose icon box is a block-level
@@ -82,7 +83,7 @@ const BlockIcon = ({
     // the same two lines. `display: contents` keeps the wrapper out of the
     // layout while custom properties and descendant selectors pass through it.
     return (
-      <span className="btb-icon-stroke" style={strokeVar}>
+      <span className="bpbtb-icon-stroke" style={strokeVar}>
         {fallback}
       </span>
     );
@@ -92,7 +93,7 @@ const BlockIcon = ({
 
   return (
     <span
-      className={`btb-custom-icon${strokeClass} ${className}`.trim()}
+      className={`bpbtb-custom-icon${strokeClass} ${className}`.trim()}
       style={{
         color: resolveIconColor(icon, defaultColor),
         width: box,

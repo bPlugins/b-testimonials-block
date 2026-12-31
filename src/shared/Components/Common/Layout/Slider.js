@@ -8,6 +8,8 @@ import {
 } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
+import { columnCount } from "../../../utils/columnCount";
+import { reducedMotion } from "../../../utils/reducedMotion";
 import Default from "../Themes/Default";
 import ThemeOne from "../Themes/ThemeOne";
 import ThemeTwo from "../Themes/ThemeTwo";
@@ -34,13 +36,9 @@ const Slider = ({
     layout,
     pauseInEditor = false,
   } = attributes || {};
-  const {
-    desktop = 3,
-    tablet = 2,
-    mobile = 1,
-  } = columns && typeof columns === "object"
-    ? columns
-    : { desktop: 3, tablet: 2, mobile: 1 };
+  const desktop = columnCount(columns?.desktop, 3);
+  const tablet = columnCount(columns?.tablet, 2);
+  const mobile = columnCount(columns?.mobile, 1);
   const {
     autoPlay = true,
     autoPlayDelay = 3,
@@ -61,7 +59,7 @@ const Slider = ({
   // The editor-only pause, so cards hold still while they are being styled.
   // Deliberately not folded into `autoPlay`: that one is a real setting and
   // would switch autoplay off on the published site too.
-  const isPaused = isBackend && pauseInEditor;
+  const isPaused = isBackend ? pauseInEditor : reducedMotion();
 
   // Read from the arrangement, so a slider-3d block set to a plain slider gets
   // a plain slider instead of keeping the coverflow effect from its layout.
@@ -152,7 +150,7 @@ const Slider = ({
 
   const maxPerView = isCoverflow
     ? coverPerView
-    : Math.max(Number(previewCols) || 0, desktop, 1);
+    : Math.max(columnCount(previewCols, 1), desktop);
   // Loop needs enough real slides to fill BOTH sides of the centred one --
   // Swiper reorders the slides it has rather than cloning without limit, so
   // short of that it can only pad one side, which left several cards to the
@@ -257,13 +255,13 @@ const Slider = ({
       // for the 3D arrangements; the flat slider shows every column it has.
       className={
         isCoverflow
-          ? `btb-cull${hasCardWidth ? " btb-fixed-w" : ""}`
+          ? `bpbtb-cull${hasCardWidth ? " bpbtb-fixed-w" : ""}`
           : undefined
       }
       // Read by the stylesheet as the slide width. Swiper measures the slides
       // themselves under slidesPerView 'auto', so this has to be real CSS on
       // the element rather than a Swiper parameter.
-      style={hasCardWidth ? { "--btb-slide-w": cardWidth } : undefined}
+      style={hasCardWidth ? { "--bpbtb-slide-w": cardWidth } : undefined}
       // Required for Swiper to maintain .swiper-slide-visible, which is what
       // the stylesheet fades the off-screen cards with.
       watchSlidesProgress={isCoverflow}
@@ -313,7 +311,7 @@ const Slider = ({
             ? "auto"
             : coverPerViewNow
           : isBackend
-          ? previewCols || desktop
+          ? columnCount(previewCols, desktop)
           : mobile
       }
       // min-width breakpoints, so these are the CSS max-widths in

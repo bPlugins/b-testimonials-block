@@ -100,7 +100,7 @@ const SizeSpacingPanel = ({
         {/* max-width, not width: a hard width would overflow a container
             narrower than the value on small screens. */}
         <UnitControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Block Width:", "b-testimonials-block")}
           labelPosition="left"
           value={blockWidth?.[device] || ""}
@@ -119,7 +119,7 @@ const SizeSpacingPanel = ({
             already cut to Quote Text Length with its own Read more toggle, so
             asking for a shorter card here should actually get one. */}
         <UnitControl
-          className="mt20"
+          className="bPlMT20"
           label={__("Card Height:", "b-testimonials-block")}
           labelPosition="left"
           value={cardHeight?.[device] || ""}
@@ -149,7 +149,7 @@ const SizeSpacingPanel = ({
             this one would only fight that setting. */}
         {isQuoteDisplay && (
           <UnitControl
-            className="mt20"
+            className="bPlMT20"
             label={__("Card Width:", "b-testimonials-block")}
             labelPosition="left"
             value={quoteCardWidth?.[device] || ""}
@@ -173,7 +173,7 @@ const SizeSpacingPanel = ({
             moved every already-narrowed block on save. */}
         {canAlign && (
           <SelectControl
-            className="mt20"
+            className="bPlMT20"
             label={__("Alignment", "b-testimonials-block")}
             value={blockAlign}
             onChange={(val) => setAttributes({ blockAlign: val })}
@@ -246,7 +246,7 @@ const SizeSpacingPanel = ({
         {!isQuoteDisplay && (
           <>
             <BoxControl
-              className="mt20"
+              className="bPlMT20"
               label={__("Card Margin", "b-testimonials-block")}
               values={boxForDevice(cardMargin, device)}
               onChange={(val) =>

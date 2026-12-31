@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/g2-review-badge",
 	"title": "G2 Review Badge",
-	"description": "G2 / Capterra software review score badge.",
+	"description": "G2 rating and category badge.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"
@@ -314,6 +314,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": ["", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"blockWidth": {
@@ -510,7 +511,6 @@
 	"viewScript": "bpbtb-blocks-view",
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
 		"bpbtb-blocks-view"
 	]
 }

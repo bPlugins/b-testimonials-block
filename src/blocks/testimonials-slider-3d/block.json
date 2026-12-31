@@ -161,6 +161,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": ["", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"blockWidth": {
@@ -500,10 +501,11 @@
 		"viewportWidth": 900
 	},
 	"render": "file:./render.php",
-	"viewScript": "file:./view.js",
+	"viewScript": [
+		"bpbtb-blocks-view"
+	],
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
-		"file:./view.css"
+		"bpbtb-blocks-view"
 	]
 }

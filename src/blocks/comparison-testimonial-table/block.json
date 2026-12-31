@@ -3,7 +3,7 @@
 	"apiVersion": 3,
 	"name": "bptmb/comparison-testimonial-table",
 	"title": "Comparison Review Table",
-	"description": "Side-by-side customer comparison table.",
+	"description": "Customers, ratings and reviews in a table.",
 	"category": "bplugins",
 	"parent": [
 		"bptmb/b-testimonials"
@@ -13,7 +13,20 @@
 		"comparison-testimonial-table"
 	],
 	"textdomain": "b-testimonials-block",
+	"variations": [
+		{
+			"name": "sample",
+			"isDefault": true,
+			"scope": [ "inserter" ],
+			"attributes": {
+				"sample": true
+			}
+		}
+	],
 	"attributes": {
+		"sample": {
+			"type": "boolean"
+		},
 		"borderWidth": {
 			"type": "number"
 		},
@@ -309,6 +322,7 @@
 		},
 		"align": {
 			"type": "string",
+			"enum": ["", "left", "center", "right", "wide", "full"],
 			"default": "wide"
 		},
 		"blockWidth": {
@@ -428,7 +442,6 @@
 	"viewScript": "bpbtb-blocks-view",
 	"editorStyle": "bpbtb-blocks",
 	"style": [
-		"bpbtb-blocks",
 		"bpbtb-blocks-view"
 	]
 }

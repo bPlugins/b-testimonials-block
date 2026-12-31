@@ -9,18 +9,18 @@ const ThemeFive = ({ itemEls = {}, item = {}, index, attributes = {}, activeInde
     const { starIconColor } = attributes || {};
     const { img = {}, reviewText = '', rating = 5 } = item || {};
 
-    return <div key={index} className={`single ${isBackend && index === activeIndex ? "btbNowEditing" : ""}`} {...editorClickable(isBackend, () => setActiveIndex?.(index))}>
+    return <div key={index} className={`bpbtb-single ${isBackend && index === activeIndex ? "bpbtbNowEditing" : ""}`} {...editorClickable(isBackend, () => setActiveIndex?.(index))}>
 
-        <div className="top">
+        <div className="bpbtb-top">
             <Image attributes={attributes} img={img} name={item?.name}>{itemEls?.img}</Image>
 
-            <div className="right">
+            <div className="bpbtb-right">
                 <ReviewText attributes={attributes} itemEls={itemEls} isBackend={isBackend} reviewText={reviewText} />
             </div>
         </div>
 
-        <div className="bottom">
-            <div className='info'>
+        <div className="bpbtb-bottom">
+            <div className='bpbtb-info'>
                 {itemEls?.name}
                 {itemEls?.deg}
             </div>

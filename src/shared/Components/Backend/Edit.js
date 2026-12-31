@@ -22,7 +22,7 @@ import BlockSwitcher from "../Common/BlockSwitcher";
 import { ALLOWED_CHILD_BLOCKS } from "../Common/BlockSwitcherModal";
 
 // The layout stylesheet was previously imported only from each block's view.js,
-// so none of it reached the editor: no `.layoutSection` grid, no `columns-N`
+// so none of it reached the editor: no `.bpbtb-layoutSection` grid, no `columns-N`
 // tracks, and nothing at all for the masonry, marquee, slider or coverflow
 // arrangements. That is why those three looked broken in the editor while being
 // correct on the frontend. Imported before editor.scss so editor-only tweaks
@@ -32,6 +32,8 @@ import "../../styles/editor.scss";
 import Settings from "./Settings/Settings";
 import FrontShortCode from "./FrontShortCode";
 import Style from "../Common/Style";
+import SampleNote from "./SampleNote";
+import { useOldClasses } from "../../utils/useOldClasses";
 import Layout from "../Common/Layout/Layout";
 import TestimonialsView from "../Common/TestimonialsView";
 import TestimonialFilter from "../Common/TestimonialFilter";
@@ -40,9 +42,10 @@ import { upload } from "../../utils/icons";
 import { clickable } from "../../utils/a11y";
 import usePreviewDevice from "../../utils/usePreviewDevice";
 import useReviewSource, { withLiveReview } from "../../utils/useReviewSource";
-import { sanitizeInlineHtml } from "../../utils/sanitizeInlineHtml";
+import { sanitizeInlineHtml, INLINE_FORMATS } from "../../utils/sanitizeInlineHtml";
 import { getBadgePlatform } from "../../utils/reviewSources";
 import { DEFAULT_AVATAR } from "../../utils/defaultAvatar";
+import { useOwnNumbers } from "../../utils/sampleData";
 
 // Preview results by request path, shared by every block in the editor. Only
 // lives until the page reloads, so a testimonial edited in another tab shows
@@ -78,9 +81,8 @@ const mapCptPost = (post) => ({
   deg: post?.meta?.bpbtb_designation || "",
   company: post?.meta?.bpbtb_company || "",
   reviewText: post?.content?.rendered || "",
-  // Same rule as bpbtb_get_testimonial_items(): an empty or zero rating
-  // shows as 5, so the editor and the page always agree.
-  rating: Number(post?.meta?.bpbtb_rating) || 5,
+  // Same rule as bpbtb_get_testimonial_items(): 0 means no rating.
+  rating: Number(post?.meta?.bpbtb_rating ?? 5) || null,
   // Same { slug, name } shape bpbtb_get_testimonial_items() gives the page, so
   // the category filter bar has buttons to draw in the editor too. `_embed`
   // already brings each post's terms along.
@@ -91,7 +93,8 @@ const mapCptPost = (post) => ({
 });
 
 const Edit = (props) => {
-  const { attributes = {}, setAttributes, clientId, isSelected, name } = props;
+  const { attributes = {}, clientId, isSelected, name } = props;
+  const setAttributes = useOwnNumbers(attributes, props.setAttributes);
   const {
     items: rawItems = [],
     elements: rawElements = {},
@@ -139,13 +142,13 @@ const Edit = (props) => {
   // Only true on the "Testimonials Block" CPT screen (Testimonials -> Shortcode;
   // see includes/display-cpt.php), where this block is the whole post and a
   // shortcode can target it by post ID. Inserted into a regular page/post,
-  // currentPostType is that page's own type.
+  // currentPostType is that page's own type. The Widgets screen has no post.
   const currentPostType = useSelect(
-    (select) => select("core/editor").getCurrentPostType(),
+    (select) => select("core/editor")?.getCurrentPostType?.(),
     [],
   );
   const currentPostId = useSelect(
-    (select) => select("core/editor").getCurrentPostId(),
+    (select) => select("core/editor")?.getCurrentPostId?.(),
     [],
   );
   const isDisplayCpt = "testimonials-block" === currentPostType;
@@ -220,6 +223,7 @@ const Edit = (props) => {
         ? select("core").getEntityRecords("taxonomy", "testimonial_category", {
             slug: pinnedCategory,
             per_page: 1,
+            context: "view",
           })
         : undefined,
     [pinnedCategory],
@@ -297,8 +301,9 @@ const Edit = (props) => {
   const cptUpdating = isCpt && (!wantedPath || cptShownPath !== wantedPath);
 
   const blockProps = useBlockProps({
+    ref: useOldClasses(),
     className:
-      "bTestimonials" + (isMainParentBlock ? " bTestimonialsMainBlock" : ""),
+      "bpbtb-testimonials" + (isMainParentBlock ? " bpbtb-testimonials-main" : ""),
   });
 
   // Main Parent Block Rendering Logic
@@ -330,7 +335,7 @@ const Edit = (props) => {
         // page. Its full Settings used to be shown here anyway, and the whole
         // Style tab -- Margin, Width, Card, colours, typography -- could not
         // take effect in either place: `<Style>` scopes every rule to
-        // `#btbTestimonialsDir-<clientId>`, an id this wrapper never carried,
+        // `#bpbtbTestimonialsDir-<clientId>`, an id this wrapper never carried,
         // and the front end has no parent wrapper at all. The child block owns
         // all of it, so only the switcher, which retargets the child, is shown.
         return (
@@ -432,7 +437,7 @@ const Edit = (props) => {
 
     return {
       img: (
-        <div className="upload">
+        <div className="bpbtb-upload">
           <MediaUploadCheck>
             <MediaUpload
               allowedTypes={["image"]}
@@ -456,22 +461,24 @@ const Edit = (props) => {
       name: elements?.name && (
         <RichText
           tagName="h3"
-          className="name"
+          className="bpbtb-name"
           value={name || ""}
           onChange={(val) => setField("name", val)}
           placeholder={__("Enter your name", "b-testimonials-block")}
           inlineToolbar
+          allowedFormats={INLINE_FORMATS}
         />
       ),
 
       deg: elements?.deg && (
         <RichText
           tagName="h5"
-          className="deg"
+          className="bpbtb-deg"
           value={deg || ""}
           onChange={(val) => setField("deg", val)}
           placeholder={__("Enter your designation", "b-testimonials-block")}
           inlineToolbar
+          allowedFormats={INLINE_FORMATS}
         />
       ),
 
@@ -504,7 +511,7 @@ const Edit = (props) => {
         }
       />
 
-      <div {...blockProps} id={`btbTestimonialsDir-${clientId}`}>
+      <div {...blockProps} id={`bpbtbTestimonialsDir-${clientId}`}>
         {/* isMainParentBlock too, not just isDisplayCpt: this same shared
             Edit.js is also every child layout's own edit function (grid-2,
             slider, ...), and a child reaches this exact return whenever it
@@ -523,11 +530,11 @@ const Edit = (props) => {
             // collapsing to a notice and jumping the page.
             <div
               className={
-                "btbCptPreview" + (cptUpdating ? " btbCptPreview--updating" : "")
+                "bpbtbCptPreview" + (cptUpdating ? " bpbtbCptPreview--updating" : "")
               }
               aria-busy={cptUpdating}>
               {cptUpdating && (
-                <span className="btbCptPreviewBadge">
+                <span className="bpbtbCptPreviewBadge">
                   <Spinner />
                   {__("Updating preview", "b-testimonials-block")}
                 </span>
@@ -541,23 +548,29 @@ const Edit = (props) => {
               />
             </div>
           ) : (
-            <p className="btbCptNotice">
-              {cptUpdating ? (
-                <>
-                  <Spinner />
-                  {__("Loading testimonials", "b-testimonials-block")}
-                </>
-              ) : __(
-                    "No testimonials found. Add some under the Testimonials menu, or switch Content Source to Manual.",
-                    "b-testimonials-block",
-                  )}
-            </p>
+            <>
+              {!cptUpdating && (
+                <SampleNote attributes={previewAttributes} setAttributes={setAttributes} />
+              )}
+              <p className="bpbtbCptNotice">
+                {cptUpdating ? (
+                  <>
+                    <Spinner />
+                    {__("Loading testimonials", "b-testimonials-block")}
+                  </>
+                ) : __(
+                      "No testimonials found. Add some under the Testimonials menu, or switch Content Source to Manual.",
+                      "b-testimonials-block",
+                    )}
+              </p>
+            </>
           )
         ) : (
           <>
             <Style attributes={attributes} clientId={clientId} />
+            <SampleNote attributes={previewAttributes} setAttributes={setAttributes} />
 
-            <div className="btbTestimonialsDir">
+            <div className="bpbtbTestimonialsDir">
               {/* Works as on the page. Layout gets only the cards showing, and
                   useManualPreview translates positions both ways, so the
                   sidebar still edits the right card. */}
@@ -566,7 +579,7 @@ const Edit = (props) => {
                   {...manual.filterProps}
                   allLabel={previewAttributes?.filterAllLabel || ""}
                   searchPlaceholder={previewAttributes?.searchPlaceholder || ""}
-                  inputId={`btb-filter-search-${clientId}`}
+                  inputId={`bpbtb-filter-search-${clientId}`}
                 />
               )}
 
@@ -598,7 +611,7 @@ const Edit = (props) => {
                   SandBox={SandBox}
                 />
               ) : (
-                <p className="btbCptNotice">
+                <p className="bpbtbCptNotice">
                   {__(
                     "No cards match. Pick another category or change the search.",
                     "b-testimonials-block",
@@ -607,10 +620,10 @@ const Edit = (props) => {
               )}
 
               {manual.hasMore && (
-                <div className="btb-show-more-wrap">
+                <div className="bpbtb-show-more-wrap">
                   <button
                     type="button"
-                    className="btb-show-more"
+                    className="bpbtb-show-more"
                     onClick={manual.onMore}>
                     {manual.showMoreLabel || __("Show more", "b-testimonials-block")}
                   </button>
@@ -655,7 +668,7 @@ const ReviewText = ({
     <>
       {collapsed ? (
         <p
-          className="reviewText btbTextCollapsed"
+          className="bpbtb-reviewText bpbtbTextCollapsed"
           {...clickable(
             () => setExpanded(true),
             __("Expand the review text to edit it", "b-testimonials-block"),
@@ -665,11 +678,12 @@ const ReviewText = ({
       ) : (
         <RichText
           tagName="p"
-          className="reviewText"
+          className="bpbtb-reviewText"
           value={reviewText}
           onChange={(val) => updateItem("reviewText", val)}
           placeholder={__("Enter your review", "b-testimonials-block")}
           inlineToolbar
+          allowedFormats={INLINE_FORMATS}
         />
       )}
 

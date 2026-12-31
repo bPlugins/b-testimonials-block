@@ -13,7 +13,7 @@ import { gearIcon } from "../../../../../../bpl-tools/utils/icons";
  * a full-width Add -- lifted out so the rest of the plugin's repeaters can have
  * it too.
  *
- * The others each grew their own: a `.btb-section-card` box per item with every
+ * The others each grew their own: a `.bpbtb-section-card` box per item with every
  * item expanded at once. That reads fine at two items and badly past three --
  * measured, Video Testimonials at four items ran 1,180px of sidebar for one
  * panel, so reaching the last card meant scrolling past three you were not
@@ -94,7 +94,7 @@ const ItemCards = ({
       {label && <Label>{label}</Label>}
 
       {1 < items.length && (
-        <div className="btb-card-selector-list mb15">
+        <div className="bpbtb-card-selector-list bPlMB15">
           {items.map((_, i) => (
             <Button
               key={i}
@@ -125,7 +125,7 @@ const ItemCards = ({
 
           {children(current, index, update)}
 
-          <PanelRow className="itemAction mt10 mb15">
+          <PanelRow className="itemAction bPlMT10 bPlMB15">
             {minItems < items.length && (
               <Button
                 className="removeItem"

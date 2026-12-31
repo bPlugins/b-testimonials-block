@@ -29,20 +29,20 @@ const ThemeTwo = ({
   return (
     <div
       key={index}
-      className={`single ${
-        isBackend && index === activeIndex ? "btbNowEditing" : ""
+      className={`bpbtb-single ${
+        isBackend && index === activeIndex ? "bpbtbNowEditing" : ""
       }`}
       {...editorClickable(isBackend, () => setActiveIndex?.(index))}>
-      {showStarBadge && (
-        <span className="btb-star-badge">
-          <span className="btb-star-badge-icon" aria-hidden="true">
+      {showStarBadge && null !== rating && (
+        <span className="bpbtb-star-badge">
+          <span className="bpbtb-star-badge-icon" aria-hidden="true">
             ★
           </span>
           {badgeScore.toFixed(1)}
         </span>
       )}
 
-      <div className="top">
+      <div className="bpbtb-top">
         <RatingIcon
           attributes={attributes}
           getStar={getStar}
@@ -55,14 +55,14 @@ const ThemeTwo = ({
           isBackend={isBackend}
           reviewText={reviewText}
         />
-        <div className="icon">{symbol(grid2Bg)}</div>
+        <div className="bpbtb-icon">{symbol(grid2Bg)}</div>
       </div>
 
-      <div className="bottom">
+      <div className="bpbtb-bottom">
         <Image attributes={attributes} img={img} name={item?.name}>
           {itemEls?.img}
         </Image>
-        <div className="info">
+        <div className="bpbtb-info">
           {itemEls?.name}
           {itemEls?.deg}
         </div>

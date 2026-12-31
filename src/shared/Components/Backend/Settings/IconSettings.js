@@ -170,7 +170,7 @@ const IconSettings = ({
       title={__("Icon", "b-testimonials-block")}
       initialOpen={initialOpen}>
       {1 < slots.length && (
-        <div className="btb-card-selector-list mb15">
+        <div className="bpbtb-card-selector-list bPlMB15">
           {slots.map((it, i) => (
             <Button
               key={it.key}
@@ -189,7 +189,7 @@ const IconSettings = ({
       )}
 
       {slot && (
-        <div className="btb-icon-slot">
+        <div className="bpbtb-icon-slot">
           {config.add && (
             <h3 className="bplItemTitle">
               {/* translators: %s names the item, e.g. a badge title. */}

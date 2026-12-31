@@ -60,21 +60,21 @@ const GradientBorderPanel = ({ attributes = {}, setAttributes }) => {
       {gradientBorder && (
         <>
           <ColorControl
-            className="mt20 mb10"
+            className="bPlMT20 bPlMB10"
             label={__("Gradient Start", "b-testimonials-block")}
             value={gradientFrom}
             onChange={set("gradientFrom")}
           />
 
           <ColorControl
-            className="mb10"
+            className="bPlMB10"
             label={__("Gradient End", "b-testimonials-block")}
             value={gradientTo}
             onChange={set("gradientTo")}
           />
 
           <RangeControl
-            className="mb10"
+            className="bPlMB10"
             label={__("Angle (deg)", "b-testimonials-block")}
             value={gradientAngle}
             onChange={set("gradientAngle")}
@@ -87,7 +87,7 @@ const GradientBorderPanel = ({ attributes = {}, setAttributes }) => {
           {/* The ring is drawn outside the card, so widening it grows the card's
               footprint rather than eating into its padding. */}
           <RangeControl
-            className="mb10"
+            className="bPlMB10"
             label={__("Border Width (px)", "b-testimonials-block")}
             value={gradientWidth}
             onChange={set("gradientWidth")}
@@ -100,7 +100,7 @@ const GradientBorderPanel = ({ attributes = {}, setAttributes }) => {
       )}
 
       <ToggleControl
-        className="mt20"
+        className="bPlMT20"
         label={__("Star badge", "b-testimonials-block")}
         checked={!!showStarBadge}
         onChange={set("showStarBadge")}
@@ -116,7 +116,7 @@ const GradientBorderPanel = ({ attributes = {}, setAttributes }) => {
               a theme_2 card's header art sits -- so on some cards it landed on
               top of something and there was no way to move it off. */}
           <SelectControl
-            className="mt20"
+            className="bPlMT20"
             label={__("Badge Position", "b-testimonials-block")}
             value={starBadgePosition}
             onChange={set("starBadgePosition")}
@@ -144,7 +144,7 @@ const GradientBorderPanel = ({ attributes = {}, setAttributes }) => {
               proportion they ship with instead of the glyph staying 11px on a
               badge twice the size. */}
           <RangeControl
-            className="mt20 mb10"
+            className="bPlMT20 bPlMB10"
             label={__("Badge Text Size (px)", "b-testimonials-block")}
             value={starBadgeSize}
             onChange={set("starBadgeSize")}
@@ -156,7 +156,7 @@ const GradientBorderPanel = ({ attributes = {}, setAttributes }) => {
           />
 
           <RangeControl
-            className="mb10"
+            className="bPlMB10"
             label={__("Badge Radius (px)", "b-testimonials-block")}
             value={starBadgeRadius}
             onChange={set("starBadgeRadius")}
@@ -172,14 +172,14 @@ const GradientBorderPanel = ({ attributes = {}, setAttributes }) => {
           />
 
           <ColorControl
-            className="mt20 mb10"
+            className="bPlMT20 bPlMB10"
             label={__("Badge Background", "b-testimonials-block")}
             value={starBadgeBg}
             onChange={set("starBadgeBg")}
           />
 
           <ColorControl
-            className="mb10"
+            className="bPlMB10"
             label={__("Badge Text", "b-testimonials-block")}
             value={starBadgeColor}
             onChange={set("starBadgeColor")}

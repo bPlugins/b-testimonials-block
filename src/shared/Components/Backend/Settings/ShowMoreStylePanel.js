@@ -7,7 +7,7 @@ import { ColorControl } from "../../../../../../bpl-tools/Components/ColorContro
  *
  * The look lives in the same showMore object as the behaviour, so no new
  * attribute was needed. Every value is optional. Style.js turns each one that
- * is set into a --btb-more-* custom property, and frontend.scss falls back to
+ * is set into a --bpbtb-more-* custom property, and frontend.scss falls back to
  * the original outline pill for the rest.
  *
  * @param {Object}   props.showMore      The block's showMore attribute.
@@ -31,35 +31,35 @@ const ShowMoreStylePanel = ({ showMore = {}, setAttributes }) => {
       />
 
       <ColorControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Background:", "b-testimonials-block")}
         value={value.bg || ""}
         onChange={(val) => update("bg", val)}
       />
 
       <ColorControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Border Color:", "b-testimonials-block")}
         value={value.borderColor || ""}
         onChange={(val) => update("borderColor", val)}
       />
 
       <ColorControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Hover Text Color:", "b-testimonials-block")}
         value={value.hoverColor || ""}
         onChange={(val) => update("hoverColor", val)}
       />
 
       <ColorControl
-        className="mt10"
+        className="bPlMT10"
         label={__("Hover Background:", "b-testimonials-block")}
         value={value.hoverBg || ""}
         onChange={(val) => update("hoverBg", val)}
       />
 
       <RangeControl
-        className="mt20"
+        className="bPlMT20"
         label={__("Font Size (px)", "b-testimonials-block")}
         value={value.fontSize}
         onChange={(val) => update("fontSize", val)}
